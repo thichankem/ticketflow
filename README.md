@@ -45,19 +45,40 @@ Nếu máy bạn dùng macOS, Linux, Docker, pgAdmin/DBeaver hoặc phiên bản
 
 ### Tài khoản mẫu trong dữ liệu local
 
-- **Admin:** `admin@ticketflow.local` / `password123` (hoặc `admin@ticketflow.test` / `BootstrapPass123!`)
-- **Organizer:** `organizer@ticketflow.local` / `password123` (hoặc `organizer@ticketflow.test` / `BootstrapPass123!`)
-- **Attendee:** `attendee@ticketflow.local` / `password123` (hoặc `attendee@ticketflow.test` / `BootstrapPass123!`)
+Đăng nhập tại `http://localhost:5173/login` (dữ liệu seed từ `backend/database/seeders/seed.js`):
+
+| Vai trò | Email | Mật khẩu | Trang sau đăng nhập |
+| --- | --- | --- | --- |
+| **Ban tổ chức (`ORGANIZER`)** | `organizer@ticketflow.local` | `password123` | `/organizer` (Studio Ban Tổ Chức) |
+| **Ban tổ chức (`ORGANIZER` - Dev)** | `organizer@ticketflow.test` | `BootstrapPass123!` | `/organizer` (Studio Ban Tổ Chức) |
+| **Quản trị viên (`ADMIN`)** | `admin@ticketflow.local` | `password123` | `/admin` (Quản trị sàn) |
+| **Quản trị viên (`ADMIN` - Dev)** | `admin@ticketflow.test` | `BootstrapPass123!` | `/admin` (Quản trị sàn) |
+| **Khách / Người tham dự (`ATTENDEE`)** | `attendee@ticketflow.local` | `password123` | `/` (Trang chủ đặt vé) |
+| **Khách / Người tham dự (`ATTENDEE` - Dev)** | `attendee@ticketflow.test` | `BootstrapPass123!` | `/` (Trang chủ đặt vé) |
+| **Nhân viên soát vé (`ATTENDEE`)** | `scanner@ticketflow.local` | `password123` | `/` |
 
 ## Chạy ứng dụng (Backend + Frontend)
 
-```bash
-# Terminal 1: Backend API (http://localhost:3000)
-npm start
+1. Kiểm tra trạng thái local PostgreSQL (cần `ONLINE` trước khi đăng nhập/gọi API):
+   ```bash
+   npm run db:local:status --workspace=backend
+   ```
+   *(Nếu chạy trong môi trường tự đóng tiến trình nền sau khi lệnh kết thúc, có thể giữ DB chạy trực tiếp bằng `node backend/database/scripts/local-db.js run`.)*
 
-# Terminal 2: Frontend dev server (http://localhost:5173)
-npm run dev --workspace=frontend
-```
+2. Chạy Backend và Frontend ở 2 terminal:
+   ```bash
+   # Terminal 1: Backend API (http://localhost:3000, API tại http://localhost:3000/api)
+   npm start
+   # Hoặc chạy chế độ hot-reload khi phát triển:
+   # npm run dev --workspace=backend
+
+   # Terminal 2: Frontend dev server (http://localhost:5173, tự proxy /api -> http://localhost:3000)
+   npm run dev --workspace=frontend
+   ```
+
+3. Mở trình duyệt tại:
+   - Trang chủ: `http://localhost:5173/`
+   - Đăng nhập: `http://localhost:5173/login`
 
 ## Tài nguyên hình ảnh & tài liệu
 
