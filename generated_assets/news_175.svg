@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-175" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#19062e" />
+      <stop offset="50%" stop-color="#2d0b52" />
+      <stop offset="100%" stop-color="#0e021a" />
+    </linearGradient>
+    <radialGradient id="glow-175" cx="72%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.32" />
+      <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#19062e" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="neon-175" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e" />
+      <stop offset="50%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <filter id="shadow-175" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bg-175)" />
+  <rect width="1200" height="675" fill="url(#glow-175)" />
+
+  <!-- Animation Praxinoscope Disc & Neon Splashes Artwork (Right) -->
+  <g transform="translate(660, 50)" filter="url(#shadow-175)">
+    <!-- Rotating Zoetrope Disc Rings -->
+    <g stroke="url(#neon-175)" stroke-width="2.5" fill="none" opacity="0.6">
+      <circle cx="230" cy="230" r="190" stroke-dasharray="14 10" />
+      <circle cx="230" cy="230" r="140" stroke-dasharray="8 6" />
+      <circle cx="230" cy="230" r="80" stroke-dasharray="4 4" />
+    </g>
+
+    <!-- Animation Keyframe Frame Blocks -->
+    <g transform="translate(130, 130)">
+      <rect x="0" y="0" width="90" height="65" rx="6" fill="#1e1b4b" stroke="#f43f5e" stroke-width="2" />
+      <text x="45" y="38" fill="#f43f5e" font-family="system-ui, sans-serif" font-size="12" font-weight="900" text-anchor="middle">FRAME 01</text>
+
+      <rect x="110" y="30" width="90" height="65" rx="6" fill="#1e1b4b" stroke="#a855f7" stroke-width="2" />
+      <text x="155" y="68" fill="#a855f7" font-family="system-ui, sans-serif" font-size="12" font-weight="900" text-anchor="middle">FRAME 02</text>
+
+      <rect x="70" y="120" width="90" height="65" rx="6" fill="#1e1b4b" stroke="#06b6d4" stroke-width="2" />
+      <text x="115" y="158" fill="#06b6d4" font-family="system-ui, sans-serif" font-size="12" font-weight="900" text-anchor="middle">FRAME 03</text>
+    </g>
+
+    <!-- Stylized Annie Award Golden Trophy Silhouette -->
+    <g transform="translate(320, 200)">
+      <polygon points="20,170 60,170 50,110 30,110" fill="#facc15" />
+      <circle cx="40" cy="70" r="28" fill="#fde047" opacity="0.9" />
+      <path d="M 20,70 Q 40,30 60,70" stroke="#ca8a04" stroke-width="3" fill="none" />
+    </g>
+
+    <!-- Splash Dots & Floating Particles -->
+    <g fill="#fde047">
+      <circle cx="120" cy="80" r="4" />
+      <circle cx="380" cy="110" r="5" />
+      <circle cx="410" cy="380" r="4.5" />
+      <circle cx="150" cy="390" r="3.5" />
+    </g>
+  </g>
+
+  <!-- Editorial Info & Headline Block (Left) -->
+  <g transform="translate(80, 80)">
+    <!-- Badge -->
+    <g>
+      <rect width="210" height="36" rx="18" fill="#3b0764" stroke="#d946ef" stroke-width="1.5" />
+      <circle cx="22" cy="18" r="5" fill="#f43f5e" />
+      <text x="36" y="23" fill="#fdf4ff" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2">ANIMATION AWARDS</text>
+    </g>
+
+    <!-- Sub-tag -->
+    <text x="0" y="80" fill="#f43f5e" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" letter-spacing="3">ANNIE AWARDS CELEBRATION</text>
+
+    <!-- Headline -->
+    <text x="0" y="150" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" filter="url(#shadow-175)">
+      <tspan x="0" dy="0">Annie Awards Honor</tspan>
+      <tspan x="0" dy="54">Groundbreaking Hand-Drawn</tspan>
+      <tspan x="0" dy="54" fill="url(#neon-175)">&amp; 3D Digital Artistry</tspan>
+    </text>
+
+    <!-- Synopsis -->
+    <text x="0" y="340" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="400">
+      <tspan x="0" dy="0">Global anime masters and European stop-motion studios sweep</tspan>
+      <tspan x="0" dy="28">premier animation prizes at the annual Los Angeles ceremony.</tspan>
+    </text>
+
+    <!-- Footer Metadata -->
+    <g transform="translate(0, 420)">
+      <line x1="0" y1="0" x2="480" y2="0" stroke="#334155" stroke-width="1" opacity="0.6" />
+      <circle cx="10" cy="30" r="4" fill="#a855f7" />
+      <text x="24" y="34" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1">4 MIN READ • ANIMATION CHRONICLE</text>
+    </g>
+  </g>
+</svg>

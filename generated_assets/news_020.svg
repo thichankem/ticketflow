@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="n020-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0c" />
+      <stop offset="50%" stop-color="#1a1815" />
+      <stop offset="100%" stop-color="#2a2318" />
+    </linearGradient>
+    <linearGradient id="n020-deco" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#fef08a" />
+    </linearGradient>
+    <radialGradient id="n020-brass" cx="80%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#0a0a0c" stop-opacity="0" />
+    </radialGradient>
+    <filter id="n020-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.8" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#n020-bg)" />
+  <rect width="1200" height="675" fill="url(#n020-brass)" />
+
+  <!-- Art Deco Chevron Fans & Brass Motif -->
+  <g opacity="0.35" stroke="#fbbf24" fill="none">
+    <path d="M 800,280 C 850,140 1110,140 1160,280" stroke-width="2" />
+    <path d="M 830,280 C 870,170 1090,170 1130,280" stroke-width="1.5" stroke-dasharray="4 6" />
+    <path d="M 860,280 C 890,200 1070,200 1100,280" stroke-width="2" />
+    <circle cx="980" cy="280" r="80" stroke-width="2" />
+    <circle cx="980" cy="280" r="30" stroke-width="2.5" fill="#f59e0b" fill-opacity="0.2" />
+    <!-- Radiating Art Deco rays -->
+    <line x1="980" y1="200" x2="980" y2="80" stroke-width="2" />
+    <line x1="920" y1="220" x2="840" y2="120" stroke-width="2" />
+    <line x1="1040" y1="220" x2="1120" y2="120" stroke-width="2" />
+  </g>
+
+  <!-- Tag Pill -->
+  <g transform="translate(80, 70)">
+    <rect width="180" height="34" rx="17" fill="#241e13" stroke="#fbbf24" stroke-width="1.5" />
+    <circle cx="20" cy="17" r="4" fill="#fbbf24" />
+    <text x="100" y="22" fill="#fef08a" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">ELECTRO SWING</text>
+    <text x="210" y="22" fill="#a8a29e" font-family="system-ui, sans-serif" font-size="14" font-weight="500">
+      NOV 05, 2026 • SPEAKEASY TOUR
+    </text>
+  </g>
+
+  <!-- Headline -->
+  <g transform="translate(80, 160)" filter="url(#n020-shadow)">
+    <text x="0" y="48" fill="#ffffff" font-family="system-ui, sans-serif" font-size="46" font-weight="900" letter-spacing="-0.5">
+      Electro-Swing Big Band Tour:
+    </text>
+    <text x="0" y="108" fill="url(#n020-deco)" font-family="system-ui, sans-serif" font-size="46" font-weight="900" letter-spacing="-0.5">
+      Speakeasy Nights Across America
+    </text>
+  </g>
+
+  <!-- Description -->
+  <g transform="translate(80, 310)">
+    <text x="0" y="24" fill="#f5f5f4" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+      Roaring twenties vintage brass collides with electronic dance grooves
+    </text>
+    <text x="0" y="56" fill="#f5f5f4" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+      as 12-piece swing ensemble transforms ballrooms into high-voltage speakeasies.
+    </text>
+  </g>
+
+  <!-- Highlights -->
+  <g transform="translate(80, 420)">
+    <rect width="210" height="42" rx="8" fill="#302616" stroke="#fbbf24" stroke-width="1" />
+    <text x="105" y="26" fill="#fef08a" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="0.5" text-anchor="middle">
+      12-PIECE BIG BAND
+    </text>
+
+    <g transform="translate(230, 0)">
+      <rect width="180" height="42" rx="8" fill="#302616" stroke="#fbbf24" stroke-width="1" />
+      <text x="90" y="26" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="0.5" text-anchor="middle">
+        VINTAGE DRESS CODE
+      </text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <g transform="translate(80, 560)">
+    <line x1="0" y1="0" x2="1040" y2="0" stroke="#48381e" stroke-width="1" />
+    <text x="0" y="42" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="1">
+      SWING REVIVAL DISPATCH
+    </text>
+    <text x="240" y="42" fill="#a8a29e" font-family="system-ui, sans-serif" font-size="14">
+      |  National Tour Schedule
+    </text>
+
+    <g transform="translate(940, 22)">
+      <rect x="0" y="0" width="100" height="28" rx="6" fill="#382c19" />
+      <text x="50" y="18" fill="#fef08a" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1" text-anchor="middle">TICKETFLOW</text>
+    </g>
+  </g>
+</svg>

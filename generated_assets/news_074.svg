@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-074" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#041221" />
+      <stop offset="50%" stop-color="#082340" />
+      <stop offset="100%" stop-color="#063b52" />
+    </linearGradient>
+    <linearGradient id="arctic-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#7dd3fc" />
+    </linearGradient>
+    <filter id="shadow-074" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg-074)" />
+
+  <!-- Crystalline Lakehouse Strata & Data Iceberg Motif -->
+  <g transform="translate(850, 320)" opacity="0.85">
+    <!-- Crystalline Iceberg Facets -->
+    <polygon points="0,-120 70,-40 -70,-40" fill="#0284c7" stroke="#38bdf8" stroke-width="2" />
+    <polygon points="-70,-40 70,-40 110,80 -110,80" fill="#0369a1" stroke="#38bdf8" stroke-width="2" />
+    <polygon points="-110,80 110,80 60,130 -60,130" fill="#075985" stroke="#7dd3fc" stroke-width="1.5" />
+
+    <!-- Waterline Horizon -->
+    <line x1="-160" y1="-20" x2="160" y2="-20" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="8 4" />
+    <text x="140" y="-28" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="11" text-anchor="end">METADATA</text>
+    <text x="140" y="10" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" text-anchor="end">PARQUET / ICEBERG</text>
+  </g>
+
+  <!-- Category Badge -->
+  <g transform="translate(100, 95)">
+    <rect width="210" height="38" rx="19" fill="#082845" stroke="url(#arctic-cyan)" stroke-width="1.5" />
+    <circle cx="24" cy="19" r="6" fill="#38bdf8" />
+    <text x="117" y="24" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="2" text-anchor="middle">LAKEHOUSE SUMMIT</text>
+  </g>
+
+  <!-- Headline & Subtitle -->
+  <text x="100" y="210" fill="#ffffff" font-family="system-ui, sans-serif" font-size="52" font-weight="800" filter="url(#shadow-074)">
+    Cloud Warehouse &amp; Lakehouse
+  </text>
+  <text x="100" y="275" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="44" font-weight="700" filter="url(#shadow-074)">
+    Iceberg, DuckDB &amp; Vector SQL
+  </text>
+
+  <text x="100" y="340" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="22" font-weight="400">
+    Data engineering leaders showcase unified metadata catalogs, zero-copy cloning,
+  </text>
+  <text x="100" y="375" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="22" font-weight="400">
+    and GPU-accelerated analytical processing on open table formats.
+  </text>
+
+  <!-- Info Strip -->
+  <g transform="translate(100, 480)">
+    <rect width="520" height="70" rx="14" fill="#061c33" stroke="#0284c7" stroke-width="1.5" />
+    <text x="35" y="42" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="16" font-weight="bold">SQL</text>
+    <text x="80" y="32" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="13" font-weight="600">CONFERENCE DATES</text>
+    <text x="80" y="52" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="700">JUN 08–11, 2026 • MOSCONE CENTER, SAN FRANCISCO</text>
+  </g>
+
+  <g transform="translate(100, 580)">
+    <rect width="180" height="34" rx="17" fill="#0369a1" stroke="#38bdf8" stroke-width="1" />
+    <circle cx="20" cy="17" r="5" fill="#38bdf8" />
+    <text x="100" y="22" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">SUMMIT REGISTRATION</text>
+  </g>
+</svg>

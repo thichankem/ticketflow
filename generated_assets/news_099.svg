@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="n099-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#120617" />
+      <stop offset="50%" stop-color="#240c2e" />
+      <stop offset="100%" stop-color="#3b151a" />
+    </linearGradient>
+    <linearGradient id="n099-skate" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7" />
+      <stop offset="50%" stop-color="#f43f5e" />
+      <stop offset="100%" stop-color="#facc15" />
+    </linearGradient>
+    <linearGradient id="n099-ramp" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#n099-bg)" />
+
+  <!-- Half-pipe Ramp & Rail Urban Skate Park Vector Geometry -->
+  <g opacity="0.25" stroke="#f43f5e" stroke-width="3" fill="none">
+    <!-- Vert Ramp Curve -->
+    <path d="M 680 200 L 680 340 Q 680 540 880 540 L 1200 540" />
+    <path d="M 640 180 L 680 180" stroke="#facc15" stroke-width="6" />
+    <!-- Grind Rail -->
+    <line x1="820" y1="420" x2="1140" y2="480" stroke="#06b6d4" stroke-width="6" stroke-linecap="round" />
+    <line x1="900" y1="436" x2="900" y2="540" stroke="#06b6d4" stroke-width="3" />
+    <line x1="1060" y1="466" x2="1060" y2="540" stroke="#06b6d4" stroke-width="3" />
+  </g>
+
+  <!-- Skateboard Deck & Trucks Vector Graphic -->
+  <g transform="translate(860, 180) rotate(-35)" opacity="0.85">
+    <!-- Board Deck -->
+    <rect x="20" y="70" width="220" height="48" rx="24" fill="#1e112a" stroke="url(#n099-skate)" stroke-width="6" />
+    <!-- Grip Tape Striping -->
+    <line x1="60" y1="70" x2="60" y2="118" stroke="#facc15" stroke-width="3" />
+    <line x1="200" y1="70" x2="200" y2="118" stroke="#facc15" stroke-width="3" />
+    <!-- Wheels & Trucks -->
+    <circle cx="70" cy="56" r="14" fill="#f43f5e" stroke="#ffffff" stroke-width="2" />
+    <circle cx="70" cy="132" r="14" fill="#f43f5e" stroke="#ffffff" stroke-width="2" />
+    <circle cx="190" cy="56" r="14" fill="#f43f5e" stroke="#ffffff" stroke-width="2" />
+    <circle cx="190" cy="132" r="14" fill="#f43f5e" stroke="#ffffff" stroke-width="2" />
+  </g>
+
+  <!-- Category & Badges -->
+  <g transform="translate(80, 75)">
+    <rect width="210" height="36" rx="18" fill="#a855f7" fill-opacity="0.25" stroke="#a855f7" stroke-width="1.5" />
+    <circle cx="20" cy="18" r="5" fill="#c084fc" />
+    <text x="115" y="23" fill="#e9d5ff" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" letter-spacing="1.5" text-anchor="middle">STREET SKATE INVITATIONAL</text>
+  </g>
+
+  <g transform="translate(305, 75)">
+    <rect width="160" height="36" rx="18" fill="#f43f5e" fill-opacity="0.2" stroke="#f43f5e" stroke-width="1.2" />
+    <text x="80" y="23" fill="#fecdd3" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" text-anchor="middle">STREET &amp; VERT BOWL</text>
+  </g>
+
+  <!-- Headline -->
+  <text x="80" y="195" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="900" letter-spacing="-0.5">
+    Pro Skateboard Showcase
+  </text>
+  <text x="80" y="255" fill="url(#n099-skate)" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800">
+    Venice Beach Summer Finals
+  </text>
+
+  <!-- Lead Paragraph -->
+  <text x="80" y="320" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400">
+    Olympic street medalists and vertical bowl innovators battle across concrete stairs and high ramps.
+  </text>
+  <text x="80" y="355" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400">
+    Best trick cash prizes, live DJ music lineups, and open skate clinic spectator passes confirmed.
+  </text>
+
+  <!-- Skate Event Card -->
+  <g transform="translate(80, 415)">
+    <rect width="700" height="135" rx="16" fill="#1a0a24" fill-opacity="0.85" stroke="#3b164f" stroke-width="1.5" />
+
+    <g transform="translate(45, 45)">
+      <text x="0" y="0" fill="#facc15" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="900">$250K</text>
+      <text x="0" y="24" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">PRIZE PURSE</text>
+    </g>
+
+    <line x1="170" y1="20" x2="170" y2="115" stroke="#3b164f" stroke-width="1.5" />
+
+    <g transform="translate(200, 45)">
+      <text x="0" y="0" fill="#f43f5e" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="900">45 RIDERS</text>
+      <text x="0" y="24" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">PRO GLOBAL FIELD</text>
+    </g>
+
+    <line x1="365" y1="20" x2="365" y2="115" stroke="#3b164f" stroke-width="1.5" />
+
+    <g transform="translate(395, 42)">
+      <text x="0" y="0" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="800">SAT, AUG 15, 2026</text>
+      <text x="0" y="22" fill="#c084fc" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">VENICE BEACH SKATEPARK, CA</text>
+      <text x="0" y="44" fill="#4ade80" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">GENERAL ADMISSION FREE / VIP RESERVED</text>
+    </g>
+  </g>
+
+  <!-- TicketFlow Brand Bottom Bar -->
+  <g transform="translate(80, 605)">
+    <rect width="180" height="34" rx="8" fill="#a855f7" />
+    <text x="90" y="22" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="1" text-anchor="middle">PARK VIP TICKETS</text>
+  </g>
+
+  <text x="1120" y="626" fill="#c084fc" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1.5" text-anchor="end">
+    TICKETFLOW ACTION SPORTS #099
+  </text>
+</svg>

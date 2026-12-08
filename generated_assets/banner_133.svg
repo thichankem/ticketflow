@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b133-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1a24" />
+      <stop offset="50%" stop-color="#112c3b" />
+      <stop offset="100%" stop-color="#1b4257" />
+    </linearGradient>
+    <linearGradient id="b133-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14b8a6" />
+      <stop offset="100%" stop-color="#5eead4" />
+    </linearGradient>
+    <linearGradient id="b133-silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+    <filter id="b133-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b133-bg)" />
+
+  <!-- Nordic Minimalist Culinary Tweezers, Fermentation Jar & Pine Sprig -->
+  <g opacity="0.25" transform="translate(680, 30)">
+    <!-- Glass Fermentation Jar with Ceramic Crock Lid -->
+    <rect x="260" y="120" width="120" height="190" rx="14" fill="none" stroke="#5eead4" stroke-width="2.5" />
+    <rect x="280" y="95" width="80" height="25" rx="6" fill="#112c3b" stroke="#5eead4" stroke-width="2" />
+    <line x1="270" y1="140" x2="370" y2="140" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="3 3" />
+    <!-- Botanical fermentation bubbles inside -->
+    <circle cx="295" cy="220" r="8" fill="#5eead4" opacity="0.7" />
+    <circle cx="335" cy="245" r="12" fill="#5eead4" opacity="0.6" />
+    <circle cx="310" cy="180" r="6" fill="#5eead4" opacity="0.8" />
+    <circle cx="350" cy="160" r="7" fill="#5eead4" opacity="0.7" />
+    <!-- Precision Plating Tweezers / Tong -->
+    <line x1="420" y1="60" x2="400" y2="280" stroke="url(#b133-silver)" stroke-width="3" stroke-linecap="round" />
+    <line x1="420" y1="60" x2="415" y2="280" stroke="url(#b133-silver)" stroke-width="3" stroke-linecap="round" />
+    <circle cx="408" cy="285" r="4" fill="#5eead4" />
+    <!-- Foraged Conifer Pine / Spruce Needle Sprig -->
+    <path d="M 160 300 Q 200 200 240 100" fill="none" stroke="#14b8a6" stroke-width="2.5" />
+    <line x1="220" y1="150" x2="190" y2="135" stroke="#5eead4" stroke-width="2" />
+    <line x1="220" y1="150" x2="250" y2="135" stroke="#5eead4" stroke-width="2" />
+    <line x1="205" y1="190" x2="175" y2="175" stroke="#5eead4" stroke-width="2" />
+    <line x1="205" y1="190" x2="235" y2="175" stroke="#5eead4" stroke-width="2" />
+    <line x1="190" y1="230" x2="160" y2="215" stroke="#5eead4" stroke-width="2" />
+    <line x1="190" y1="230" x2="220" y2="215" stroke="#5eead4" stroke-width="2" />
+  </g>
+
+  <!-- Category Pill Badge -->
+  <g transform="translate(80, 55)">
+    <rect width="180" height="32" rx="16" fill="#0d2432" stroke="url(#b133-accent)" stroke-width="1.5" />
+    <circle cx="20" cy="16" r="5" fill="#14b8a6" />
+    <text x="34" y="21" fill="#99f6e4" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">CULINARY SUMMIT</text>
+  </g>
+
+  <!-- Typography Hierarchy -->
+  <text x="80" y="145" fill="#ffffff" font-family="system-ui, sans-serif" font-size="40" font-weight="800" filter="url(#b133-shadow)">
+    Nordic Culinary Innovation Summit
+  </text>
+  <text x="80" y="190" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="18" font-weight="400">
+    Wild Foraged Botanicals, Koji Fermentation Mastery &amp; Future Gastronomy
+  </text>
+
+  <!-- Metadata Badges -->
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#99f6e4" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      📅 NOV 10-12, 2026   📍 Royal Opera Pavilion, Copenhagen, Denmark
+    </text>
+  </g>
+
+  <!-- CTA & Pricing -->
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b133-accent)" />
+    <text x="95" y="29" fill="#042f2e" font-family="system-ui, sans-serif" font-size="14" font-weight="800" text-anchor="middle">
+      BOOK TICKETS
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="140" height="46" rx="8" fill="#0d2432" stroke="#1b4257" stroke-width="1" />
+    <text x="70" y="20" fill="#64748b" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">FROM</text>
+    <text x="70" y="37" fill="#5eead4" font-family="system-ui, sans-serif" font-size="15" font-weight="700" text-anchor="middle">DKK 1,200</text>
+  </g>
+
+  <!-- TicketFlow Branding -->
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#0d2432" stroke="#1b4257" stroke-width="1" />
+    <text x="0" y="16" fill="#99f6e4" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">
+      TICKETFLOW
+    </text>
+  </g>
+</svg>

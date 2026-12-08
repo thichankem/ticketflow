@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Retractable Roll-Up Banner Stand beside Literature Display Rack">
+  <defs>
+    <linearGradient id="bg_104" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#070314"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="glow_104" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.3"/>
+      <stop offset="60%" stop-color="#14b8a6" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#070314" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="banner_art_104" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0369a1"/>
+      <stop offset="35%" stop-color="#0891b2"/>
+      <stop offset="70%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="chrome_104" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="50%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <filter id="glow_filter_104" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_104)"/>
+  <rect width="800" height="800" rx="28" fill="url(#glow_104)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="8 6" opacity="0.3"/>
+
+  <!-- Convention Foyer Wall & Polished Tiled Floor -->
+  <line x1="0" y1="580" x2="800" y2="580" stroke="#1e293b" stroke-width="2"/>
+  <polygon points="0,580 800,580 800,800 0,800" fill="#090d16" opacity="0.95"/>
+  <!-- Floor Grid Perspective Lines -->
+  <line x1="100" y1="580" x2="0" y2="800" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="300" y1="580" x2="200" y2="800" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="500" y1="580" x2="520" y2="800" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="700" y1="580" x2="780" y2="800" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="0" y1="670" x2="800" y2="670" stroke="#14b8a6" stroke-width="1" opacity="0.3"/>
+  <line x1="0" y1="750" x2="800" y2="750" stroke="#06b6d4" stroke-width="1.5" opacity="0.2"/>
+
+  <!-- Background Acoustic Wall Panels -->
+  <g opacity="0.4">
+    <rect x="80" y="120" width="80" height="420" rx="4" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+    <rect x="180" y="120" width="80" height="420" rx="4" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+    <rect x="540" y="120" width="80" height="420" rx="4" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+    <rect x="640" y="120" width="80" height="420" rx="4" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  </g>
+
+  <!-- Overhead Spotlights Casting Glow onto Banner -->
+  <polygon points="270,40 180,640 380,640" fill="#06b6d4" opacity="0.08"/>
+  <ellipse cx="280" cy="640" rx="100" ry="14" fill="#06b6d4" opacity="0.1"/>
+
+  <!-- ==================================================== -->
+  <!-- 1. RETRACTABLE ROLL-UP BANNER STAND (LEFT CENTER)    -->
+  <!-- ==================================================== -->
+  <!-- Shadow Under Base -->
+  <ellipse cx="270" cy="658" rx="140" ry="14" fill="#020617" opacity="0.8"/>
+
+  <!-- Aluminum Base Stabilizer Feet (Swing-out Feet) -->
+  <polygon points="160,655 200,648 200,660 160,664" fill="url(#chrome_104)" stroke="#334155" stroke-width="1"/>
+  <polygon points="340,648 380,655 380,664 340,660" fill="url(#chrome_104)" stroke="#334155" stroke-width="1"/>
+
+  <!-- Silver Aluminum Retractable Floor Cassette / Base Unit -->
+  <rect x="150" y="632" width="240" height="26" rx="8" fill="url(#chrome_104)" stroke="#334155" stroke-width="1.5"/>
+  <ellipse cx="150" cy="645" rx="6" ry="13" fill="#94a3b8"/>
+  <ellipse cx="390" cy="645" rx="6" ry="13" fill="#cbd5e1"/>
+  <!-- Slot where banner emerges -->
+  <line x1="170" y1="632" x2="370" y2="632" stroke="#0f172a" stroke-width="2"/>
+
+  <!-- Vertical Telescopic Support Pole (Visible at Top) -->
+  <rect x="267" y="120" width="6" height="512" fill="url(#chrome_104)"/>
+
+  <!-- Top Clamp Rail Bar -->
+  <rect x="160" y="112" width="220" height="12" rx="4" fill="url(#chrome_104)" stroke="#334155" stroke-width="1"/>
+  <!-- Top Finial / Hook -->
+  <circle cx="270" cy="110" r="4" fill="#cbd5e1"/>
+
+  <!-- Main Banner Graphic Canvas (Stretched Fabric/Vinyl) -->
+  <g>
+    <!-- Banner Body -->
+    <rect x="166" y="124" width="208" height="508" fill="url(#banner_art_104)" stroke="#0891b2" stroke-width="1.5"/>
+
+    <!-- Banner Inner Design & Typography -->
+    <!-- Top Brand Logo -->
+    <circle cx="270" cy="165" r="22" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/>
+    <polygon points="270,150 282,172 258,172" fill="#fbbf24"/>
+    <text x="270" y="210" font-family="system-ui, sans-serif" font-size="18" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="2">TICKETFLOW</text>
+    <text x="270" y="228" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#38bdf8" text-anchor="middle" letter-spacing="3">ENTERPRISE CLOUD</text>
+
+    <!-- Decorative Geometric Angles on Banner -->
+    <path d="M 166 260 L 374 310 L 374 330 L 166 280 Z" fill="#ffffff" opacity="0.1"/>
+    <path d="M 166 330 L 374 270 L 374 290 L 166 350 Z" fill="#06b6d4" opacity="0.2"/>
+
+    <!-- Feature Row 1: High Velocity Scan -->
+    <circle cx="196" cy="360" r="14" fill="#0f172a" stroke="#14b8a6" stroke-width="1.5"/>
+    <path d="M 191 360 L 195 364 L 202 356" fill="none" stroke="#2dd4bf" stroke-width="2"/>
+    <text x="220" y="358" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Sub-Second Entry</text>
+    <text x="220" y="370" font-family="system-ui, sans-serif" font-size="8" font-weight="500" fill="#94a3b8">NFC &amp; QR Validation</text>
+
+    <!-- Feature Row 2: Real-time Analytics -->
+    <circle cx="196" cy="405" r="14" fill="#0f172a" stroke="#06b6d4" stroke-width="1.5"/>
+    <rect x="190" y="405" width="3" height="6" fill="#38bdf8"/>
+    <rect x="195" y="401" width="3" height="10" fill="#38bdf8"/>
+    <rect x="200" y="397" width="3" height="14" fill="#38bdf8"/>
+    <text x="220" y="403" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Live Capacity Sync</text>
+    <text x="220" y="415" font-family="system-ui, sans-serif" font-size="8" font-weight="500" fill="#94a3b8">Instant Headcount Telemetry</text>
+
+    <!-- Feature Row 3: Security & Fraud Defense -->
+    <circle cx="196" cy="450" r="14" fill="#0f172a" stroke="#f43f5e" stroke-width="1.5"/>
+    <polygon points="196,442 203,445 203,453 196,458 189,453 189,445" fill="none" stroke="#fb7185" stroke-width="1.5"/>
+    <text x="220" y="448" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Encrypted Tokens</text>
+    <text x="220" y="460" font-family="system-ui, sans-serif" font-size="8" font-weight="500" fill="#94a3b8">Zero Ticket Counterfeiting</text>
+
+    <!-- QR Code Section at Bottom of Banner -->
+    <rect x="235" y="490" width="70" height="70" rx="6" fill="#ffffff"/>
+    <rect x="242" y="497" width="16" height="16" fill="#0f172a"/>
+    <rect x="245" y="500" width="10" height="10" fill="#ffffff"/>
+    <rect x="247" y="502" width="6" height="6" fill="#0f172a"/>
+    <rect x="282" y="497" width="16" height="16" fill="#0f172a"/>
+    <rect x="285" y="500" width="10" height="10" fill="#ffffff"/>
+    <rect x="287" y="502" width="6" height="6" fill="#0f172a"/>
+    <rect x="242" y="537" width="16" height="16" fill="#0f172a"/>
+    <rect x="245" y="540" width="10" height="10" fill="#ffffff"/>
+    <rect x="247" y="542" width="6" height="6" fill="#0f172a"/>
+    <rect x="264" y="505" width="12" height="6" fill="#0f172a"/>
+    <rect x="264" y="520" width="18" height="8" fill="#0f172a"/>
+    <rect x="264" y="535" width="8" height="12" fill="#0f172a"/>
+    <rect x="280" y="525" width="14" height="6" fill="#0f172a"/>
+    <text x="270" y="575" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">SCAN TO EXPLORE</text>
+
+    <!-- Sheen highlight across banner -->
+    <polygon points="166,124 230,124 166,240" fill="#ffffff" opacity="0.08"/>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- 2. LITERATURE DISPLAY RACK (RIGHT CENTER)            -->
+  <!-- ==================================================== -->
+  <!-- Rack Ground Shadow -->
+  <ellipse cx="540" cy="670" rx="90" ry="12" fill="#020617" opacity="0.8"/>
+
+  <!-- Metal Base Plate -->
+  <ellipse cx="540" cy="660" rx="70" ry="10" fill="url(#chrome_104)" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Dual Chrome Spine Columns (Zig-zag Stand) -->
+  <rect x="507.5" y="280" width="5" height="380" fill="url(#chrome_104)"/>
+  <rect x="567.5" y="280" width="5" height="380" fill="url(#chrome_104)"/>
+  <!-- Top Cross Handle -->
+  <path d="M 500 280 Q 540 260 580 280" stroke="url(#chrome_104)" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+  <!-- Tier 1 (Top Pocket): Blue Product Overview Pamphlets -->
+  <g>
+    <!-- Acrylic Pocket Frame -->
+    <polygon points="485,310 595,310 585,370 495,370" fill="#0f172a" fill-opacity="0.4" stroke="#38bdf8" stroke-width="1.5"/>
+    <!-- Inserted Brochure -->
+    <rect x="502" y="275" width="76" height="85" rx="3" fill="#0284c7" stroke="#38bdf8" stroke-width="1" transform="rotate(3 540 315)"/>
+    <rect x="510" y="285" width="55" height="6" rx="2" fill="#ffffff"/>
+    <rect x="510" y="295" width="40" height="4" rx="2" fill="#93c5fd"/>
+    <circle cx="550" cy="325" r="8" fill="#fbbf24"/>
+  </g>
+
+  <!-- Tier 2 (Upper Middle Pocket): Teal Solution Guides -->
+  <g>
+    <polygon points="485,390 595,390 585,450 495,450" fill="#0f172a" fill-opacity="0.4" stroke="#14b8a6" stroke-width="1.5"/>
+    <rect x="502" y="355" width="76" height="85" rx="3" fill="#0d9488" stroke="#2dd4bf" stroke-width="1" transform="rotate(-3 540 395)"/>
+    <rect x="512" y="365" width="55" height="6" rx="2" fill="#ffffff"/>
+    <rect x="512" y="375" width="40" height="4" rx="2" fill="#a7f3d0"/>
+    <rect x="512" y="395" width="50" height="25" rx="2" fill="#042f2e"/>
+  </g>
+
+  <!-- Tier 3 (Lower Middle Pocket): Magenta Case Studies -->
+  <g>
+    <polygon points="485,470 595,470 585,530 495,530" fill="#0f172a" fill-opacity="0.4" stroke="#f43f5e" stroke-width="1.5"/>
+    <rect x="502" y="435" width="76" height="85" rx="3" fill="#be123c" stroke="#fb7185" stroke-width="1" transform="rotate(2 540 475)"/>
+    <rect x="512" y="445" width="55" height="6" rx="2" fill="#ffffff"/>
+    <rect x="512" y="455" width="38" height="4" rx="2" fill="#fecdd3"/>
+    <circle cx="538" cy="485" r="10" fill="#ffffff" opacity="0.8"/>
+  </g>
+
+  <!-- Tier 4 (Bottom Pocket): Gold Tech Specifications Booklets -->
+  <g>
+    <polygon points="485,550 595,550 585,610 495,610" fill="#0f172a" fill-opacity="0.4" stroke="#fbbf24" stroke-width="1.5"/>
+    <rect x="502" y="515" width="76" height="85" rx="3" fill="#b45309" stroke="#fde68a" stroke-width="1" transform="rotate(-2 540 555)"/>
+    <rect x="512" y="525" width="55" height="6" rx="2" fill="#ffffff"/>
+    <rect x="512" y="535" width="42" height="4" rx="2" fill="#fef3c7"/>
+    <polygon points="540,550 550,570 530,570" fill="#ffffff"/>
+  </g>
+
+  <!-- Ambient Floor Reflections -->
+  <ellipse cx="270" cy="685" rx="80" ry="8" fill="#0891b2" opacity="0.12"/>
+  <ellipse cx="540" cy="685" rx="50" ry="6" fill="#14b8a6" opacity="0.1"/>
+
+  <!-- Atmosphere Sparkles -->
+  <circle cx="120" cy="380" r="2" fill="#38bdf8" opacity="0.6"/>
+  <circle cx="680" cy="300" r="2.5" fill="#14b8a6" opacity="0.6"/>
+  <circle cx="430" cy="200" r="1.5" fill="#ffffff" opacity="0.7"/>
+</svg>

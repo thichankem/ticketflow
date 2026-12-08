@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Festival Camping Village with Nylon Domes and Fairy Lights">
+  <defs>
+    <linearGradient id="bg_124" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="tent_cyan_124" cx="50%" cy="60%" r="55%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0e7490" stop-opacity="0.75"/>
+    </radialGradient>
+    <radialGradient id="tent_amber_124" cx="50%" cy="60%" r="55%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#b45309" stop-opacity="0.8"/>
+    </radialGradient>
+    <filter id="glow_124" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" rx="28" fill="url(#bg_124)"/>
+  <rect x="4" y="4" width="792" height="792" rx="25" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Starry Night Sky & Pine Forest Silhouette -->
+  <g fill="#ffffff" opacity="0.7">
+    <circle cx="95" cy="95" r="2"/>
+    <circle cx="185" cy="65" r="1.5"/>
+    <circle cx="310" cy="110" r="2.5"/>
+    <circle cx="495" cy="80" r="2"/>
+    <circle cx="635" cy="125" r="2.5"/>
+    <circle cx="715" cy="70" r="1.8"/>
+  </g>
+  <path d="M 0 470 L 45 360 L 90 470 L 135 340 L 180 470 L 620 470 L 665 345 L 710 470 L 755 370 L 800 470 L 800 520 L 0 520 Z" fill="#07111a"/>
+
+  <!-- Camping Meadow Terrain -->
+  <polygon points="0,470 800,470 800,800 0,800" fill="#021b1a"/>
+  <path d="M 0 525 Q 400 490 800 525 L 800 800 L 0 800 Z" fill="#042624"/>
+
+  <!-- Overhead String Fairy Lights Draped Between Poles -->
+  <line x1="75" y1="220" x2="75" y2="540" stroke="#475569" stroke-width="6"/>
+  <line x1="400" y1="190" x2="400" y2="500" stroke="#475569" stroke-width="6"/>
+  <line x1="725" y1="220" x2="725" y2="540" stroke="#475569" stroke-width="6"/>
+
+  <path d="M 75 230 Q 237 310 400 200 Q 563 310 725 230" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <g filter="url(#glow_124)">
+    <circle cx="115" cy="252" r="5" fill="#fbbf24"/>
+    <circle cx="165" cy="268" r="5" fill="#06b6d4"/>
+    <circle cx="215" cy="272" r="5" fill="#fbbf24"/>
+    <circle cx="265" cy="264" r="5" fill="#f43f5e"/>
+    <circle cx="315" cy="245" r="5" fill="#fbbf24"/>
+    <circle cx="360" cy="222" r="5" fill="#14b8a6"/>
+    <circle cx="445" cy="222" r="5" fill="#fbbf24"/>
+    <circle cx="495" cy="245" r="5" fill="#06b6d4"/>
+    <circle cx="545" cy="264" r="5" fill="#fbbf24"/>
+    <circle cx="595" cy="272" r="5" fill="#f43f5e"/>
+    <circle cx="645" cy="268" r="5" fill="#fbbf24"/>
+    <circle cx="685" cy="252" r="5" fill="#14b8a6"/>
+  </g>
+
+  <!-- Background Nylon Dome Tent (Left) -->
+  <g transform="translate(185, 505)">
+    <ellipse cx="0" cy="52" rx="108" ry="16" fill="#020617" opacity="0.7"/>
+    <path d="M -98 50 Q -92 -65 0 -70 Q 92 -65 98 50 Z" fill="url(#tent_cyan_124)" stroke="#67e8f9" stroke-width="2"/>
+    <path d="M -34 50 Q 0 -10 34 50 Z" fill="#0f172a" stroke="#22d3ee" stroke-width="1.5"/>
+    <path d="M -98 50 Q 0 -75 98 50" fill="none" stroke="#0f172a" stroke-width="2" opacity="0.5"/>
+  </g>
+
+  <!-- Background Nylon Dome Tent (Right) -->
+  <g transform="translate(615, 505)">
+    <ellipse cx="0" cy="52" rx="108" ry="16" fill="#020617" opacity="0.7"/>
+    <path d="M -98 50 Q -92 -65 0 -70 Q 92 -65 98 50 Z" fill="#be123c" stroke="#fda4af" stroke-width="2"/>
+    <path d="M -34 50 Q 0 -10 34 50 Z" fill="#0f172a" stroke="#fb7185" stroke-width="1.5"/>
+  </g>
+
+  <!-- Hero Foreground Glowing Amber Dome Tent (Center) -->
+  <g transform="translate(400, 615)">
+    <ellipse cx="0" cy="70" rx="170" ry="24" fill="#020617" opacity="0.85"/>
+    <path d="M -155 66 Q -145 -98 0 -105 Q 145 -98 155 66 Z" fill="url(#tent_amber_124)" stroke="#fef3c7" stroke-width="2.5" filter="url(#glow_124)"/>
+    <!-- Dome Tent Fiberglass Pole Crossings -->
+    <path d="M -150 66 Q 0 -115 150 66" fill="none" stroke="#0f172a" stroke-width="3.5"/>
+    <path d="M -95 66 Q 0 -105 95 66" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+    <!-- Open Mesh Doorway & Warm Lantern Inside -->
+    <path d="M -48 66 Q 0 -18 48 66 Z" fill="#0f172a" stroke="#fde68a" stroke-width="2"/>
+    <circle cx="0" cy="36" r="14" fill="#fef3c7" opacity="0.85" filter="url(#glow_124)"/>
+    <!-- Tent Guy Lines & Stakes -->
+    <line x1="-130" y1="-20" x2="-195" y2="75" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <line x1="130" y1="-20" x2="195" y2="75" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+  </g>
+
+  <!-- Foreground Camp Chairs & Flag Marker -->
+  <rect x="108" y="625" width="14" height="55" rx="3" fill="#1e293b"/>
+  <polygon points="122,625 170,636 122,648" fill="#14b8a6"/>
+</svg>

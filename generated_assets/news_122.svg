@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="n122-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140614" />
+      <stop offset="50%" stop-color="#2d0b25" />
+      <stop offset="100%" stop-color="#540d34" />
+    </linearGradient>
+
+    <!-- Accent Wine & Platinum Gradients -->
+    <linearGradient id="n122-crimson" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e11d48" />
+      <stop offset="50%" stop-color="#be123c" />
+      <stop offset="100%" stop-color="#881337" />
+    </linearGradient>
+    <linearGradient id="n122-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="50%" stop-color="#eab308" />
+      <stop offset="100%" stop-color="#ca8a04" />
+    </linearGradient>
+    <radialGradient id="n122-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#140614" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Drop Shadow Filter -->
+    <filter id="n122-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.75" />
+    </filter>
+  </defs>
+
+  <!-- Deep Bordeaux Canvas Base -->
+  <rect width="1200" height="675" fill="url(#n122-bg)" />
+
+  <!-- Ambient Light Sphere -->
+  <circle cx="960" cy="300" r="320" fill="url(#n122-glow)" />
+
+  <!-- Cellar Vault Geometry Lines -->
+  <g opacity="0.1" stroke="#ffffff" stroke-width="1.5" fill="none">
+    <path d="M 680,675 C 680,300 850,120 1200,120" />
+    <path d="M 740,675 C 740,350 880,180 1200,180" />
+    <circle cx="980" cy="300" r="210" stroke="#fef08a" stroke-dasharray="4 8" />
+  </g>
+
+  <!-- Left Content Column -->
+  <!-- Category Badge -->
+  <g transform="translate(80, 110)">
+    <rect width="215" height="38" rx="19" fill="#290720" stroke="url(#n122-gold)" stroke-width="1.5" />
+    <circle cx="22" cy="19" r="5" fill="#facc15" />
+    <text x="120" y="24" fill="#fef08a" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="2" text-anchor="middle">INTERNATIONAL TASTING</text>
+  </g>
+
+  <!-- News Subhead / Date -->
+  <text x="80" y="180" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="1.5">
+    NOVEMBER 12, 2026 • LONDON WINE EXPO
+  </text>
+
+  <!-- Headline Title -->
+  <text x="80" y="240" fill="#ffffff" font-family="system-ui, sans-serif" font-size="44" font-weight="800" filter="url(#n122-shadow)">
+    <tspan x="80" dy="0">Bordeaux Grand Cru Tour:</tspan>
+    <tspan x="80" dy="56" fill="url(#n122-gold)">Historic Châteaux Unveil Rare</tspan>
+    <tspan x="80" dy="56">Library Reserves in London</tspan>
+  </text>
+
+  <!-- Summary Description -->
+  <text x="80" y="440" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="19" font-weight="400">
+    <tspan x="80" dy="0">Over forty classified First and Second Growth estates present unreleased vintages</tspan>
+    <tspan x="80" dy="30">dating back thirty years for this landmark European sommelier conference.</tspan>
+  </text>
+
+  <!-- Metadata Footer Bar -->
+  <g transform="translate(80, 520)">
+    <rect width="180" height="46" rx="8" fill="url(#n122-crimson)" />
+    <text x="90" y="28" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1" text-anchor="middle">VIEW TASTINGS →</text>
+
+    <rect x="200" y="0" width="130" height="46" rx="8" fill="#290720" stroke="#4c0d38" stroke-width="1" />
+    <text x="265" y="19" fill="#9ca3af" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">READ TIME</text>
+    <text x="265" y="37" fill="#facc15" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle">5 MINS</text>
+
+    <g transform="translate(350, 27)">
+      <circle cx="6" cy="-2" r="3" fill="#f43f5e" />
+      <text x="16" y="2" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="14" font-weight="500">Olympia Hall, London, UK</text>
+    </g>
+  </g>
+
+  <!-- Thematic Right-Hand Vector Artwork (Crystal Decanter & Barrel Ring) -->
+  <g transform="translate(850, 150)" filter="url(#n122-shadow)">
+    <!-- Oak Barrel Backdrop Silhouette -->
+    <ellipse cx="120" cy="200" rx="140" ry="170" fill="#1b0817" stroke="#4c1d2e" stroke-width="3" />
+    <ellipse cx="120" cy="200" rx="110" ry="145" fill="none" stroke="url(#n122-gold)" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.6" />
+    <line x1="120" y1="30" x2="120" y2="370" stroke="#3b1122" stroke-width="2" />
+
+    <!-- Crystal Swan Decanter -->
+    <path d="M 60,110 C 60,60 120,40 140,90 C 150,115 130,170 170,230 C 190,260 180,290 150,300 C 100,315 50,290 50,230 C 50,190 70,140 60,110 Z" fill="#24071f" stroke="url(#n122-gold)" stroke-width="2.5" />
+    <!-- Decanted Wine In Bottom Bowl -->
+    <path d="M 60,250 C 70,285 100,300 135,295 C 160,290 170,270 160,250 C 130,265 90,260 60,250 Z" fill="url(#n122-crimson)" opacity="0.85" />
+    <ellipse cx="112" cy="255" rx="48" ry="8" fill="#e11d48" opacity="0.5" />
+
+    <!-- Wine Pouring Ribbon Arc -->
+    <path d="M 120,50 Q 80,110 90,170" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Tasting Ribbon & Golden Medallion -->
+    <g transform="translate(140, 240)">
+      <circle cx="30" cy="30" r="26" fill="#ca8a04" stroke="#fef08a" stroke-width="2" />
+      <text x="30" y="34" fill="#180414" font-family="system-ui, sans-serif" font-size="10" font-weight="800" text-anchor="middle">GRAND CRU</text>
+      <path d="M 22,54 L 14,84 L 30,76 L 46,84 L 38,54 Z" fill="#881337" stroke="#ca8a04" stroke-width="1" />
+    </g>
+  </g>
+
+  <!-- TicketFlow News Watermark Badge -->
+  <g transform="translate(1030, 595)">
+    <rect x="-80" y="-14" width="160" height="28" rx="6" fill="#1e051c" stroke="#540d34" stroke-width="1" />
+    <text x="0" y="5" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">TICKETFLOW NEWS</text>
+  </g>
+</svg>

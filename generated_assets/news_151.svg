@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="n151-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050a14" />
+      <stop offset="50%" stop-color="#0c182d" />
+      <stop offset="100%" stop-color="#182c4d" />
+    </linearGradient>
+
+    <!-- Sleek Cyan & Molecular Gold Gradients -->
+    <linearGradient id="n151-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="n151-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="50%" stop-color="#facc15" />
+      <stop offset="100%" stop-color="#eab308" />
+    </linearGradient>
+    <radialGradient id="n151-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#050a14" stop-opacity="0" />
+    </radialGradient>
+
+    <filter id="n151-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.75" />
+    </filter>
+  </defs>
+
+  <!-- Modern Obsidian Slate & Cyan Canvas Base -->
+  <rect width="1200" height="675" fill="url(#n151-bg)" />
+
+  <!-- Ambient Light -->
+  <circle cx="960" cy="280" r="300" fill="url(#n151-glow)" />
+
+  <!-- High-Precision Radial Plating Lines Background -->
+  <g opacity="0.12" stroke="#38bdf8" stroke-width="1.5" fill="none">
+    <circle cx="960" cy="280" r="230" stroke-dasharray="6 6" />
+    <circle cx="960" cy="280" r="160" />
+    <path d="M 680,280 L 1240,280" />
+  </g>
+
+  <!-- Left Content Column -->
+  <!-- Category Badge -->
+  <g transform="translate(80, 110)">
+    <rect width="215" height="38" rx="19" fill="#08182b" stroke="url(#n151-cyan)" stroke-width="1.5" />
+    <circle cx="22" cy="19" r="5" fill="#38bdf8" />
+    <text x="120" y="24" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="2" text-anchor="middle">CULINARY MASTERCLASS</text>
+  </g>
+
+  <!-- News Subhead / Date -->
+  <text x="80" y="180" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="1.5">
+    SEPTEMBER 4, 2027 • TOKYO GASTRONOMY LAB
+  </text>
+
+  <!-- Headline Title -->
+  <text x="80" y="240" fill="#ffffff" font-family="system-ui, sans-serif" font-size="44" font-weight="800" filter="url(#n151-shadow)">
+    <tspan x="80" dy="0">Modern Gastronomy Summit:</tspan>
+    <tspan x="80" dy="56" fill="url(#n151-cyan)">3-Star Michelin Chefs Lead</tspan>
+    <tspan x="80" dy="56">Avant-Garde Culinary Intensive</tspan>
+  </text>
+
+  <!-- Summary Description -->
+  <text x="80" y="440" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="19" font-weight="400">
+    <tspan x="80" dy="0">World-renowned chefs demonstrate liquid nitrogen cryo-poaching, rotary evaporation,</tspan>
+    <tspan x="80" dy="30">precision hydrocolloid gels, and micro-botanical tweezer plating choreography.</tspan>
+  </text>
+
+  <!-- Metadata Footer Bar -->
+  <g transform="translate(80, 520)">
+    <rect width="180" height="46" rx="8" fill="url(#n151-cyan)" />
+    <text x="90" y="28" fill="#082f49" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1" text-anchor="middle">CURRICULUM →</text>
+
+    <rect x="200" y="0" width="130" height="46" rx="8" fill="#08182b" stroke="#0e3a61" stroke-width="1" />
+    <text x="265" y="19" fill="#bae6fd" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">READ TIME</text>
+    <text x="265" y="37" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle">5 MINS</text>
+
+    <g transform="translate(350, 27)">
+      <circle cx="6" cy="-2" r="3" fill="#facc15" />
+      <text x="16" y="2" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14" font-weight="500">Roppongi, Tokyo, Japan</text>
+    </g>
+  </g>
+
+  <!-- Thematic Right-Hand Vector Artwork (Damascus Chef Knife & Molecular Spheres) -->
+  <g transform="translate(860, 150)" filter="url(#n151-shadow)">
+    <!-- Japanese Gyuto Chef's Knife Blade -->
+    <g transform="translate(20, 60) rotate(-35)">
+      <!-- Handle -->
+      <polygon points="20,180 20,270 45,270 45,180" fill="#18181b" stroke="#e2e8f0" stroke-width="1.5" />
+      <circle cx="32" cy="210" r="3" fill="#ca8a04" />
+      <circle cx="32" cy="240" r="3" fill="#ca8a04" />
+      <rect x="18" y="170" width="29" height="12" fill="#94a3b8" />
+
+      <!-- Steel Blade -->
+      <path d="M 20,170 L 20,20 Q 40,90 45,170 Z" fill="#cbd5e1" stroke="#ffffff" stroke-width="2" />
+      <!-- Polished Knife Bevel / Edge -->
+      <path d="M 20,170 L 20,20 Q 28,90 32,170 Z" fill="#f8fafc" />
+      <!-- Damascus Steel Wavy Patterns -->
+      <path d="M 22,140 Q 30,135 38,140" stroke="#94a3b8" stroke-width="1" fill="none" />
+      <path d="M 22,110 Q 30,105 38,110" stroke="#94a3b8" stroke-width="1" fill="none" />
+      <path d="M 22,80 Q 30,75 35,80" stroke="#94a3b8" stroke-width="1" fill="none" />
+      <!-- Blade Light Glint -->
+      <polygon points="20,30 24,35 20,40 16,35" fill="#38bdf8" />
+    </g>
+
+    <!-- Modern Plated Porcelain Disc with Spheres -->
+    <g transform="translate(70, 140)">
+      <!-- Wide Rim Chef Plate -->
+      <ellipse cx="90" cy="90" rx="95" ry="95" fill="#0f172a" stroke="url(#n151-cyan)" stroke-width="2" />
+      <ellipse cx="90" cy="90" rx="60" ry="60" fill="#020617" stroke="#334155" stroke-width="1" />
+
+      <!-- Molecular Gastronomy Spherification Beads -->
+      <circle cx="75" cy="85" r="14" fill="#06b6d4" stroke="#67e8f9" stroke-width="2" />
+      <ellipse cx="71" cy="80" rx="4" ry="2.5" fill="#ffffff" opacity="0.8" />
+
+      <circle cx="105" cy="80" r="12" fill="#eab308" stroke="#fef08a" stroke-width="2" />
+      <ellipse cx="102" cy="76" rx="3.5" ry="2" fill="#ffffff" opacity="0.8" />
+
+      <circle cx="92" cy="105" r="10" fill="#f43f5e" stroke="#fda4af" stroke-width="1.5" />
+      <ellipse cx="89" cy="102" rx="3" ry="1.5" fill="#ffffff" opacity="0.8" />
+
+      <!-- Microgreen Foraged Leaf Plated with Tweezers -->
+      <path d="M 90,90 Q 80,70 85,60 Q 95,65 90,90 Z" fill="#22c55e" stroke="#86efac" stroke-width="1" />
+    </g>
+
+    <!-- Plating Tweezers -->
+    <g transform="translate(170, 70)">
+      <path d="M 10,0 L 25,120 L 22,122 L 5,0 Z" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1" />
+    </g>
+  </g>
+
+  <!-- TicketFlow News Watermark Badge -->
+  <g transform="translate(1030, 595)">
+    <rect x="-80" y="-14" width="160" height="28" rx="6" fill="#071424" stroke="#182c4d" stroke-width="1" />
+    <text x="0" y="5" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">TICKETFLOW NEWS</text>
+  </g>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Startup Pitch Deck Presentation with Rocket Trajectory Graphic">
+  <defs>
+    <linearGradient id="bg027" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="rocketGlow027" cx="55%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.38"/>
+      <stop offset="45%" stop-color="#f43f5e" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow027" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg027)"/>
+  <rect width="800" height="800" rx="28" fill="url(#rocketGlow027)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.35"/>
+
+  <!-- Presentation Screen Display Frame -->
+  <g id="pitchScreen027">
+    <rect x="95" y="105" width="610" height="400" rx="16" fill="#090d16" stroke="#06b6d4" stroke-width="3.5"/>
+    <rect x="112" y="122" width="576" height="366" rx="10" fill="#040b18"/>
+
+    <!-- Grid Lines inside Pitch Slide -->
+    <g stroke="#1e293b" stroke-width="1.5">
+      <line x1="150" y1="200" x2="650" y2="200"/>
+      <line x1="150" y1="280" x2="650" y2="280"/>
+      <line x1="150" y1="360" x2="650" y2="360"/>
+      <line x1="150" y1="440" x2="650" y2="440"/>
+      <line x1="250" y1="150" x2="250" y2="440"/>
+      <line x1="400" y1="150" x2="400" y2="440"/>
+      <line x1="550" y1="150" x2="550" y2="440"/>
+    </g>
+
+    <!-- Slide Header & Metric Pills -->
+    <rect x="148" y="146" width="175" height="14" rx="4" fill="#06b6d4"/>
+    <rect x="148" y="170" width="110" height="10" rx="4" fill="#64748b"/>
+    <rect x="520" y="144" width="132" height="32" rx="6" fill="#022c22" stroke="#14b8a6" stroke-width="1.5"/>
+    <text x="536" y="165" fill="#14b8a6" font-family="monospace" font-size="14" font-weight="bold">+340% ARR</text>
+
+    <!-- Bar Chart Under Growth Trajectory -->
+    <rect x="180" y="390" width="38" height="50" rx="4" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+    <rect x="255" y="360" width="38" height="80" rx="4" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+    <rect x="330" y="325" width="38" height="115" rx="4" fill="#083344" stroke="#14b8a6" stroke-width="1.5"/>
+    <rect x="405" y="275" width="38" height="165" rx="4" fill="#042f2e" stroke="#14b8a6" stroke-width="2"/>
+    <rect x="480" y="218" width="38" height="222" rx="4" fill="#451a03" stroke="#fbbf24" stroke-width="2"/>
+
+    <!-- Exponential Rocket Trajectory Curve -->
+    <path d="M 160 425 C 280 415 415 340 565 185" fill="none" stroke="#f43f5e" stroke-width="5" stroke-linecap="round" filter="url(#glow027)"/>
+    <path d="M 160 425 C 280 415 415 340 565 185" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="8 8"/>
+
+    <!-- Rocket Icon at Trajectory Apex -->
+    <g transform="translate(578, 170) rotate(42)" filter="url(#glow027)">
+      <!-- Exhaust Flame -->
+      <polygon points="-8,26 8,26 0,54" fill="#fbbf24"/>
+      <polygon points="-4,26 4,26 0,42" fill="#ffffff"/>
+      <!-- Rocket Fuselage -->
+      <path d="M 0 -32 C 16 -12 16 14 12 26 L -12 26 C -16 14 -16 -12 0 -32 Z" fill="#e2e8f0" stroke="#06b6d4" stroke-width="2"/>
+      <!-- Fins -->
+      <polygon points="-12,12 -24,28 -10,26" fill="#f43f5e"/>
+      <polygon points="12,12 24,28 10,26" fill="#f43f5e"/>
+      <!-- Porthole -->
+      <circle cx="0" cy="-2" r="6" fill="#06b6d4" stroke="#090514" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <!-- Founder Presenting on Stage (Left) & Investor Judges Table (Bottom) -->
+  <g id="presenter027">
+    <circle cx="195" cy="545" r="22" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+    <path d="M 162 645 Q 195 572 228 645 Z" fill="#0f172a" stroke="#14b8a6" stroke-width="2"/>
+    <line x1="215" y1="590" x2="295" y2="515" stroke="#0f172a" stroke-width="10" stroke-linecap="round"/>
+    <!-- Laser Pointer Beam -->
+    <line x1="295" y1="515" x2="565" y2="185" stroke="#f43f5e" stroke-width="2" stroke-dasharray="6 4" opacity="0.75"/>
+  </g>
+
+  <!-- Investor Jury Panel Silhouettes -->
+  <g id="investors027">
+    <rect x="275" y="645" width="440" height="30" rx="8" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+    <circle cx="345" cy="618" r="16" fill="#090514" stroke="#fbbf24" stroke-width="1.5"/>
+    <path d="M 320 675 Q 345 636 370 675 Z" fill="#090514"/>
+    <circle cx="495" cy="618" r="16" fill="#090514" stroke="#14b8a6" stroke-width="1.5"/>
+    <path d="M 470 675 Q 495 636 520 675 Z" fill="#090514"/>
+    <circle cx="645" cy="618" r="16" fill="#090514" stroke="#f43f5e" stroke-width="1.5"/>
+    <path d="M 620 675 Q 645 636 670 675 Z" fill="#090514"/>
+  </g>
+</svg>

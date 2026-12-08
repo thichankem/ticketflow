@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="n131-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#180505" />
+      <stop offset="50%" stop-color="#380d0d" />
+      <stop offset="100%" stop-color="#591313" />
+    </linearGradient>
+
+    <!-- Neon Food Truck Gradients -->
+    <linearGradient id="n131-chili" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f87171" />
+      <stop offset="50%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#dc2626" />
+    </linearGradient>
+    <linearGradient id="n131-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <radialGradient id="n131-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f87171" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#180505" stop-opacity="0" />
+    </radialGradient>
+
+    <filter id="n131-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.75" />
+    </filter>
+  </defs>
+
+  <!-- Street Carnival Charcoal & Chili Canvas Base -->
+  <rect width="1200" height="675" fill="url(#n131-bg)" />
+
+  <!-- Ambient Light -->
+  <circle cx="960" cy="280" r="300" fill="url(#n131-glow)" />
+
+  <!-- Carnival String Lights Along Top Right -->
+  <g opacity="0.4" stroke="#fbbf24" stroke-width="1.5" fill="none">
+    <path d="M 600,80 Q 750,140 900,90 T 1200,100" />
+    <circle cx="680" cy="115" r="5" fill="#fde047" />
+    <circle cx="750" cy="125" r="5" fill="#ef4444" />
+    <circle cx="820" cy="115" r="5" fill="#f59e0b" />
+    <circle cx="900" cy="90" r="5" fill="#38bdf8" />
+    <circle cx="980" cy="100" r="5" fill="#a855f7" />
+    <circle cx="1060" cy="100" r="5" fill="#fde047" />
+    <circle cx="1140" cy="98" r="5" fill="#ef4444" />
+  </g>
+
+  <!-- Left Content Column -->
+  <!-- Category Badge -->
+  <g transform="translate(80, 110)">
+    <rect width="210" height="38" rx="19" fill="#2d0808" stroke="url(#n131-chili)" stroke-width="1.5" />
+    <circle cx="22" cy="19" r="5" fill="#ef4444" />
+    <text x="115" y="24" fill="#fee2e2" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="2" text-anchor="middle">STREET EATS CARNIVAL</text>
+  </g>
+
+  <!-- News Subhead / Date -->
+  <text x="80" y="180" fill="#f87171" font-family="system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="1.5">
+    FEBRUARY 12, 2027 • WATERFRONT PROMENADE LAUNCH
+  </text>
+
+  <!-- Headline Title -->
+  <text x="80" y="240" fill="#ffffff" font-family="system-ui, sans-serif" font-size="44" font-weight="800" filter="url(#n131-shadow)">
+    <tspan x="80" dy="0">World Street Food Carnival:</tspan>
+    <tspan x="80" dy="56" fill="url(#n131-gold)">120 Gourmet Food Trucks</tspan>
+    <tspan x="80" dy="56">Take Over the Riverfront Arena</tspan>
+  </text>
+
+  <!-- Summary Description -->
+  <text x="80" y="440" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="19" font-weight="400">
+    <tspan x="80" dy="0">From smoky Texas smashburgers to Korean bulgogi bowls and Venezuelan arepas,</tspan>
+    <tspan x="80" dy="30">the country's largest mobile culinary fleet gathers for four days of non-stop flavor.</tspan>
+  </text>
+
+  <!-- Metadata Footer Bar -->
+  <g transform="translate(80, 520)">
+    <rect width="180" height="46" rx="8" fill="url(#n131-chili)" />
+    <text x="90" y="28" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1" text-anchor="middle">TRUCK LINEUP →</text>
+
+    <rect x="200" y="0" width="130" height="46" rx="8" fill="#2d0808" stroke="#450a0a" stroke-width="1" />
+    <text x="265" y="19" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">READ TIME</text>
+    <text x="265" y="37" fill="#fde047" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle">3 MINS</text>
+
+    <g transform="translate(350, 27)">
+      <circle cx="6" cy="-2" r="3" fill="#f59e0b" />
+      <text x="16" y="2" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14" font-weight="500">Pier 42 Waterfront Park</text>
+    </g>
+  </g>
+
+  <!-- Thematic Right-Hand Vector Artwork (Stylized Food Truck & Burger) -->
+  <g transform="translate(840, 160)" filter="url(#n131-shadow)">
+    <!-- Food Truck Body -->
+    <path d="M 40,240 L 40,110 Q 40,80 70,80 L 210,80 Q 230,80 240,100 L 270,160 L 270,240 Z" fill="#2b0a0a" stroke="url(#n131-gold)" stroke-width="3" />
+    <!-- Service Window & Awning -->
+    <rect x="70" y="110" width="100" height="60" fill="#180505" stroke="#ef4444" stroke-width="2" />
+    <!-- Striped Awning -->
+    <path d="M 60,110 L 180,110 L 190,85 L 50,85 Z" fill="#dc2626" />
+    <path d="M 70,85 L 80,110 L 95,110 L 85,85 Z" fill="#ffffff" />
+    <path d="M 110,85 L 120,110 L 135,110 L 125,85 Z" fill="#ffffff" />
+    <path d="M 150,85 L 160,110 L 175,110 L 165,85 Z" fill="#ffffff" />
+
+    <!-- Windshield -->
+    <path d="M 215,100 L 255,160 L 215,160 Z" fill="#38bdf8" opacity="0.6" stroke="#ffffff" stroke-width="1" />
+    <!-- Wheels -->
+    <circle cx="90" cy="245" r="28" fill="#18181b" stroke="#71717a" stroke-width="4" />
+    <circle cx="90" cy="245" r="12" fill="#d4d4d8" />
+    <circle cx="225" cy="245" r="28" fill="#18181b" stroke="#71717a" stroke-width="4" />
+    <circle cx="225" cy="245" r="12" fill="#d4d4d8" />
+
+    <!-- Floating Gourmet Burger Emblem -->
+    <g transform="translate(140, 190)">
+      <!-- Top Bun -->
+      <path d="M 30,50 C 30,25 90,25 90,50 Z" fill="#d97706" stroke="#fef08a" stroke-width="1.5" />
+      <circle cx="50" cy="38" r="1.5" fill="#fef08a" />
+      <circle cx="65" cy="34" r="1.5" fill="#fef08a" />
+      <circle cx="75" cy="38" r="1.5" fill="#fef08a" />
+      <!-- Lettuce -->
+      <path d="M 25,50 Q 40,56 60,50 Q 80,56 95,50 L 95,55 L 25,55 Z" fill="#22c55e" />
+      <!-- Patty -->
+      <rect x="26" y="55" width="68" height="12" rx="4" fill="#451a03" />
+      <!-- Melted Cheese -->
+      <path d="M 28,60 L 92,60 L 80,68 L 60,63 L 40,68 Z" fill="#eab308" />
+      <!-- Bottom Bun -->
+      <rect x="30" y="68" width="60" height="12" rx="4" fill="#b45309" />
+    </g>
+  </g>
+
+  <!-- TicketFlow News Watermark Badge -->
+  <g transform="translate(1030, 595)">
+    <rect x="-80" y="-14" width="160" height="28" rx="6" fill="#1c0707" stroke="#450a0a" stroke-width="1" />
+    <text x="0" y="5" fill="#f87171" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">TICKETFLOW NEWS</text>
+  </g>
+</svg>

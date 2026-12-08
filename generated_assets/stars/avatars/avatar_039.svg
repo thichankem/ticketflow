@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    <!-- Background Linear Gradient -->
+    <linearGradient id="bg_grad_39" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1E38" />
+      <stop offset="60%" stop-color="#101026" />
+      <stop offset="100%" stop-color="#050512" />
+    </linearGradient>
+
+    <!-- Ring Accent Radial Gradient -->
+    <radialGradient id="ring_grad_39" cx="50%" cy="50%" r="50%">
+      <stop offset="70%" stop-color="#818CF8" stop-opacity="0" />
+      <stop offset="95%" stop-color="#818CF8" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#F472B6" stop-opacity="1" />
+    </radialGradient>
+
+    <!-- Glowing Filter -->
+    <filter id="glow_39" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Base Canvas -->
+  <rect width="500" height="500" rx="36" fill="url(#bg_grad_39)" />
+
+  <!-- Outer Stylized Radial Border -->
+  <circle cx="250" cy="240" r="195" fill="none" stroke="#818CF8" stroke-width="4" opacity="0.35" />
+  <circle cx="250" cy="240" r="215" fill="none" stroke="#F472B6" stroke-width="2" stroke-dasharray="12,8" opacity="0.6" />
+
+  <!-- Dynamic Center Character Art -->
+  
+        <!-- Glam Diva Crown & Spotlight -->
+        <g transform="translate(250, 240)">
+            <!-- Radiant Halo Beams -->
+            <circle cx="0" cy="-10" r="95" fill="none" stroke="#F472B6" stroke-width="2" stroke-dasharray="8,6" opacity="0.7" />
+            <!-- Crown -->
+            <path d="M-55,-50 L-35,-20 L0,-70 L35,-20 L55,-50 L40,-5 L-40,-5 Z" fill="#F472B6" stroke="#818CF8" stroke-width="3" />
+            <circle cx="-55" cy="-55" r="5" fill="#818CF8" />
+            <circle cx="0" cy="-75" r="6" fill="#818CF8" />
+            <circle cx="55" cy="-55" r="5" fill="#818CF8" />
+            <!-- Glam Sunglasses -->
+            <path d="M-55,10 C-55,35 -20,35 -15,10 Z" fill="#050512" stroke="#818CF8" stroke-width="4" />
+            <path d="M15,10 C20,35 55,35 55,10 Z" fill="#050512" stroke="#818CF8" stroke-width="4" />
+            <line x1="-15" y1="14" x2="15" y2="14" stroke="#818CF8" stroke-width="5" />
+            <!-- Glam Lips -->
+            <path d="M-22,50 C-10,44 10,44 22,50 C12,65 -12,65 -22,50 Z" fill="#818CF8" />
+        </g>
+        
+
+  <!-- Lower Banner Ribbon & Identity Tag -->
+  <g transform="translate(250, 435)">
+    <rect x="-150" y="-24" width="300" height="42" rx="21" fill="#101026" stroke="#F472B6" stroke-width="2.5" />
+    <text x="0" y="3" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">
+      STAR-039 • GLAM POP DIVA
+    </text>
+  </g>
+
+  <!-- Verified Icon Badge at Top-Right -->
+  <g transform="translate(425, 65)">
+    <circle cx="0" cy="0" r="20" fill="#10B981" stroke="#FFFFFF" stroke-width="3" />
+    <path d="M-7,-1 L-2,5 L8,-6" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-042" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#031024" />
+      <stop offset="60%" stop-color="#06284d" />
+      <stop offset="100%" stop-color="#023e73" />
+    </linearGradient>
+    <linearGradient id="blue-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <filter id="shadow-042" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bg-042)" />
+
+  <!-- Cloud Cluster & Hexagonal Microservices Mesh -->
+  <g transform="translate(840, 320)" opacity="0.8">
+    <!-- Cloud base curves -->
+    <path d="M -150,80 C -190,80 -220,50 -220,10 C -220,-25 -195,-55 -160,-60 C -150,-120 -90,-160 -20,-160 C 50,-160 110,-115 130,-50 C 170,-50 200,-20 200,20 C 200,60 170,80 130,80 Z" fill="#0369a1" opacity="0.2" />
+    <path d="M -130,70 C -165,70 -190,45 -190,15 C -190,-15 -170,-40 -140,-45 C -130,-95 -80,-130 -20,-130 C 40,-130 90,-95 105,-40 C 140,-40 165,-15 165,20 C 165,55 140,70 105,70 Z" stroke="#38bdf8" stroke-width="2.5" fill="none" opacity="0.6" stroke-dasharray="8 4" />
+
+    <!-- Hexagonal Nodes -->
+    <polygon points="0,-40 35,-20 35,20 0,40 -35,20 -35,-20" stroke="#38bdf8" stroke-width="2" fill="#075985" opacity="0.9" />
+    <polygon points="90,-90 125,-70 125,-30 90,-10 55,-30 55,-70" stroke="#38bdf8" stroke-width="1.5" fill="#0c4a6e" opacity="0.8" />
+    <polygon points="-90,-90 -55,-70 -55,-30 -90,-10 -125,-30 -125,-70" stroke="#38bdf8" stroke-width="1.5" fill="#0c4a6e" opacity="0.8" />
+    <polygon points="100,50 135,70 135,110 100,130 65,110 65,70" stroke="#0284c7" stroke-width="1.5" fill="#082f49" opacity="0.7" />
+    <polygon points="-100,50 -65,70 -65,110 -100,130 -135,110 -135,70" stroke="#0284c7" stroke-width="1.5" fill="#082f49" opacity="0.7" />
+
+    <!-- Connecting Bus lines -->
+    <line x1="0" y1="-40" x2="90" y2="-90" stroke="#7dd3fc" stroke-width="2" />
+    <line x1="0" y1="-40" x2="-90" y2="-90" stroke="#7dd3fc" stroke-width="2" />
+    <line x1="35" y1="20" x2="100" y2="50" stroke="#38bdf8" stroke-width="2" />
+    <line x1="-35" y1="20" x2="-100" y2="50" stroke="#38bdf8" stroke-width="2" />
+
+    <!-- Core symbol -->
+    <circle cx="0" cy="0" r="10" fill="#38bdf8" />
+  </g>
+
+  <!-- Category Badge -->
+  <g transform="translate(100, 95)">
+    <rect width="210" height="38" rx="19" fill="#0c2340" stroke="url(#blue-accent)" stroke-width="1.5" />
+    <circle cx="24" cy="19" r="6" fill="#38bdf8" />
+    <text x="117" y="24" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="2" text-anchor="middle">CLOUD EXPO 2026</text>
+  </g>
+
+  <!-- Headline & Body -->
+  <text x="100" y="210" fill="#ffffff" font-family="system-ui, sans-serif" font-size="52" font-weight="800" filter="url(#shadow-042)">
+    CloudNative World Expo
+  </text>
+  <text x="100" y="275" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="44" font-weight="700" filter="url(#shadow-042)">
+    Kubernetes &amp; Serverless 3.0
+  </text>
+
+  <text x="100" y="340" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="22" font-weight="400">
+    Over 12,000 cloud engineers and architects convene to discuss zero-overhead
+  </text>
+  <text x="100" y="375" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="22" font-weight="400">
+    containers, automated multi-region orchestration, and edge microservices.
+  </text>
+
+  <!-- Info Strip -->
+  <g transform="translate(100, 480)">
+    <rect width="520" height="70" rx="14" fill="#061930" stroke="#0c3559" stroke-width="1.5" />
+    <text x="35" y="42" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="14" font-weight="bold">LOC</text>
+    <text x="75" y="32" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13" font-weight="600">VENUE DETAILS</text>
+    <text x="75" y="52" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="700">NOV 08–11, 2026 • MCCORMICK PLACE, CHICAGO</text>
+  </g>
+
+  <g transform="translate(100, 580)">
+    <rect width="180" height="34" rx="17" fill="#082f49" stroke="#38bdf8" stroke-width="1" />
+    <circle cx="20" cy="17" r="5" fill="#38bdf8" />
+    <text x="100" y="22" fill="#bae6fd" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">EARLY BIRD PASSES</text>
+  </g>
+</svg>

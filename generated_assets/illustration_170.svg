@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Civic Voting Privacy Booth Curtain with Ballot Box">
+  <defs>
+    <linearGradient id="bgGrad170" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="boothLight170" cx="46%" cy="42%" r="54%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#f43f5e" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="curtainGrad170" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0e7490"/>
+      <stop offset="35%" stop-color="#06b6d4"/>
+      <stop offset="65%" stop-color="#0891b2"/>
+      <stop offset="100%" stop-color="#155e75"/>
+    </linearGradient>
+    <linearGradient id="boxGrad170" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="shadow170" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#000000" flood-opacity="0.65"/>
+    </filter>
+    <filter id="glow170" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bgGrad170)"/>
+  <circle cx="380" cy="360" r="340" fill="url(#boothLight170)"/>
+
+  <!-- Polling Station Floor -->
+  <polygon points="0,645 800,645 800,800 0,800" fill="#090d16"/>
+  <line x1="0" y1="645" x2="800" y2="645" stroke="#334155" stroke-width="2"/>
+
+  <!-- CIVIC VOTING PRIVACY BOOTH (Left-Center) -->
+  <g transform="translate(115, 115)" filter="url(#shadow170)">
+    <!-- Booth Frame Poles -->
+    <rect x="18" y="45" width="12" height="500" rx="4" fill="#94a3b8"/>
+    <rect x="330" y="45" width="12" height="500" rx="4" fill="#94a3b8"/>
+    <rect x="12" y="38" width="336" height="14" rx="6" fill="#cbd5e1"/>
+
+    <!-- Top Polling Sign Header -->
+    <rect x="52" y="0" width="256" height="44" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5"/>
+    <text x="180" y="28" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle" letter-spacing="3">VOTING BOOTH</text>
+
+    <!-- Booth Interior Back Panel & Desk Shelf -->
+    <rect x="30" y="52" width="300" height="390" fill="#090d16" stroke="#334155" stroke-width="2"/>
+    <!-- Interior Reading Lamp Glow -->
+    <rect x="105" y="64" width="150" height="10" rx="5" fill="#fbbf24" filter="url(#glow170)"/>
+    <!-- Writing Shelf Inside Booth -->
+    <rect x="35" y="325" width="290" height="18" rx="3" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+    <!-- Sample Ballot & Pen on Shelf -->
+    <rect x="125" y="295" width="85" height="30" rx="2" fill="#e2e8f0" opacity="0.9"/>
+    <line x1="225" y1="305" x2="250" y2="322" stroke="#f43f5e" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Draped Privacy Curtain (Partially Drawn Open on Left) -->
+    <g>
+      <!-- Curtain Rings -->
+      <circle cx="48" cy="45" r="5" fill="#fbbf24"/>
+      <circle cx="80" cy="45" r="5" fill="#fbbf24"/>
+      <circle cx="112" cy="45" r="5" fill="#fbbf24"/>
+      <circle cx="144" cy="45" r="5" fill="#fbbf24"/>
+      <!-- Curtain Pleats -->
+      <path d="M 32 52 L 158 52 Q 138 220 120 355 Q 135 450 155 510 L 32 510 Z" fill="url(#curtainGrad170)" stroke="#67e8f9" stroke-width="2"/>
+      <line x1="60" y1="52" x2="55" y2="510" stroke="#155e75" stroke-width="4" opacity="0.55"/>
+      <line x1="92" y1="52" x2="84" y2="510" stroke="#155e75" stroke-width="4" opacity="0.55"/>
+      <line x1="122" y1="52" x2="108" y2="510" stroke="#cffafe" stroke-width="2" opacity="0.45"/>
+      <!-- Tieback Strap -->
+      <path d="M 32 340 Q 82 365 122 350" fill="none" stroke="#fbbf24" stroke-width="8" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- BALLOT BOX ON PEDESTAL (Right Foreground) -->
+  <g transform="translate(465, 340)" filter="url(#shadow170)">
+    <!-- Pedestal Column -->
+    <rect x="92" y="195" width="46" height="125" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+    <rect x="52" y="312" width="126" height="16" rx="4" fill="#334155" stroke="#64748b" stroke-width="2"/>
+
+    <!-- Ballot Box 3D Top & Front -->
+    <polygon points="15,45 50,20 215,20 180,45" fill="#334155" stroke="#64748b" stroke-width="2"/>
+    <!-- Ballot Insertion Slot -->
+    <polygon points="58,36 168,36 176,29 66,29" fill="#020617" stroke="#14b8a6" stroke-width="2"/>
+
+    <!-- Box Front & Side -->
+    <rect x="15" y="45" width="165" height="155" rx="6" fill="url(#boxGrad170)" stroke="#06b6d4" stroke-width="2.5"/>
+    <polygon points="180,45 215,20 215,175 180,200" fill="#0b1324" stroke="#334155" stroke-width="2"/>
+
+    <!-- Security Seal & Padlock -->
+    <rect x="190" y="95" width="14" height="24" rx="3" fill="#fbbf24"/>
+
+    <!-- Official Vote Emblem on Box Front -->
+    <rect x="34" y="68" width="127" height="108" rx="8" fill="#090d16" stroke="#14b8a6" stroke-width="1.5"/>
+    <!-- Checkmark Circle -->
+    <circle cx="97" cy="106" r="24" fill="#14b8a6" opacity="0.2" stroke="#14b8a6" stroke-width="2.5"/>
+    <polyline points="85,106 94,116 112,96" fill="none" stroke="#14b8a6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="97" y="152" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle" letter-spacing="2">BALLOT BOX</text>
+    <text x="97" y="168" fill="#fbbf24" font-family="sans-serif" font-size="9" font-weight="bold" text-anchor="middle">VERIFIED &amp; SEALED</text>
+
+    <!-- Paper Ballot Entering the Slot -->
+    <g transform="translate(76, -52) rotate(-6)">
+      <rect width="74" height="86" rx="4" fill="#ffffff" stroke="#06b6d4" stroke-width="2"/>
+      <rect x="12" y="14" width="14" height="14" rx="2" fill="#0f172a"/>
+      <polyline points="14,21 18,25 24,17" fill="none" stroke="#14b8a6" stroke-width="2.5"/>
+      <line x1="34" y1="21" x2="62" y2="21" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+      <rect x="12" y="40" width="14" height="14" rx="2" fill="none" stroke="#64748b" stroke-width="2"/>
+      <line x1="34" y1="47" x2="58" y2="47" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- "I VOTED" Civic Sticker Badge (Bottom Left) -->
+  <g transform="translate(88, 665)" filter="url(#shadow170)">
+    <rect width="140" height="54" rx="27" fill="#f43f5e" stroke="#ffffff" stroke-width="2.5"/>
+    <text x="70" y="33" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle" letter-spacing="1.5">★ I VOTED</text>
+  </g>
+</svg>

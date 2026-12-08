@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b005-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c1220" />
+      <stop offset="50%" stop-color="#18233c" />
+      <stop offset="100%" stop-color="#3b1d3a" />
+    </linearGradient>
+    <linearGradient id="b005-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <filter id="b005-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b005-bg)" />
+
+  <!-- Thematic Ambient Vector Art: Alternative Sound Waves & Cassette Spools -->
+  <g opacity="0.3" stroke="url(#b005-accent)" fill="none">
+    <!-- Equalizer Stack -->
+    <rect x="800" y="240" width="16" height="120" rx="4" fill="#f43f5e" />
+    <rect x="830" y="200" width="16" height="160" rx="4" fill="#fb7185" />
+    <rect x="860" y="160" width="16" height="200" rx="4" fill="#38bdf8" />
+    <rect x="890" y="220" width="16" height="140" rx="4" fill="#38bdf8" />
+    <rect x="920" y="180" width="16" height="180" rx="4" fill="#f43f5e" />
+    <rect x="950" y="130" width="16" height="230" rx="4" fill="#f43f5e" />
+    <rect x="980" y="190" width="16" height="170" rx="4" fill="#38bdf8" />
+    <rect x="1010" y="250" width="16" height="110" rx="4" fill="#38bdf8" />
+    <rect x="1040" y="210" width="16" height="150" rx="4" fill="#f43f5e" />
+    <rect x="1070" y="270" width="16" height="90" rx="4" fill="#fb7185" />
+    <circle cx="950" cy="90" r="40" stroke-width="2" stroke-dasharray="6 6" />
+  </g>
+
+  <!-- Category Badge -->
+  <g transform="translate(80, 55)">
+    <rect width="180" height="32" rx="16" fill="#0f172a" stroke="url(#b005-accent)" stroke-width="1.5" />
+    <circle cx="20" cy="16" r="4" fill="#f43f5e" />
+    <text x="100" y="21" fill="#fda4af" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">INDIE SHOWCASE</text>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="80" y="145" fill="#ffffff" font-family="system-ui, sans-serif" font-size="42" font-weight="800" filter="url(#b005-shadow)">
+    Indie Wave Showcase 2026
+  </text>
+  <text x="80" y="188" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+    Breakthrough Alternative Bands, Lo-Fi Melodies &amp; Dream Pop
+  </text>
+
+  <!-- Date & Location -->
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      OCT 09, 2026 • 7:00 PM   |   Mercury Ballroom, Seattle, WA
+    </text>
+  </g>
+
+  <!-- CTA Button & Price Badge -->
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b005-accent)" />
+    <text x="95" y="29" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1" text-anchor="middle">
+      BOOK TICKETS
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="130" height="46" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1" />
+    <text x="65" y="19" fill="#64748b" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">FROM</text>
+    <text x="65" y="37" fill="#f43f5e" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">$32.00</text>
+  </g>
+
+  <!-- TicketFlow Brand Watermark -->
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1" />
+    <text x="0" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1" text-anchor="middle">
+      TICKETFLOW
+    </text>
+  </g>
+</svg>

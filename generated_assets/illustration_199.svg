@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Event Operations Radio Walkie-Talkie with Surveillance Earpiece">
+  <defs>
+    <linearGradient id="bgGrad199" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="radioGlow199" cx="46%" cy="48%" r="54%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#14b8a6" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="radioBody199" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <filter id="shadow199" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000000" flood-opacity="0.78"/>
+    </filter>
+    <filter id="glow199" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bgGrad199)"/>
+  <circle cx="370" cy="390" r="350" fill="url(#radioGlow199)"/>
+
+  <!-- RF Radio Signal Waves Emitting from Antenna -->
+  <g fill="none" stroke="#06b6d4" stroke-width="3.5" stroke-linecap="round" opacity="0.7" filter="url(#glow199)">
+    <path d="M 320 90 A 45 45 0 0 1 360 135"/>
+    <path d="M 320 62 A 75 75 0 0 1 388 135" opacity="0.55"/>
+    <path d="M 245 90 A 45 45 0 0 0 205 135"/>
+    <path d="M 245 62 A 75 75 0 0 0 177 135" opacity="0.55"/>
+  </g>
+
+  <!-- COILED SURVEILLANCE ACOUSTIC TUBE EARPIECE CABLE (Right Side) -->
+  <g filter="url(#shadow199)">
+    <!-- Cable emerging from side connector -->
+    <path d="M 412 365 C 475 365, 485 455, 515 470" fill="none" stroke="#0f172a" stroke-width="10" stroke-linecap="round"/>
+    <path d="M 412 365 C 475 365, 485 455, 515 470" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Lapel PTT Microphone Clip -->
+    <g transform="translate(505, 435)">
+      <rect width="62" height="82" rx="10" fill="#1e293b" stroke="#06b6d4" stroke-width="2.5"/>
+      <rect x="14" y="16" width="34" height="36" rx="6" fill="#f43f5e"/>
+      <text x="31" y="39" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">PTT</text>
+      <circle cx="31" cy="66" r="4" fill="#14b8a6"/>
+    </g>
+
+    <!-- Translucent Coiled Acoustic Tube Rising to Earpiece -->
+    <g fill="none" stroke="#67e8f9" stroke-width="6" stroke-linecap="round" opacity="0.85">
+      <path d="M 536 435 C 505 415, 575 395, 540 375 C 505 355, 575 335, 540 315 C 505 295, 575 275, 540 255 C 520 242, 560 215, 595 215"/>
+    </g>
+
+    <!-- Earbud Mold & Acoustic Tip -->
+    <g transform="translate(595, 200)">
+      <path d="M 0 15 C 18 -12, 52 5, 40 34 C 32 52, 8 46, 0 28 Z" fill="#0f172a" stroke="#14b8a6" stroke-width="2.5"/>
+      <circle cx="16" cy="22" r="10" fill="#14b8a6"/>
+    </g>
+  </g>
+
+  <!-- RUGGED UHF EVENT OPERATIONS WALKIE-TALKIE -->
+  <g transform="translate(175, 115)" filter="url(#shadow199)">
+    <!-- Long Whip Antenna -->
+    <path d="M 94 0 L 122 0 L 126 165 L 90 165 Z" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+    <circle cx="108" cy="4" r="10" fill="#06b6d4" filter="url(#glow199)"/>
+
+    <!-- Rotary Channel & Volume Knobs -->
+    <rect x="155" y="115" width="38" height="48" rx="6" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="208" y="125" width="32" height="38" rx="6" fill="#334155" stroke="#fbbf24" stroke-width="2"/>
+
+    <!-- Side Push-To-Talk (PTT) Button -->
+    <rect x="-14" y="215" width="18" height="92" rx="6" fill="#f43f5e" stroke="#fecdd3" stroke-width="2"/>
+
+    <!-- Main Rugged Radio Chassis -->
+    <rect x="0" y="155" width="265" height="445" rx="34" fill="url(#radioBody199)" stroke="#64748b" stroke-width="3.5"/>
+    <!-- Rubberized Protective Bumpers -->
+    <path d="M 0 190 L 14 190 L 14 565 L 0 565" fill="none" stroke="#06b6d4" stroke-width="3"/>
+    <path d="M 265 190 L 251 190 L 251 565 L 265 565" fill="none" stroke="#06b6d4" stroke-width="3"/>
+
+    <!-- Speaker Grille Slots -->
+    <g fill="#020617" stroke="#334155" stroke-width="1">
+      <rect x="42" y="185" width="181" height="12" rx="6"/>
+      <rect x="42" y="206" width="181" height="12" rx="6"/>
+      <rect x="42" y="227" width="181" height="12" rx="6"/>
+    </g>
+
+    <!-- Backlit OLED Channel Display Screen -->
+    <rect x="34" y="260" width="197" height="118" rx="12" fill="#020617" stroke="#06b6d4" stroke-width="2.5"/>
+    <text x="50" y="286" fill="#14b8a6" font-family="monospace" font-size="11" font-weight="bold">RX • ENCRYPTED</text>
+    <text x="214" y="286" fill="#fbbf24" font-family="monospace" font-size="11" font-weight="bold" text-anchor="end">CH 04</text>
+    <text x="132" y="328" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle">GATE OPS</text>
+    <!-- Live Audio Waveform Bar -->
+    <g fill="#06b6d4">
+      <rect x="65" y="352" width="6" height="12"/><rect x="77" y="346" width="6" height="18"/>
+      <rect x="89" y="340" width="6" height="24"/><rect x="101" y="348" width="6" height="16"/>
+      <rect x="113" y="338" width="6" height="26"/><rect x="125" y="344" width="6" height="20"/>
+      <rect x="137" y="340" width="6" height="24"/><rect x="149" y="348" width="6" height="16"/>
+      <rect x="161" y="344" width="6" height="20"/><rect x="173" y="350" width="6" height="14"/>
+      <rect x="185" y="352" width="6" height="12"/>
+    </g>
+
+    <!-- Tactile Function Keypad -->
+    <g transform="translate(42, 400)">
+      <rect x="0" y="0" width="52" height="28" rx="6" fill="#0f172a" stroke="#14b8a6" stroke-width="1.5"/>
+      <text x="26" y="18" fill="#14b8a6" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">MENU</text>
+      <rect x="64" y="0" width="52" height="28" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+      <text x="90" y="18" fill="#fbbf24" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">SCAN</text>
+      <rect x="128" y="0" width="52" height="28" rx="6" fill="#0f172a" stroke="#f43f5e" stroke-width="1.5"/>
+      <text x="154" y="18" fill="#f43f5e" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">ALERT</text>
+
+      <!-- Numeric Mini Keys -->
+      <g fill="#1e293b" stroke="#475569" stroke-width="1">
+        <rect x="0" y="42" width="52" height="26" rx="5"/><rect x="64" y="42" width="52" height="26" rx="5"/><rect x="128" y="42" width="52" height="26" rx="5"/>
+        <rect x="0" y="76" width="52" height="26" rx="5"/><rect x="64" y="76" width="52" height="26" rx="5"/><rect x="128" y="76" width="52" height="26" rx="5"/>
+        <rect x="0" y="110" width="52" height="26" rx="5"/><rect x="64" y="110" width="52" height="26" rx="5"/><rect x="128" y="110" width="52" height="26" rx="5"/>
+      </g>
+    </g>
+
+    <!-- Bottom Event Crew Emblem -->
+    <text x="132" y="576" fill="#94a3b8" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle" letter-spacing="2">EVENT COMMAND UHF</text>
+  </g>
+</svg>

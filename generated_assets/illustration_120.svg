@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Annual General Meeting Secure Shareholder Voting Ballot Box">
+  <defs>
+    <linearGradient id="bg_120" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <linearGradient id="glass_front_120" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#0f172a" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.24"/>
+    </linearGradient>
+    <filter id="glow_120" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" rx="28" fill="url(#bg_120)"/>
+  <rect x="4" y="4" width="792" height="792" rx="25" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- AGM Boardroom Backdrop Header -->
+  <rect x="130" y="58" width="540" height="68" rx="10" fill="#0f172a" stroke="#14b8a6" stroke-width="2"/>
+  <text x="400" y="88" font-family="system-ui, sans-serif" font-size="16" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="3">ANNUAL GENERAL MEETING</text>
+  <text x="400" y="110" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#5eead4" text-anchor="middle" letter-spacing="2">VERIFIED SHAREHOLDER GOVERNANCE BALLOT</text>
+
+  <!-- Pedestal Table -->
+  <polygon points="90,615 710,615 770,795 30,795" fill="#090d16" stroke="#1e293b" stroke-width="2"/>
+  <ellipse cx="400" cy="655" rx="225" ry="26" fill="#020617" opacity="0.9"/>
+
+  <!-- Isometric Secure Acrylic & Steel Ballot Box -->
+  <g transform="translate(400, 445)">
+    <!-- Back Inner Faces -->
+    <polygon points="-155,-115 155,-115 190,-55 -120,-55" fill="#020617" stroke="#334155" stroke-width="2"/>
+
+    <!-- Ballots Stacked Inside Transparent Chamber -->
+    <g opacity="0.9">
+      <rect x="-105" y="75" width="160" height="45" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" transform="rotate(-4)"/>
+      <rect x="-85" y="45" width="165" height="45" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" transform="rotate(3)"/>
+      <rect x="-95" y="15" width="160" height="45" rx="3" fill="#cbd5e1" stroke="#64748b" stroke-width="1" transform="rotate(-2)"/>
+      <rect x="-60" y="25" width="42" height="12" rx="2" fill="#14b8a6"/>
+    </g>
+
+    <!-- Front Translucent Armored Glass Panel -->
+    <polygon points="-175,-60 135,-60 135,175 -175,175" fill="url(#glass_front_120)" stroke="#06b6d4" stroke-width="3"/>
+    <!-- Right Side Perspective Panel -->
+    <polygon points="135,-60 190,-115 190,120 135,175" fill="#0f172a" fill-opacity="0.85" stroke="#14b8a6" stroke-width="2.5"/>
+    <!-- Top Lid Face -->
+    <polygon points="-175,-60 -120,-115 190,-115 135,-60" fill="#1e293b" stroke="#06b6d4" stroke-width="2.5"/>
+
+    <!-- Tamper-Evident Security Seal & Padlock on Side -->
+    <rect x="148" y="20" width="28" height="36" rx="5" fill="#fbbf24" stroke="#ffffff" stroke-width="1.5"/>
+    <path d="M 155 20 L 155 8 A 7 7 0 0 1 169 8 L 169 20" fill="none" stroke="#fef3c7" stroke-width="3"/>
+    <circle cx="162" cy="38" r="4" fill="#0f172a"/>
+
+    <!-- Glowing Top Ballot Insertion Slot -->
+    <polygon points="-90,-94 100,-94 86,-80 -104,-80" fill="#020617" stroke="#fbbf24" stroke-width="2.5" filter="url(#glow_120)"/>
+
+    <!-- Ballot Paper Being Inserted Into Slot -->
+    <g transform="translate(-8, -165) rotate(-5)">
+      <rect x="-78" y="-110" width="156" height="190" rx="6" fill="#ffffff" stroke="#06b6d4" stroke-width="2.5"/>
+      <rect x="-64" y="-92" width="128" height="24" rx="4" fill="#0f172a"/>
+      <text x="0" y="-76" font-family="system-ui, sans-serif" font-size="10" font-weight="900" fill="#22d3ee" text-anchor="middle" letter-spacing="1.5">OFFICIAL PROXY BALLOT</text>
+      <!-- Checkboxes on Ballot -->
+      <rect x="-60" y="-50" width="18" height="18" rx="3" fill="#14b8a6" stroke="#0f172a" stroke-width="1.5"/>
+      <path d="M -56 -41 L -51 -36 L -44 -46" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="-32" y="-46" width="90" height="8" rx="2" fill="#334155"/>
+
+      <rect x="-60" y="-20" width="18" height="18" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+      <rect x="-32" y="-16" width="80" height="8" rx="2" fill="#94a3b8"/>
+
+      <rect x="-60" y="10" width="18" height="18" rx="3" fill="#14b8a6" stroke="#0f172a" stroke-width="1.5"/>
+      <path d="M -56 19 L -51 24 L -44 14" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="-32" y="14" width="85" height="8" rx="2" fill="#334155"/>
+    </g>
+
+    <!-- Front Security Shield Emblem -->
+    <g transform="translate(-20, 58)">
+      <path d="M 0 -46 L 42 -28 L 42 12 C 42 36 0 56 0 56 C 0 56 -42 36 -42 12 L -42 -28 Z" fill="#020617" stroke="#14b8a6" stroke-width="2.5" filter="url(#glow_120)"/>
+      <path d="M -16 4 L -4 16 L 20 -12" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="-20" y="144" font-family="system-ui, sans-serif" font-size="13" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="2">SECURE BALLOT</text>
+  </g>
+</svg>

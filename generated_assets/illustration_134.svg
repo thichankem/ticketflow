@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Community Campfire Gathering with Sparklers in Night Air">
+  <defs>
+    <linearGradient id="bg_134" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="fire_glow_134" cx="50%" cy="60%" r="48%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#f43f5e" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow_134" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" rx="28" fill="url(#bg_134)"/>
+  <rect width="800" height="800" rx="28" fill="url(#fire_glow_134)"/>
+  <rect x="4" y="4" width="792" height="792" rx="25" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Night Forest Clearing -->
+  <polygon points="0,565 800,565 800,800 0,800" fill="#090d16"/>
+  <ellipse cx="400" cy="615" rx="235" ry="42" fill="#78350f" opacity="0.28"/>
+
+  <!-- Gathering Circle Logs & Seated Silhouettes -->
+  <g fill="#0f172a" stroke="#fbbf24" stroke-width="1.5">
+    <!-- Left Seated Person Holding Sparkler -->
+    <circle cx="185" cy="475" r="24"/>
+    <path d="M 150 510 Q 185 495 220 510 L 230 620 L 145 620 Z"/>
+    <line x1="215" y1="520" x2="275" y2="410" stroke="#0f172a" stroke-width="12" stroke-linecap="round"/>
+
+    <!-- Right Seated Person Holding Sparkler -->
+    <circle cx="615" cy="475" r="24"/>
+    <path d="M 580 510 Q 615 495 650 510 L 655 620 L 570 620 Z"/>
+    <line x1="585" y1="520" x2="525" y2="410" stroke="#0f172a" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <!-- Seating Logs -->
+  <rect x="115" y="615" width="130" height="32" rx="14" fill="#451a03" stroke="#92400e" stroke-width="2"/>
+  <rect x="555" y="615" width="130" height="32" rx="14" fill="#451a03" stroke="#92400e" stroke-width="2"/>
+
+  <!-- Stone Fire Ring & Crossed Wood Logs -->
+  <g transform="translate(400, 615)">
+    <ellipse cx="0" cy="18" rx="115" ry="26" fill="#020617"/>
+    <!-- Crossed Campfire Logs -->
+    <rect x="-85" y="-8" width="170" height="22" rx="8" fill="#451a03" stroke="#d97706" stroke-width="1.5" transform="rotate(14)"/>
+    <rect x="-85" y="-8" width="170" height="22" rx="8" fill="#291206" stroke="#d97706" stroke-width="1.5" transform="rotate(-14)"/>
+    <!-- Ring Stones -->
+    <circle cx="-88" cy="18" r="18" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+    <circle cx="-48" cy="28" r="19" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+    <circle cx="0" cy="32" r="20" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+    <circle cx="48" cy="28" r="19" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+    <circle cx="88" cy="18" r="18" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+  </g>
+
+  <!-- Blazing Multi-Layered Campfire Flames -->
+  <g transform="translate(400, 565)" filter="url(#glow_134)">
+    <path d="M 0 -155 C 58 -95, 78 -35, 58 28 C 38 62, -38 62, -58 28 C -78 -35, -58 -95, 0 -155 Z" fill="#f43f5e"/>
+    <path d="M 0 -115 C 42 -68, 56 -22, 42 24 C 24 50, -24 50, -42 24 C -56 -22, -42 -68, 0 -115 Z" fill="#fbbf24"/>
+    <path d="M 0 -65 C 22 -35, 30 -8, 22 20 C 12 36, -12 36, -22 20 C -30 -8, -22 -35, 0 -65 Z" fill="#ffffff"/>
+  </g>
+
+  <!-- Handheld Sparklers Bursting in Night Air -->
+  <g transform="translate(275, 405)" filter="url(#glow_134)">
+    <line x1="0" y1="0" x2="-15" y2="35" stroke="#cbd5e1" stroke-width="3"/>
+    <g stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round">
+      <line x1="0" y1="0" x2="0" y2="-36"/>
+      <line x1="0" y1="0" x2="0" y2="36"/>
+      <line x1="0" y1="0" x2="-36" y2="0"/>
+      <line x1="0" y1="0" x2="36" y2="0"/>
+      <line x1="0" y1="0" x2="-26" y2="-26"/>
+      <line x1="0" y1="0" x2="26" y2="-26"/>
+      <line x1="0" y1="0" x2="-26" y2="26"/>
+      <line x1="0" y1="0" x2="26" y2="26"/>
+    </g>
+    <circle cx="0" cy="0" r="8" fill="#ffffff"/>
+  </g>
+  <g transform="translate(525, 405)" filter="url(#glow_134)">
+    <line x1="0" y1="0" x2="15" y2="35" stroke="#cbd5e1" stroke-width="3"/>
+    <g stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round">
+      <line x1="0" y1="0" x2="0" y2="-36"/>
+      <line x1="0" y1="0" x2="0" y2="36"/>
+      <line x1="0" y1="0" x2="-36" y2="0"/>
+      <line x1="0" y1="0" x2="36" y2="0"/>
+      <line x1="0" y1="0" x2="-26" y2="-26"/>
+      <line x1="0" y1="0" x2="26" y2="-26"/>
+      <line x1="0" y1="0" x2="-26" y2="26"/>
+      <line x1="0" y1="0" x2="26" y2="26"/>
+    </g>
+    <circle cx="0" cy="0" r="8" fill="#ffffff"/>
+  </g>
+
+  <!-- Floating Embers Rising into Sky -->
+  <g fill="#fbbf24" filter="url(#glow_134)">
+    <circle cx="385" cy="340" r="3.5"/>
+    <circle cx="425" cy="295" r="3"/>
+    <circle cx="365" cy="255" r="2.5"/>
+    <circle cx="410" cy="210" r="3"/>
+    <circle cx="445" cy="365" r="2.5" fill="#f43f5e"/>
+    <circle cx="345" cy="310" r="2" fill="#ffffff"/>
+  </g>
+</svg>

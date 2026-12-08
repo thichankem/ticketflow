@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="n121-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#120410" />
+      <stop offset="45%" stop-color="#2a0820" />
+      <stop offset="100%" stop-color="#4d0e32" />
+    </linearGradient>
+
+    <!-- Accent Wine & Gold Gradients -->
+    <linearGradient id="n121-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <linearGradient id="n121-ruby" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#991b1b" />
+      <stop offset="100%" stop-color="#f43f5e" />
+    </linearGradient>
+    <linearGradient id="n121-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Shadows & Filters -->
+    <filter id="n121-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.7" />
+    </filter>
+    <filter id="n121-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="60" />
+    </filter>
+  </defs>
+
+  <!-- Deep Vineyard Canvas Base -->
+  <rect width="1200" height="675" fill="url(#n121-bg)" />
+
+  <!-- Ambient Light Orbs -->
+  <circle cx="1020" cy="220" r="260" fill="#be185d" opacity="0.25" filter="url(#n121-blur)" />
+  <circle cx="850" cy="480" r="200" fill="#f59e0b" opacity="0.18" filter="url(#n121-blur)" />
+
+  <!-- Subtle Background Grid & Geometric Lines -->
+  <g opacity="0.12" stroke="#ffffff" stroke-width="1">
+    <line x1="80" y1="80" x2="1120" y2="80" />
+    <line x1="80" y1="595" x2="1120" y2="595" />
+    <circle cx="950" cy="330" r="240" fill="none" stroke="#fbbf24" stroke-dasharray="3 9" stroke-width="1.5" />
+    <circle cx="950" cy="330" r="170" fill="none" stroke="#f43f5e" stroke-dasharray="6 6" stroke-width="1" />
+  </g>
+
+  <!-- Left Content Column -->
+  <!-- Category Badge -->
+  <g transform="translate(80, 110)">
+    <rect width="210" height="38" rx="19" fill="#2d0c24" stroke="url(#n121-gold)" stroke-width="1.5" />
+    <circle cx="22" cy="19" r="5" fill="#f59e0b" />
+    <text x="115" y="24" fill="#fef3c7" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2" text-anchor="middle">FOOD &amp; WINE FESTIVAL</text>
+  </g>
+
+  <!-- News Date & Editorial Tag -->
+  <text x="80" y="180" fill="#f472b6" font-family="system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="1.5">
+    OCTOBER 24, 2026 • ANNUAL HARVEST PREVIEW
+  </text>
+
+  <!-- Headline Title -->
+  <text x="80" y="240" fill="#ffffff" font-family="system-ui, sans-serif" font-size="44" font-weight="800" filter="url(#n121-shadow)" line-height="1.2">
+    <tspan x="80" dy="0">Napa Valley Reserve Gala:</tspan>
+    <tspan x="80" dy="56" fill="url(#n121-gold)">60 Iconic Vineyards Celebrate</tspan>
+    <tspan x="80" dy="56">Centennial Vintage Release</tspan>
+  </text>
+
+  <!-- Lead Paragraph / Summary -->
+  <text x="80" y="440" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="19" font-weight="400">
+    <tspan x="80" dy="0">California's premier vintners gather in St. Helena for an exclusive three-day</tspan>
+    <tspan x="80" dy="30">showcase featuring barrel auctions, master sommelier blind tastings, and private cellars.</tspan>
+  </text>
+
+  <!-- Metadata Footer Bar -->
+  <g transform="translate(80, 520)">
+    <!-- Read Full Article Button -->
+    <rect width="180" height="46" rx="8" fill="url(#n121-gold)" />
+    <text x="90" y="28" fill="#180414" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1" text-anchor="middle">READ ARTICLE →</text>
+
+    <!-- Reading Time & Edition -->
+    <rect x="200" y="0" width="130" height="46" rx="8" fill="#2d0c24" stroke="#4a153b" stroke-width="1" />
+    <text x="265" y="19" fill="#9ca3af" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">READ TIME</text>
+    <text x="265" y="37" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle">4 MINS</text>
+
+    <!-- Location Tag -->
+    <g transform="translate(350, 27)">
+      <circle cx="6" cy="-2" r="3" fill="#f43f5e" />
+      <text x="16" y="2" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="14" font-weight="500">St. Helena, California</text>
+    </g>
+  </g>
+
+  <!-- Thematic Right-Hand Vector Artwork (Wine Decanter, Chalice & Grapes) -->
+  <g transform="translate(860, 160)" filter="url(#n121-shadow)">
+    <!-- Elegant Glow Disc Background -->
+    <circle cx="100" cy="170" r="150" fill="url(#n121-glow)" />
+
+    <!-- Stylized Wine Bottle -->
+    <path d="M 40,320 L 40,160 Q 40,130 55,100 L 55,40 L 75,40 L 75,100 Q 90,130 90,160 L 90,320 Z" fill="#26041a" stroke="url(#n121-gold)" stroke-width="2.5" />
+    <!-- Foil Seal and Label -->
+    <rect x="52" y="40" width="26" height="28" rx="2" fill="url(#n121-gold)" />
+    <rect x="44" y="170" width="42" height="70" rx="3" fill="#3d0a2d" stroke="#f59e0b" stroke-width="1" />
+    <line x1="50" y1="190" x2="80" y2="190" stroke="#fbbf24" stroke-width="1" />
+    <line x1="52" y1="205" x2="78" y2="205" stroke="#f472b6" stroke-width="1" />
+    <circle cx="65" cy="225" r="5" fill="#fbbf24" />
+
+    <!-- Stemmed Bordeaux Glass with Pouring Liquid -->
+    <g transform="translate(90, 80)">
+      <!-- Stem and Base -->
+      <path d="M 90,210 L 90,270" stroke="url(#n121-gold)" stroke-width="4" stroke-linecap="round" />
+      <ellipse cx="90" cy="272" rx="36" ry="6" fill="#f59e0b" opacity="0.8" />
+      <!-- Glass Bowl -->
+      <path d="M 50,110 C 50,195 70,210 90,210 C 110,210 130,195 130,110 Z" fill="none" stroke="#fce7f3" stroke-width="2" opacity="0.6" />
+      <!-- Red Wine Liquid Filling -->
+      <path d="M 54,145 C 58,190 72,204 90,204 C 108,204 122,190 126,145 C 115,150 100,140 90,145 C 80,150 65,140 54,145 Z" fill="url(#n121-ruby)" opacity="0.9" />
+      <ellipse cx="90" cy="144" rx="35" ry="6" fill="#be123c" opacity="0.7" />
+    </g>
+
+    <!-- Cluster of Grapes Motif -->
+    <g transform="translate(20, 240)">
+      <circle cx="15" cy="15" r="12" fill="#701a75" stroke="#fbbf24" stroke-width="1" />
+      <circle cx="34" cy="15" r="12" fill="#86198f" stroke="#fbbf24" stroke-width="1" />
+      <circle cx="53" cy="15" r="12" fill="#701a75" stroke="#fbbf24" stroke-width="1" />
+      <circle cx="24" cy="32" r="12" fill="#a21caf" stroke="#fbbf24" stroke-width="1" />
+      <circle cx="43" cy="32" r="12" fill="#86198f" stroke="#fbbf24" stroke-width="1" />
+      <circle cx="34" cy="49" r="11" fill="#c026d3" stroke="#fbbf24" stroke-width="1" />
+      <!-- Vine Leaves -->
+      <path d="M 34,5 Q 40,-15 20,-20 Q 35,-5 34,5" fill="#4d7c0f" stroke="#a3e635" stroke-width="1" />
+    </g>
+  </g>
+
+  <!-- TicketFlow News Watermark Badge -->
+  <g transform="translate(1030, 595)">
+    <rect x="-80" y="-14" width="160" height="28" rx="6" fill="#1e051c" stroke="#4d0e32" stroke-width="1" />
+    <text x="0" y="5" fill="#f472b6" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">TICKETFLOW NEWS</text>
+  </g>
+</svg>

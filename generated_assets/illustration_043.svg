@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Basketball Hoop with Net Swoosh and Backboard">
+  <defs>
+    <linearGradient id="bg043" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="hoopGlow043" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.38"/>
+      <stop offset="50%" stop-color="#f43f5e" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow043" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg043)"/>
+  <rect width="800" height="800" rx="28" fill="url(#hoopGlow043)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.35"/>
+
+  <!-- Arena Shot Clock Above Backboard -->
+  <g id="shotClock043">
+    <rect x="345" y="70" width="110" height="58" rx="8" fill="#020617" stroke="#f43f5e" stroke-width="2.5"/>
+    <text x="372" y="110" fill="#f43f5e" font-family="monospace" font-size="34" font-weight="bold" filter="url(#glow043)">08</text>
+    <rect x="390" y="128" width="20" height="36" fill="#334155"/>
+  </g>
+
+  <!-- Tempered Glass Backboard with Neon Perimeter -->
+  <g id="backboard043">
+    <rect x="145" y="162" width="510" height="315" rx="14" fill="#091124" fill-opacity="0.72" stroke="#06b6d4" stroke-width="5" filter="url(#glow043)"/>
+    <rect x="160" y="177" width="480" height="285" rx="8" fill="none" stroke="#e2e8f0" stroke-width="2" opacity="0.65"/>
+    <!-- Inner Shooter's Square -->
+    <rect x="322" y="295" width="156" height="128" rx="4" fill="none" stroke="#f43f5e" stroke-width="5"/>
+    <!-- Padded Bottom Edge -->
+    <rect x="145" y="458" width="510" height="22" rx="6" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+  </g>
+
+  <!-- Dynamic Swoosh Arc of Basketball Entering Rim -->
+  <path d="M 155 150 Q 335 165 400 398" fill="none" stroke="#fbbf24" stroke-width="6" stroke-dasharray="12 10" stroke-linecap="round" opacity="0.85" filter="url(#glow043)"/>
+
+  <!-- Basketball Passing Through Rim -->
+  <g id="basketball043" transform="translate(400, 392)">
+    <circle cx="0" cy="0" r="56" fill="#d97706" stroke="#fbbf24" stroke-width="3" filter="url(#glow043)"/>
+    <!-- Basketball Seams -->
+    <line x1="-56" y1="0" x2="56" y2="0" stroke="#451a03" stroke-width="3"/>
+    <line x1="0" y1="-56" x2="0" y2="56" stroke="#451a03" stroke-width="3"/>
+    <path d="M -38 -40 Q -12 0 -38 40" fill="none" stroke="#451a03" stroke-width="3"/>
+    <path d="M 38 -40 Q 12 0 38 40" fill="none" stroke="#451a03" stroke-width="3"/>
+  </g>
+
+  <!-- Orange Steel Rim & Braided Nylon Net Swoosh -->
+  <g id="rimAndNet043">
+    <!-- Rim Bracket & Ring -->
+    <rect x="372" y="408" width="56" height="18" rx="3" fill="#475569"/>
+    <ellipse cx="400" cy="432" rx="92" ry="18" fill="none" stroke="#f43f5e" stroke-width="11" filter="url(#glow043)"/>
+
+    <!-- Swishing White/Cyan Mesh Net -->
+    <g stroke="#e2e8f0" stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M 314 436 L 348 595"/>
+      <path d="M 346 444 L 372 605"/>
+      <path d="M 382 448 L 394 608"/>
+      <path d="M 418 448 L 408 608"/>
+      <path d="M 454 444 L 428 605"/>
+      <path d="M 486 436 L 452 595"/>
+      <!-- Cross Diamond Mesh -->
+      <path d="M 322 475 L 368 518 L 415 478 L 460 518 L 480 475" stroke="#06b6d4"/>
+      <path d="M 332 518 L 376 565 L 422 522 L 466 565" stroke="#06b6d4"/>
+      <path d="M 342 560 L 385 604 L 430 562 L 456 595"/>
+    </g>
+  </g>
+
+  <!-- Court Hardwood Reflection Base -->
+  <ellipse cx="400" cy="705" rx="250" ry="34" fill="#1e1b4b" stroke="#fbbf24" stroke-width="2" opacity="0.6"/>
+</svg>

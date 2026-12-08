@@ -1,2 +1,1 @@
-*.sqlite*
-.pgdata/
+# Local PostgreSQL cluster (.pgdata/) and local_dump.sql are tracked so others can open the local database.

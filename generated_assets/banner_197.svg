@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b197-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140d1a" />
+      <stop offset="50%" stop-color="#241530" />
+      <stop offset="100%" stop-color="#381e4a" />
+    </linearGradient>
+    <linearGradient id="b197-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c084fc" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+    <filter id="b197-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b197-bg)" />
+
+  <!-- Thematic Ambient Vector Art: Venetian Carnival Mask & Fireworks -->
+  <g opacity="0.35" stroke="url(#b197-accent)" stroke-width="2" fill="none">
+    <path d="M 920 180 C 920 130 960 130 980 160 C 1000 130 1040 130 1040 180 C 1040 240 980 270 980 270 C 980 270 920 240 920 180 Z" fill="#2d163d" />
+    <ellipse cx="950" cy="180" rx="15" ry="10" fill="#140d1a" />
+    <ellipse cx="1010" cy="180" rx="15" ry="10" fill="#140d1a" />
+    <circle cx="1110" cy="120" r="25" stroke="#ec4899" stroke-dasharray="4 4" />
+    <circle cx="1110" cy="120" r="10" fill="#c084fc" />
+  </g>
+
+  <!-- Category Badge -->
+  <g transform="translate(80, 55)">
+    <rect width="180" height="32" rx="16" fill="#1f1128" stroke="url(#b197-accent)" stroke-width="1.5" />
+    <circle cx="20" cy="16" r="4" fill="#c084fc" />
+    <text x="100" y="21" fill="#e9d5ff" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">MASQUERADE GALA</text>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="80" y="145" fill="#ffffff" font-family="system-ui, sans-serif" font-size="40" font-weight="800" filter="url(#b197-shadow)">
+    Venetian Carnival Masquerade
+  </text>
+  <text x="80" y="188" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+    Grand Canal Gondola Arrivals, Baroque Minuets &amp; Candlelit Palazzo Banquets
+  </text>
+
+  <!-- Date & Location -->
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      AUG 27–29, 2027   |   Palazzo Pisani Moretta, Venice, Italy
+    </text>
+  </g>
+
+  <!-- CTA Button & Price Badge -->
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b197-accent)" />
+    <text x="95" y="29" fill="#140d1a" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1" text-anchor="middle">
+      BALL TICKET
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="130" height="46" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1" />
+    <text x="65" y="19" fill="#64748b" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">FROM</text>
+    <text x="65" y="37" fill="#d8b4fe" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">€220.00</text>
+  </g>
+
+  <!-- TicketFlow Brand Watermark -->
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1" />
+    <text x="0" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1" text-anchor="middle">
+      TICKETFLOW
+    </text>
+  </g>
+</svg>

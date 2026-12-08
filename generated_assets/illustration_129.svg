@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Balloon Dart Game Stall with Stuffed Animal Prizes">
+  <defs>
+    <linearGradient id="bg_129" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <filter id="glow_129" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" rx="28" fill="url(#bg_129)"/>
+  <rect x="4" y="4" width="792" height="792" rx="25" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Midway Ground -->
+  <polygon points="0,670 800,670 800,800 0,800" fill="#090d16"/>
+
+  <!-- Carnival Stall Wooden Frame -->
+  <rect x="85" y="135" width="630" height="545" rx="12" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>
+  <rect x="110" y="195" width="580" height="330" rx="8" fill="#020617" stroke="#334155" stroke-width="2"/>
+
+  <!-- Striped Midway Canopy Roof -->
+  <polygon points="65,155 735,155 695,72 105,72" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <polygon points="65,155 170,155 190,72 105,72" fill="#e11d48"/>
+  <polygon points="275,155 380,155 385,72 290,72" fill="#e11d48"/>
+  <polygon points="485,155 590,155 570,72 475,72" fill="#e11d48"/>
+  <rect x="260" y="138" width="280" height="40" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5"/>
+  <text x="400" y="164" font-family="system-ui, sans-serif" font-size="18" font-weight="900" fill="#fbbf24" text-anchor="middle" letter-spacing="3">POP &amp; WIN!</text>
+
+  <!-- Corkboard Wall Grid of Colorful Balloons -->
+  <rect x="215" y="215" width="370" height="270" rx="8" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+  <g filter="url(#glow_129)">
+    <!-- Row 1 -->
+    <ellipse cx="265" cy="260" rx="22" ry="28" fill="#f43f5e"/>
+    <ellipse cx="325" cy="260" rx="22" ry="28" fill="#06b6d4"/>
+    <ellipse cx="385" cy="260" rx="22" ry="28" fill="#fbbf24"/>
+    <ellipse cx="445" cy="260" rx="22" ry="28" fill="#14b8a6"/>
+    <ellipse cx="505" cy="260" rx="22" ry="28" fill="#f43f5e"/>
+    <!-- Row 2 -->
+    <ellipse cx="295" cy="325" rx="22" ry="28" fill="#fbbf24"/>
+    <ellipse cx="355" cy="325" rx="22" ry="28" fill="#14b8a6"/>
+    <!-- Popped Balloon Burst! -->
+    <polygon points="415,305 423,320 440,315 427,329 438,344 420,337 408,350 409,333 392,326 409,320" fill="#ffffff"/>
+    <ellipse cx="475" cy="325" rx="22" ry="28" fill="#06b6d4"/>
+    <ellipse cx="535" cy="325" rx="22" ry="28" fill="#fbbf24"/>
+    <!-- Row 3 -->
+    <ellipse cx="265" cy="390" rx="22" ry="28" fill="#06b6d4"/>
+    <ellipse cx="325" cy="390" rx="22" ry="28" fill="#f43f5e"/>
+    <ellipse cx="385" cy="390" rx="22" ry="28" fill="#14b8a6"/>
+    <ellipse cx="445" cy="390" rx="22" ry="28" fill="#fbbf24"/>
+    <ellipse cx="505" cy="390" rx="22" ry="28" fill="#06b6d4"/>
+  </g>
+
+  <!-- Hanging Stuffed Animal Prizes on Side Racks -->
+  <!-- Left Plush Bear (Gold) -->
+  <g transform="translate(160, 275)">
+    <circle cx="-18" cy="-22" r="10" fill="#fbbf24"/>
+    <circle cx="18" cy="-22" r="10" fill="#fbbf24"/>
+    <circle cx="0" cy="-6" r="22" fill="#fbbf24" stroke="#ffffff" stroke-width="1.5"/>
+    <ellipse cx="0" cy="28" rx="20" ry="24" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="-7" cy="-10" r="3" fill="#0f172a"/><circle cx="7" cy="-10" r="3" fill="#0f172a"/>
+  </g>
+  <!-- Right Plush Bunny (Cyan) -->
+  <g transform="translate(640, 275)">
+    <ellipse cx="-10" cy="-36" rx="7" ry="20" fill="#06b6d4" stroke="#ffffff" stroke-width="1.5"/>
+    <ellipse cx="10" cy="-36" rx="7" ry="20" fill="#06b6d4" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="0" cy="-6" r="22" fill="#06b6d4" stroke="#ffffff" stroke-width="1.5"/>
+    <ellipse cx="0" cy="28" rx="20" ry="24" fill="#0891b2" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="-7" cy="-10" r="3" fill="#0f172a"/><circle cx="7" cy="-10" r="3" fill="#0f172a"/>
+  </g>
+
+  <!-- Stall Lower Counter & Striping -->
+  <rect x="85" y="510" width="630" height="22" rx="5" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+  <rect x="95" y="532" width="610" height="148" fill="#4c0519" stroke="#fbbf24" stroke-width="2"/>
+  <rect x="160" y="532" width="75" height="148" fill="#f8fafc" opacity="0.9"/>
+  <rect x="362" y="532" width="75" height="148" fill="#f8fafc" opacity="0.9"/>
+  <rect x="565" y="532" width="75" height="148" fill="#f8fafc" opacity="0.9"/>
+
+  <!-- Foreground Flying Darts Aimed at Board -->
+  <g transform="translate(465, 375) rotate(-35)" filter="url(#glow_129)">
+    <polygon points="0,0 -22,-8 -22,8" fill="#fbbf24"/>
+    <rect x="-54" y="-3" width="32" height="6" rx="2" fill="#ffffff"/>
+    <polygon points="-54,-3 -74,-14 -68,0 -74,14 -54,3" fill="#f43f5e"/>
+  </g>
+  <g transform="translate(305, 500) rotate(-18)">
+    <polygon points="0,0 -20,-6 -20,6" fill="#06b6d4"/>
+    <rect x="-48" y="-2.5" width="28" height="5" rx="2" fill="#ffffff"/>
+    <polygon points="-48,-2.5 -66,-11 -60,0 -66,11 -48,2.5" fill="#14b8a6"/>
+  </g>
+</svg>

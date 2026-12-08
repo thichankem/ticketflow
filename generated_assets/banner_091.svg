@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b091-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0e1c" />
+      <stop offset="50%" stop-color="#141a33" />
+      <stop offset="100%" stop-color="#1f2347" />
+    </linearGradient>
+    <linearGradient id="b091-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <filter id="b091-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b091-bg)" />
+
+  <!-- Queen of the Night Star Cluster & Golden Magic Flute -->
+  <g opacity="0.32" stroke="url(#b091-accent)" fill="none" stroke-width="2">
+    <!-- Golden Flute with tone holes -->
+    <line x1="820" y1="200" x2="1140" y2="140" stroke-width="6" stroke="#fbbf24" />
+    <circle cx="890" cy="187" r="4" fill="#0a0e1c" stroke="#fbbf24" stroke-width="2" />
+    <circle cx="940" cy="177" r="4" fill="#0a0e1c" stroke="#fbbf24" stroke-width="2" />
+    <circle cx="990" cy="168" r="4" fill="#0a0e1c" stroke="#fbbf24" stroke-width="2" />
+    <circle cx="1040" cy="158" r="4" fill="#0a0e1c" stroke="#fbbf24" stroke-width="2" />
+    <!-- Stellar Queen of the Night Starbursts -->
+    <polygon points="980,60 985,75 1000,75 988,85 992,100 980,90 968,100 972,85 960,75 975,75" fill="#38bdf8" stroke="none" />
+    <polygon points="860,110 863,120 873,120 865,127 868,137 860,130 852,137 855,127 847,120 857,120" fill="#fbbf24" stroke="none" />
+    <polygon points="1080,240 1083,250 1093,250 1085,257 1088,267 1080,260 1072,267 1075,257 1067,250 1077,250" fill="#38bdf8" stroke="none" />
+  </g>
+
+  <g transform="translate(80, 50)">
+    <rect width="180" height="30" rx="15" fill="#141933" stroke="url(#b091-accent)" stroke-width="1.5" />
+    <text x="90" y="20" fill="#facc15" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">MOZART OPERA</text>
+  </g>
+
+  <text x="80" y="142" fill="#ffffff" font-family="system-ui, sans-serif" font-size="42" font-weight="800" filter="url(#b091-shadow)">
+    The Magic Flute
+  </text>
+  <text x="80" y="185" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="19" font-weight="400">
+    Mozart&apos;s Enchanting Fairy Tale, Queen of the Night &amp; Papageno&apos;s Bells
+  </text>
+
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#64748b" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      📅 JUN 10-15, 2027   📍 SALZBURG FESTIVAL HALL, AUSTRIA
+    </text>
+  </g>
+
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b091-accent)" />
+    <text x="95" y="29" fill="#0a0e1c" font-family="system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="0.5" text-anchor="middle">
+      BOOK TICKETS
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="130" height="46" rx="8" fill="#141a30" stroke="#2a365c" stroke-width="1.5" />
+    <text x="65" y="18" fill="#6c7ea6" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">SEATS FROM</text>
+    <text x="65" y="36" fill="#facc15" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">€160</text>
+  </g>
+
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#090d16" stroke="#1e293b" stroke-width="1" />
+    <text x="0" y="16" fill="#64748b" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">TICKETFLOW</text>
+  </g>
+</svg>

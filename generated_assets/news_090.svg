@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="n090-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f1d" />
+      <stop offset="50%" stop-color="#141a29" />
+      <stop offset="100%" stop-color="#2c1a0f" />
+    </linearGradient>
+    <linearGradient id="n090-csorange" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f97316" />
+      <stop offset="50%" stop-color="#fb923c" />
+      <stop offset="100%" stop-color="#fdba74" />
+    </linearGradient>
+    <linearGradient id="n090-ctblue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#n090-bg)" />
+
+  <!-- Tactical Radar & Smoke Geometry -->
+  <g opacity="0.25" stroke="#f97316" stroke-width="2" fill="none">
+    <circle cx="960" cy="280" r="150" />
+    <circle cx="960" cy="280" r="100" stroke-dasharray="10 10" />
+    <circle cx="960" cy="280" r="50" />
+    <line x1="960" y1="110" x2="960" y2="450" />
+    <line x1="790" y1="280" x2="1130" y2="280" />
+    <!-- Angular sweep sector -->
+    <path d="M 960 280 L 1090 200 A 150 150 0 0 1 1110 280 Z" fill="#f97316" fill-opacity="0.15" stroke="none" />
+  </g>
+
+  <!-- Bomb Defusal Kit Vector Motif -->
+  <g transform="translate(890, 180)" opacity="0.85">
+    <rect x="25" y="45" width="90" height="70" rx="8" fill="#1e293b" stroke="#f97316" stroke-width="3" />
+    <!-- Wire pliers / pliers vector -->
+    <path d="M 45 45 L 35 20 M 95 45 L 105 20" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" />
+    <!-- Defuse timer digital display -->
+    <rect x="40" y="60" width="60" height="24" rx="4" fill="#0f172a" />
+    <text x="70" y="77" fill="#22c55e" font-family="monospace" font-size="14" font-weight="900" text-anchor="middle">00:39</text>
+    <!-- Crosshair indicator -->
+    <circle cx="70" cy="150" r="24" fill="none" stroke="#f97316" stroke-width="2.5" />
+    <circle cx="70" cy="150" r="4" fill="#f97316" />
+    <line x1="70" y1="120" x2="70" y2="180" stroke="#f97316" stroke-width="2" />
+    <line x1="40" y1="150" x2="100" y2="150" stroke="#f97316" stroke-width="2" />
+  </g>
+
+  <!-- Category & Badges -->
+  <g transform="translate(80, 75)">
+    <rect width="180" height="36" rx="6" fill="#f97316" fill-opacity="0.25" stroke="#f97316" stroke-width="1.5" />
+    <circle cx="20" cy="18" r="5" fill="#f97316" />
+    <text x="100" y="23" fill="#fed7aa" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" letter-spacing="1.5" text-anchor="middle">CS2 MAJOR ARENA</text>
+  </g>
+
+  <g transform="translate(275, 75)">
+    <rect width="150" height="36" rx="6" fill="#38bdf8" fill-opacity="0.15" stroke="#38bdf8" stroke-width="1.2" />
+    <text x="75" y="23" fill="#bae6fd" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" text-anchor="middle">CHAMPIONS STAGE</text>
+  </g>
+
+  <!-- Headline -->
+  <text x="80" y="195" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="900" letter-spacing="-0.5">
+    Counter-Strike 2 Major
+  </text>
+  <text x="80" y="255" fill="url(#n090-csorange)" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800">
+    Grand Finals in Copenhagen
+  </text>
+
+  <!-- Lead Paragraph -->
+  <text x="80" y="320" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400">
+    Eight legendary rosters battle through the single-elimination playoff bracket at Royal Arena.
+  </text>
+  <text x="80" y="355" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400">
+    Valve Major trophy ceremony, signature sticker capsules, and VIP floor seats released.
+  </text>
+
+  <!-- Matchup Card -->
+  <g transform="translate(80, 415)">
+    <rect width="700" height="135" rx="12" fill="#0f172a" fill-opacity="0.9" stroke="#334155" stroke-width="1.5" />
+
+    <g transform="translate(40, 45)">
+      <text x="0" y="0" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="900">NATUS VINCERE</text>
+      <text x="0" y="24" fill="#fbbf24" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">MAJOR CHAMPIONS</text>
+    </g>
+
+    <circle cx="280" cy="52" r="22" fill="#1e293b" stroke="#f97316" stroke-width="2" />
+    <text x="280" y="58" fill="#f97316" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="900" text-anchor="middle">VS</text>
+
+    <g transform="translate(340, 45)">
+      <text x="0" y="0" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="900">FAZE CLAN</text>
+      <text x="0" y="24" fill="#f43f5e" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">GRAND SLAM CHALLENGER</text>
+    </g>
+
+    <line x1="530" y1="20" x2="530" y2="115" stroke="#334155" stroke-width="1.5" />
+    <g transform="translate(555, 48)">
+      <text x="0" y="0" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800">SUN, NOV 22, 2026</text>
+      <text x="0" y="22" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">ROYAL ARENA • 17:00 CET</text>
+      <text x="0" y="44" fill="#22c55e" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">FLOOR ACCESS VERIFIED</text>
+    </g>
+  </g>
+
+  <!-- TicketFlow Brand Bottom Bar -->
+  <g transform="translate(80, 605)">
+    <rect width="180" height="34" rx="6" fill="#f97316" />
+    <text x="90" y="22" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="1" text-anchor="middle">ROYAL ARENA PASS</text>
+  </g>
+
+  <text x="1120" y="626" fill="#f97316" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1.5" text-anchor="end">
+    TICKETFLOW CS2 #090
+  </text>
+</svg>

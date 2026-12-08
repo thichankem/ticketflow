@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b173-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0f" />
+      <stop offset="50%" stop-color="#140a1c" />
+      <stop offset="100%" stop-color="#05141c" />
+    </linearGradient>
+    <linearGradient id="b173-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#facc15" />
+      <stop offset="100%" stop-color="#fb7185" />
+    </linearGradient>
+    <linearGradient id="b173-steel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    <filter id="b173-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b173-bg)" />
+
+  <!-- Escapology Chains & Shattered Padlock Vector Art -->
+  <g transform="translate(970, 200)" opacity="0.9">
+    <!-- Chain Links Diagonal Traverse -->
+    <g stroke="#facc15" stroke-width="4" fill="none">
+      <ellipse cx="-110" cy="-90" rx="30" ry="16" transform="rotate(-30 -110 -90)" />
+      <ellipse cx="-70" cy="-65" rx="30" ry="16" transform="rotate(-30 -70 -65)" stroke="#fb7185" />
+      <ellipse cx="-30" cy="-40" rx="30" ry="16" transform="rotate(-30 -30 -40)" />
+      <ellipse cx="10" cy="-15" rx="30" ry="16" transform="rotate(-30 10 -15)" stroke="#fb7185" />
+      <ellipse cx="50" cy="10" rx="30" ry="16" transform="rotate(-30 50 10)" />
+      <ellipse cx="90" cy="35" rx="30" ry="16" transform="rotate(-30 90 35)" stroke="#fb7185" />
+      <ellipse cx="130" cy="60" rx="30" ry="16" transform="rotate(-30 130 60)" />
+    </g>
+
+    <!-- Massive Heavy Padlock in Center -->
+    <g transform="translate(0, 10)">
+      <!-- Padlock Shackle (Popped Open) -->
+      <path d="M -30,-25 L -30,-65 C -30,-90 30,-90 30,-65 L 30,-35" fill="none" stroke="#facc15" stroke-width="8" stroke-linecap="round" />
+      <!-- Padlock Body -->
+      <rect x="-45" y="-25" width="90" height="75" rx="10" fill="#18181b" stroke="#f43f5e" stroke-width="3" />
+      <!-- Keyhole -->
+      <circle cx="0" cy="5" r="8" fill="#facc15" />
+      <polygon points="-4,5 4,5 6,25 -6,25" fill="#facc15" />
+    </g>
+
+    <!-- Burst Sparks Around Keyhole -->
+    <line x1="50" y1="-30" x2="80" y2="-45" stroke="#facc15" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="-50" y1="-30" x2="-80" y2="-45" stroke="#fb7185" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="50" y1="50" x2="75" y2="70" stroke="#facc15" stroke-width="2" stroke-linecap="round" />
+    <circle cx="85" cy="-70" r="3" fill="#facc15" />
+    <circle cx="-95" cy="40" r="3.5" fill="#fb7185" />
+    <circle cx="0" cy="-120" r="4" fill="#ffffff" />
+  </g>
+
+  <!-- Category Pill Badge -->
+  <g transform="translate(80, 50)">
+    <rect width="210" height="32" rx="16" fill="#140a1c" stroke="#facc15" stroke-width="1.5" />
+    <circle cx="20" cy="16" r="5" fill="#f43f5e" />
+    <text x="115" y="21" fill="#fef08a" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">STREET ILLUSION</text>
+  </g>
+
+  <!-- Event Title & Subtitle -->
+  <text x="80" y="140" fill="#ffffff" font-family="system-ui, sans-serif" font-size="38" font-weight="800" filter="url(#b173-shadow)">
+    STREET MAGIC &amp; ESCAPOLOGY
+  </text>
+  <text x="80" y="185" fill="#fbcfe8" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+    Submerged padlocks, straightjacket escapes &amp; heart-stopping death-defying stunts
+  </text>
+
+  <!-- Metadata -->
+  <g transform="translate(80, 230)">
+    <rect width="400" height="28" rx="6" fill="#18181b" opacity="0.8" />
+    <text x="14" y="19" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14" font-weight="500">
+      📅 JAN 30, 2027   📍 RIVERSIDE PROMENADE, MIAMI
+    </text>
+  </g>
+
+  <!-- CTA Button & Price Badge -->
+  <g transform="translate(80, 285)">
+    <rect width="200" height="46" rx="8" fill="url(#b173-accent)" />
+    <text x="100" y="29" fill="#120d1c" font-family="system-ui, sans-serif" font-size="15" font-weight="800" text-anchor="middle">
+      WITNESS LIVE
+    </text>
+  </g>
+  <g transform="translate(295, 285)">
+    <rect width="130" height="46" rx="8" fill="#18181b" stroke="#facc15" stroke-width="1.5" />
+    <text x="65" y="18" fill="#fef08a" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">FRONT ROW</text>
+    <text x="65" y="37" fill="#facc15" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">$45 USD</text>
+  </g>
+
+  <!-- TicketFlow Branding -->
+  <g transform="translate(1080, 350)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#18181b" stroke="#facc15" stroke-width="1" />
+    <text x="0" y="16" fill="#facc15" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+      TICKETFLOW
+    </text>
+  </g>
+</svg>

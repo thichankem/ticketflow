@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-192" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#041a13" />
+      <stop offset="50%" stop-color="#0a3325" />
+      <stop offset="100%" stop-color="#020e0a" />
+    </linearGradient>
+    <radialGradient id="glow-192" cx="72%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.35" />
+      <stop offset="60%" stop-color="#f43f5e" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#041a13" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="flora-192" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a7f3d0" />
+      <stop offset="50%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#fb7185" />
+    </linearGradient>
+    <linearGradient id="petal-192" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbcfe8" />
+      <stop offset="100%" stop-color="#f43f5e" />
+    </linearGradient>
+    <filter id="shadow-192" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bg-192)" />
+  <rect width="1200" height="675" fill="url(#glow-192)" />
+
+  <!-- Botanical Biome Geodesic Greenhouse & Rare Blossom (Right) -->
+  <g transform="translate(660, 45)" filter="url(#shadow-192)">
+    <!-- Climate-Controlled Biome Glass Dome Rings -->
+    <path d="M 40,460 C 40,200 420,200 420,460" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.4" />
+    <path d="M 80,460 C 80,240 380,240 380,460" fill="none" stroke="#10b981" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.35" />
+
+    <!-- Blooming Rare Orchid Blossom Silhouette -->
+    <g transform="translate(150, 110)">
+      <!-- Central Stem & Foliage -->
+      <path d="M 80,310 Q 75,200 80,120" stroke="#059669" stroke-width="5" fill="none" stroke-linecap="round" />
+      <!-- Big Leaves -->
+      <path d="M 75,260 Q 20,240 0,270 Q 30,290 75,275" fill="#10b981" opacity="0.8" />
+      <path d="M 85,230 Q 140,210 160,240 Q 130,260 85,245" fill="#10b981" opacity="0.8" />
+
+      <!-- Orchid Flower Petals -->
+      <!-- Top Petal -->
+      <path d="M 80,120 C 50,60 110,60 80,120 Z" fill="url(#petal-192)" />
+      <!-- Lateral Petals -->
+      <path d="M 80,120 C 10,90 20,150 80,120 Z" fill="url(#petal-192)" opacity="0.9" />
+      <path d="M 80,120 C 150,90 140,150 80,120 Z" fill="url(#petal-192)" opacity="0.9" />
+      <!-- Lower Lip / Labellum Petal -->
+      <path d="M 80,120 C 60,180 100,180 80,120 Z" fill="#e11d48" />
+
+      <!-- Golden Stamen Center -->
+      <circle cx="80" cy="120" r="8" fill="#fde047" stroke="#b45309" stroke-width="1.5" />
+    </g>
+
+    <!-- Pollen Particles & Botanical Spores -->
+    <g fill="#fde047" opacity="0.8">
+      <circle cx="120" cy="90" r="4" />
+      <circle cx="360" cy="110" r="4.5" />
+      <circle cx="390" cy="280" r="3.5" />
+      <circle cx="100" cy="330" r="3" />
+      <circle cx="280" cy="80" r="3.5" />
+    </g>
+  </g>
+
+  <!-- Editorial Info & Headline Block (Left) -->
+  <g transform="translate(80, 80)">
+    <!-- Badge -->
+    <g>
+      <rect width="210" height="36" rx="18" fill="#064e3b" stroke="#10b981" stroke-width="1.5" />
+      <circle cx="22" cy="18" r="5" fill="#10b981" />
+      <text x="36" y="23" fill="#d1fae5" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2">HORTICULTURAL EXPO</text>
+    </g>
+
+    <!-- Sub-tag -->
+    <text x="0" y="80" fill="#34d399" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" letter-spacing="3">FLORAL BIODIVERSITY SUMMIT</text>
+
+    <!-- Headline -->
+    <text x="0" y="150" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" filter="url(#shadow-192)">
+      <tspan x="0" dy="0">Horticultural Expo</tspan>
+      <tspan x="0" dy="54">Blossoms With 100,000</tspan>
+      <tspan x="0" dy="54" fill="url(#flora-192)">Rare Botanical Species</tspan>
+    </text>
+
+    <!-- Synopsis -->
+    <text x="0" y="340" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="400">
+      <tspan x="0" dy="0">Massive climate-controlled biomes demonstrate agricultural</tspan>
+      <tspan x="0" dy="28">biodiversity and drought-resistant floriculture under extreme climate.</tspan>
+    </text>
+
+    <!-- Footer Metadata -->
+    <g transform="translate(0, 420)">
+      <line x1="0" y1="0" x2="480" y2="0" stroke="#334155" stroke-width="1" opacity="0.6" />
+      <circle cx="10" cy="30" r="4" fill="#10b981" />
+      <text x="24" y="34" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1">3 MIN READ • BOTANICAL JOURNAL REPORT</text>
+    </g>
+  </g>
+</svg>

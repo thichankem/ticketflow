@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b052-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a101d" />
+      <stop offset="50%" stop-color="#0f2238" />
+      <stop offset="100%" stop-color="#142c4b" />
+    </linearGradient>
+    <linearGradient id="b052-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <filter id="b052-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b052-bg)" />
+
+  <!-- Thematic Tech Vector Art: Cloud & Microservices Mesh -->
+  <g opacity="0.3" stroke="url(#b052-accent)" fill="none" stroke-width="1.8">
+    <circle cx="950" cy="180" r="120" stroke-dasharray="6 4" />
+    <circle cx="950" cy="180" r="70" stroke-dasharray="3 3" />
+    <path d="M800 220 C850 120, 1050 120, 1100 220" />
+    <path d="M820 160 L950 180 L1080 160" />
+    <path d="M860 260 L950 180 L1040 260" />
+    <circle cx="800" cy="220" r="6" fill="#3b82f6" />
+    <circle cx="1100" cy="220" r="6" fill="#06b6d4" />
+    <circle cx="820" cy="160" r="5" fill="#3b82f6" />
+    <circle cx="1080" cy="160" r="5" fill="#06b6d4" />
+    <circle cx="950" cy="180" r="8" fill="#60a5fa" />
+  </g>
+
+  <g transform="translate(80, 50)">
+    <rect width="175" height="30" rx="15" fill="#0b1728" stroke="url(#b052-accent)" stroke-width="1.5" />
+    <text x="87" y="20" fill="#60a5fa" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">CLOUD ENGINEERING</text>
+  </g>
+
+  <text x="80" y="142" fill="#ffffff" font-family="system-ui, sans-serif" font-size="42" font-weight="800" filter="url(#b052-shadow)">
+    Cloud Native Con 2026
+  </text>
+  <text x="80" y="185" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="19" font-weight="400">
+    Kubernetes, Distributed Microservices, Observability &amp; Edge
+  </text>
+
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#64748b" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      📅 DEC 02-04, 2026   📍 EXCEL LONDON, UNITED KINGDOM
+    </text>
+  </g>
+
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b052-accent)" />
+    <text x="95" y="29" fill="#0a101d" font-family="system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="0.5" text-anchor="middle">
+      BOOK TICKETS
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="130" height="46" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+    <text x="65" y="18" fill="#64748b" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">PASSES FROM</text>
+    <text x="65" y="36" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">£280</text>
+  </g>
+
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#090d16" stroke="#1e293b" stroke-width="1" />
+    <text x="0" y="16" fill="#64748b" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">TICKETFLOW</text>
+  </g>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Unity Solidarity Interlocking Hands in Diverse Color Rings">
+  <defs>
+    <linearGradient id="bgGrad177" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="unityGlow177" cx="50%" cy="50%" r="54%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#f43f5e" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow177" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+    <filter id="glow177" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bgGrad177)"/>
+  <circle cx="400" cy="390" r="350" fill="url(#unityGlow177)"/>
+
+  <!-- Concentric Diverse Solidarity Orbit Rings -->
+  <g fill="none" stroke-linecap="round">
+    <circle cx="400" cy="390" r="305" stroke="#06b6d4" stroke-width="5" stroke-dasharray="140 35" opacity="0.7"/>
+    <circle cx="400" cy="390" r="275" stroke="#f43f5e" stroke-width="6" stroke-dasharray="120 30" transform="rotate(45 400 390)" opacity="0.8"/>
+    <circle cx="400" cy="390" r="245" stroke="#fbbf24" stroke-width="6" stroke-dasharray="110 25" transform="rotate(90 400 390)" opacity="0.8"/>
+    <circle cx="400" cy="390" r="215" stroke="#14b8a6" stroke-width="6" stroke-dasharray="100 20" transform="rotate(135 400 390)" opacity="0.85"/>
+  </g>
+
+  <!-- Central Glowing Solidarity Medallion Disc -->
+  <circle cx="400" cy="390" r="188" fill="#0f172a" stroke="#ffffff" stroke-width="2" opacity="0.9"/>
+
+  <!-- FOUR INTERLOCKING DIVERSE HANDS FORMING A CIRCLE/SQUARE -->
+  <g transform="translate(400, 390)" filter="url(#shadow177)">
+    <!-- Hand 1: Top-Left Reaching Right (Cyan Sleeve / Warm Tan Hand) -->
+    <g transform="rotate(0)">
+      <path d="M -175 -75 L -65 -75 L -65 -25 L -175 -25 Z" fill="#06b6d4" stroke="#cffafe" stroke-width="2"/>
+      <path d="M -65 -72 L 28 -72 Q 48 -72 48 -55 L 48 -35 Q 48 -22 30 -22 L -65 -22 Z" fill="#f59e0b" stroke="#fde68a" stroke-width="2"/>
+      <!-- Fingers gripping next forearm -->
+      <rect x="26" y="-68" width="22" height="11" rx="5" fill="#d97706"/>
+      <rect x="26" y="-54" width="22" height="11" rx="5" fill="#d97706"/>
+      <rect x="26" y="-40" width="22" height="11" rx="5" fill="#d97706"/>
+    </g>
+
+    <!-- Hand 2: Top-Right Reaching Down (Coral Rose Sleeve / Deep Brown Hand) -->
+    <g transform="rotate(90)">
+      <path d="M -175 -75 L -65 -75 L -65 -25 L -175 -25 Z" fill="#f43f5e" stroke="#fecdd3" stroke-width="2"/>
+      <path d="M -65 -72 L 28 -72 Q 48 -72 48 -55 L 48 -35 Q 48 -22 30 -22 L -65 -22 Z" fill="#92400e" stroke="#d97706" stroke-width="2"/>
+      <rect x="26" y="-68" width="22" height="11" rx="5" fill="#78350f"/>
+      <rect x="26" y="-54" width="22" height="11" rx="5" fill="#78350f"/>
+      <rect x="26" y="-40" width="22" height="11" rx="5" fill="#78350f"/>
+    </g>
+
+    <!-- Hand 3: Bottom-Right Reaching Left (Teal Sleeve / Fair Peach Hand) -->
+    <g transform="rotate(180)">
+      <path d="M -175 -75 L -65 -75 L -65 -25 L -175 -25 Z" fill="#14b8a6" stroke="#99f6e4" stroke-width="2"/>
+      <path d="M -65 -72 L 28 -72 Q 48 -72 48 -55 L 48 -35 Q 48 -22 30 -22 L -65 -22 Z" fill="#fde68a" stroke="#ffffff" stroke-width="2"/>
+      <rect x="26" y="-68" width="22" height="11" rx="5" fill="#fbbf24"/>
+      <rect x="26" y="-54" width="22" height="11" rx="5" fill="#fbbf24"/>
+      <rect x="26" y="-40" width="22" height="11" rx="5" fill="#fbbf24"/>
+    </g>
+
+    <!-- Hand 4: Bottom-Left Reaching Up (Gold Sleeve / Olive Chestnut Hand) -->
+    <g transform="rotate(270)">
+      <path d="M -175 -75 L -65 -75 L -65 -25 L -175 -25 Z" fill="#fbbf24" stroke="#fef3c7" stroke-width="2"/>
+      <path d="M -65 -72 L 28 -72 Q 48 -72 48 -55 L 48 -35 Q 48 -22 30 -22 L -65 -22 Z" fill="#b45309" stroke="#f59e0b" stroke-width="2"/>
+      <rect x="26" y="-68" width="22" height="11" rx="5" fill="#92400e"/>
+      <rect x="26" y="-54" width="22" height="11" rx="5" fill="#92400e"/>
+      <rect x="26" y="-40" width="22" height="11" rx="5" fill="#92400e"/>
+    </g>
+
+    <!-- Central Glowing Unity Core Star/Spark -->
+    <circle cx="0" cy="0" r="24" fill="#090d16" stroke="#ffffff" stroke-width="2.5"/>
+    <path d="M 0 -14 L 4 -4 L 14 0 L 4 4 L 0 14 L -4 4 L -14 0 L -4 -4 Z" fill="#fbbf24" filter="url(#glow177)"/>
+  </g>
+
+  <!-- Orbiting Community Nodes Around Outer Ring -->
+  <g filter="url(#glow177)">
+    <circle cx="400" cy="85" r="14" fill="#06b6d4" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="705" cy="390" r="14" fill="#f43f5e" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="400" cy="695" r="14" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="95" cy="390" r="14" fill="#14b8a6" stroke="#ffffff" stroke-width="2"/>
+  </g>
+
+  <!-- Unity Banner Badge (Bottom) -->
+  <g transform="translate(220, 712)" filter="url(#shadow177)">
+    <rect width="360" height="52" rx="26" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+    <text x="180" y="32" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle" letter-spacing="3">UNITY &amp; SOLIDARITY</text>
+  </g>
+</svg>

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="n129-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140f0b" />
+      <stop offset="50%" stop-color="#2a1a12" />
+      <stop offset="100%" stop-color="#4d2c1c" />
+    </linearGradient>
+
+    <!-- Orange Wine & Terracotta Gradients -->
+    <linearGradient id="n129-amber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fdba74" />
+      <stop offset="50%" stop-color="#fb923c" />
+      <stop offset="100%" stop-color="#ea580c" />
+    </linearGradient>
+    <radialGradient id="n129-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#140f0b" stop-opacity="0" />
+    </radialGradient>
+
+    <filter id="n129-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.75" />
+    </filter>
+  </defs>
+
+  <!-- Artisan Terracotta Base -->
+  <rect width="1200" height="675" fill="url(#n129-bg)" />
+
+  <!-- Ambient Light -->
+  <circle cx="960" cy="280" r="300" fill="url(#n129-glow)" />
+
+  <!-- Organic Wild Yeast Swirls Background -->
+  <g opacity="0.15" stroke="#fb923c" stroke-width="2" fill="none">
+    <path d="M 650,300 C 720,200 840,240 900,320 C 960,400 1080,360 1150,260" />
+    <path d="M 700,360 C 770,260 890,300 950,380 C 1010,460 1130,420 1200,320" />
+  </g>
+
+  <!-- Left Content Column -->
+  <!-- Category Badge -->
+  <g transform="translate(80, 110)">
+    <rect width="210" height="38" rx="19" fill="#29150b" stroke="url(#n129-amber)" stroke-width="1.5" />
+    <circle cx="22" cy="19" r="5" fill="#f97316" />
+    <text x="115" y="24" fill="#ffedd5" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="2" text-anchor="middle">NATURAL WINE SALON</text>
+  </g>
+
+  <!-- News Subhead / Date -->
+  <text x="80" y="180" fill="#fdba74" font-family="system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="1.5">
+    JANUARY 8, 2027 • PARIS ARTISAN WINE SALON
+  </text>
+
+  <!-- Headline Title -->
+  <text x="80" y="240" fill="#ffffff" font-family="system-ui, sans-serif" font-size="44" font-weight="800" filter="url(#n129-shadow)">
+    <tspan x="80" dy="0">Natural Wine Renaissance:</tspan>
+    <tspan x="80" dy="56" fill="url(#n129-amber)">80 Low-Intervention Vintners</tspan>
+    <tspan x="80" dy="56">Convene in Paris Exhibition</tspan>
+  </text>
+
+  <!-- Summary Description -->
+  <text x="80" y="440" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="19" font-weight="400">
+    <tspan x="80" dy="0">Independent winemakers celebrate zero-additive Pet-Nats, skin-contact orange</tspan>
+    <tspan x="80" dy="30">cuvées, and wild fermentation techniques with live sommelier roundtable discussions.</tspan>
+  </text>
+
+  <!-- Metadata Footer Bar -->
+  <g transform="translate(80, 520)">
+    <rect width="180" height="46" rx="8" fill="url(#n129-amber)" />
+    <text x="90" y="28" fill="#431407" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1" text-anchor="middle">EXPLORE SALON →</text>
+
+    <rect x="200" y="0" width="130" height="46" rx="8" fill="#29150b" stroke="#522513" stroke-width="1" />
+    <text x="265" y="19" fill="#fed7aa" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">READ TIME</text>
+    <text x="265" y="37" fill="#fb923c" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle">3 MINS</text>
+
+    <g transform="translate(350, 27)">
+      <circle cx="6" cy="-2" r="3" fill="#10b981" />
+      <text x="16" y="2" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14" font-weight="500">Parc de la Villette, Paris</text>
+    </g>
+  </g>
+
+  <!-- Thematic Right-Hand Vector Artwork (Clay Qvevri Amphora & Orange Wine) -->
+  <g transform="translate(860, 150)" filter="url(#n129-shadow)">
+    <!-- Clay Qvevri Amphora Vessel -->
+    <path d="M 80,70 L 140,70 L 155,100 Q 190,170 170,250 Q 150,330 110,340 Q 70,330 50,250 Q 30,170 65,100 Z" fill="#382115" stroke="url(#n129-amber)" stroke-width="3" />
+    <!-- Beeswax Seal Ring at Lip -->
+    <rect x="75" y="65" width="70" height="12" rx="4" fill="#d97706" />
+
+    <!-- Clay Pot Texture Grooves -->
+    <path d="M 60,160 Q 110,180 160,160" fill="none" stroke="#78350f" stroke-width="2" />
+    <path d="M 55,220 Q 110,245 165,220" fill="none" stroke="#78350f" stroke-width="2" />
+    <path d="M 70,280 Q 110,300 150,280" fill="none" stroke="#78350f" stroke-width="2" />
+
+    <!-- Modern Minimalist Orange Wine Glass -->
+    <g transform="translate(130, 80)">
+      <path d="M 50,180 L 50,250" stroke="#fdba74" stroke-width="3" stroke-linecap="round" />
+      <ellipse cx="50" cy="252" rx="32" ry="5" fill="#c2410c" />
+      <!-- Angular Modern Bowl -->
+      <path d="M 20,80 L 15,140 L 50,180 L 85,140 L 80,80 Z" fill="#2a170d" stroke="#fb923c" stroke-width="2" />
+      <!-- Amber / Orange Wine Liquid -->
+      <path d="M 23,105 L 18,138 L 50,176 L 82,138 L 77,105 Z" fill="#ea580c" opacity="0.85" />
+      <ellipse cx="50" cy="105" rx="27" ry="4" fill="#f59e0b" />
+    </g>
+
+    <!-- Natural Seal Stamp -->
+    <g transform="translate(40, 240)">
+      <circle cx="25" cy="25" r="22" fill="#78350f" stroke="#fb923c" stroke-width="2" />
+      <text x="25" y="29" fill="#ffedd5" font-family="system-ui, sans-serif" font-size="9" font-weight="800" text-anchor="middle">NATUREL</text>
+    </g>
+  </g>
+
+  <!-- TicketFlow News Watermark Badge -->
+  <g transform="translate(1030, 595)">
+    <rect x="-80" y="-14" width="160" height="28" rx="6" fill="#201109" stroke="#4d2c1c" stroke-width="1" />
+    <text x="0" y="5" fill="#fdba74" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">TICKETFLOW NEWS</text>
+  </g>
+</svg>

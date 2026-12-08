@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Partner Ecosystem Integration Synergy Diagram on Stage Screen">
+  <defs>
+    <linearGradient id="bg_116" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <linearGradient id="led_screen_116" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#061224"/>
+      <stop offset="100%" stop-color="#042f2e"/>
+    </linearGradient>
+    <filter id="glow_116" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" rx="28" fill="url(#bg_116)"/>
+  <rect x="4" y="4" width="792" height="792" rx="25" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Overhead Truss & Lighting -->
+  <rect x="40" y="35" width="720" height="20" rx="3" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+  <path d="M 60 35 L 85 55 L 110 35 L 135 55 L 160 35 M 640 35 L 665 55 L 690 35 L 715 55 L 740 35" stroke="#334155" stroke-width="2" fill="none"/>
+  <polygon points="180,55 320,585 90,585" fill="#06b6d4" opacity="0.06"/>
+  <polygon points="620,55 710,585 480,585" fill="#14b8a6" opacity="0.06"/>
+
+  <!-- Giant Panoramic Stage LED Wall -->
+  <rect x="55" y="95" width="690" height="445" rx="14" fill="#020617" stroke="#334155" stroke-width="4"/>
+  <rect x="70" y="110" width="660" height="415" rx="8" fill="url(#led_screen_116)" stroke="#06b6d4" stroke-width="2"/>
+
+  <!-- Screen Grid Background -->
+  <g stroke="#0e7490" stroke-width="1" opacity="0.22">
+    <line x1="70" y1="210" x2="730" y2="210"/>
+    <line x1="70" y1="315" x2="730" y2="315"/>
+    <line x1="70" y1="420" x2="730" y2="420"/>
+    <line x1="235" y1="110" x2="235" y2="525"/>
+    <line x1="400" y1="110" x2="400" y2="525"/>
+    <line x1="565" y1="110" x2="565" y2="525"/>
+  </g>
+
+  <!-- Header on Screen -->
+  <text x="400" y="148" font-family="system-ui, sans-serif" font-size="16" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="3">PARTNER ECOSYSTEM SYNERGY</text>
+  <text x="400" y="168" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#22d3ee" text-anchor="middle" letter-spacing="2">UNIFIED API &amp; REAL-TIME INTEGRATION MESH</text>
+
+  <!-- Synergy Orbit Rings -->
+  <circle cx="400" cy="335" r="145" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.6"/>
+  <circle cx="400" cy="335" r="95" fill="none" stroke="#14b8a6" stroke-width="1.5" opacity="0.45"/>
+
+  <!-- Synergy Connection Lines -->
+  <g stroke-width="2.5" filter="url(#glow_116)">
+    <line x1="400" y1="335" x2="215" y2="235" stroke="#06b6d4"/>
+    <line x1="400" y1="335" x2="585" y2="235" stroke="#14b8a6"/>
+    <line x1="400" y1="335" x2="215" y2="435" stroke="#fbbf24"/>
+    <line x1="400" y1="335" x2="585" y2="435" stroke="#f43f5e"/>
+    <line x1="215" y1="235" x2="585" y2="235" stroke="#38bdf8" stroke-dasharray="5 4" stroke-width="1.5"/>
+    <line x1="215" y1="435" x2="585" y2="435" stroke="#fbbf24" stroke-dasharray="5 4" stroke-width="1.5"/>
+  </g>
+
+  <!-- Center Core Hub Node -->
+  <g transform="translate(400, 335)">
+    <polygon points="0,-54 47,-27 47,27 0,54 -47,27 -47,-27" fill="#0f172a" stroke="#06b6d4" stroke-width="3" filter="url(#glow_116)"/>
+    <polygon points="0,-40 35,-20 35,20 0,40 -35,20 -35,-20" fill="#083344" stroke="#ffffff" stroke-width="1.2"/>
+    <text x="0" y="-2" font-family="system-ui, sans-serif" font-size="13" font-weight="900" fill="#ffffff" text-anchor="middle">CORE</text>
+    <text x="0" y="14" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#22d3ee" text-anchor="middle">PLATFORM</text>
+  </g>
+
+  <!-- Four Partner Nodes -->
+  <g transform="translate(215, 235)">
+    <rect x="-66" y="-28" width="132" height="56" rx="10" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+    <circle cx="-42" cy="0" r="11" fill="#06b6d4"/>
+    <text x="12" y="-3" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">PAYMENTS</text>
+    <text x="12" y="12" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#67e8f9" text-anchor="middle">GATEWAY API</text>
+  </g>
+  <g transform="translate(585, 235)">
+    <rect x="-66" y="-28" width="132" height="56" rx="10" fill="#0f172a" stroke="#14b8a6" stroke-width="2"/>
+    <circle cx="-42" cy="0" r="11" fill="#14b8a6"/>
+    <text x="12" y="-3" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">CRM &amp; DATA</text>
+    <text x="12" y="12" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#5eead4" text-anchor="middle">LIVE SYNC</text>
+  </g>
+  <g transform="translate(215, 435)">
+    <rect x="-66" y="-28" width="132" height="56" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+    <circle cx="-42" cy="0" r="11" fill="#fbbf24"/>
+    <text x="12" y="-3" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">ACCESS</text>
+    <text x="12" y="12" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#fde68a" text-anchor="middle">RFID / BADGES</text>
+  </g>
+  <g transform="translate(585, 435)">
+    <rect x="-66" y="-28" width="132" height="56" rx="10" fill="#0f172a" stroke="#f43f5e" stroke-width="2"/>
+    <circle cx="-42" cy="0" r="11" fill="#f43f5e"/>
+    <text x="12" y="-3" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">ANALYTICS</text>
+    <text x="12" y="12" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#fda4af" text-anchor="middle">AI TELEMETRY</text>
+  </g>
+
+  <!-- Stage Deck & Lectern -->
+  <polygon points="0,585 800,585 800,800 0,800" fill="#090d16"/>
+  <line x1="0" y1="585" x2="800" y2="585" stroke="#06b6d4" stroke-width="3"/>
+  <!-- Presenter Lectern Silhouette on Stage -->
+  <g transform="translate(155, 585)">
+    <polygon points="-24,0 24,0 32,75 -32,75" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+    <rect x="-32" y="-6" width="64" height="10" rx="3" fill="#06b6d4"/>
+  </g>
+  <!-- Audience Heads Foreground -->
+  <g fill="#020617" stroke="#1e293b" stroke-width="1.5">
+    <circle cx="120" cy="765" r="34"/>
+    <circle cx="240" cy="775" r="36"/>
+    <circle cx="360" cy="762" r="32"/>
+    <circle cx="480" cy="775" r="36"/>
+    <circle cx="600" cy="765" r="34"/>
+    <circle cx="710" cy="778" r="36"/>
+  </g>
+</svg>

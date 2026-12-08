@@ -20,7 +20,6 @@ backend/dist/
 public/build/
 public/hot/
 public/storage/
-backend/public/
 *.tsbuildinfo
 
 # ============================================================
@@ -50,13 +49,6 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
-
-# ============================================================
-# MARKDOWN DOCS, AUDITS & REPORTS
-# ============================================================
-*.md
-audit/
-docs/
 
 # ============================================================
 # OS FILES
@@ -89,15 +81,8 @@ desktop.ini
 *~
 
 # ============================================================
-# TESTING & COVERAGE
+# TESTING ARTIFACTS & COVERAGE
 # ============================================================
-tests/
-test/
-**/*.test.js
-**/*.test.ts
-**/*.spec.js
-**/*.spec.ts
-**/__tests__/
 coverage/
 *.lcov
 .nyc_output/
@@ -105,6 +90,7 @@ test-results/
 test_results/
 playwright-report/
 playwright/.cache/
+.playwright-mcp/
 
 # ============================================================
 # CACHE, TEMP & PYTHON
@@ -127,13 +113,6 @@ __pycache__/
 *$py.class
 .pytest_cache/
 .mypy_cache/
-
-# ============================================================
-# LOCAL DATABASE FILES
-# ============================================================
-*.sqlite
-*.sqlite3
-*.db
 
 # ============================================================
 # RUNTIME / PACKAGE MANAGERS
@@ -194,12 +173,8 @@ release-notes.md
 todo.md
 
 # ============================================================
-# GENERATED ASSETS & MISC ARTIFACTS
+# MISC ARTIFACTS
 # ============================================================
-generated_assets/
-/database/
-.pgdata/
-**/.pgdata/
 artifacts/
 uiux-audit/
 *.zip

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="High-Power Laboratory Microscope with Illumination Slide">
+  <defs>
+    <linearGradient id="bg_143" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="slide_beam_143" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#14b8a6" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#021b1a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow_143" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" rx="28" fill="url(#bg_143)"/>
+  <rect x="4" y="4" width="792" height="792" rx="25" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Lab Bench Surface -->
+  <polygon points="0,640 800,640 800,800 0,800" fill="#090d16"/>
+  <line x1="0" y1="640" x2="800" y2="640" stroke="#06b6d4" stroke-width="2" opacity="0.5"/>
+  <ellipse cx="400" cy="685" rx="205" ry="26" fill="#020617" opacity="0.9"/>
+
+  <!-- Microscope Heavy Base & Illuminator Housing -->
+  <path d="M 225 680 L 575 680 L 550 615 L 250 615 Z" fill="#1e293b" stroke="#475569" stroke-width="3"/>
+  <rect x="260" y="642" width="280" height="22" rx="4" fill="#0f172a" stroke="#06b6d4" stroke-width="1.5"/>
+
+  <!-- Glowing Bottom Condenser Light Source -->
+  <ellipse cx="365" cy="615" rx="44" ry="12" fill="#0f172a" stroke="#14b8a6" stroke-width="2"/>
+  <ellipse cx="365" cy="612" rx="28" ry="7" fill="#22d3ee" filter="url(#glow_143)"/>
+  <!-- Upward Optical Light Cone Through Slide -->
+  <polygon points="342,612 388,612 405,495 325,495" fill="url(#slide_beam_143)"/>
+
+  <!-- Curved C-Frame Microscope Arm -->
+  <path d="M 475 615 C 555 560, 565 305, 455 215 L 395 215 L 395 270 C 485 325, 480 515, 415 615 Z" fill="#1e293b" stroke="#64748b" stroke-width="3"/>
+  <!-- Coarse & Fine Focus Knobs -->
+  <circle cx="485" cy="515" r="34" fill="#0f172a" stroke="#06b6d4" stroke-width="3"/>
+  <circle cx="485" cy="515" r="18" fill="#334155" stroke="#fbbf24" stroke-width="2"/>
+
+  <!-- Mechanical Specimen Stage & Illuminated Glass Slide -->
+  <rect x="255" y="485" width="225" height="18" rx="4" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+  <!-- Glowing Specimen Glass Slide -->
+  <rect x="295" y="473" width="140" height="12" rx="2" fill="#cffafe" fill-opacity="0.7" stroke="#06b6d4" stroke-width="1.5" filter="url(#glow_143)"/>
+  <ellipse cx="365" cy="479" rx="18" ry="4" fill="#f43f5e"/>
+
+  <!-- Revolving Nosepiece & Three Objective Lenses -->
+  <g transform="translate(365, 315)">
+    <polygon points="-45,0 45,0 58,28 -58,28" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+    <!-- Left Angled Objective -->
+    <rect x="-48" y="25" width="22" height="58" rx="3" fill="#0f172a" stroke="#14b8a6" stroke-width="2" transform="rotate(24 -37 25)"/>
+    <!-- Center Active High-Power Objective -->
+    <rect x="-14" y="28" width="28" height="86" rx="4" fill="#0f172a" stroke="#06b6d4" stroke-width="2.5"/>
+    <rect x="-14" y="92" width="28" height="8" fill="#fbbf24"/>
+    <!-- Right Angled Objective -->
+    <rect x="26" y="25" width="22" height="66" rx="3" fill="#0f172a" stroke="#f43f5e" stroke-width="2" transform="rotate(-24 37 25)"/>
+  </g>
+
+  <!-- Optical Body Tube & Dual Eyepiece Head -->
+  <rect x="335" y="205" width="60" height="112" rx="6" fill="#0f172a" stroke="#64748b" stroke-width="2.5"/>
+  <g transform="translate(365, 205) rotate(-30)">
+    <rect x="-24" y="-95" width="48" height="98" rx="6" fill="#1e293b" stroke="#06b6d4" stroke-width="2.5"/>
+    <rect x="-28" y="-115" width="56" height="22" rx="4" fill="#020617" stroke="#fbbf24" stroke-width="2"/>
+  </g>
+
+  <!-- Magnified Cellular Callout Inset Circle (Upper Left) -->
+  <g transform="translate(175, 205)">
+    <circle cx="0" cy="0" r="88" fill="#020617" stroke="#06b6d4" stroke-width="3" filter="url(#glow_143)"/>
+    <circle cx="0" cy="0" r="76" fill="#042f2e"/>
+    <ellipse cx="-18" cy="-12" rx="26" ry="18" fill="#06b6d4" fill-opacity="0.45" stroke="#67e8f9" stroke-width="2"/>
+    <circle cx="-18" cy="-12" r="7" fill="#fbbf24"/>
+    <ellipse cx="24" cy="18" rx="22" ry="16" fill="#f43f5e" fill-opacity="0.45" stroke="#fda4af" stroke-width="2"/>
+    <circle cx="24" cy="18" r="6" fill="#ffffff"/>
+    <line x1="65" y1="62" x2="175" y2="255" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.65"/>
+  </g>
+</svg>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="n003-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#120d09" />
+      <stop offset="50%" stop-color="#24170d" />
+      <stop offset="100%" stop-color="#3b220e" />
+    </linearGradient>
+    <linearGradient id="n003-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <radialGradient id="n003-glow" cx="80%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.3" />
+      <stop offset="80%" stop-color="#120d09" stop-opacity="0" />
+    </radialGradient>
+    <filter id="n003-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.8" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#n003-bg)" />
+  <rect width="1200" height="675" fill="url(#n003-glow)" />
+
+  <!-- Acoustic Cello / Guitar Strings & Bokeh -->
+  <g opacity="0.3">
+    <circle cx="960" cy="260" r="180" fill="none" stroke="#fbbf24" stroke-width="1.5" />
+    <circle cx="960" cy="260" r="140" fill="none" stroke="#d97706" stroke-width="1" stroke-dasharray="6 6" />
+    <circle cx="960" cy="260" r="70" fill="none" stroke="#f59e0b" stroke-width="2" />
+    <circle cx="820" cy="180" r="12" fill="#fbbf24" opacity="0.5" />
+    <circle cx="1080" cy="160" r="18" fill="#f59e0b" opacity="0.4" />
+    <circle cx="1020" cy="380" r="22" fill="#d97706" opacity="0.3" />
+    <!-- Golden string lines -->
+    <path d="M 750,100 C 850,220 850,340 750,460" stroke="#fbbf24" stroke-width="2" fill="none" />
+    <path d="M 780,90 C 890,220 890,340 780,470" stroke="#f59e0b" stroke-width="2" fill="none" />
+    <path d="M 810,80 C 930,220 930,340 810,480" stroke="#fbbf24" stroke-width="1.5" fill="none" />
+  </g>
+
+  <!-- Tag Pill -->
+  <g transform="translate(80, 70)">
+    <rect width="170" height="34" rx="17" fill="#291a0c" stroke="#f59e0b" stroke-width="1.5" />
+    <circle cx="20" cy="17" r="4" fill="#fbbf24" />
+    <text x="95" y="22" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">UNPLUGGED LIVE</text>
+    <text x="200" y="22" fill="#a8a29e" font-family="system-ui, sans-serif" font-size="14" font-weight="500">
+      NOV 22, 2026 • INTIMATE SERIES
+    </text>
+  </g>
+
+  <!-- Headline -->
+  <g transform="translate(80, 160)" filter="url(#n003-shadow)">
+    <text x="0" y="48" fill="#ffffff" font-family="system-ui, sans-serif" font-size="46" font-weight="900" letter-spacing="-0.5">
+      Acoustic Midnight Serenade:
+    </text>
+    <text x="0" y="108" fill="url(#n003-gold)" font-family="system-ui, sans-serif" font-size="46" font-weight="900" letter-spacing="-0.5">
+      Royal Opera House Special Event
+    </text>
+  </g>
+
+  <!-- Description -->
+  <g transform="translate(80, 310)">
+    <text x="0" y="24" fill="#e7e5e4" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+      Grammy-winning singer-songwriters gather for a rare candlelit acoustic night,
+    </text>
+    <text x="0" y="56" fill="#e7e5e4" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+      performing stripped-down arrangements in London's premier historic venue.
+    </text>
+  </g>
+
+  <!-- Highlights -->
+  <g transform="translate(80, 420)">
+    <rect width="230" height="42" rx="8" fill="#26170d" stroke="#d97706" stroke-width="1" />
+    <text x="115" y="26" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="0.5" text-anchor="middle">
+      ROYAL OPERA HOUSE • LONDON
+    </text>
+
+    <g transform="translate(250, 0)">
+      <rect width="190" height="42" rx="8" fill="#26170d" stroke="#d97706" stroke-width="1" />
+      <text x="95" y="26" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="0.5" text-anchor="middle">
+        LIMITED TO 1,200 SEATS
+      </text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <g transform="translate(80, 560)">
+    <line x1="0" y1="0" x2="1040" y2="0" stroke="#443224" stroke-width="1" />
+    <text x="0" y="42" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="1">
+      ACOUSTIC SPOTLIGHT
+    </text>
+    <text x="220" y="42" fill="#78716c" font-family="system-ui, sans-serif" font-size="14">
+      |  Exclusive Coverage
+    </text>
+
+    <g transform="translate(940, 22)">
+      <rect x="0" y="0" width="100" height="28" rx="6" fill="#2b1b10" />
+      <text x="50" y="18" fill="#fed7aa" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1" text-anchor="middle">TICKETFLOW</text>
+    </g>
+  </g>
+</svg>

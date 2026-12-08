@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b061-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#180e06" />
+      <stop offset="50%" stop-color="#2a1608" />
+      <stop offset="100%" stop-color="#120c06" />
+    </linearGradient>
+    <linearGradient id="b061-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f97316" />
+      <stop offset="100%" stop-color="#eab308" />
+    </linearGradient>
+    <filter id="b061-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b061-bg)" />
+
+  <!-- Running Tracks & Dynamic Speed Lines -->
+  <g opacity="0.35" stroke="url(#b061-accent)" fill="none" stroke-width="2.5">
+    <path d="M720 350 C850 350, 950 300, 1050 200 C1120 120, 1180 80, 1200 60" />
+    <path d="M750 370 C880 370, 980 320, 1080 220 C1140 150, 1190 110, 1200 90" stroke-width="2" />
+    <path d="M780 390 C910 390, 1010 340, 1110 240 C1160 180, 1200 140, 1200 120" stroke-width="1.5" />
+    <!-- Chequered Finish Line Pattern -->
+    <g transform="translate(1000, 120) rotate(-45)">
+      <rect x="0" y="0" width="18" height="18" fill="#f97316" />
+      <rect x="18" y="0" width="18" height="18" fill="#ffffff" fill-opacity="0.7" />
+      <rect x="0" y="18" width="18" height="18" fill="#ffffff" fill-opacity="0.7" />
+      <rect x="18" y="18" width="18" height="18" fill="#f97316" />
+      <rect x="36" y="0" width="18" height="18" fill="#f97316" />
+      <rect x="36" y="18" width="18" height="18" fill="#ffffff" fill-opacity="0.7" />
+    </g>
+  </g>
+
+  <g transform="translate(80, 50)">
+    <rect width="180" height="30" rx="15" fill="#231308" stroke="url(#b061-accent)" stroke-width="1.5" />
+    <text x="90" y="20" fill="#fb923c" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">MARATHON &amp; ATHLETICS</text>
+  </g>
+
+  <text x="80" y="142" fill="#ffffff" font-family="system-ui, sans-serif" font-size="42" font-weight="800" filter="url(#b061-shadow)">
+    Metro City Marathon 2026
+  </text>
+  <text x="80" y="185" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="19" font-weight="400">
+    42.195K Official Championship Course &amp; 10K Community Fun Run
+  </text>
+
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#64748b" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      📅 OCT 18, 2026   📍 CENTRAL PARK PLAZA, NEW YORK, NY
+    </text>
+  </g>
+
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b061-accent)" />
+    <text x="95" y="29" fill="#180e06" font-family="system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="0.5" text-anchor="middle">
+      BOOK TICKETS
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="130" height="46" rx="8" fill="#1a110a" stroke="#332014" stroke-width="1.5" />
+    <text x="65" y="18" fill="#785942" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">ENTRY FROM</text>
+    <text x="65" y="36" fill="#fb923c" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">$120</text>
+  </g>
+
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#090d16" stroke="#1e293b" stroke-width="1" />
+    <text x="0" y="16" fill="#64748b" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">TICKETFLOW</text>
+  </g>
+</svg>

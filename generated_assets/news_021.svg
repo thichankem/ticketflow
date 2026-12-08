@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="n021-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c0a06" />
+      <stop offset="50%" stop-color="#36140c" />
+      <stop offset="100%" stop-color="#541b0d" />
+    </linearGradient>
+    <linearGradient id="n021-solaris" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f97316" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#fde047" />
+    </linearGradient>
+    <radialGradient id="n021-sun" cx="82%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#1c0a06" stop-opacity="0" />
+    </radialGradient>
+    <filter id="n021-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.8" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#n021-bg)" />
+  <rect width="1200" height="675" fill="url(#n021-sun)" />
+
+  <!-- Desert Dunes & Giant Festival Sun Graphic -->
+  <g opacity="0.4">
+    <circle cx="980" cy="220" r="140" fill="url(#n021-solaris)" />
+    <!-- Dune silhouettes -->
+    <path d="M 680,440 Q 820,320 980,380 T 1200,340 L 1200,675 L 680,675 Z" fill="#2d1009" />
+    <path d="M 760,420 Q 900,340 1060,400 T 1200,370 L 1200,675 L 760,675 Z" fill="#1f0a06" opacity="0.7" />
+    <!-- Festival tent peaks -->
+    <polygon points="860,330 890,260 920,330" fill="#f59e0b" opacity="0.6" />
+    <polygon points="930,340 965,250 1000,340" fill="#f97316" opacity="0.7" />
+    <polygon points="1010,330 1040,270 1070,330" fill="#f59e0b" opacity="0.5" />
+  </g>
+
+  <!-- Tag Pill -->
+  <g transform="translate(80, 70)">
+    <rect width="180" height="34" rx="17" fill="#361309" stroke="#f97316" stroke-width="1.5" />
+    <circle cx="20" cy="17" r="4" fill="#f59e0b" />
+    <text x="100" y="22" fill="#fdba74" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">FESTIVAL LINEUP</text>
+    <text x="210" y="22" fill="#d4d4d8" font-family="system-ui, sans-serif" font-size="14" font-weight="500">
+      NOV 04, 2026 • OFFICIAL RELEASE
+    </text>
+  </g>
+
+  <!-- Headline -->
+  <g transform="translate(80, 160)" filter="url(#n021-shadow)">
+    <text x="0" y="48" fill="#ffffff" font-family="system-ui, sans-serif" font-size="46" font-weight="900" letter-spacing="-0.5">
+      Solaris Desert Festival 2027:
+    </text>
+    <text x="0" y="108" fill="url(#n021-solaris)" font-family="system-ui, sans-serif" font-size="46" font-weight="900" letter-spacing="-0.5">
+      Headliner Lineup Revealed
+    </text>
+  </g>
+
+  <!-- Description -->
+  <g transform="translate(80, 310)">
+    <text x="0" y="24" fill="#fed7aa" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+      World-renowned 3-day desert gathering drops stellar bill featuring over
+    </text>
+    <text x="0" y="56" fill="#fed7aa" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+      120 indie, electronic, and hip-hop icons across 5 immersive oasis stages.
+    </text>
+  </g>
+
+  <!-- Highlights -->
+  <g transform="translate(80, 420)">
+    <rect width="210" height="42" rx="8" fill="#42170b" stroke="#f97316" stroke-width="1" />
+    <text x="105" y="26" fill="#fde047" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="0.5" text-anchor="middle">
+      120+ HEADLINERS
+    </text>
+
+    <g transform="translate(230, 0)">
+      <rect width="180" height="42" rx="8" fill="#42170b" stroke="#f97316" stroke-width="1" />
+      <text x="90" y="26" fill="#fed7aa" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="0.5" text-anchor="middle">
+        APRIL 16-18, 2027
+      </text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <g transform="translate(80, 560)">
+    <line x1="0" y1="0" x2="1040" y2="0" stroke="#5e2211" stroke-width="1" />
+    <text x="0" y="42" fill="#f97316" font-family="system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="1">
+      FESTIVAL INSIDER
+    </text>
+    <text x="180" y="42" fill="#fdba74" opacity="0.8" font-family="system-ui, sans-serif" font-size="14">
+      |  Lineup Announcement
+    </text>
+
+    <g transform="translate(940, 22)">
+      <rect x="0" y="0" width="100" height="28" rx="6" fill="#42170b" />
+      <text x="50" y="18" fill="#fed7aa" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1" text-anchor="middle">TICKETFLOW</text>
+    </g>
+  </g>
+</svg>

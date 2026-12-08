@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b125-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#180e14" />
+      <stop offset="50%" stop-color="#2e1423" />
+      <stop offset="100%" stop-color="#4a1835" />
+    </linearGradient>
+    <linearGradient id="b125-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e" />
+      <stop offset="100%" stop-color="#fb7185" />
+    </linearGradient>
+    <linearGradient id="b125-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#fde047" />
+    </linearGradient>
+    <filter id="b125-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b125-bg)" />
+
+  <!-- Japanese Ramen Bowl & Chopsticks Vector Art -->
+  <g opacity="0.25" transform="translate(690, 35)">
+    <!-- Ramen Ceramic Bowl -->
+    <path d="M 180 180 Q 180 320 320 320 Q 460 320 460 180 Z" fill="#2e1423" stroke="url(#b125-gold)" stroke-width="3" />
+    <!-- Foot ring of bowl -->
+    <rect x="270" y="320" width="100" height="15" rx="3" fill="#4a1835" stroke="#fbbf24" stroke-width="2" />
+    <!-- Traditional rim geometric wave line -->
+    <path d="M 180 180 Q 320 210 460 180" fill="none" stroke="#f43f5e" stroke-width="3" />
+    <!-- Chopsticks holding up noodles -->
+    <line x1="220" y1="60" x2="440" y2="150" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" />
+    <line x1="220" y1="80" x2="435" y2="160" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" />
+    <!-- Steaming noodle strands pulled up -->
+    <path d="M 330 120 Q 310 150 330 180 Q 350 210 330 240" fill="none" stroke="#fde047" stroke-width="2" />
+    <path d="M 345 125 Q 365 155 345 185 Q 325 215 345 245" fill="none" stroke="#fde047" stroke-width="2" />
+    <path d="M 360 130 Q 340 160 360 190 Q 380 220 360 250" fill="none" stroke="#fde047" stroke-width="2" />
+    <!-- Boiled Ajitsuke Egg halved -->
+    <ellipse cx="240" cy="220" rx="28" ry="20" transform="rotate(-20 240 220)" fill="#ffffff" />
+    <circle cx="240" cy="220" r="12" fill="#f59e0b" />
+    <!-- Narutomaki fish cake with pink spiral -->
+    <circle cx="390" cy="220" r="22" fill="#ffffff" />
+    <path d="M 390 220 Q 395 215 400 220 T 390 230" fill="none" stroke="#f43f5e" stroke-width="3" />
+    <!-- Rising aromatic steam -->
+    <path d="M 270 120 Q 250 80 270 50" fill="none" stroke="#fb7185" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3" />
+    <path d="M 400 120 Q 420 80 400 50" fill="none" stroke="#fb7185" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3" />
+  </g>
+
+  <!-- Category Pill Badge -->
+  <g transform="translate(80, 55)">
+    <rect width="170" height="32" rx="16" fill="#2d0f20" stroke="url(#b125-accent)" stroke-width="1.5" />
+    <circle cx="20" cy="16" r="5" fill="#f43f5e" />
+    <text x="34" y="21" fill="#fecdd3" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">RAMEN FESTIVAL</text>
+  </g>
+
+  <!-- Typography Hierarchy -->
+  <text x="80" y="145" fill="#ffffff" font-family="system-ui, sans-serif" font-size="40" font-weight="800" filter="url(#b125-shadow)">
+    Tokyo Ramen &amp; Izakaya Odyssey
+  </text>
+  <text x="80" y="190" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="18" font-weight="400">
+    Tonkotsu Masters, Handmade Soba, Charcoal Yakitori &amp; Craft Junmai Daiginjo
+  </text>
+
+  <!-- Metadata Badges -->
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#fecdd3" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      📅 NOV 13-15, 2026   📍 Yoyogi Park Event Square, Tokyo, Japan
+    </text>
+  </g>
+
+  <!-- CTA & Pricing -->
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b125-accent)" />
+    <text x="95" y="29" fill="#180e14" font-family="system-ui, sans-serif" font-size="14" font-weight="800" text-anchor="middle">
+      BOOK TICKETS
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="130" height="46" rx="8" fill="#2d0f20" stroke="#4a1835" stroke-width="1" />
+    <text x="65" y="20" fill="#a8a29e" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">FROM</text>
+    <text x="65" y="37" fill="#fb7185" font-family="system-ui, sans-serif" font-size="15" font-weight="700" text-anchor="middle">¥5,000</text>
+  </g>
+
+  <!-- TicketFlow Branding -->
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#2d0f20" stroke="#4a1835" stroke-width="1" />
+    <text x="0" y="16" fill="#fecdd3" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">
+      TICKETFLOW
+    </text>
+  </g>
+</svg>

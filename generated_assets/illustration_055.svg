@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Stadium Turnstile Admission Gate with Optical Sensor">
+  <defs>
+    <linearGradient id="bg_grad_055" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+    <linearGradient id="steel_chassis_055" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="30%" stop-color="#64748b"/>
+      <stop offset="60%" stop-color="#94a3b8"/>
+      <stop offset="85%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="arm_steel_055" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <radialGradient id="green_glow_055" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#10b981" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="neon_055" filterUnits="userSpaceOnUse" x="-120" y="-120" width="1040" height="1040">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Concourse -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_grad_055)"/>
+
+  <!-- Concourse Perspective Floor Tiles -->
+  <path d="M 0 540 L 800 540 L 800 800 L 0 800 Z" fill="#090d16"/>
+  <!-- Floor Grid Perspective Lines -->
+  <line x1="400" y1="540" x2="400" y2="800" stroke="#1e293b" stroke-width="2"/>
+  <line x1="300" y1="540" x2="150" y2="800" stroke="#1e293b" stroke-width="2"/>
+  <line x1="500" y1="540" x2="650" y2="800" stroke="#1e293b" stroke-width="2"/>
+  <line x1="200" y1="540" x2="0" y2="750" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="600" y1="540" x2="800" y2="750" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Green Floor Directional Path Guidance Arrows -->
+  <polygon points="400,680 430,710 415,710 415,740 385,740 385,710 370,710" fill="#10b981" opacity="0.6"/>
+  <polygon points="400,600 425,625 412,625 412,650 388,650 388,625 375,625" fill="#10b981" opacity="0.4"/>
+
+  <!-- Background Turnstile Bay Gate Portal Arch -->
+  <path d="M 160 540 L 160 180 Q 400 120, 640 180 L 640 540" fill="none" stroke="#1e293b" stroke-width="8"/>
+  <path d="M 170 190 Q 400 135, 630 190" fill="none" stroke="#06b6d4" stroke-width="2" opacity="0.4"/>
+
+  <!-- Left Turnstile Cabinet Housing -->
+  <rect x="180" y="320" width="130" height="340" rx="14" fill="url(#steel_chassis_055)" stroke="#64748b" stroke-width="2"/>
+  <rect x="195" y="335" width="100" height="20" rx="4" fill="#0f172a"/>
+  <!-- Status Indicator Light on Left Cabinet -->
+  <circle cx="245" cy="345" r="5" fill="#10b981" filter="url(#neon_055)"/>
+
+  <!-- Right Turnstile Cabinet Housing -->
+  <rect x="490" y="320" width="130" height="340" rx="14" fill="url(#steel_chassis_055)" stroke="#64748b" stroke-width="2"/>
+  <rect x="505" y="335" width="100" height="20" rx="4" fill="#0f172a"/>
+  <circle cx="555" cy="345" r="5" fill="#10b981" filter="url(#neon_055)"/>
+
+  <!-- Central Optical Scanner Pedestal & Tripod Hub (Mounted on Left Cabinet) -->
+  <!-- Optical Reader Screen Head -->
+  <g transform="translate(200, 240)">
+    <!-- Angled Scanner Mount Bracket -->
+    <polygon points="30,80 60,80 75,30 15,30" fill="#334155" stroke="#475569" stroke-width="1.5"/>
+    <!-- Scanner Display Screen Box -->
+    <rect x="5" y="0" width="80" height="50" rx="8" fill="#020617" stroke="#10b981" stroke-width="2" filter="url(#neon_055)"/>
+    <!-- Screen Display Checkmark -->
+    <circle cx="45" cy="20" r="14" fill="#065f46"/>
+    <path d="M 37 20 L 43 26 L 53 14" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="45" y="44" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#34d399" text-anchor="middle">VALID PASS</text>
+    <!-- Barcode / NFC Target Glass Pane Below Screen -->
+    <rect x="15" y="55" width="60" height="20" rx="4" fill="#042f2e" stroke="#14b8a6" stroke-width="1"/>
+    <!-- Optical Red / Cyan Laser Scan Line -->
+    <line x1="20" y1="65" x2="70" y2="65" stroke="#f43f5e" stroke-width="2.5" filter="url(#neon_055)"/>
+  </g>
+
+  <!-- Turnstile Center Rotating Tripod Hub -->
+  <circle cx="310" cy="460" r="28" fill="#1e293b" stroke="#cbd5e1" stroke-width="4"/>
+  <circle cx="310" cy="460" r="16" fill="#475569"/>
+
+  <!-- Tripod Tubular Steel Arms -->
+  <!-- Arm 1 (Blocking Horizontal across Lane) -->
+  <polygon points="310,453 490,480 488,496 310,467" fill="url(#arm_steel_055)" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="489" cy="488" r="8" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+
+  <!-- Arm 2 (Pointing Downward Left) -->
+  <polygon points="305,465 240,580 225,570 295,458" fill="url(#arm_steel_055)" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="232" cy="575" r="8" fill="#94a3b8"/>
+
+  <!-- Arm 3 (Pointing Upward Toward Scanner) -->
+  <polygon points="315,455 350,350 365,355 325,465" fill="url(#arm_steel_055)" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="358" cy="352" r="8" fill="#cbd5e1"/>
+
+  <!-- Optical Sensor Beam Emitter and Receiver (Glowing Sensors) -->
+  <circle cx="310" cy="520" r="18" fill="url(#green_glow_055)"/>
+  <circle cx="310" cy="520" r="6" fill="#10b981" filter="url(#neon_055)"/>
+
+  <circle cx="490" cy="520" r="18" fill="url(#green_glow_055)"/>
+  <circle cx="490" cy="520" r="6" fill="#10b981" filter="url(#neon_055)"/>
+
+  <!-- Invisible Infrared Optical Light Beam across Turnstile Lane -->
+  <line x1="310" y1="520" x2="490" y2="520" stroke="#34d399" stroke-width="2" stroke-dasharray="6 4" opacity="0.8"/>
+
+  <!-- Smartphone Ticket Screen being Scanned (Held over Sensor) -->
+  <g transform="translate(185, 170) rotate(-15)">
+    <!-- Smartphone Body -->
+    <rect x="0" y="0" width="70" height="120" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <!-- Phone Screen with Ticket QR Code -->
+    <rect x="5" y="10" width="60" height="100" rx="6" fill="#ffffff"/>
+    <!-- TicketFlow Logo on Screen -->
+    <rect x="15" y="18" width="40" height="12" rx="2" fill="#0f172a"/>
+    <text x="35" y="27" font-family="Arial, sans-serif" font-size="7" font-weight="bold" fill="#38bdf8" text-anchor="middle">TICKETFLOW</text>
+    <!-- QR Code Pattern Simulation -->
+    <rect x="18" y="36" width="34" height="34" fill="#0f172a"/>
+    <rect x="22" y="40" width="10" height="10" fill="#ffffff"/>
+    <rect x="24" y="42" width="6" height="6" fill="#0f172a"/>
+    <rect x="38" y="40" width="10" height="10" fill="#ffffff"/>
+    <rect x="40" y="42" width="6" height="6" fill="#0f172a"/>
+    <rect x="22" y="56" width="10" height="10" fill="#ffffff"/>
+    <rect x="24" y="58" width="6" height="6" fill="#0f172a"/>
+    <!-- Green Valid Check Banner on Mobile -->
+    <rect x="12" y="78" width="46" height="16" rx="4" fill="#10b981"/>
+    <text x="35" y="89" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#ffffff" text-anchor="middle">ENTRY GATE A</text>
+  </g>
+
+  <!-- Overhead Gate Canopy Sign -->
+  <rect x="260" y="100" width="280" height="50" rx="8" fill="#0f172a" stroke="#06b6d4" stroke-width="2" filter="url(#neon_055)"/>
+  <text x="400" y="132" font-family="'Arial Black', sans-serif" font-size="20" font-weight="bold" fill="#38bdf8" text-anchor="middle" letter-spacing="2">GATE 04 • VIP ENTRY</text>
+
+  <!-- Frame Corners -->
+  <circle cx="40" cy="40" r="6" fill="#10b981" opacity="0.6"/>
+  <circle cx="760" cy="40" r="6" fill="#10b981" opacity="0.6"/>
+  <circle cx="40" cy="760" r="6" fill="#10b981" opacity="0.6"/>
+  <circle cx="760" cy="760" r="6" fill="#10b981" opacity="0.6"/>
+</svg>

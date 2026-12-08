@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="n087-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#04121e" />
+      <stop offset="50%" stop-color="#0a2540" />
+      <stop offset="100%" stop-color="#143c68" />
+    </linearGradient>
+    <linearGradient id="n087-glacier" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#7dd3fc" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+    <linearGradient id="n087-snow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#n087-bg)" />
+
+  <!-- Alpine Mountain Peaks Vector Contour -->
+  <g opacity="0.25">
+    <polygon points="650,450 820,180 940,320 1060,120 1200,380 1200,675 650,675" fill="url(#n087-snow)" />
+    <polyline points="720,675 880,240 960,340 1060,160 1180,480" stroke="#7dd3fc" stroke-width="2" fill="none" />
+  </g>
+
+  <!-- Slalom Trail & Ski Vector Elements -->
+  <g transform="translate(860, 220)" opacity="0.8">
+    <!-- Ski track curve -->
+    <path d="M 60 40 Q 140 120 40 180 Q 180 240 120 320" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" />
+    <path d="M 80 40 Q 160 120 60 180 Q 200 240 140 320" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+    <!-- Slalom Gate Flag -->
+    <line x1="50" y1="120" x2="50" y2="190" stroke="#f43f5e" stroke-width="4" />
+    <polygon points="50,120 90,135 50,150" fill="#f43f5e" />
+    <!-- Blue Slalom Gate Flag -->
+    <line x1="170" y1="200" x2="170" y2="270" stroke="#0284c7" stroke-width="4" />
+    <polygon points="170,200 210,215 170,230" fill="#0284c7" />
+  </g>
+
+  <!-- Category & Status Badge -->
+  <g transform="translate(80, 75)">
+    <rect width="210" height="36" rx="18" fill="#0284c7" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1.5" />
+    <circle cx="20" cy="18" r="5" fill="#38bdf8" />
+    <text x="115" y="23" fill="#bae6fd" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" letter-spacing="1.5" text-anchor="middle">WINTER WORLD CUP</text>
+  </g>
+
+  <g transform="translate(305, 75)">
+    <rect width="160" height="36" rx="18" fill="#38bdf8" fill-opacity="0.15" stroke="#7dd3fc" stroke-width="1.2" />
+    <text x="80" y="23" fill="#e0f2fe" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" text-anchor="middle">SUPER-G FINALS</text>
+  </g>
+
+  <!-- Headline -->
+  <text x="80" y="195" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="900" letter-spacing="-0.5">
+    Alpine Skiing World Cup
+  </text>
+  <text x="80" y="255" fill="url(#n087-glacier)" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800">
+    Hahnenkamm Kitzbühel
+  </text>
+
+  <!-- Lead Paragraph -->
+  <text x="80" y="320" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400">
+    The world's most perilous downhill and Super-G speed course readies for 65 international racers.
+  </text>
+  <text x="80" y="355" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400">
+    Sub-zero track conditioning, grandstand ticket releases, and alpine village passes confirmed.
+  </text>
+
+  <!-- Event Info Card -->
+  <g transform="translate(80, 415)">
+    <rect width="700" height="135" rx="16" fill="#08182b" fill-opacity="0.85" stroke="#16395b" stroke-width="1.5" />
+
+    <g transform="translate(40, 45)">
+      <text x="0" y="0" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">THE STREIF COURSE</text>
+      <text x="0" y="24" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">85% GRADIENT • 3,312 METERS</text>
+    </g>
+
+    <line x1="290" y1="20" x2="290" y2="115" stroke="#16395b" stroke-width="1.5" />
+
+    <g transform="translate(320, 45)">
+      <text x="0" y="0" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">KITZBÜHEL, AUSTRIA</text>
+      <text x="0" y="24" fill="#fbbf24" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">CRYSTAL GLOBE TROPHY</text>
+    </g>
+
+    <line x1="530" y1="20" x2="530" y2="115" stroke="#16395b" stroke-width="1.5" />
+    <g transform="translate(555, 48)">
+      <text x="0" y="0" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800">JAN 23-25, 2027</text>
+      <text x="0" y="22" fill="#7dd3fc" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">11:30 CET • LIVE EUROSPORT</text>
+      <text x="0" y="44" fill="#4ade80" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">TICKETS DISPATCHED</text>
+    </g>
+  </g>
+
+  <!-- TicketFlow Brand Bottom Bar -->
+  <g transform="translate(80, 605)">
+    <rect width="180" height="34" rx="8" fill="#38bdf8" />
+    <text x="90" y="22" fill="#04121e" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="1" text-anchor="middle">RESERVE PASSES</text>
+  </g>
+
+  <text x="1120" y="626" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1.5" text-anchor="end">
+    TICKETFLOW WINTER SPORTS #087
+  </text>
+</svg>

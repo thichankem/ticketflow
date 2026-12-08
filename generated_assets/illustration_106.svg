@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Evening Networking Cocktail Reception with Mingling Silhouettes">
+  <defs>
+    <linearGradient id="bg_106" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="50%" stop-color="#180d36"/>
+      <stop offset="100%" stop-color="#05020a"/>
+    </linearGradient>
+    <radialGradient id="glow_106" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#d946ef" stop-opacity="0.3"/>
+      <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="table_cloth_106" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <filter id="glow_filter_106" filterUnits="userSpaceOnUse" x="-120" y="-120" width="1040" height="1040">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_106)"/>
+  <rect width="800" height="800" rx="28" fill="url(#glow_106)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="8 6" opacity="0.3"/>
+
+  <!-- Festoon String Lights Across the Ceiling -->
+  <path d="M 0 100 Q 200 160 400 110 Q 600 160 800 100" fill="none" stroke="#64748b" stroke-width="1.5"/>
+  <path d="M 0 160 Q 250 220 500 170 Q 650 210 800 160" fill="none" stroke="#64748b" stroke-width="1.5"/>
+  <!-- Glowing Bulbs on Strings -->
+  <circle cx="80" cy="120" r="5" fill="#fef08a" filter="url(#glow_filter_106)"/>
+  <circle cx="160" cy="140" r="5" fill="#fde047" filter="url(#glow_filter_106)"/>
+  <circle cx="260" cy="150" r="5" fill="#fde047" filter="url(#glow_filter_106)"/>
+  <circle cx="350" cy="125" r="5" fill="#fef08a" filter="url(#glow_filter_106)"/>
+  <circle cx="450" cy="120" r="5" fill="#fde047" filter="url(#glow_filter_106)"/>
+  <circle cx="560" cy="150" r="5" fill="#fef08a" filter="url(#glow_filter_106)"/>
+  <circle cx="670" cy="140" r="5" fill="#fde047" filter="url(#glow_filter_106)"/>
+  <circle cx="750" cy="115" r="5" fill="#fef08a" filter="url(#glow_filter_106)"/>
+
+  <!-- Warm Bokeh Orbs in Background -->
+  <circle cx="140" cy="240" r="35" fill="#f43f5e" opacity="0.12"/>
+  <circle cx="280" cy="190" r="50" fill="#fbbf24" opacity="0.1"/>
+  <circle cx="520" cy="220" r="45" fill="#06b6d4" opacity="0.1"/>
+  <circle cx="680" cy="250" r="30" fill="#a855f7" opacity="0.15"/>
+  <circle cx="400" cy="270" r="60" fill="#fbbf24" opacity="0.08"/>
+
+  <!-- Background Cocktail Bar & Tiered Bottle Shelves -->
+  <rect x="220" y="240" width="360" height="90" rx="6" fill="#0b0f19" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="220" y1="285" x2="580" y2="285" stroke="#06b6d4" stroke-width="2" filter="url(#glow_filter_106)"/>
+  <line x1="220" y1="325" x2="580" y2="325" stroke="#f43f5e" stroke-width="2" filter="url(#glow_filter_106)"/>
+  <!-- Liquor Bottles on Shelves (Silhouettes & Neon Fills) -->
+  <rect x="250" y="255" width="8" height="28" fill="#fbbf24" opacity="0.7"/>
+  <rect x="264" y="250" width="10" height="33" fill="#06b6d4" opacity="0.7"/>
+  <rect x="280" y="258" width="9" height="25" fill="#14b8a6" opacity="0.7"/>
+  <rect x="300" y="252" width="11" height="31" fill="#f43f5e" opacity="0.7"/>
+  <rect x="480" y="252" width="10" height="31" fill="#a855f7" opacity="0.7"/>
+  <rect x="498" y="256" width="8" height="27" fill="#fbbf24" opacity="0.7"/>
+  <rect x="512" y="250" width="12" height="33" fill="#06b6d4" opacity="0.7"/>
+  <rect x="532" y="255" width="9" height="28" fill="#14b8a6" opacity="0.7"/>
+
+  <!-- Reception Ballroom Floor (Dark Polished Parquet Reflection) -->
+  <polygon points="0,520 800,520 800,800 0,800" fill="#04020a"/>
+  <line x1="0" y1="520" x2="800" y2="520" stroke="#1e293b" stroke-width="2"/>
+  <!-- Floor Reflection Waves -->
+  <ellipse cx="400" cy="680" rx="380" ry="80" fill="#1e1b4b" opacity="0.3"/>
+
+  <!-- ==================================================== -->
+  <!-- HIGH-BOY COCKTAIL TABLES                             -->
+  <!-- ==================================================== -->
+  <!-- Center Cocktail Table -->
+  <g transform="translate(400, 560)">
+    <!-- Floor Shadow -->
+    <ellipse cx="0" cy="180" rx="60" ry="14" fill="#020617" opacity="0.9"/>
+    <!-- Round Chrome Base -->
+    <ellipse cx="0" cy="175" rx="45" ry="10" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+    <!-- Slim Stem Pole -->
+    <line x1="0" y1="0" x2="0" y2="175" stroke="#64748b" stroke-width="6"/>
+    <!-- Spandex Contoured Tablecloth Wrap -->
+    <path d="M -50 0 Q 0 80 -18 170 L 18 170 Q 0 80 50 0 Z" fill="url(#table_cloth_106)" stroke="#334155" stroke-width="1"/>
+    <!-- Round Tabletop Surface -->
+    <ellipse cx="0" cy="0" rx="60" ry="15" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+    <!-- Glowing Table LED Centerpiece (Votive Candle / Cube) -->
+    <rect x="-10" y="-22" width="20" height="18" rx="4" fill="#fbbf24" opacity="0.85" filter="url(#glow_filter_106)"/>
+    <ellipse cx="0" cy="-22" rx="6" ry="3" fill="#ffffff"/>
+    <!-- Two Cocktail Glasses on Table -->
+    <!-- Martini Glass Left -->
+    <polygon points="-32,-20 -20,-20 -26,-6" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+    <line x1="-26" y1="-6" x2="-26" y2="4" stroke="#38bdf8" stroke-width="1.5"/>
+    <line x1="-30" y1="4" x2="-22" y2="4" stroke="#38bdf8" stroke-width="1.5"/>
+    <circle cx="-26" cy="-14" r="2" fill="#22c55e"/>
+    <!-- Champagne Flute Right -->
+    <rect x="22" y="-24" width="7" height="18" rx="3" fill="none" stroke="#f43f5e" stroke-width="1.5"/>
+    <line x1="25" y1="-6" x2="25" y2="4" stroke="#f43f5e" stroke-width="1.5"/>
+    <line x1="21" y1="4" x2="29" y2="4" stroke="#f43f5e" stroke-width="1.5"/>
+  </g>
+
+  <!-- Left Cocktail Table -->
+  <g transform="translate(140, 580)">
+    <ellipse cx="0" cy="160" rx="45" ry="10" fill="#020617" opacity="0.8"/>
+    <path d="M -40 0 Q 0 70 -14 155 L 14 155 Q 0 70 40 0 Z" fill="url(#table_cloth_106)" stroke="#1e293b" stroke-width="1"/>
+    <ellipse cx="0" cy="0" rx="45" ry="12" fill="#0f172a" stroke="#14b8a6" stroke-width="1.5"/>
+    <rect x="-7" y="-18" width="14" height="14" rx="3" fill="#14b8a6" opacity="0.8" filter="url(#glow_filter_106)"/>
+  </g>
+
+  <!-- Right Cocktail Table -->
+  <g transform="translate(660, 580)">
+    <ellipse cx="0" cy="160" rx="45" ry="10" fill="#020617" opacity="0.8"/>
+    <path d="M -40 0 Q 0 70 -14 155 L 14 155 Q 0 70 40 0 Z" fill="url(#table_cloth_106)" stroke="#1e293b" stroke-width="1"/>
+    <ellipse cx="0" cy="0" rx="45" ry="12" fill="#0f172a" stroke="#f43f5e" stroke-width="1.5"/>
+    <rect x="-7" y="-18" width="14" height="14" rx="3" fill="#f43f5e" opacity="0.8" filter="url(#glow_filter_106)"/>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- MINGLING PROFESSIONAL SILHOUETTES                   -->
+  <!-- ==================================================== -->
+  <!-- Group 1: Two People Conversing Around Center Table -->
+  <!-- Person Left (Facing Right, holding cocktail glass) -->
+  <g fill="#0b0f19" stroke="#1e293b" stroke-width="1">
+    <!-- Head & Hair -->
+    <circle cx="310" cy="420" r="22" stroke="#06b6d4" stroke-width="1.5"/>
+    <!-- Neck & Blazer Torso -->
+    <path d="M 290 445 C 290 445, 310 442, 330 445 L 340 590 L 280 590 Z"/>
+    <!-- Arm raised with glass -->
+    <path d="M 325 465 L 360 495 L 372 475" stroke="#38bdf8" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <!-- Champagne glass in hand -->
+    <path d="M 370 475 L 378 458 L 388 458 L 380 475 Z" fill="#fbbf24" stroke="#ffffff" stroke-width="1"/>
+    <line x1="375" y1="475" x2="375" y2="485" stroke="#ffffff" stroke-width="1.5"/>
+    <!-- Legs / Slacks -->
+    <path d="M 285 590 L 295 760 L 310 760 L 312 590 Z"/>
+    <path d="M 314 590 L 322 760 L 336 760 L 338 590 Z"/>
+  </g>
+
+  <!-- Person Right (Facing Left, listening attentively) -->
+  <g fill="#0b0f19" stroke="#1e293b" stroke-width="1">
+    <circle cx="490" cy="415" r="22" stroke="#d946ef" stroke-width="1.5"/>
+    <!-- Stylish Ponytail / Hair knot -->
+    <circle cx="514" cy="412" r="9"/>
+    <!-- Dress / Blazer Silhouette -->
+    <path d="M 470 440 C 480 438, 510 440, 515 445 L 520 600 L 465 600 Z"/>
+    <!-- Arm holding smartphone / clutch -->
+    <path d="M 475 465 L 450 500 L 440 490" stroke="#f43f5e" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <rect x="432" y="482" width="14" height="20" rx="3" fill="#38bdf8"/>
+    <!-- Slacks / Heels -->
+    <path d="M 470 600 L 478 760 L 490 760 L 492 600 Z"/>
+    <path d="M 495 600 L 505 760 L 518 760 L 515 600 Z"/>
+  </g>
+
+  <!-- Background Mingling Silhouette (Far Left) -->
+  <g fill="#060913" opacity="0.8">
+    <circle cx="90" cy="460" r="18"/>
+    <path d="M 70 480 L 110 480 L 115 630 L 65 630 Z"/>
+    <path d="M 70 630 L 78 750 L 90 750 L 92 630 Z"/>
+    <path d="M 94 630 L 102 750 L 112 750 L 110 630 Z"/>
+  </g>
+
+  <!-- Background Mingling Silhouette (Far Right) -->
+  <g fill="#060913" opacity="0.8">
+    <circle cx="710" cy="455" r="18"/>
+    <path d="M 690 475 L 730 475 L 735 630 L 685 630 Z"/>
+    <path d="M 690 630 L 698 750 L 710 750 L 712 630 Z"/>
+    <path d="M 714 630 L 722 750 L 732 750 L 730 630 Z"/>
+    <line x1="700" y1="500" x2="680" y2="520" stroke="#06b6d4" stroke-width="4"/>
+  </g>
+
+  <!-- Floating Toasting Sparkles & Particles -->
+  <circle cx="375" cy="450" r="2" fill="#fbbf24" filter="url(#glow_filter_106)"/>
+  <circle cx="390" cy="440" r="1.5" fill="#ffffff"/>
+  <circle cx="360" cy="435" r="1.5" fill="#fde047"/>
+  <circle cx="430" cy="470" r="2" fill="#06b6d4" opacity="0.8"/>
+  <circle cx="210" cy="380" r="2" fill="#f43f5e" opacity="0.7"/>
+  <circle cx="580" cy="370" r="2" fill="#14b8a6" opacity="0.7"/>
+</svg>

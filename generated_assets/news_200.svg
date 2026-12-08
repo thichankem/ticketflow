@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-200" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140924" />
+      <stop offset="50%" stop-color="#221038" />
+      <stop offset="100%" stop-color="#0a0413" />
+    </linearGradient>
+    <radialGradient id="glow-200" cx="72%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.35" />
+      <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#140924" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="rose-200" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="35%" stop-color="#ec4899" />
+      <stop offset="70%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+    <linearGradient id="gold-200" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <filter id="shadow-200" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.7" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bg-200)" />
+  <rect width="1200" height="675" fill="url(#glow-200)" />
+
+  <!-- Notre-Dame Gothic Cathedral Towers & Stained Glass Rose Window (Right) -->
+  <g transform="translate(660, 45)" filter="url(#shadow-200)">
+    <!-- Notre-Dame Gothic Western Façade & Twin Towers Silhouette -->
+    <g fill="#170d2b" stroke="#6b21a8" stroke-width="2" opacity="0.8">
+      <!-- Base Main Façade -->
+      <rect x="70" y="240" width="320" height="220" />
+      <!-- Left Tower -->
+      <rect x="70" y="90" width="100" height="150" />
+      <!-- Right Tower -->
+      <rect x="290" y="90" width="100" height="150" />
+      <!-- Central Spire Silhouette -->
+      <polygon points="230,20 222,240 238,240" fill="#f59e0b" stroke="none" opacity="0.9" />
+
+      <!-- Triple Gothic Portal Arches at Base -->
+      <path d="M 100,460 L 100,380 C 100,340 140,340 140,380 L 140,460" />
+      <path d="M 200,460 L 200,350 C 200,310 260,310 260,350 L 260,460" stroke="#f59e0b" stroke-width="2.5" />
+      <path d="M 320,460 L 320,380 C 320,340 360,340 360,380 L 360,460" />
+    </g>
+
+    <!-- Masterpiece Stained Glass Rose Window (Center Façade) -->
+    <g transform="translate(230, 240)">
+      <!-- Outer Gothic Stone Ring -->
+      <circle cx="0" cy="0" r="75" fill="#1e1037" stroke="url(#gold-200)" stroke-width="4" />
+      <circle cx="0" cy="0" r="60" fill="url(#rose-200)" opacity="0.85" />
+      <circle cx="0" cy="0" r="40" fill="#2e1065" stroke="url(#gold-200)" stroke-width="2.5" />
+      <circle cx="0" cy="0" r="18" fill="url(#gold-200)" />
+
+      <!-- Radiating Rose Window Stone Tracery Spokes -->
+      <g stroke="#ffffff" stroke-width="2" opacity="0.8">
+        <line x1="0" y1="-60" x2="0" y2="60" />
+        <line x1="-60" y1="0" x2="60" y2="0" />
+        <line x1="-42" y1="-42" x2="42" y2="42" />
+        <line x1="-42" y1="42" x2="42" y2="-42" />
+      </g>
+    </g>
+
+    <!-- Heavenly Celestial Rays from Rose Window -->
+    <g stroke="url(#gold-200)" stroke-width="1.5" opacity="0.4">
+      <line x1="230" y1="240" x2="60" y2="40" stroke-dasharray="4 6" />
+      <line x1="230" y1="240" x2="400" y2="40" stroke-dasharray="4 6" />
+      <line x1="230" y1="240" x2="50" y2="350" stroke-dasharray="4 6" />
+      <line x1="230" y1="240" x2="410" y2="350" stroke-dasharray="4 6" />
+    </g>
+  </g>
+
+  <!-- Editorial Info & Headline Block (Left) -->
+  <g transform="translate(80, 80)">
+    <!-- Badge -->
+    <g>
+      <rect width="210" height="36" rx="18" fill="#3b0764" stroke="#a855f7" stroke-width="1.5" />
+      <circle cx="22" cy="18" r="5" fill="#f59e0b" />
+      <text x="36" y="23" fill="#f5d0fe" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2">SACRED ARCHITECTURE</text>
+    </g>
+
+    <!-- Sub-tag -->
+    <text x="0" y="80" fill="#f59e0b" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" letter-spacing="3">HISTORIC CATHEDRAL REOPENING</text>
+
+    <!-- Headline -->
+    <text x="0" y="150" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" filter="url(#shadow-200)">
+      <tspan x="0" dy="0">Notre-Dame de Paris</tspan>
+      <tspan x="0" dy="54">Reopens Grand Nave with</tspan>
+      <tspan x="0" dy="54" fill="url(#rose-200)">Sacred Art Masterpieces</tspan>
+    </text>
+
+    <!-- Synopsis -->
+    <text x="0" y="340" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="400">
+      <tspan x="0" dy="0">Stained glass rose windows sparkle as painstakingly restored</tspan>
+      <tspan x="0" dy="28">gothic relics and centuries-old liturgical treasures return home.</tspan>
+    </text>
+
+    <!-- Footer Metadata -->
+    <g transform="translate(0, 420)">
+      <line x1="0" y1="0" x2="480" y2="0" stroke="#334155" stroke-width="1" opacity="0.6" />
+      <circle cx="10" cy="30" r="4" fill="#a855f7" />
+      <text x="24" y="34" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1">6 MIN READ • HERITAGE RESTORATION REPORT</text>
+    </g>
+  </g>
+</svg>

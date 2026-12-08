@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-072" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a14" />
+      <stop offset="50%" stop-color="#141426" />
+      <stop offset="100%" stop-color="#241014" />
+    </linearGradient>
+    <linearGradient id="scarlet-amber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+    <filter id="shadow-072" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.7" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg-072)" />
+
+  <!-- SRE Telemetry Uptime Gauge & Chaos Fire Art -->
+  <g transform="translate(850, 320)" opacity="0.85">
+    <!-- Semi-circular Dial Gauge -->
+    <path d="M -110,30 A 110 110 0 0 1 110,30" stroke="#334155" stroke-width="16" fill="none" stroke-linecap="round" />
+    <path d="M -110,30 A 110 110 0 0 1 70,-85" stroke="url(#scarlet-amber)" stroke-width="16" fill="none" stroke-linecap="round" />
+
+    <!-- Gauge needle -->
+    <line x1="0" y1="30" x2="60" y2="-65" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+    <circle cx="0" cy="30" r="14" fill="#f43f5e" stroke="#ffffff" stroke-width="2" />
+
+    <!-- 99.999% SLA display -->
+    <text x="0" y="80" fill="#fbbf24" font-family="Courier New, monospace" font-size="24" font-weight="900" text-anchor="middle">99.999%</text>
+    <text x="0" y="105" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">AVAILABILITY SLO</text>
+  </g>
+
+  <!-- Category Badge -->
+  <g transform="translate(100, 95)">
+    <rect width="210" height="38" rx="19" fill="#2d0b13" stroke="url(#scarlet-amber)" stroke-width="1.5" />
+    <circle cx="24" cy="19" r="6" fill="#f43f5e" />
+    <text x="117" y="24" fill="#fda4af" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="2" text-anchor="middle">SRE CON 2026</text>
+  </g>
+
+  <!-- Headline & Subtitle -->
+  <text x="100" y="210" fill="#ffffff" font-family="system-ui, sans-serif" font-size="52" font-weight="800" filter="url(#shadow-072)">
+    Site Reliability Engineering
+  </text>
+  <text x="100" y="275" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="44" font-weight="700" filter="url(#shadow-072)">
+    Chaos Tests &amp; SLO Governance
+  </text>
+
+  <text x="100" y="340" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="22" font-weight="400">
+    Incident commanders analyze blast-radius containment, automated failover drills,
+  </text>
+  <text x="100" y="375" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="22" font-weight="400">
+    open telemetry cardinality reduction, and self-healing cloud clusters.
+  </text>
+
+  <!-- Info Strip -->
+  <g transform="translate(100, 480)">
+    <rect width="520" height="70" rx="14" fill="#17080c" stroke="#4c0519" stroke-width="1.5" />
+    <text x="35" y="42" fill="#f43f5e" font-family="Courier New, monospace" font-size="16" font-weight="bold">SLO</text>
+    <text x="80" y="32" fill="#fda4af" font-family="system-ui, sans-serif" font-size="13" font-weight="600">CONFERENCE DATES</text>
+    <text x="80" y="52" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="700">MAR 24–26, 2026 • HYATT REGENCY, SANTA CLARA</text>
+  </g>
+
+  <g transform="translate(100, 580)">
+    <rect width="180" height="34" rx="17" fill="#4c0519" stroke="#f43f5e" stroke-width="1" />
+    <circle cx="20" cy="17" r="5" fill="#f43f5e" />
+    <text x="100" y="22" fill="#ffe4e6" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">SRE PASSES</text>
+  </g>
+</svg>

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b160-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#022c22" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#064e3b" />
+    </linearGradient>
+    <linearGradient id="b160-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+    <linearGradient id="b160-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <filter id="b160-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b160-bg)" />
+
+  <!-- Printmaking Vectors: Registration Crosshairs, Ink Plates, Halftones -->
+  <g transform="translate(800, 50)" opacity="0.85">
+    <!-- Registration Marks -->
+    <g transform="translate(320, 40)">
+      <circle cx="0" cy="0" r="14" fill="none" stroke="#fbbf24" stroke-width="1.5" />
+      <line x1="-20" y1="0" x2="20" y2="0" stroke="#fbbf24" stroke-width="1.5" />
+      <line x1="0" y1="-20" x2="0" y2="20" stroke="#fbbf24" stroke-width="1.5" />
+    </g>
+    <g transform="translate(40, 260)">
+      <circle cx="0" cy="0" r="14" fill="none" stroke="#34d399" stroke-width="1.5" />
+      <line x1="-20" y1="0" x2="20" y2="0" stroke="#34d399" stroke-width="1.5" />
+      <line x1="0" y1="-20" x2="0" y2="20" stroke="#34d399" stroke-width="1.5" />
+    </g>
+
+    <!-- Overlapping Ink Color Plates (Mint & Gold Riso Layers) -->
+    <!-- Layer 1: Mint Plate -->
+    <rect x="70" y="50" width="170" height="190" rx="4" fill="#10b981" fill-opacity="0.35" stroke="#34d399" stroke-width="2" />
+    <!-- Layer 2: Gold Plate Overlap -->
+    <rect x="130" y="80" width="170" height="190" rx="4" fill="#fbbf24" fill-opacity="0.3" stroke="#fbbf24" stroke-width="2" />
+
+    <!-- Overlap Interaction Area -->
+    <rect x="130" y="80" width="110" height="160" fill="#064e3b" fill-opacity="0.4" />
+
+    <!-- Halftone Dot Grid Pattern in Mint Plate -->
+    <g fill="#34d399" opacity="0.6">
+      <circle cx="90" cy="70" r="2" /><circle cx="110" cy="70" r="3" /><circle cx="130" cy="70" r="4" /><circle cx="150" cy="70" r="5" />
+      <circle cx="90" cy="95" r="2" /><circle cx="110" cy="95" r="3" /><circle cx="130" cy="95" r="4" /><circle cx="150" cy="95" r="5" />
+      <circle cx="90" cy="120" r="2" /><circle cx="110" cy="120" r="3.5" /><circle cx="130" cy="120" r="4.5" /><circle cx="150" cy="120" r="6" />
+      <circle cx="90" cy="145" r="2" /><circle cx="110" cy="145" r="3.5" /><circle cx="130" cy="145" r="4.5" /><circle cx="150" cy="145" r="6" />
+      <circle cx="90" cy="170" r="2" /><circle cx="110" cy="170" r="3" /><circle cx="130" cy="170" r="4" /><circle cx="150" cy="170" r="5" />
+    </g>
+
+    <!-- Squeegee Tool Silhouette -->
+    <rect x="160" y="240" width="140" height="24" rx="4" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5" />
+    <path d="M 160,264 L 300,264 L 290,285 L 170,285 Z" fill="#fbbf24" opacity="0.7" />
+  </g>
+
+  <!-- Category Pill Badge -->
+  <g transform="translate(80, 50)">
+    <rect width="210" height="32" rx="16" fill="#064e3b" stroke="#34d399" stroke-width="1.5" />
+    <circle cx="20" cy="16" r="5" fill="#34d399" />
+    <text x="115" y="21" fill="#ecfdf5" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">PRINT STUDIO LAB</text>
+  </g>
+
+  <!-- Event Title & Subtitle -->
+  <text x="80" y="140" fill="#ffffff" font-family="system-ui, sans-serif" font-size="36" font-weight="800" filter="url(#b160-shadow)">
+    PRINTMAKING &amp; RISOGRAPH STUDIO
+  </text>
+  <text x="80" y="185" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+    Multicolor ink separation, stencil drum preparation &amp; tactile screen-print editioning
+  </text>
+
+  <!-- Metadata -->
+  <g transform="translate(80, 230)">
+    <rect width="380" height="28" rx="6" fill="#0f172a" opacity="0.75" />
+    <text x="14" y="19" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14" font-weight="500">
+      📅 MAR 04-06, 2027   📍 PRESS HOUSE, MELBOURNE
+    </text>
+  </g>
+
+  <!-- CTA Button & Price Badge -->
+  <g transform="translate(80, 285)">
+    <rect width="200" height="46" rx="8" fill="url(#b160-accent)" />
+    <text x="100" y="29" fill="#064e3b" font-family="system-ui, sans-serif" font-size="15" font-weight="800" text-anchor="middle">
+      BOOK WORKBENCH
+    </text>
+  </g>
+  <g transform="translate(295, 285)">
+    <rect width="130" height="46" rx="8" fill="#0f172a" stroke="#047857" stroke-width="1.5" />
+    <text x="65" y="18" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">3-DAY PASS</text>
+    <text x="65" y="37" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">$260 USD</text>
+  </g>
+
+  <!-- TicketFlow Branding -->
+  <g transform="translate(1080, 350)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#0f172a" stroke="#047857" stroke-width="1" />
+    <text x="0" y="16" fill="#34d399" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+      TICKETFLOW
+    </text>
+  </g>
+</svg>

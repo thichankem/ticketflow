@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b038-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#04101e" />
+      <stop offset="50%" stop-color="#0a203b" />
+      <stop offset="100%" stop-color="#161c47" />
+    </linearGradient>
+    <linearGradient id="b038-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+    <filter id="b038-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.7" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b038-bg)" />
+
+  <!-- Thematic Ambient Vector Art: Liquid Drum & Bass Droplets & Flowing Ribbon Waves -->
+  <g opacity="0.35" fill="none">
+    <!-- Liquid Flowing Stream -->
+    <path d="M 680,260 C 800,160 900,340 1020,200 C 1140,60 1200,240 1220,180" stroke="#38bdf8" stroke-width="3" />
+    <path d="M 680,290 C 800,190 900,370 1020,230 C 1140,90 1200,270 1220,210" stroke="#818cf8" stroke-width="2" />
+    <!-- Floating Droplets -->
+    <circle cx="850" cy="180" r="16" fill="#38bdf8" opacity="0.4" />
+    <circle cx="950" cy="280" r="22" fill="#818cf8" opacity="0.4" />
+    <circle cx="1060" cy="140" r="18" fill="#38bdf8" opacity="0.5" />
+    <circle cx="1120" cy="220" r="12" fill="#818cf8" opacity="0.6" />
+    <circle cx="1020" cy="200" r="140" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="10 5" />
+  </g>
+
+  <!-- Category Badge -->
+  <g transform="translate(80, 55)">
+    <rect width="180" height="32" rx="16" fill="#0f172a" stroke="url(#b038-accent)" stroke-width="1.5" />
+    <circle cx="20" cy="16" r="4" fill="#38bdf8" />
+    <text x="100" y="21" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">LIQUID DNB</text>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="80" y="145" fill="#ffffff" font-family="system-ui, sans-serif" font-size="42" font-weight="800" filter="url(#b038-shadow)">
+    Liquid Drum &amp; Bass Sanctuary
+  </text>
+  <text x="80" y="188" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+    Soulful Vocals, Rolling Breakbeats &amp; Atmospheric Lush Soundscapes
+  </text>
+
+  <!-- Date & Location -->
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      OCT 23, 2026 • 10:00 PM   |   Waterfront Warehouse, Leeds, UK
+    </text>
+  </g>
+
+  <!-- CTA Button & Price Badge -->
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b038-accent)" />
+    <text x="95" y="29" fill="#0f172a" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1" text-anchor="middle">
+      BOOK TICKETS
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="130" height="46" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1" />
+    <text x="65" y="19" fill="#64748b" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">FROM</text>
+    <text x="65" y="37" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">£24.00</text>
+  </g>
+
+  <!-- TicketFlow Brand Watermark -->
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1" />
+    <text x="0" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1" text-anchor="middle">
+      TICKETFLOW
+    </text>
+  </g>
+</svg>

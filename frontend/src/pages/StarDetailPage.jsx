@@ -319,7 +319,7 @@ export const StarDetailPage = () => {
         </aside>
 
         {/* RIGHT COLUMN: Event Schedule Main Content */}
-        <main className="star-activity-main">
+        <section className="star-activity-main" aria-label="Lịch hoạt động và sự kiện">
           <div className="card star-activity-card">
             {/* Header Row with Filter Mode Pills */}
             <div className="star-activity-header">
@@ -442,7 +442,7 @@ export const StarDetailPage = () => {
               </div>
             )}
           </div>
-        </main>
+        </section>
       </div>
     </div>
   );

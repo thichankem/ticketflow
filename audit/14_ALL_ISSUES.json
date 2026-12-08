@@ -1,0 +1,1467 @@
+[
+  {
+    "id": "FE-ISSUE-01",
+    "title": "Runtime Crash khi Quản trị viên bấm Hoàn tiền hàng loạt",
+    "category": "FRONTEND",
+    "severity": "CRITICAL",
+    "status": "CONFIRMED",
+    "filePath": "frontend/src/components/admin/AdminEventsTab.jsx",
+    "lineRange": "95-108",
+    "codeSnippet": "const res = await api.client.post(`/admin/events/${massRefundTarget.id}/mass-refund`);",
+    "description": "Hàm confirmMassRefund gọi thuộc tính api.client.post. Tuy nhiên api.js không xuất thuộc tính client, dẫn đến TypeError khi thao tác.",
+    "rootCause": "Nhầm lẫn API interface giữa Axios client instance và Native Fetch wrapper.",
+    "reproduceSteps": [
+      "Đăng nhập Admin",
+      "Vào /admin > Sự kiện",
+      "Bấm Hoàn tiền hàng loạt trên sự kiện bất kỳ",
+      "Xác nhận trong modal"
+    ],
+    "expectedBehavior": "Gửi request POST /api/admin/events/:id/mass-refund và thông báo thành công.",
+    "actualBehavior": "Trình duyệt crash với lỗi TypeError: Cannot read properties of undefined (reading 'post').",
+    "impact": "Tính năng xử lý hoàn tiền sự kiện khẩn cấp của Quản trị viên bị tê liệt 100%.",
+    "affectedModules": [
+      "AdminEventsTab.jsx",
+      "api.js",
+      "admin.routes.js"
+    ],
+    "proposedSolution": "Thay api.client.post bằng api.post trong AdminEventsTab.jsx.",
+    "regressionTestCase": "Mô phỏng click xác nhận Mass Refund và kiểm tra request mạng được gửi thành công với HTTP 200."
+  },
+  {
+    "id": "FE-ISSUE-02",
+    "title": "ReceiptPage chỉ là trang chuyển hướng giả lập (Stub)",
+    "category": "FRONTEND",
+    "severity": "HIGH",
+    "status": "CONFIRMED",
+    "filePath": "frontend/src/pages/ReceiptPage.jsx",
+    "lineRange": "1-6",
+    "codeSnippet": "export const ReceiptPage = () => <Navigate to=\"/my-tickets\" replace />;",
+    "description": "Trang biên lai điện tử /receipt/:publicId không có nội dung giao diện mà chỉ chuyển hướng sang /my-tickets, khiến khách vãng lai bị chuyển hướng sang /login.",
+    "rootCause": "Chưa hoàn thiện component hiển thị hóa đơn và phân quyền biên lai theo đặc tả SPEC REQ-ATT-09 và REQ-ATT-10.",
+    "reproduceSteps": [
+      "Mở trình duyệt ẩn danh",
+      "Truy cập /receipt/PUB-xxxx",
+      "Quan sát thấy bị chuyển hướng sang /login"
+    ],
+    "expectedBehavior": "Hiển thị bảng tóm tắt chi phí, tên sự kiện, họ tên người mua và nút In biên lai; ẩn mã QR đối với khách vãng lai.",
+    "actualBehavior": "Bị chuyển hướng sang /login ngay lập tức.",
+    "impact": "Làm trượt 11 bài kiểm thử UI/UX và vi phạm trực tiếp đặc tả chia sẻ biên lai công khai.",
+    "affectedModules": [
+      "ReceiptPage.jsx",
+      "orders.routes.js",
+      "e2e-ui-ux.test.js"
+    ],
+    "proposedSolution": "Xây dựng giao diện ReceiptPage.jsx hoàn chỉnh gọi GET /api/orders/receipt/:publicId.",
+    "regressionTestCase": "Truy cập /receipt/:publicId không đăng nhập và kiểm tra sự hiện diện của bảng biên lai và nút In."
+  },
+  {
+    "id": "FE-ISSUE-03",
+    "title": "Slider sự kiện trang chủ biến mất khi chọn tab Mới mở bán",
+    "category": "FRONTEND",
+    "severity": "HIGH",
+    "status": "CONFIRMED",
+    "filePath": "frontend/src/pages/HomePage.jsx",
+    "lineRange": "146, 319-322",
+    "codeSnippet": "return e.status === 'PUBLISHED' || !e.status;",
+    "description": "Tab Mới mở bán lọc sự kiện có status là PUBLISHED, trong khi toàn bộ sự kiện đang mở bán trong cơ sở dữ liệu có status là LIVE. Mảng sự kiện rỗng khiến khối slider bị unmount, biến mất cả thanh chuyển tab.",
+    "rootCause": "Không đồng bộ tên enum trạng thái sự kiện giữa frontend (PUBLISHED) và database (LIVE).",
+    "reproduceSteps": [
+      "Truy cập /",
+      "Cuộn tới Sự kiện sắp diễn ra",
+      "Bấm tab Mới mở bán",
+      "Quan sát toàn bộ khối slider biến mất"
+    ],
+    "expectedBehavior": "Hiển thị các sự kiện LIVE mới mở bán hoặc hiển thị thông báo rỗng nhưng giữ nguyên thanh tab.",
+    "actualBehavior": "Cả slider và thanh tab biến mất hoàn toàn khỏi DOM.",
+    "impact": "Trải nghiệm người dùng bị hỏng, khách không thể bấm lại tab khác nếu không refresh trang.",
+    "affectedModules": [
+      "HomePage.jsx",
+      "SliderSection.jsx"
+    ],
+    "proposedSolution": "Sửa điều kiện lọc: e.status === 'LIVE' || e.status === 'PUBLISHED' và tách thanh tab ra ngoài slider.",
+    "regressionTestCase": "Bấm tab Mới mở bán và xác nhận thanh tab vẫn hiển thị và sự kiện được lọc chính xác."
+  },
+  {
+    "id": "FE-ISSUE-04",
+    "title": "Nút xóa thông báo trên mobile không đạt kích thước vùng chạm tối thiểu 44x44px",
+    "category": "FRONTEND",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "frontend/src/index.css",
+    "lineRange": "notif-item-del-btn",
+    "codeSnippet": ".notif-item-del-btn { width: 24px; height: 24px; }",
+    "description": "Nút icon xóa thông báo trên di động có kích thước nhỏ hơn 44x44px, vi phạm tiêu chuẩn tiếp cận Web Accessibility WCAG 2.1.",
+    "rootCause": "Thiếu thuộc tính min-width và min-height 44px trên mobile class.",
+    "reproduceSteps": [
+      "Chạy npm run test:uiux",
+      "Quan sát thất bại tại bài kiểm tra 5.b2"
+    ],
+    "expectedBehavior": "Các nút thao tác trên di động đạt kích thước vùng chạm tối thiểu 44x44px.",
+    "actualBehavior": "Nút chỉ có kích thước 24x24px, trượt bài test 5.b2.",
+    "impact": "Gây khó khăn cho người dùng khi bấm nút trên màn hình cảm ứng di động.",
+    "affectedModules": [
+      "index.css",
+      "NotificationBell.jsx",
+      "NotificationsPage.jsx"
+    ],
+    "proposedSolution": "Thêm min-width: 44px; min-height: 44px; vào .notif-item-del-btn.",
+    "regressionTestCase": "Kiểm tra computed style của nút xóa thông báo có min-width >= 44px."
+  },
+  {
+    "id": "FE-ISSUE-05",
+    "title": "Số liệu thống kê giả lập trên Admin Analytics Dashboard",
+    "category": "FRONTEND",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "frontend/src/components/AdminAnalyticsDashboard.jsx",
+    "lineRange": "230, 246-320",
+    "codeSnippet": "const totalReports = baseCount > 0 ? baseCount : (refundedOrders.length + 4);",
+    "description": "Dashboard của quản trị viên tự ý tạo số liệu lưu lượng theo giờ và báo cáo vi phạm bằng công thức hình sin và hằng số ảo + 4.",
+    "rootCause": "Lập trình viên hardcode công thức tạo dữ liệu mẫu thay vì truy vấn dữ liệu thực tế.",
+    "reproduceSteps": [
+      "Đăng nhập Admin",
+      "Vào /admin, xem Biểu đồ phân bổ lưu lượng theo giờ",
+      "Quan sát số liệu được tính theo mảng cố định"
+    ],
+    "expectedBehavior": "Hiển thị dữ liệu thực thu thập từ cơ sở dữ liệu và phiên truy cập.",
+    "actualBehavior": "Hiển thị số liệu giả lập toán học.",
+    "impact": "Quản trị viên nhận thông tin phân tích sai lệch về tình hình hệ thống.",
+    "affectedModules": [
+      "AdminAnalyticsDashboard.jsx",
+      "TrafficDistributionChart.jsx"
+    ],
+    "proposedSolution": "Kết nối dashboard với telemetry và số liệu thực từ bảng reports.",
+    "regressionTestCase": "So sánh số liệu hiển thị trên dashboard với tổng số bản ghi thực tế trong database."
+  },
+  {
+    "id": "FE-ISSUE-06",
+    "title": "Thiếu trường nhập min_per_order và max_per_order trong form tạo và sửa hạng vé",
+    "category": "FRONTEND",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "frontend/src/components/events/form/EventTiersSection.jsx",
+    "lineRange": "80-145",
+    "codeSnippet": "// Thiếu input min_per_order và max_per_order trong JSX",
+    "description": "Cơ sở dữ liệu và backend hỗ trợ giới hạn số vé mua mỗi đơn hàng nhưng giao diện web không có ô nhập để ban tổ chức cấu hình.",
+    "rootCause": "Thiếu trường form trên giao diện frontend.",
+    "reproduceSteps": [
+      "Truy cập /organizer/events/new",
+      "Sang bước cấu hình Hạng vé",
+      "Tìm kiếm ô nhập Giới hạn mua -> Không có"
+    ],
+    "expectedBehavior": "Cho phép cấu hình min_per_order và max_per_order cho từng hạng vé.",
+    "actualBehavior": "Luôn bị mặc định giá trị 1 và 10.",
+    "impact": "Ban tổ chức không thể giới hạn gom vé hoặc tạo vé cặp/vé nhóm.",
+    "affectedModules": [
+      "EventTiersSection.jsx",
+      "OrganizerTiersTab.jsx"
+    ],
+    "proposedSolution": "Bổ sung 2 trường input số nguyên min_per_order và max_per_order vào form hạng vé.",
+    "regressionTestCase": "Tạo hạng vé với min=2, max=4 và kiểm tra dữ liệu lưu vào database đúng giá trị."
+  },
+  {
+    "id": "FE-ISSUE-07",
+    "title": "Thiếu chức năng thêm vé mời VIP trong Studio Ban tổ chức",
+    "category": "FRONTEND",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "frontend/src/components/organizer/OrganizerAttendeesTab.jsx",
+    "lineRange": "1-180",
+    "codeSnippet": "// Thiếu modal và nút gọi POST /api/events/:id/attendees",
+    "description": "Backend có API cấp vé mời nhưng giao diện ban tổ chức thiếu nút bấm và modal để tạo mới vé khách mời.",
+    "rootCause": "Chưa hoàn thiện giao diện cho endpoint POST /api/events/:id/attendees.",
+    "reproduceSteps": [
+      "Đăng nhập Organizer",
+      "Vào /organizer > Người tham dự",
+      "Tìm nút Thêm khách mời -> Không có"
+    ],
+    "expectedBehavior": "Có nút + Thêm vé mời VIP mở modal nhập thông tin khách mời.",
+    "actualBehavior": "Chỉ có bảng xem danh sách và nút xuất CSV.",
+    "impact": "Ban tổ chức không thể cấp vé mời qua giao diện web.",
+    "affectedModules": [
+      "OrganizerAttendeesTab.jsx",
+      "events.routes.js"
+    ],
+    "proposedSolution": "Bổ sung modal tạo vé mời trong OrganizerAttendeesTab.jsx.",
+    "regressionTestCase": "Mở modal thêm khách mời, nhập thông tin và xác nhận vé mới xuất hiện trong danh sách."
+  },
+  {
+    "id": "FE-ISSUE-08",
+    "title": "Thiếu chức năng chỉnh sửa thông tin người tham dự trong Studio",
+    "category": "FRONTEND",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "frontend/src/components/organizer/OrganizerAttendeesTab.jsx",
+    "lineRange": "120-170",
+    "codeSnippet": "// Thiếu action button và modal gọi PUT /api/events/:id/attendees/:attendeeId",
+    "description": "Ban tổ chức không thể sửa họ tên hoặc email của vé người tham dự khi có sai sót qua giao diện web.",
+    "rootCause": "Chưa xây dựng modal cập nhật thông tin attendee phía client.",
+    "reproduceSteps": [
+      "Vào tab Người tham dự",
+      "Quan sát các cột hành động không có nút chỉnh sửa"
+    ],
+    "expectedBehavior": "Có nút icon Edit trên từng hàng mở form sửa thông tin.",
+    "actualBehavior": "Không có khả năng chỉnh sửa thông tin người tham dự.",
+    "impact": "Khó khăn trong hỗ trợ khách hàng đổi tên/email vé sai sót.",
+    "affectedModules": [
+      "OrganizerAttendeesTab.jsx",
+      "attendee.service.js"
+    ],
+    "proposedSolution": "Thêm nút Edit và modal chỉnh sửa attendee.",
+    "regressionTestCase": "Sửa tên một người tham dự và kiểm tra tên cập nhật ngay trên bảng."
+  },
+  {
+    "id": "FE-ISSUE-09",
+    "title": "Thiếu chức năng phân quyền vai trò người dùng trong Admin Users Tab",
+    "category": "FRONTEND",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "frontend/src/components/admin/AdminUsersTab.jsx",
+    "lineRange": "80-160",
+    "codeSnippet": "// Thiếu dropdown thay đổi role ATTENDEE / ORGANIZER / ADMIN",
+    "description": "Quản trị viên chỉ có thể khóa/mở khóa tài khoản, không thể thay đổi vai trò quyền hạn của người dùng từ giao diện.",
+    "rootCause": "Chưa triển khai giao diện quản lý phân quyền (RBAC editor).",
+    "reproduceSteps": [
+      "Đăng nhập Admin",
+      "Vào /admin > Người dùng",
+      "Tìm kiếm chức năng đổi quyền user -> Không có"
+    ],
+    "expectedBehavior": "Cho phép Admin chọn vai trò mới và lưu phân quyền.",
+    "actualBehavior": "Chỉ có nút Khóa tài khoản.",
+    "impact": "Không thể nâng cấp tài khoản thành Organizer từ giao diện Admin.",
+    "affectedModules": [
+      "AdminUsersTab.jsx",
+      "admin.routes.js"
+    ],
+    "proposedSolution": "Bổ sung modal phân quyền tài khoản trong AdminUsersTab.jsx.",
+    "regressionTestCase": "Đổi quyền user từ ATTENDEE sang ORGANIZER và kiểm tra quyền được cập nhật."
+  },
+  {
+    "id": "FE-ISSUE-10",
+    "title": "Gói Bundle trang Admin vượt ngưỡng cảnh báo (386kB Chunk)",
+    "category": "PERFORMANCE",
+    "severity": "LOW",
+    "status": "CONFIRMED",
+    "filePath": "frontend/src/App.jsx",
+    "lineRange": "15-30",
+    "codeSnippet": "import AdminPage from './pages/AdminPage';",
+    "description": "Toàn bộ trang Admin và các thư viện biểu đồ được import tĩnh khiến chunk đạt 386kB, làm chậm tốc độ tải ban đầu.",
+    "rootCause": "Chưa áp dụng lazy splitting theo từng route và tab con.",
+    "reproduceSteps": [
+      "Chạy npm run build",
+      "Quan sát cảnh báo kích thước chunk lớn hơn 300kB"
+    ],
+    "expectedBehavior": "Tách nhỏ các tab admin và biểu đồ bằng React.lazy.",
+    "actualBehavior": "Một chunk lớn 386kB được tạo ra.",
+    "impact": "Tăng thời gian tải trang ban đầu trên kết nối mạng chậm.",
+    "affectedModules": [
+      "App.jsx",
+      "AdminPage.jsx"
+    ],
+    "proposedSolution": "Áp dụng React.lazy và Suspense cho AdminPage và các tab bên trong.",
+    "regressionTestCase": "Chạy npm run build và xác nhận không có chunk nào vượt quá 200kB."
+  },
+  {
+    "id": "FE-ISSUE-11",
+    "title": "Thiếu cơ chế ngăn chặn bấm nút nhiều lần (Debounce/Double-Click)",
+    "category": "FRONTEND",
+    "severity": "LOW",
+    "status": "CONFIRMED",
+    "filePath": "frontend/src/pages/CheckoutPage.jsx",
+    "lineRange": "210-250",
+    "codeSnippet": "<button onClick={handleCheckout} disabled={loading}>Thanh toán</button>",
+    "description": "Nếu người dùng click đúp cực nhanh trước khi state loading được cập nhật, có thể phát sinh 2 request checkout song song.",
+    "rootCause": "Phụ thuộc hoàn toàn vào React state loading bất đồng bộ thay vì cờ khóa đồng bộ tức thì.",
+    "reproduceSteps": [
+      "Bấm liên tục 2 lần cực nhanh vào nút Thanh toán tại trang Checkout"
+    ],
+    "expectedBehavior": "Chỉ có đúng 1 request được gửi lên server.",
+    "actualBehavior": "Có thể gửi 2 request song song lên backend.",
+    "impact": "Nguy cơ trùng lặp yêu cầu thanh toán hoặc lỗi xung đột trạng thái đơn hàng.",
+    "affectedModules": [
+      "CheckoutPage.jsx",
+      "CreateEventPage.jsx"
+    ],
+    "proposedSolution": "Áp dụng useRef lock hoặc debounce 500ms cho các nút thanh toán và tạo sự kiện.",
+    "regressionTestCase": "Mô phỏng click đúp liên tục và xác nhận chỉ có 1 request mạng được phát đi."
+  },
+  {
+    "id": "FE-ISSUE-12",
+    "title": "Trạng thái giỏ hàng không đồng bộ thời gian thực giữa các tab trình duyệt",
+    "category": "FRONTEND",
+    "severity": "LOW",
+    "status": "CONFIRMED",
+    "filePath": "frontend/src/context/CartContext.jsx",
+    "lineRange": "30-70",
+    "codeSnippet": "// Thiếu window.addEventListener('storage', ...)",
+    "description": "Khi người dùng mở 2 tab cùng lúc, thao tác giữ chỗ hoặc hủy giỏ hàng ở Tab 1 không tự động cập nhật sang Tab 2.",
+    "rootCause": "Chưa lắng nghe sự kiện storage event giữa các tab trình duyệt.",
+    "reproduceSteps": [
+      "Mở 2 tab trình duyệt cùng lúc",
+      "Tab 1 chọn vé giữ chỗ",
+      "Tab 2 vẫn hiển thị giỏ hàng rỗng"
+    ],
+    "expectedBehavior": "Cả 2 tab tự động đồng bộ trạng thái giỏ hàng.",
+    "actualBehavior": "Tab 2 giữ trạng thái cũ cho đến khi refresh trang.",
+    "impact": "Người dùng có thể thao tác trên giỏ hàng đã hết hạn hoặc bị thay đổi ở tab khác.",
+    "affectedModules": [
+      "CartContext.jsx"
+    ],
+    "proposedSolution": "Thêm storage listener trong CartContext để đồng bộ state giữa các tabs.",
+    "regressionTestCase": "Thay đổi localStorage ở tab 1 và kiểm tra tab 2 tự động cập nhật state."
+  },
+  {
+    "id": "FE-ISSUE-13",
+    "title": "Chưa kiểm tra dung lượng ảnh tối đa trước khi upload trên giao diện",
+    "category": "FRONTEND",
+    "severity": "LOW",
+    "status": "CONFIRMED",
+    "filePath": "frontend/src/components/ImageUploader.jsx",
+    "lineRange": "40-75",
+    "codeSnippet": "if (file.size > 10 * 1024 * 1024) setError('File too large');",
+    "description": "Giao diện chỉ hiển thị thông báo lỗi sau khi chọn tệp nhưng không reset input file, dẫn đến việc người dùng chọn lại cùng tệp không kích hoạt lại sự kiện onChange.",
+    "rootCause": "Không xóa giá trị event.target.value khi gặp file không hợp lệ.",
+    "reproduceSteps": [
+      "Chọn ảnh > 10MB",
+      "Thấy lỗi",
+      "Chọn lại chính file đó nhưng giảm dung lượng cùng tên -> Không kích hoạt onChange"
+    ],
+    "expectedBehavior": "Reset input file ngay khi phát hiện lỗi dung lượng.",
+    "actualBehavior": "Input file lưu tham chiếu cũ.",
+    "impact": "Gây khó chịu khi người dùng tải lại ảnh sửa lỗi.",
+    "affectedModules": [
+      "ImageUploader.jsx"
+    ],
+    "proposedSolution": "Gọi event.target.value = '' sau khi validate thất bại.",
+    "regressionTestCase": "Chọn file quá lớn, xác nhận lỗi hiển thị và input được reset sạch sẽ."
+  },
+  {
+    "id": "FE-ISSUE-14",
+    "title": "Thiếu banner cảnh báo mất kết nối mạng tức thì",
+    "category": "FRONTEND",
+    "severity": "LOW",
+    "status": "CONFIRMED",
+    "filePath": "frontend/src/App.jsx",
+    "lineRange": "40-60",
+    "codeSnippet": "// Thiếu window.addEventListener('offline', ...)",
+    "description": "Khi kết nối mạng internet bị ngắt, ứng dụng không hiển thị banner cảnh báo mà chỉ báo lỗi khi người dùng bấm vào các nút gọi API.",
+    "rootCause": "Chưa cài đặt bộ lắng nghe trạng thái mạng navigator.onLine.",
+    "reproduceSteps": [
+      "Tắt kết nối Wifi/Ethernet",
+      "Thao tác trên trang web -> Chỉ nhận thông báo lỗi sau khi request timeout"
+    ],
+    "expectedBehavior": "Hiển thị banner màu vàng Bạn đang offline ở đầu trang.",
+    "actualBehavior": "Không có cảnh báo cho đến khi request mạng bị lỗi.",
+    "impact": "Người dùng tiếp tục thao tác gây mất dữ liệu form đang nhập dở.",
+    "affectedModules": [
+      "App.jsx"
+    ],
+    "proposedSolution": "Thêm hook useNetworkStatus hiển thị banner OfflineAlert toàn cục.",
+    "regressionTestCase": "Mô phỏng sự kiện offline và kiểm tra banner cảnh báo xuất hiện ngay lập tức."
+  },
+  {
+    "id": "FE-ISSUE-15",
+    "title": "Liên kết điều hướng trên Mobile Drawer có thể bị sai active state",
+    "category": "FRONTEND",
+    "severity": "LOW",
+    "status": "CONFIRMED",
+    "filePath": "frontend/src/components/OrganizerLayout.jsx",
+    "lineRange": "45-60",
+    "codeSnippet": "className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}",
+    "description": "Trong một số kịch bản chuyển trang con (như /organizer/events/:id), mục Bảng quản trị sự kiện không giữ được highlight active.",
+    "rootCause": "Cần cấu hình so sánh tiền tố đường dẫn pathname.startsWith('/organizer/events') thay vì exact match.",
+    "reproduceSteps": [
+      "Truy cập /organizer/events/1",
+      "Mở menu mobile drawer",
+      "Quan sát không có mục nào được đánh dấu active"
+    ],
+    "expectedBehavior": "Mục cha Quản trị sự kiện được active.",
+    "actualBehavior": "Không có mục nào active.",
+    "impact": "Giảm tính định hướng người dùng khi thao tác trên di động.",
+    "affectedModules": [
+      "OrganizerLayout.jsx",
+      "AdminLayout.jsx"
+    ],
+    "proposedSolution": "Sử dụng custom active matcher cho các route con.",
+    "regressionTestCase": "Truy cập đường dẫn con và kiểm tra tab cha tương ứng được kích hoạt active."
+  },
+  {
+    "id": "BE-ISSUE-01",
+    "title": "Lỗ hổng nghiêm trọng bypass thanh toán bằng phương thức OFFLINE / CARD",
+    "category": "SECURITY",
+    "severity": "CRITICAL",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/services/orders.service.js",
+    "lineRange": "673-681, 734-742",
+    "codeSnippet": "const isConfirmedPayment = isFreeOrder || (!isGatewayDb && (payment_method === 'OFFLINE' || payment_method === 'CARD'));",
+    "description": "Khi checkout đơn hàng với payment_method: 'OFFLINE' hoặc 'CARD', hệ thống tự động đánh dấu đơn hàng COMPLETED, payment_status PAID, và phát hành vé thật có mã vạch/mã QR hoạt động đầy đủ mà không thu tiền.",
+    "rootCause": "Tàn dư logic thanh toán offline cũ chưa được xóa bỏ khi chuyển giao sang SPEC v3.3.0.",
+    "reproduceSteps": [
+      "Tạo đơn hàng giữ chỗ có tổng tiền > 0đ",
+      "Gọi POST /api/orders/:id/checkout với body: {\"payment_method\": \"OFFLINE\"}",
+      "Quan sát đơn hàng được chuyển ngay sang COMPLETED và sinh vé ACTIVE"
+    ],
+    "expectedBehavior": "Từ chối phương thức OFFLINE hoặc chuyển đơn hàng sang PENDING_PAYMENT chờ thanh toán qua cổng trực tuyến.",
+    "actualBehavior": "Đơn hàng hoàn tất tức thì với giá 0đ thực chi, vé được kích hoạt hoàn toàn.",
+    "impact": "Thất thoát doanh thu 100%, gian lận vé quy mô lớn.",
+    "affectedModules": [
+      "orders.service.js",
+      "orders.controller.js",
+      "payment.service.js"
+    ],
+    "proposedSolution": "Xóa bỏ điều kiện payment_method === 'OFFLINE' || payment_method === 'CARD', chỉ cho phép isConfirmedPayment khi isFreeOrder === true.",
+    "regressionTestCase": "Gửi request checkout với payment_method: 'OFFLINE' trên đơn hàng có phí và xác nhận nhận mã lỗi 400."
+  },
+  {
+    "id": "BE-ISSUE-02",
+    "title": "Lỗi hết hạn sớm mã giảm giá do mặc định hạn dùng bằng ngày bắt đầu sự kiện",
+    "category": "BUSINESS_LOGIC",
+    "severity": "HIGH",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/services/promos.service.js",
+    "lineRange": "53-54",
+    "codeSnippet": "const defaultExpiry = ev.start_date || new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();",
+    "description": "Khi sự kiện được tạo với start_date là thời điểm hiện tại hoặc trong quá khứ, mã giảm giá tạo không truyền hạn dùng sẽ nhận expiry là start_date. Khi khách mua vé sau đó vài giây, mã bị hết hạn ngay lập tức.",
+    "rootCause": "defaultExpiry lấy ev.start_date mà không kiểm tra xem ngày đó có lớn hơn thời điểm hiện tại hay không.",
+    "reproduceSteps": [
+      "Chạy npm test",
+      "Quan sát lỗi tại Test 3.4: AssertionError: Expected status 201 but got 400. Promo code has expired."
+    ],
+    "expectedBehavior": "Mã giảm giá có hạn dùng mặc định tới ngày kết thúc sự kiện hoặc 30 ngày trong tương lai.",
+    "actualBehavior": "Mã giảm giá bị hết hạn ngay lập tức khi tạo, gây trượt E2E Test 3.4.",
+    "impact": "Làm tê liệt tính năng mã giảm giá của các sự kiện mới tạo.",
+    "affectedModules": [
+      "promos.service.js",
+      "orders.service.js",
+      "tests/run-e2e.js"
+    ],
+    "proposedSolution": "Sửa defaultExpiry: Nếu ev.start_date <= now thì lấy ev.end_date hoặc now + 30 ngày.",
+    "regressionTestCase": "Tạo sự kiện có start_date = now, tạo promo code không truyền hạn dùng, đặt vé áp dụng mã thành công."
+  },
+  {
+    "id": "BE-ISSUE-03",
+    "title": "Mã nguồn rác và tệp dịch vụ bỏ hoang trong backend",
+    "category": "BACKEND",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/services/seating.service.js & waiting-room.service.js",
+    "lineRange": "1-397, 1-171",
+    "codeSnippet": "class SeatingService { ... } / class WaitingRoomService { ... }",
+    "description": "Hai tệp dịch vụ seating.service.js (397 dòng) và waiting-room.service.js (171 dòng) không được bất kỳ router hoặc controller nào sử dụng nhưng vẫn tồn tại trong codebase.",
+    "rootCause": "Không dọn dẹp mã nguồn cũ sau khi chuyển sang mô hình Open Seating trong SPEC v3.3.0.",
+    "reproduceSteps": [
+      "Tìm kiếm import seatingService hoặc waitingRoomService trong backend",
+      "Kết quả: 0 references"
+    ],
+    "expectedBehavior": "Codebase sạch sẽ, không chứa các tệp rác không sử dụng.",
+    "actualBehavior": "Tồn tại 568 dòng mã không dùng gây phình to và nhầm lẫn khi bảo trì.",
+    "impact": "Lãng phí thời gian review và phân tích mã nguồn.",
+    "affectedModules": [
+      "seating.service.js",
+      "waiting-room.service.js"
+    ],
+    "proposedSolution": "Xóa bỏ hoặc chuyển vào thư mục legacy lưu trữ.",
+    "regressionTestCase": "Kiểm tra toàn bộ test suite vẫn chạy thành công 100% sau khi xóa 2 tệp này."
+  },
+  {
+    "id": "BE-ISSUE-04",
+    "title": "Dịch vụ Stars & Nghệ sĩ hoạt động 100% trên bộ nhớ RAM",
+    "category": "DATABASE",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/services/stars.service.js",
+    "lineRange": "10-60",
+    "codeSnippet": "this.userFollows = new Map(); this.initialStars = [ ... ];",
+    "description": "Dữ liệu nghệ sĩ và số lượt theo dõi chỉ lưu trong biến mảng và Map của tiến trình Node.js, không có bảng dữ liệu stars và star_follows trong PostgreSQL.",
+    "rootCause": "Chưa hoàn thiện tầng cơ sở dữ liệu cho module Stars.",
+    "reproduceSteps": [
+      "Người dùng bấm Theo dõi nghệ sĩ",
+      "Khởi động lại tiến trình server Node.js",
+      "Tải lại trang nghệ sĩ: Số lượng followers bị reset về ban đầu"
+    ],
+    "expectedBehavior": "Dữ liệu nghệ sĩ và lượt theo dõi được lưu trữ bền vững trong cơ sở dữ liệu PostgreSQL.",
+    "actualBehavior": "Dữ liệu mất sạch khi restart server, không thể mở rộng đa tiến trình.",
+    "impact": "Vi phạm tính toàn vẹn dữ liệu và giới hạn mở rộng hệ thống.",
+    "affectedModules": [
+      "stars.service.js",
+      "stars.controller.js",
+      "database"
+    ],
+    "proposedSolution": "Tạo migration bảng stars và star_follows, chuyển logic đọc ghi vào cơ sở dữ liệu.",
+    "regressionTestCase": "Bấm theo dõi nghệ sĩ, restart server và xác nhận trạng thái theo dõi vẫn được giữ nguyên."
+  },
+  {
+    "id": "BE-ISSUE-05",
+    "title": "Không nhất quán giá trị mặc định của cột orders.payment_status",
+    "category": "DATABASE",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "backend/database/migrations",
+    "lineRange": "001 & 021",
+    "codeSnippet": "ALTER TABLE orders ALTER COLUMN payment_status SET DEFAULT 'AWAITING_PAYMENT';",
+    "description": "Migration 001 mặc định AWAITING_PAYMENT, migration 021 update dữ liệu sang UNPAID nhưng không sửa default column, trong khi runtime code gán PENDING.",
+    "rootCause": "Thiếu chuẩn hóa enum trạng thái thanh toán duy nhất trong toàn bộ hệ thống.",
+    "reproduceSteps": [
+      "Tạo đơn hàng mới không truyền payment_status",
+      "Kiểm tra giá trị lưu trong database"
+    ],
+    "expectedBehavior": "Nhất quán một giá trị mặc định duy nhất là PENDING (hoặc UNPAID).",
+    "actualBehavior": "Giá trị mặc định là AWAITING_PAYMENT gây sai lệch bộ lọc truy vấn.",
+    "impact": "Các đơn hàng có thể bị rơi vào vùng mù trong các báo cáo tài chính.",
+    "affectedModules": [
+      "orders.service.js",
+      "payment.service.js",
+      "database"
+    ],
+    "proposedSolution": "Chạy migration ALTER TABLE orders ALTER COLUMN payment_status SET DEFAULT 'PENDING'.",
+    "regressionTestCase": "Tạo đơn hàng và xác nhận payment_status luôn nhận giá trị PENDING chuẩn xác."
+  },
+  {
+    "id": "BE-ISSUE-06",
+    "title": "Vô hiệu hóa Rate Limiting toàn hệ thống trong file môi trường",
+    "category": "SECURITY",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "backend/.env",
+    "lineRange": "5",
+    "codeSnippet": "DISABLE_RATE_LIMIT=true",
+    "description": "Cờ DISABLE_RATE_LIMIT làm tê liệt middleware rate limiter trên mọi endpoint, tạo điều kiện cho bot vét vé và brute force.",
+    "rootCause": "Cấu hình tạm thời phục vụ test nhưng chưa gỡ bỏ.",
+    "reproduceSteps": [
+      "Gửi 100 request liên tiếp trong 1 giây vào /api/auth/login",
+      "Quan sát không có request nào bị chặn 429"
+    ],
+    "expectedBehavior": "Chặn IP và trả về HTTP 429 sau 5 lần thử sai.",
+    "actualBehavior": "Không có giới hạn nào được áp dụng.",
+    "impact": "Nguy cơ bị tấn công vét vé bằng bot và brute force mật khẩu.",
+    "affectedModules": [
+      "backend/.env",
+      "rate-limiter.middleware.js"
+    ],
+    "proposedSolution": "Bỏ cờ DISABLE_RATE_LIMIT=true trong môi trường triển khai thực tế.",
+    "regressionTestCase": "Gửi request vượt ngưỡng và xác nhận nhận HTTP 429 Too Many Requests."
+  },
+  {
+    "id": "BE-ISSUE-07",
+    "title": "Sai lệch ID sự kiện trong hồ sơ nghệ sĩ của stars.service.js",
+    "category": "BACKEND",
+    "severity": "LOW",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/services/stars.service.js",
+    "lineRange": "50-65",
+    "codeSnippet": "{ id: 2, title: 'YÊU HOÀ BÌNH 2024' }",
+    "description": "Timeline lịch diễn của nghệ sĩ ID 1 trỏ vào sự kiện ID 2 với tên YÊU HOÀ BÌNH, nhưng trong DB sự kiện ID 2 lại là Saigon Jazz Night.",
+    "rootCause": "Dữ liệu mock trong stars.service.js không đồng bộ với dữ liệu seed của bảng events.",
+    "reproduceSteps": [
+      "Vào trang nghệ sĩ 7UPPERCUTS",
+      "Bấm vào sự kiện số 2 trong timeline",
+      "Trang chi tiết mở ra sự kiện nhạc Jazz"
+    ],
+    "expectedBehavior": "Mở đúng sự kiện của nghệ sĩ hoặc sự kiện có nội dung tương ứng.",
+    "actualBehavior": "Mở ra sự kiện hoàn toàn không liên quan.",
+    "impact": "Gây hiểu lầm và trải nghiệm không nhất quán cho người hâm mộ nghệ sĩ.",
+    "affectedModules": [
+      "stars.service.js",
+      "StarDetailPage.jsx"
+    ],
+    "proposedSolution": "Đồng bộ ID sự kiện trong mảng events của stars.service.js với database thực tế.",
+    "regressionTestCase": "Click sự kiện từ trang nghệ sĩ và xác nhận tên sự kiện trùng khớp với trang chi tiết."
+  },
+  {
+    "id": "BE-ISSUE-08",
+    "title": "Nguy cơ IDOR khi truy cập đơn hàng khách vãng lai nếu thiếu secret",
+    "category": "SECURITY",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/services/orders.service.js",
+    "lineRange": "840-865",
+    "codeSnippet": "if (order.user_id && req.user && order.user_id === req.user.id) { ... }",
+    "description": "Nếu đơn hàng là khách vãng lai (user_id = null), nếu endpoint không bắt buộc kiểm tra guest_secret thì người dùng đăng nhập khác có thể xem thông tin đơn hàng này.",
+    "rootCause": "Thiếu điều kiện kiểm tra chặt chẽ guest_secret khi order.user_id === null.",
+    "reproduceSteps": [
+      "Tạo đơn hàng khách vãng lai không đăng nhập",
+      "Lấy orderId",
+      "Đăng nhập tài khoản user khác gọi GET /api/orders/:id không kèm secret"
+    ],
+    "expectedBehavior": "Bị từ chối truy cập HTTP 403 Forbidden.",
+    "actualBehavior": "Có thể đọc được đơn hàng nếu logic kiểm tra cho phép fallback.",
+    "impact": "Lộ lọt thông tin cá nhân và vé của khách hàng vãng lai.",
+    "affectedModules": [
+      "orders.service.js",
+      "orders.routes.js"
+    ],
+    "proposedSolution": "Bắt buộc có guest_secret hợp lệ đối với mọi đơn hàng có user_id === null.",
+    "regressionTestCase": "Gửi request xem đơn hàng guest mà không có secret và xác nhận nhận HTTP 403."
+  },
+  {
+    "id": "BE-ISSUE-09",
+    "title": "Nguy cơ Unhandled Rejection trong tác vụ Cron giải phóng vé",
+    "category": "BACKEND",
+    "severity": "LOW",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/routes/cron.routes.js",
+    "lineRange": "25-50",
+    "codeSnippet": "cleanupExpiredHolds().then(...).catch(next);",
+    "description": "Hàm cleanupExpiredHolds thực hiện nhiều câu lệnh cập nhật cơ sở dữ liệu nối tiếp, nếu mất kết nối DB giữa chừng có thể gây unhandled rejection nếu không bọc try/catch toàn diện.",
+    "rootCause": "Thiếu khối try/catch đồng bộ trong cron handler.",
+    "reproduceSteps": [
+      "Ngắt kết nối DB trong khi cron đang chạy giải phóng vé",
+      "Quan sát tiến trình server"
+    ],
+    "expectedBehavior": "Bắt lỗi nhẹ nhàng, ghi log lỗi và tiếp tục chạy server.",
+    "actualBehavior": "Có thể làm sập tiến trình Node.js nếu promise bị reject không được bắt.",
+    "impact": "Làm gián đoạn hoạt động của server.",
+    "affectedModules": [
+      "cron.routes.js",
+      "orders.service.js"
+    ],
+    "proposedSolution": "Bọc toàn bộ logic trong try/catch và ghi log qua logger.error.",
+    "regressionTestCase": "Mô phỏng lỗi database trong cron và xác nhận server không bị crash."
+  },
+  {
+    "id": "BE-ISSUE-10",
+    "title": "Thiếu kiểm tra Idempotency Key trên endpoint Checkout",
+    "category": "BACKEND",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/controllers/orders.controller.js",
+    "lineRange": "120-145",
+    "codeSnippet": "// Không đọc header req.headers['idempotency-key']",
+    "description": "Nếu mạng lag hoặc client retry gửi lại request checkout, server có thể xử lý trùng lặp yêu cầu thanh toán.",
+    "rootCause": "Chưa triển khai middleware Idempotency-Key.",
+    "reproduceSteps": [
+      "Gửi 2 request checkout cùng lúc với cùng 1 payload"
+    ],
+    "expectedBehavior": "Request thứ hai nhận lại kết quả của request thứ nhất mà không xử lý lại.",
+    "actualBehavior": "Server xử lý cả 2 request.",
+    "impact": "Nguy cơ xung đột giao dịch và ghi nhận log trùng.",
+    "affectedModules": [
+      "orders.controller.js",
+      "orders.service.js"
+    ],
+    "proposedSolution": "Lưu hash Idempotency-Key trong Redis hoặc PostgreSQL với TTL 120s.",
+    "regressionTestCase": "Gửi 2 request cùng Idempotency-Key và kiểm tra request 2 trả về kết quả đã cache."
+  },
+  {
+    "id": "BE-ISSUE-11",
+    "title": "Thiếu rollback toàn diện khi chèn vé người tham dự bị lỗi một phần",
+    "category": "BACKEND",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/services/orders.service.js",
+    "lineRange": "750-780",
+    "codeSnippet": "for (const att of createdAttendees) { await query('INSERT INTO attendees ...'); }",
+    "description": "Vòng lặp chèn nhiều người tham dự nếu bị lỗi ở người thứ 3 thì 2 người trước đã được chèn vào DB nếu không nằm trong transaction chặt chẽ.",
+    "rootCause": "Sử dụng vòng lặp insert tuần tự mà không bọc trong withTransaction.",
+    "reproduceSteps": [
+      "Đặt đơn hàng 5 vé",
+      "Cố tình làm lỗi bản ghi thứ 3 (ví dụ email quá dài)",
+      "Kiểm tra bảng attendees"
+    ],
+    "expectedBehavior": "Toàn bộ 5 bản ghi không được chèn, đơn hàng rollback trạng thái.",
+    "actualBehavior": "2 bản ghi đầu bị lưu mồ côi trong database.",
+    "impact": "Tạo orphan records và sai lệch số lượng vé thực tế.",
+    "affectedModules": [
+      "orders.service.js",
+      "attendee.service.js"
+    ],
+    "proposedSolution": "Bọc toàn bộ vòng lặp insert attendees trong withTransaction hoặc dùng INSERT INTO attendees VALUES (...), (...).",
+    "regressionTestCase": "Gây lỗi cố ý ở attendee thứ 2 và xác nhận không có attendee nào được lưu vào DB."
+  },
+  {
+    "id": "BE-ISSUE-12",
+    "title": "Nguy cơ rò rỉ bộ nhớ trong biến Map userFollows của stars.service.js",
+    "category": "PERFORMANCE",
+    "severity": "LOW",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/services/stars.service.js",
+    "lineRange": "12",
+    "codeSnippet": "this.userFollows = new Map();",
+    "description": "Biến Map lưu trữ toàn bộ người dùng theo dõi nghệ sĩ trong bộ nhớ RAM mà không có cơ chế dọn dẹp hoặc giới hạn dung lượng.",
+    "rootCause": "Thiếu LRU cache hoặc cơ chế giải phóng bộ nhớ.",
+    "reproduceSteps": [
+      "Gửi 100,000 request follow nghệ sĩ",
+      "Đo heap memory của tiến trình Node.js"
+    ],
+    "expectedBehavior": "Bộ nhớ được quản lý có ngưỡng tối đa hoặc lưu vào cơ sở dữ liệu.",
+    "actualBehavior": "Heap memory tăng liên tục và không được giải phóng.",
+    "impact": "Có thể dẫn đến lỗi Out-Of-Memory (OOM) khi hệ thống hoạt động lâu dài.",
+    "affectedModules": [
+      "stars.service.js"
+    ],
+    "proposedSolution": "Chuyển dữ liệu sang bảng star_follows trong PostgreSQL.",
+    "regressionTestCase": "Xác nhận không còn biến Map lưu trữ trạng thái người dùng trong stars.service.js."
+  },
+  {
+    "id": "API-ISSUE-01",
+    "title": "Sai lệch giao thức gọi hàm HTTP client giữa AdminEventsTab và api.js",
+    "category": "API_INTEGRATION",
+    "severity": "CRITICAL",
+    "status": "CONFIRMED",
+    "filePath": "frontend/src/components/admin/AdminEventsTab.jsx",
+    "lineRange": "99",
+    "codeSnippet": "await api.client.post(...)",
+    "description": "Frontend gọi hàm không tồn tại api.client.post thay vì api.post.",
+    "rootCause": "Bất đồng bộ giao thức wrapper HTTP.",
+    "reproduceSteps": [
+      "Mở Admin > Sự kiện > Hoàn tiền hàng loạt"
+    ],
+    "expectedBehavior": "Gửi request thành công lên API backend.",
+    "actualBehavior": "Bị chặn bởi lỗi undefined ngay tại client.",
+    "impact": "Tê liệt tính năng quản trị sự kiện.",
+    "affectedModules": [
+      "AdminEventsTab.jsx",
+      "api.js"
+    ],
+    "proposedSolution": "Sửa thành api.post.",
+    "regressionTestCase": "Kiểm tra code không còn chứa chuỗi api.client."
+  },
+  {
+    "id": "API-ISSUE-02",
+    "title": "Endpoint tra cứu biên lai công khai chưa được tích hợp vào ReceiptPage",
+    "category": "API_INTEGRATION",
+    "severity": "HIGH",
+    "status": "CONFIRMED",
+    "filePath": "frontend/src/pages/ReceiptPage.jsx",
+    "lineRange": "4",
+    "codeSnippet": "<Navigate to=\"/my-tickets\" replace />",
+    "description": "Backend có GET /api/orders/receipt/:publicId nhưng frontend chưa tích hợp gọi endpoint này.",
+    "rootCause": "Frontend trang ReceiptPage chưa hoàn thiện.",
+    "reproduceSteps": [
+      "Vào /receipt/:publicId",
+      "Kiểm tra network tab -> Không có request nào gọi /api/orders/receipt/:publicId"
+    ],
+    "expectedBehavior": "Gửi GET /api/orders/receipt/:publicId và render dữ liệu.",
+    "actualBehavior": "Redirect sang /my-tickets.",
+    "impact": "Lãng phí API backend và hỏng luồng xem biên lai công khai.",
+    "affectedModules": [
+      "ReceiptPage.jsx",
+      "orders.routes.js"
+    ],
+    "proposedSolution": "Gọi api.orders.getReceiptByPublicId trong useEffect của ReceiptPage.",
+    "regressionTestCase": "Vào /receipt/:publicId và xác nhận có request mạng gọi endpoint tương ứng."
+  },
+  {
+    "id": "API-ISSUE-03",
+    "title": "Không nhất quán định dạng Response Envelope giữa các Controller",
+    "category": "API_INTEGRATION",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/controllers",
+    "lineRange": "events vs orders vs auth",
+    "codeSnippet": "{ success: true, data: [...] } vs raw array [...]",
+    "description": "Các controller khác nhau trả về cấu trúc response khác nhau, khiến frontend phải viết nhiều logic fallback.",
+    "rootCause": "Thiếu chuẩn hóa response interceptor phía backend.",
+    "reproduceSteps": [
+      "So sánh response của GET /api/events và GET /api/orders"
+    ],
+    "expectedBehavior": "Chuẩn hóa thống nhất: { success: true, data: ..., error: null }.",
+    "actualBehavior": "Events trả về object bọc data, orders trả về mảng trực tiếp.",
+    "impact": "Tăng độ phức tạp và nguy cơ lỗi undefined phía frontend.",
+    "affectedModules": [
+      "events.controller.js",
+      "orders.controller.js",
+      "api.js"
+    ],
+    "proposedSolution": "Chuẩn hóa format response thống nhất trong toàn bộ controller.",
+    "regressionTestCase": "Kiểm tra schema response của mọi endpoint đều tuân theo mẫu chuẩn."
+  },
+  {
+    "id": "API-ISSUE-04",
+    "title": "Thiếu giao diện kết nối API quản lý người tham dự của Ban tổ chức",
+    "category": "API_INTEGRATION",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "frontend/src/components/organizer/OrganizerAttendeesTab.jsx",
+    "lineRange": "1-180",
+    "codeSnippet": "// Thiếu UI gọi POST và PUT /api/events/:id/attendees",
+    "description": "2 endpoint thêm khách mời và sửa attendee trên backend bị bỏ quên, không có UI kết nối.",
+    "rootCause": "Chưa hoàn thiện giao diện người dùng tương ứng.",
+    "reproduceSteps": [
+      "Xem danh sách người tham dự trong Studio -> Không có cách nào kích hoạt 2 endpoint này"
+    ],
+    "expectedBehavior": "Có giao diện tương tác kết nối với 2 endpoint.",
+    "actualBehavior": "2 endpoint backend chỉ có thể gọi bằng Postman/curl.",
+    "impact": "Ban tổ chức không thể sử dụng tính năng trên web.",
+    "affectedModules": [
+      "OrganizerAttendeesTab.jsx",
+      "events.routes.js"
+    ],
+    "proposedSolution": "Xây dựng modal và gọi API trong OrganizerAttendeesTab.jsx.",
+    "regressionTestCase": "Thực hiện thêm và sửa attendee từ UI và kiểm tra request mạng được phát đi."
+  },
+  {
+    "id": "API-ISSUE-05",
+    "title": "Sai lệch mã lỗi HTTP giữa 400 Bad Request và 404 Not Found",
+    "category": "API_INTEGRATION",
+    "severity": "LOW",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/services/orders.service.js",
+    "lineRange": "720",
+    "codeSnippet": "const err = new Error('Order not found'); err.statusCode = 400; throw err;",
+    "description": "Khi đơn hàng không tồn tại, hàm ném mã lỗi 400 thay vì 404 Not Found chuẩn RESTful.",
+    "rootCause": "Gán nhầm statusCode 400 cho lỗi tài nguyên không tồn tại.",
+    "reproduceSteps": [
+      "Gọi GET /api/orders/999999",
+      "Quan sát HTTP status trả về là 400"
+    ],
+    "expectedBehavior": "Trả về HTTP 404 Not Found.",
+    "actualBehavior": "Trả về HTTP 400 Bad Request.",
+    "impact": "Frontend không thể phân biệt giữa lỗi dữ liệu không hợp lệ và trang 404.",
+    "affectedModules": [
+      "orders.service.js",
+      "error.middleware.js"
+    ],
+    "proposedSolution": "Sửa statusCode thành 404 khi không tìm thấy tài nguyên.",
+    "regressionTestCase": "Gọi order ID không tồn tại và xác nhận nhận HTTP 404."
+  },
+  {
+    "id": "API-ISSUE-06",
+    "title": "Thiếu hỗ trợ header Idempotency-Key trên API thanh toán",
+    "category": "API_INTEGRATION",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/routes/orders.routes.js",
+    "lineRange": "20-40",
+    "codeSnippet": "// Thiếu idempotency middleware",
+    "description": "API thanh toán không hỗ trợ header Idempotency-Key để chống double charge.",
+    "rootCause": "Chưa tích hợp middleware xử lý idempotency.",
+    "reproduceSteps": [
+      "Kiểm tra headers của endpoint POST /api/orders/:id/checkout"
+    ],
+    "expectedBehavior": "Hỗ trợ Idempotency-Key và trả về kết quả cũ nếu trùng key.",
+    "actualBehavior": "Không có kiểm tra header này.",
+    "impact": "Nguy cơ xử lý trùng lặp giao dịch.",
+    "affectedModules": [
+      "orders.routes.js",
+      "orders.controller.js"
+    ],
+    "proposedSolution": "Bổ sung middleware kiểm tra Idempotency-Key.",
+    "regressionTestCase": "Gửi request checkout có header Idempotency-Key trùng lặp và xác nhận nhận kết quả cache."
+  },
+  {
+    "id": "API-ISSUE-07",
+    "title": "Bất đồng bộ múi giờ khi lọc ngày giữa Client và Database",
+    "category": "API_INTEGRATION",
+    "severity": "LOW",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/services/events.service.js",
+    "lineRange": "120-150",
+    "codeSnippet": "WHERE start_date >= $1::timestamp",
+    "description": "Client gửi chuỗi ngày có offset +07:00 nhưng database so sánh với timestamp không timezone có thể gây lệch ngày.",
+    "rootCause": "Thiếu chuẩn hóa UTC timestamp trên câu lệnh SQL lọc ngày.",
+    "reproduceSteps": [
+      "Lọc sự kiện diễn ra trong ngày 25/11 từ client UTC+7",
+      "Quan sát sự kiện lúc 02:00 sáng bị lọc sai"
+    ],
+    "expectedBehavior": "Chuyển đổi đồng bộ về UTC trước khi so sánh trong cơ sở dữ liệu.",
+    "actualBehavior": "Có thể lệch vài tiếng quanh mốc nửa đêm.",
+    "impact": "Khách hàng có thể bị bỏ sót sự kiện diễn ra vào sáng sớm.",
+    "affectedModules": [
+      "events.service.js",
+      "DateRangePicker.jsx"
+    ],
+    "proposedSolution": "Chuẩn hóa toàn bộ tham số ngày tháng sang ISO UTC trước khi query.",
+    "regressionTestCase": "Lọc sự kiện lúc 01:00 UTC và kiểm tra kết quả trả về chính xác."
+  },
+  {
+    "id": "API-ISSUE-08",
+    "title": "Không nhất quán cấu trúc trường tác giả tin tức trong API News",
+    "category": "API_INTEGRATION",
+    "severity": "LOW",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/services/news.service.js",
+    "lineRange": "60-90",
+    "codeSnippet": "author_role vs author: { name, role }",
+    "description": "Một số endpoint tin tức trả về author_role dạng chuỗi, trong khi endpoint khác trả về object author đầy đủ.",
+    "rootCause": "Chưa đồng bộ DTO serializer cho tin tức.",
+    "reproduceSteps": [
+      "So sánh kết quả của GET /api/news và GET /api/news/:id"
+    ],
+    "expectedBehavior": "Cùng trả về object tác giả có cấu trúc nhất quán.",
+    "actualBehavior": "Định dạng khác nhau khiến frontend phải viết nhiều if/else.",
+    "impact": "Dễ gây lỗi hiển thị tên tác giả trên trang tin tức.",
+    "affectedModules": [
+      "news.service.js",
+      "NewsPage.jsx",
+      "NewsDetailPage.jsx"
+    ],
+    "proposedSolution": "Chuẩn hóa trường author trong toàn bộ API tin tức.",
+    "regressionTestCase": "Kiểm tra response của GET /api/news luôn có trường author hợp lệ."
+  },
+  {
+    "id": "DB-ISSUE-01",
+    "title": "Bảng seat_reservations bị bỏ hoang gây rác cơ sở dữ liệu",
+    "category": "DATABASE",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "backend/database/migrations",
+    "lineRange": "001_initial_schema.sql",
+    "codeSnippet": "CREATE TABLE seat_reservations ( ... );",
+    "description": "Bảng seat_reservations chứa 6 bản ghi cũ từ thời điểm thử nghiệm chọn số ghế. Sau khi chuyển sang Open Seating, bảng này không còn được sử dụng.",
+    "rootCause": "Quên không DROP bảng trong migration 021_sync_schema_with_codebase.sql.",
+    "reproduceSteps": [
+      "Truy vấn SELECT COUNT(*) FROM seat_reservations; -> Trả về 6 dòng",
+      "Kiểm tra toàn bộ backend code không có câu lệnh nào ghi vào bảng này"
+    ],
+    "expectedBehavior": "Cơ sở dữ liệu chỉ duy trì các bảng phục vụ kiến trúc hiện hành.",
+    "actualBehavior": "Tồn tại bảng bỏ hoang trong database sản xuất.",
+    "impact": "Tạo rác dữ liệu và gây nhầm lẫn kiến trúc.",
+    "affectedModules": [
+      "database schema",
+      "seating.service.js"
+    ],
+    "proposedSolution": "Viết migration DROP TABLE seat_reservations CASCADE.",
+    "regressionTestCase": "Kiểm tra schema sau khi migration không còn bảng seat_reservations."
+  },
+  {
+    "id": "DB-ISSUE-02",
+    "title": "Chưa có bảng lưu trữ stars và star_follows trong PostgreSQL",
+    "category": "DATABASE",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "backend/database/migrations",
+    "lineRange": "Chưa tồn tại",
+    "codeSnippet": "// Thiếu CREATE TABLE stars và star_follows",
+    "description": "Toàn bộ module nghệ sĩ chạy in-memory trong RAM mà không có bảng lưu trữ trong cơ sở dữ liệu quan hệ.",
+    "rootCause": "Chưa hoàn thiện migration cho module Stars.",
+    "reproduceSteps": [
+      "Kiểm tra danh sách bảng trong schema public -> Không có stars và star_follows"
+    ],
+    "expectedBehavior": "Có bảng stars và star_follows với quan hệ foreign key.",
+    "actualBehavior": "Dữ liệu chỉ lưu trong RAM.",
+    "impact": "Mất dữ liệu khi khởi động lại server và không thể mở rộng quy mô.",
+    "affectedModules": [
+      "stars.service.js",
+      "database"
+    ],
+    "proposedSolution": "Tạo migration 022_create_stars_module.sql.",
+    "regressionTestCase": "Chạy migration và kiểm tra 2 bảng mới được tạo thành công."
+  },
+  {
+    "id": "DB-ISSUE-03",
+    "title": "Xung đột giá trị mặc định của cột orders.payment_status giữa các migration",
+    "category": "DATABASE",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "backend/database/migrations",
+    "lineRange": "001 & 021",
+    "codeSnippet": "payment_status DEFAULT 'AWAITING_PAYMENT'",
+    "description": "Migration 001 gán default AWAITING_PAYMENT, migration 021 đổi dữ liệu sang UNPAID nhưng quên đổi default của column.",
+    "rootCause": "Thiếu câu lệnh ALTER COLUMN SET DEFAULT trong migration 021.",
+    "reproduceSteps": [
+      "Kiểm tra default value của cột payment_status trong information_schema.columns"
+    ],
+    "expectedBehavior": "Default value là PENDING hoặc UNPAID nhất quán.",
+    "actualBehavior": "Default value vẫn là AWAITING_PAYMENT cũ.",
+    "impact": "Đơn hàng mới tạo có thể nhận trạng thái cũ không khớp với code.",
+    "affectedModules": [
+      "orders table",
+      "orders.service.js"
+    ],
+    "proposedSolution": "Chạy ALTER TABLE orders ALTER COLUMN payment_status SET DEFAULT 'PENDING'.",
+    "regressionTestCase": "Tạo đơn hàng không truyền payment_status và kiểm tra nhận đúng default PENDING."
+  },
+  {
+    "id": "DB-ISSUE-04",
+    "title": "Thiếu Index trên các cột khóa ngoại thường xuyên JOIN và tra cứu",
+    "category": "DATABASE",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "backend/database/migrations",
+    "lineRange": "order_items & attendees",
+    "codeSnippet": "// Thiếu CREATE INDEX idx_order_items_order_id",
+    "description": "Các bảng order_items(order_id) và promo_code_usages(promo_code_id) chưa có index riêng biệt, gây full table scan khi dữ liệu lớn.",
+    "rootCause": "Chưa tối ưu hóa chỉ mục cho các truy vấn thực tế.",
+    "reproduceSteps": [
+      "Chạy EXPLAIN ANALYZE SELECT * FROM order_items WHERE order_id = 1;"
+    ],
+    "expectedBehavior": "Thực hiện Index Scan.",
+    "actualBehavior": "Thực hiện Seq Scan khi bảng lớn.",
+    "impact": "Làm chậm tốc độ tải chi tiết đơn hàng khi số lượng bản ghi tăng cao.",
+    "affectedModules": [
+      "order_items",
+      "attendees",
+      "orders"
+    ],
+    "proposedSolution": "Tạo các index bổ sung cho khóa ngoại.",
+    "regressionTestCase": "Chạy EXPLAIN ANALYZE và xác nhận truy vấn sử dụng Index Scan."
+  },
+  {
+    "id": "DB-ISSUE-05",
+    "title": "Nguy cơ bán vượt tồn kho (Overselling) trong kịch bản mở bán vé cao điểm",
+    "category": "DATABASE",
+    "severity": "HIGH",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/services/orders.service.js",
+    "lineRange": "210-245",
+    "codeSnippet": "SELECT remaining_quantity ... UPDATE ticket_tiers SET remaining_quantity = remaining_quantity - $1 ...",
+    "description": "Thiếu khóa dòng FOR UPDATE hoặc thiếu điều kiện kiểm tra tồn kho nguyên tử trong câu lệnh UPDATE có thể dẫn đến việc bán âm vé.",
+    "rootCause": "Check-then-act gap trong thao tác giữ chỗ vé.",
+    "reproduceSteps": [
+      "Tạo hạng vé tồn kho = 1",
+      "Gửi 10 request đặt vé đồng thời"
+    ],
+    "expectedBehavior": "Chỉ 1 đơn giữ chỗ thành công, tồn kho bằng đúng 0.",
+    "actualBehavior": "Có thể có nhiều hơn 1 đơn thành công, tồn kho bị âm.",
+    "impact": "Bán quá số ghế thực tế của sự kiện, gây khủng hoảng vận hành.",
+    "affectedModules": [
+      "orders.service.js",
+      "ticket_tiers"
+    ],
+    "proposedSolution": "Áp dụng câu lệnh UPDATE nguyên tử có điều kiện: WHERE remaining_quantity >= $1.",
+    "regressionTestCase": "Chạy bài kiểm thử tranh chấp 10 luồng và xác nhận tồn kho không bao giờ âm."
+  },
+  {
+    "id": "DB-ISSUE-06",
+    "title": "Tồn tại bảng cũ tickets song song với ticket_tiers",
+    "category": "DATABASE",
+    "severity": "LOW",
+    "status": "CONFIRMED",
+    "filePath": "backend/database/migrations",
+    "lineRange": "tickets table",
+    "codeSnippet": "SELECT COUNT(*) FROM tickets; -> 132 rows",
+    "description": "Bảng tickets có 132 hàng bản sao của ticket_tiers từ phiên bản cũ vẫn tồn tại trong cơ sở dữ liệu.",
+    "rootCause": "Chưa dọn dẹp bảng cũ sau khi chuẩn hóa tên bảng sang ticket_tiers.",
+    "reproduceSteps": [
+      "Kiểm tra bảng tickets trong database -> 132 bản ghi tồn tại"
+    ],
+    "expectedBehavior": "Chỉ duy trì bảng ticket_tiers duy nhất.",
+    "actualBehavior": "Tồn tại cả 2 bảng gây nguy cơ ghi lệch dữ liệu.",
+    "impact": "Rác dữ liệu và tăng dung lượng lưu trữ.",
+    "affectedModules": [
+      "database schema"
+    ],
+    "proposedSolution": "Kiểm tra và DROP bảng tickets hoặc thay bằng VIEW.",
+    "regressionTestCase": "Xác nhận không còn bảng tickets vật lý trùng lặp trong database."
+  },
+  {
+    "id": "DB-ISSUE-07",
+    "title": "Orphaned Records khi xóa mềm sự kiện",
+    "category": "DATABASE",
+    "severity": "LOW",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/services/events.service.js",
+    "lineRange": "400-420",
+    "codeSnippet": "UPDATE events SET deleted_at = NOW() WHERE id = $1;",
+    "description": "Khi xóa mềm sự kiện, các hạng vé con trong ticket_tiers không được tự động cập nhật deleted_at tương ứng.",
+    "rootCause": "Thiếu trigger hoặc câu lệnh cập nhật tầng con khi xóa mềm sự kiện cha.",
+    "reproduceSteps": [
+      "Xóa mềm sự kiện ID 1",
+      "Truy vấn ticket_tiers của sự kiện ID 1 -> deleted_at vẫn là null"
+    ],
+    "expectedBehavior": "Toàn bộ hạng vé con được đánh dấu deleted_at đồng bộ.",
+    "actualBehavior": "Hạng vé con vẫn hiển thị active nếu truy vấn trực tiếp.",
+    "impact": "Dữ liệu con mồ côi có thể xuất hiện trong các báo cáo tổng hợp.",
+    "affectedModules": [
+      "events.service.js",
+      "ticket_tiers"
+    ],
+    "proposedSolution": "Thêm UPDATE ticket_tiers SET deleted_at = NOW() WHERE event_id = $1.",
+    "regressionTestCase": "Xóa sự kiện và kiểm tra các ticket_tiers con đều nhận deleted_at."
+  },
+  {
+    "id": "DB-ISSUE-08",
+    "title": "Thiếu Index trên orders.created_at phục vụ báo cáo tài chính theo thời gian",
+    "category": "DATABASE",
+    "severity": "LOW",
+    "status": "CONFIRMED",
+    "filePath": "backend/database/migrations",
+    "lineRange": "orders table",
+    "codeSnippet": "// Thiếu index trên created_at của bảng orders",
+    "description": "Các báo cáo tài chính của Admin lọc đơn hàng theo khoảng ngày (từ ngày... đến ngày...) phải quét toàn bộ bảng orders.",
+    "rootCause": "Chưa tạo composite index trên created_at và status.",
+    "reproduceSteps": [
+      "Chạy truy vấn lọc đơn hàng theo tháng trên bảng orders lớn"
+    ],
+    "expectedBehavior": "Thực hiện Index Range Scan nhanh chóng.",
+    "actualBehavior": "Thực hiện Seq Scan chậm.",
+    "impact": "Làm chậm trang Analytics Dashboard khi số lượng đơn hàng tăng lên.",
+    "affectedModules": [
+      "orders table",
+      "admin.service.js"
+    ],
+    "proposedSolution": "Tạo index: CREATE INDEX idx_orders_created_status ON orders(created_at DESC, status).",
+    "regressionTestCase": "Kiểm tra truy vấn lọc theo ngày sử dụng index mới tạo."
+  },
+  {
+    "id": "DB-ISSUE-09",
+    "title": "Cột accounts.currency_code bị sai default ban đầu là USD thay vì VND",
+    "category": "DATABASE",
+    "severity": "LOW",
+    "status": "CONFIRMED",
+    "filePath": "backend/database/migrations",
+    "lineRange": "001 & 021",
+    "codeSnippet": "currency_code DEFAULT 'USD' (Migration 001)",
+    "description": "Dù migration 021 đã sửa data sang VND nhưng cần đảm bảo mọi tài khoản mới tạo đều nhận VND theo chuẩn tiền tệ Ticketflow.",
+    "rootCause": "Tàn dư từ boilerplate quốc tế ban đầu.",
+    "reproduceSteps": [
+      "Tạo account mới",
+      "Kiểm tra currency_code mặc định"
+    ],
+    "expectedBehavior": "Luôn luôn là VND.",
+    "actualBehavior": "Đã được sửa trong 021 nhưng cần duy trì ràng buộc chặt chẽ.",
+    "impact": "Nguy cơ tính toán sai tỷ giá tiền tệ.",
+    "affectedModules": [
+      "accounts table",
+      "auth.service.js"
+    ],
+    "proposedSolution": "Duy trì constraint CHECK (currency_code = 'VND').",
+    "regressionTestCase": "Kiểm tra constraint không cho phép chèn currency khác VND."
+  },
+  {
+    "id": "SEC-ISSUE-01",
+    "title": "Lỗ hổng bypass thanh toán nghiêm trọng bằng tham số OFFLINE / CARD (P0)",
+    "category": "SECURITY",
+    "severity": "CRITICAL",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/services/orders.service.js",
+    "lineRange": "673-681, 734-742",
+    "codeSnippet": "isConfirmedPayment = isFreeOrder || (!isGatewayDb && (payment_method === 'OFFLINE' || payment_method === 'CARD'));",
+    "description": "Khách hàng có thể truyền payment_method: 'OFFLINE' hoặc 'CARD' để nhận vé thật trị giá hàng triệu đồng với số tiền thực trả là 0đ.",
+    "rootCause": "Cửa sau thanh toán cũ chưa được loại bỏ triệt để.",
+    "reproduceSteps": [
+      "Tạo đơn hàng giữ chỗ có phí",
+      "Gửi request checkout với payment_method: OFFLINE",
+      "Nhận vé ACTIVE thành công"
+    ],
+    "expectedBehavior": "Từ chối mọi yêu cầu checkout offline trên đơn hàng có phí.",
+    "actualBehavior": "Xuất vé ngay lập tức.",
+    "impact": "Thất thoát 100% doanh thu, rủi ro an ninh tài chính cấp độ cao nhất.",
+    "affectedModules": [
+      "orders.service.js",
+      "payment.service.js"
+    ],
+    "proposedSolution": "Xóa hoàn toàn nhánh xử lý OFFLINE và CARD, chỉ chấp nhận cổng trực tuyến.",
+    "regressionTestCase": "Gửi request checkout OFFLINE và kiểm tra nhận HTTP 400."
+  },
+  {
+    "id": "SEC-ISSUE-02",
+    "title": "Lộ lọt thông tin nhạy cảm và mật khẩu hệ thống trong tệp môi trường .env",
+    "category": "SECURITY",
+    "severity": "HIGH",
+    "status": "CONFIRMED",
+    "filePath": "backend/.env",
+    "lineRange": "8-23",
+    "codeSnippet": "DB_PASSWORD=TicketflowSecurePass2026!\nJWT_ACCESS_SECRET=dev_jwt_access_secret_key_ticketflow_2026_!@#",
+    "description": "Tệp .env chứa chuỗi kết nối và mật khẩu rõ ràng của cơ sở dữ liệu Supabase PostgreSQL và khóa bí mật JWT.",
+    "rootCause": "Lưu mật khẩu thật trong tệp cấu hình dự án.",
+    "reproduceSteps": [
+      "Đọc tệp backend/.env"
+    ],
+    "expectedBehavior": "Sử dụng secret manager hoặc biến môi trường được mã hóa an toàn.",
+    "actualBehavior": "Mật khẩu rõ xuất hiện trong thư mục mã nguồn.",
+    "impact": "Nguy cơ lộ lọt toàn bộ cơ sở dữ liệu và chiếm quyền kiểm soát hệ thống.",
+    "affectedModules": [
+      "backend/.env",
+      "db.js"
+    ],
+    "proposedSolution": "Đổi toàn bộ mật khẩu và secrets, sử dụng Secret Manager an toàn.",
+    "regressionTestCase": "Xác nhận không còn mật khẩu sản xuất nào xuất hiện trong tệp mã nguồn."
+  },
+  {
+    "id": "SEC-ISSUE-03",
+    "title": "Vô hiệu hóa Rate Limiting toàn hệ thống",
+    "category": "SECURITY",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "backend/.env",
+    "lineRange": "5",
+    "codeSnippet": "DISABLE_RATE_LIMIT=true",
+    "description": "Middleware giới hạn tần suất bị vô hiệu hóa toàn cục.",
+    "rootCause": "Bật cờ DISABLE_RATE_LIMIT để chạy test nhưng chưa tắt.",
+    "reproduceSteps": [
+      "Spam request liên tục vào các endpoint nhạy cảm mà không bị chặn"
+    ],
+    "expectedBehavior": "Chặn IP và trả về HTTP 429 sau ngưỡng quy định.",
+    "actualBehavior": "Xử lý tất cả request.",
+    "impact": "Nguy cơ bị tấn công DDoS, brute force và vét vé bằng bot.",
+    "affectedModules": [
+      "rate-limiter.middleware.js"
+    ],
+    "proposedSolution": "Bật lại rate limiting trên production.",
+    "regressionTestCase": "Gửi request vượt ngưỡng và xác nhận nhận HTTP 429."
+  },
+  {
+    "id": "SEC-ISSUE-04",
+    "title": "Nguy cơ IDOR khi truy cập đơn hàng khách vãng lai",
+    "category": "SECURITY",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/services/orders.service.js",
+    "lineRange": "840-865",
+    "codeSnippet": "if (order.user_id === null && ...) { ... }",
+    "description": "Cần đảm bảo bắt buộc có guest_secret hợp lệ khi truy vấn đơn hàng khách vãng lai.",
+    "rootCause": "Thiếu kiểm tra bắt buộc secret khi user_id của đơn hàng là null.",
+    "reproduceSteps": [
+      "Truy vấn order của khách vãng lai không kèm secret"
+    ],
+    "expectedBehavior": "Bị từ chối truy cập HTTP 403.",
+    "actualBehavior": "Có thể đọc được dữ liệu nếu thiếu secret check.",
+    "impact": "Lộ lọt thông tin vé của khách hàng khác.",
+    "affectedModules": [
+      "orders.service.js"
+    ],
+    "proposedSolution": "Bắt buộc kiểm tra guest_secret đối với mọi đơn có user_id = null.",
+    "regressionTestCase": "Gửi request không có secret và xác nhận nhận HTTP 403."
+  },
+  {
+    "id": "SEC-ISSUE-05",
+    "title": "Nguy cơ XSS trong trường dữ liệu tùy biến của người tham dự và bài viết tin tức",
+    "category": "SECURITY",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/middleware/sanitizer.middleware.js",
+    "lineRange": "1-50",
+    "codeSnippet": "// Sử dụng regex khử độc tùy biến thay vì thư viện chuyên dụng",
+    "description": "Việc khử độc HTML bằng regex tùy biến có thể bị vượt qua bởi các payload XSS nâng cao.",
+    "rootCause": "Không sử dụng thư viện khử trùng đạt chuẩn như DOMPurify hoặc sanitize-html.",
+    "reproduceSteps": [
+      "Gửi payload XSS phức tạp dạng svg onload hoặc img src=x onerror"
+    ],
+    "expectedBehavior": "Bị loại bỏ hoàn toàn các thẻ thực thi mã.",
+    "actualBehavior": "Có thể lọt qua bộ lọc regex.",
+    "impact": "Nguy cơ bị tấn công đánh cắp token của khán giả khi xem trang.",
+    "affectedModules": [
+      "sanitizer.middleware.js",
+      "NewsDetailPage.jsx"
+    ],
+    "proposedSolution": "Tích hợp thư viện sanitize-html đạt chuẩn công nghiệp.",
+    "regressionTestCase": "Chạy bộ test XSS payload và xác nhận toàn bộ script tag bị loại bỏ."
+  },
+  {
+    "id": "SEC-ISSUE-06",
+    "title": "Nguy cơ leo thang đặc quyền qua Mass Assignment trong cập nhật hồ sơ cá nhân",
+    "category": "SECURITY",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/services/auth.service.js",
+    "lineRange": "280-310",
+    "codeSnippet": "UPDATE users SET ... truyền trực tiếp Object.keys(data)",
+    "description": "Nếu không có whitelist trường được phép cập nhật, người dùng có thể gửi kèm role: ADMIN để tự nâng cấp quyền.",
+    "rootCause": "Thiếu whitelist trường cập nhật an toàn.",
+    "reproduceSteps": [
+      "Gọi PUT /api/auth/profile với payload có trường role: ADMIN"
+    ],
+    "expectedBehavior": "Bỏ qua trường role hoặc báo lỗi không được phép.",
+    "actualBehavior": "Có thể ghi đè giá trị role vào database.",
+    "impact": "Leo thang đặc quyền tài khoản nghiêm trọng.",
+    "affectedModules": [
+      "auth.service.js",
+      "auth.controller.js"
+    ],
+    "proposedSolution": "Áp dụng whitelist nghiêm ngặt: chỉ cho phép first_name, last_name, phone, avatar_url, description.",
+    "regressionTestCase": "Gửi payload chứa trường role và xác nhận giá trị role trong database không đổi."
+  },
+  {
+    "id": "SEC-ISSUE-07",
+    "title": "Thiếu cơ chế bảo vệ CSRF trên các endpoint thay đổi trạng thái",
+    "category": "SECURITY",
+    "severity": "LOW",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/app.js",
+    "lineRange": "30-50",
+    "codeSnippet": "// Không có csurf middleware",
+    "description": "Hệ thống hiện tại phụ thuộc hoàn toàn vào Bearer token trong header, nếu sau này sử dụng cookie cần bổ sung CSRF token.",
+    "rootCause": "Chưa triển khai CSRF token do dùng localStorage.",
+    "reproduceSteps": [
+      "Kiểm tra cấu hình middleware trong app.js"
+    ],
+    "expectedBehavior": "Có sẵn cơ chế phòng vệ CSRF khi sử dụng cookie auth.",
+    "actualBehavior": "Chưa có CSRF middleware.",
+    "impact": "Nguy cơ nếu chuyển đổi sang cơ chế lưu token trong cookie mà không có SameSite/CSRF.",
+    "affectedModules": [
+      "app.js"
+    ],
+    "proposedSolution": "Cấu hình SameSite=Strict và bổ sung CSRF protection khi dùng cookie.",
+    "regressionTestCase": "Xác nhận request từ origin lạ bị từ chối nếu không có CSRF token."
+  },
+  {
+    "id": "SEC-ISSUE-08",
+    "title": "Nguy cơ lộ lọt Stack Trace chi tiết trong môi trường sản xuất",
+    "category": "SECURITY",
+    "severity": "LOW",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/middleware/error.middleware.js",
+    "lineRange": "1-30",
+    "codeSnippet": "res.status(status).json({ error: err.message, stack: err.stack });",
+    "description": "Nếu NODE_ENV không được đặt chính xác là production, middleware lỗi có thể gửi cả stack trace về cho client, làm lộ cấu trúc thư mục máy chủ.",
+    "rootCause": "Thiếu điều kiện kiểm tra process.env.NODE_ENV === 'production' trước khi trả về stack.",
+    "reproduceSteps": [
+      "Gây lỗi 500 cố ý trên server",
+      "Quan sát response trả về có kèm stack trace"
+    ],
+    "expectedBehavior": "Chỉ trả về thông điệp lỗi chung chung trên production.",
+    "actualBehavior": "Lộ stack trace và đường dẫn tệp máy chủ.",
+    "impact": "Giúp kẻ tấn công thu thập thông tin trinh sát hệ thống.",
+    "affectedModules": [
+      "error.middleware.js"
+    ],
+    "proposedSolution": "Chỉ đính kèm stack trace khi process.env.NODE_ENV !== 'production'.",
+    "regressionTestCase": "Chạy server với NODE_ENV=production và xác nhận response lỗi không có trường stack."
+  },
+  {
+    "id": "MF-01",
+    "title": "Chưa hoàn thiện giao diện Trang biên lai điện tử bảo mật (ReceiptPage.jsx)",
+    "category": "MISSING_FEATURE",
+    "severity": "HIGH",
+    "status": "CONFIRMED",
+    "filePath": "frontend/src/pages/ReceiptPage.jsx",
+    "lineRange": "1-6",
+    "codeSnippet": "export const ReceiptPage = () => <Navigate to=\"/my-tickets\" replace />;",
+    "description": "Giao diện hiển thị hóa đơn và phân quyền biên lai công khai chưa được triển khai theo đặc tả REQ-ATT-09/10.",
+    "rootCause": "Tệp hiện hành chỉ là stub tạm thời.",
+    "reproduceSteps": [
+      "Vào /receipt/:publicId"
+    ],
+    "expectedBehavior": "Hiển thị đầy đủ bảng chi tiết đơn hàng và nút In.",
+    "actualBehavior": "Bị chuyển hướng sang trang khác.",
+    "impact": "Khách hàng không thể in hoặc xem biên lai thanh toán công khai.",
+    "affectedModules": [
+      "ReceiptPage.jsx"
+    ],
+    "proposedSolution": "Viết lại toàn bộ component ReceiptPage hoàn chỉnh.",
+    "regressionTestCase": "Vào xem biên lai công khai và xác nhận giao diện hiển thị đúng thông tin thanh toán."
+  },
+  {
+    "id": "MF-02",
+    "title": "Thiếu modal thêm khách mời VIP trong Studio Ban tổ chức",
+    "category": "MISSING_FEATURE",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "frontend/src/components/organizer/OrganizerAttendeesTab.jsx",
+    "lineRange": "1-180",
+    "codeSnippet": "// Thiếu UI gọi POST /api/events/:id/attendees",
+    "description": "Ban tổ chức không thể cấp vé mời qua web do thiếu form thao tác.",
+    "rootCause": "Chưa xây dựng modal tương ứng.",
+    "reproduceSteps": [
+      "Vào tab Người tham dự của Organizer"
+    ],
+    "expectedBehavior": "Có nút mở modal cấp vé mời.",
+    "actualBehavior": "Không có nút.",
+    "impact": "Không thể phân phối vé mời VIP qua giao diện người dùng.",
+    "affectedModules": [
+      "OrganizerAttendeesTab.jsx"
+    ],
+    "proposedSolution": "Bổ sung modal tạo vé mời trong tab Người tham dự.",
+    "regressionTestCase": "Tạo vé mời từ modal và xác nhận vé hiển thị trong bảng."
+  },
+  {
+    "id": "MF-03",
+    "title": "Thiếu modal sửa thông tin người tham dự trong Studio",
+    "category": "MISSING_FEATURE",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "frontend/src/components/organizer/OrganizerAttendeesTab.jsx",
+    "lineRange": "120-170",
+    "codeSnippet": "// Thiếu UI gọi PUT /api/events/:id/attendees/:attendeeId",
+    "description": "Không có cách nào để ban tổ chức sửa tên/email của người tham dự qua giao diện.",
+    "rootCause": "Chưa xây dựng modal chỉnh sửa.",
+    "reproduceSteps": [
+      "Xem danh sách người tham dự"
+    ],
+    "expectedBehavior": "Có nút mở modal sửa thông tin.",
+    "actualBehavior": "Không có nút.",
+    "impact": "Gặp khó khăn khi khách mua vé nhờ sửa lỗi chính tả.",
+    "affectedModules": [
+      "OrganizerAttendeesTab.jsx"
+    ],
+    "proposedSolution": "Thêm nút Edit và modal cập nhật attendee.",
+    "regressionTestCase": "Sửa thông tin attendee và xác nhận thông tin mới được lưu."
+  },
+  {
+    "id": "MF-04",
+    "title": "Thiếu trường cấu hình min_per_order và max_per_order trong form hạng vé",
+    "category": "MISSING_FEATURE",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "frontend/src/components/events/form/EventTiersSection.jsx",
+    "lineRange": "80-145",
+    "codeSnippet": "// Thiếu input min_per_order và max_per_order",
+    "description": "Giao diện không cho phép cấu hình giới hạn vé mua mỗi đơn.",
+    "rootCause": "Thiếu trường nhập trong JSX.",
+    "reproduceSteps": [
+      "Tạo hoặc sửa hạng vé"
+    ],
+    "expectedBehavior": "Có ô nhập min_per_order và max_per_order.",
+    "actualBehavior": "Bị gán mặc định 1 và 10.",
+    "impact": "Không thể bán vé cặp hoặc vé giới hạn nghiêm ngặt.",
+    "affectedModules": [
+      "EventTiersSection.jsx",
+      "OrganizerTiersTab.jsx"
+    ],
+    "proposedSolution": "Thêm 2 input số nguyên vào form hạng vé.",
+    "regressionTestCase": "Nhập min=2, max=4 và kiểm tra dữ liệu lưu đúng vào DB."
+  },
+  {
+    "id": "MF-05",
+    "title": "Thiếu chức năng phân quyền vai trò người dùng trong Admin Users Tab",
+    "category": "MISSING_FEATURE",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "frontend/src/components/admin/AdminUsersTab.jsx",
+    "lineRange": "80-160",
+    "codeSnippet": "// Thiếu UI đổi role",
+    "description": "Quản trị viên không thể thay đổi vai trò tài khoản từ giao diện.",
+    "rootCause": "Chưa có giao diện RBAC editor.",
+    "reproduceSteps": [
+      "Vào Admin > Người dùng"
+    ],
+    "expectedBehavior": "Có thể thăng cấp user thành Organizer.",
+    "actualBehavior": "Chỉ có nút Khóa tài khoản.",
+    "impact": "Không thể phân quyền người dùng qua web.",
+    "affectedModules": [
+      "AdminUsersTab.jsx"
+    ],
+    "proposedSolution": "Thêm modal phân quyền tài khoản.",
+    "regressionTestCase": "Đổi quyền user và kiểm tra vai trò mới được lưu thành công."
+  },
+  {
+    "id": "MF-06",
+    "title": "Chưa có bảng cơ sở dữ liệu và API quản trị nghệ sĩ (Stars Administration)",
+    "category": "MISSING_FEATURE",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "backend/database/migrations",
+    "lineRange": "Chưa tồn tại",
+    "codeSnippet": "// Thiếu bảng stars và CRUD API",
+    "description": "Nghệ sĩ hoàn toàn hardcoded trong RAM, Admin không thể thêm mới hoặc sửa thông tin nghệ sĩ.",
+    "rootCause": "Chưa hoàn thiện tầng quản trị cho module Stars.",
+    "reproduceSteps": [
+      "Kiểm tra Admin Console không có tab quản lý Stars"
+    ],
+    "expectedBehavior": "Có tab quản trị nghệ sĩ và bảng DB lưu trữ.",
+    "actualBehavior": "Dữ liệu chỉ lưu trong code JS.",
+    "impact": "Không thể quản lý nghệ sĩ động từ giao diện quản trị.",
+    "affectedModules": [
+      "stars.service.js",
+      "AdminPage.jsx"
+    ],
+    "proposedSolution": "Tạo migration bảng stars và CRUD API cho Admin.",
+    "regressionTestCase": "Tạo nghệ sĩ mới từ API Admin và kiểm tra xuất hiện trên trang Stars."
+  },
+  {
+    "id": "MF-07",
+    "title": "Thiếu cơ chế kích hoạt Cron Job tự động chạy ngầm",
+    "category": "MISSING_FEATURE",
+    "severity": "MEDIUM",
+    "status": "CONFIRMED",
+    "filePath": "backend/src/server.js",
+    "lineRange": "1-30",
+    "codeSnippet": "// Thiếu node-cron scheduler",
+    "description": "Các endpoint quét dọn đơn hết hạn chưa có daemon hoặc scheduler kích hoạt định kỳ tự động.",
+    "rootCause": "Chưa tích hợp thư viện lập lịch chạy ngầm vào server.js.",
+    "reproduceSteps": [
+      "Quan sát server sau 15 phút không có log dọn dẹp nào chạy nếu không gọi thủ công"
+    ],
+    "expectedBehavior": "Tự động kích hoạt dọn dẹp mỗi 60 giây.",
+    "actualBehavior": "Vé hết hạn bị treo cho đến khi có request gọi API cron.",
+    "impact": "Vé quá hạn không được trả lại kho cho người khác mua.",
+    "affectedModules": [
+      "server.js",
+      "cron.routes.js"
+    ],
+    "proposedSolution": "Tích hợp node-cron kích hoạt /api/cron/cleanup-holds mỗi phút.",
+    "regressionTestCase": "Để đơn hàng quá hạn 15 phút và xác nhận vé tự động được giải phóng sau 60 giây."
+  }
+]

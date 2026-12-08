@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Roller Coaster Inverted Loop Track with Speed Streaks">
+  <defs>
+    <linearGradient id="bg_123" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <linearGradient id="track_grad_123" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <filter id="glow_123" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" rx="28" fill="url(#bg_123)"/>
+  <rect x="4" y="4" width="792" height="792" rx="25" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Night Theme Park Horizon -->
+  <polygon points="0,665 800,665 800,800 0,800" fill="#090d16"/>
+  <line x1="0" y1="665" x2="800" y2="665" stroke="#06b6d4" stroke-width="2" opacity="0.4"/>
+
+  <!-- Steel Support Columns & Truss Lattice -->
+  <g stroke="#334155" stroke-width="8" stroke-linecap="round">
+    <line x1="120" y1="600" x2="120" y2="680"/>
+    <line x1="250" y1="490" x2="225" y2="680"/>
+    <line x1="340" y1="560" x2="340" y2="680"/>
+    <line x1="460" y1="560" x2="460" y2="680"/>
+    <line x1="550" y1="490" x2="575" y2="680"/>
+    <line x1="680" y1="600" x2="680" y2="680"/>
+  </g>
+  <!-- Cross Bracing -->
+  <g stroke="#1e293b" stroke-width="3">
+    <line x1="240" y1="550" x2="340" y2="615"/>
+    <line x1="340" y1="560" x2="232" y2="625"/>
+    <line x1="560" y1="550" x2="460" y2="615"/>
+    <line x1="460" y1="560" x2="568" y2="625"/>
+  </g>
+
+  <!-- Roller Coaster Track Spine (Entry -> Giant Inverted Loop -> Exit) -->
+  <!-- Outer Rail Shadow -->
+  <path d="M 20 595 L 260 595 C 470 595, 585 450, 585 330 C 585 185, 495 110, 400 110 C 305 110, 215 185, 215 330 C 215 450, 330 595, 540 595 L 780 595" fill="none" stroke="#0f172a" stroke-width="26" stroke-linecap="round"/>
+
+  <!-- Glowing Main Track Rails -->
+  <path d="M 20 595 L 260 595 C 470 595, 585 450, 585 330 C 585 185, 495 110, 400 110 C 305 110, 215 185, 215 330 C 215 450, 330 595, 540 595 L 780 595" fill="none" stroke="url(#track_grad_123)" stroke-width="14" stroke-linecap="round" filter="url(#glow_123)"/>
+  <!-- Inner Spine Track -->
+  <path d="M 20 595 L 260 595 C 470 595, 585 450, 585 330 C 585 185, 495 110, 400 110 C 305 110, 215 185, 215 330 C 215 450, 330 595, 540 595 L 780 595" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 14" opacity="0.8"/>
+
+  <!-- Speed Motion Streaks Along Inverted Loop -->
+  <g fill="none" stroke-linecap="round" filter="url(#glow_123)">
+    <path d="M 555 210 C 510 145, 445 125, 385 125" stroke="#06b6d4" stroke-width="4" opacity="0.85"/>
+    <path d="M 570 250 C 540 165, 470 138, 415 138" stroke="#fbbf24" stroke-width="3" opacity="0.8"/>
+    <path d="M 238 220 C 275 150, 345 128, 395 128" stroke="#f43f5e" stroke-width="3.5" opacity="0.85"/>
+    <path d="M 85 565 L 210 565" stroke="#06b6d4" stroke-width="3" opacity="0.65"/>
+    <path d="M 590 565 L 745 565" stroke="#fbbf24" stroke-width="3" opacity="0.65"/>
+  </g>
+
+  <!-- Coaster Train Inverted at Peak of Loop (Upside Down!) -->
+  <g transform="translate(400, 128) rotate(180)">
+    <!-- Car 3 (Rear) -->
+    <rect x="-78" y="-12" width="44" height="24" rx="7" fill="#0f172a" stroke="#14b8a6" stroke-width="2.5"/>
+    <circle cx="-62" cy="-14" r="7" fill="#fbbf24"/>
+    <circle cx="-48" cy="-14" r="7" fill="#06b6d4"/>
+    <!-- Car 2 (Middle) -->
+    <rect x="-26" y="-12" width="44" height="24" rx="7" fill="#0f172a" stroke="#06b6d4" stroke-width="2.5"/>
+    <circle cx="-10" cy="-14" r="7" fill="#f43f5e"/>
+    <circle cx="4" cy="-14" r="7" fill="#fbbf24"/>
+    <!-- Car 1 (Lead Nose Cone) -->
+    <path d="M 26 -12 L 66 -12 Q 82 -12 82 0 Q 82 12 66 12 L 26 12 Z" fill="#f43f5e" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="42" cy="-14" r="7" fill="#ffffff"/>
+    <!-- Headlight Beam -->
+    <polygon points="82,-4 140,-24 140,24 82,4" fill="#fbbf24" opacity="0.35"/>
+  </g>
+
+  <!-- Stars & Dynamic Kinetic Particles -->
+  <g fill="#ffffff" opacity="0.7">
+    <circle cx="110" cy="110" r="2"/>
+    <circle cx="690" cy="120" r="2.5"/>
+    <circle cx="155" cy="240" r="2"/>
+    <circle cx="660" cy="270" r="2"/>
+    <circle cx="400" cy="340" r="3" fill="#06b6d4"/>
+  </g>
+</svg>

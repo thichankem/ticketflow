@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Annual Excellence Award Crystal Trophy on Polished Marble">
+  <defs>
+    <linearGradient id="bg_111" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="spotlight_111" cx="50%" cy="42%" r="45%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.28"/>
+      <stop offset="45%" stop-color="#06b6d4" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="marble_top_111" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="crystal_left_111" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="crystal_right_111" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#06b6d4" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#190a36" stop-opacity="0.75"/>
+    </linearGradient>
+    <linearGradient id="gold_plaque_111" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b45309"/>
+      <stop offset="35%" stop-color="#fbbf24"/>
+      <stop offset="65%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <filter id="glow_111" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Deep Void Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_111)"/>
+  <rect width="800" height="800" rx="28" fill="url(#spotlight_111)"/>
+  <rect x="4" y="4" width="792" height="792" rx="25" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Stage Curtain & Volumetric Light Beams -->
+  <polygon points="220,0 580,0 680,620 120,620" fill="#06b6d4" opacity="0.05"/>
+  <polygon points="310,0 490,0 540,580 260,580" fill="#fbbf24" opacity="0.06"/>
+  <g stroke="#334155" stroke-width="1" opacity="0.25">
+    <line x1="0" y1="540" x2="800" y2="540"/>
+    <line x1="0" y1="620" x2="800" y2="620"/>
+  </g>
+
+  <!-- Polished Marble Pedestal Surface -->
+  <polygon points="60,550 740,550 790,780 10,780" fill="url(#marble_top_111)" stroke="#334155" stroke-width="2"/>
+  <!-- Marble Veins -->
+  <g fill="none" stroke="#94a3b8" stroke-linecap="round" opacity="0.22">
+    <path d="M 90 610 Q 210 590 300 635 T 490 620" stroke-width="2"/>
+    <path d="M 140 700 Q 320 675 440 725 T 700 695" stroke-width="1.5"/>
+    <path d="M 520 570 Q 610 610 730 590" stroke-width="1.8"/>
+    <path d="M 40 740 Q 160 725 250 760" stroke-width="1.2"/>
+  </g>
+  <!-- Marble Rim Highlight -->
+  <line x1="62" y1="551" x2="738" y2="551" stroke="#06b6d4" stroke-width="2" opacity="0.5"/>
+
+  <!-- Crystal Reflection on Marble -->
+  <ellipse cx="400" cy="595" rx="140" ry="28" fill="#06b6d4" opacity="0.16" filter="url(#glow_111)"/>
+  <polygon points="335,585 465,585 495,695 305,695" fill="#06b6d4" opacity="0.08"/>
+
+  <!-- Trophy Base (Obsidian + Gold Trim) -->
+  <g transform="translate(400, 520)">
+    <!-- Lower Plinth -->
+    <polygon points="-115,45 115,45 135,75 -135,75" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+    <polygon points="-115,45 115,45 135,75 95,75" fill="#1e293b" opacity="0.6"/>
+    <!-- Upper Plinth -->
+    <polygon points="-90,-5 90,-5 112,45 -112,45" fill="#021b1a" stroke="#06b6d4" stroke-width="1.5"/>
+    <rect x="-94" y="-8" width="188" height="7" rx="3" fill="url(#gold_plaque_111)"/>
+    <!-- Engraved Gold Plaque -->
+    <rect x="-68" y="8" width="136" height="28" rx="3" fill="url(#gold_plaque_111)" stroke="#fef3c7" stroke-width="1"/>
+    <text x="0" y="20" font-family="system-ui, sans-serif" font-size="8" font-weight="800" fill="#190a36" text-anchor="middle" letter-spacing="1.5">ANNUAL EXCELLENCE</text>
+    <text x="0" y="31" font-family="system-ui, sans-serif" font-size="7" font-weight="700" fill="#0f172a" text-anchor="middle" letter-spacing="1">SUMMIT AWARD 2026</text>
+  </g>
+
+  <!-- Multi-Faceted Crystal Spire Trophy -->
+  <g transform="translate(400, 320)">
+    <!-- Crystal Neck Collar -->
+    <polygon points="-54,185 54,185 68,196 -68,196" fill="#14b8a6" stroke="#ffffff" stroke-width="1" opacity="0.9"/>
+
+    <!-- Back Crystal Wing -->
+    <polygon points="0,-210 88,-70 46,185 -46,185 -88,-70" fill="#06b6d4" fill-opacity="0.22" stroke="#67e8f9" stroke-width="1.5"/>
+
+    <!-- Left Crystal Facets -->
+    <polygon points="0,-210 -88,-70 -35,45 0,0" fill="url(#crystal_left_111)" stroke="#ffffff" stroke-width="1.5"/>
+    <polygon points="-88,-70 -46,185 -12,185 -35,45" fill="#06b6d4" fill-opacity="0.45" stroke="#a5f3fc" stroke-width="1.2"/>
+    <polygon points="0,0 -35,45 -12,185 0,185" fill="#ffffff" fill-opacity="0.28" stroke="#e0f2fe" stroke-width="1"/>
+
+    <!-- Right Crystal Facets -->
+    <polygon points="0,-210 88,-70 35,45 0,0" fill="url(#crystal_right_111)" stroke="#67e8f9" stroke-width="1.5"/>
+    <polygon points="88,-70 46,185 12,185 35,45" fill="#0f172a" fill-opacity="0.6" stroke="#14b8a6" stroke-width="1.2"/>
+    <polygon points="0,0 35,45 12,185 0,185" fill="#14b8a6" fill-opacity="0.35" stroke="#99f6e4" stroke-width="1"/>
+
+    <!-- Inner Suspended Golden Star Core -->
+    <g filter="url(#glow_111)">
+      <polygon points="0,-95 14,-56 54,-56 22,-32 34,8 0,-16 -34,8 -22,-32 -54,-56 -14,-56" fill="#fbbf24" stroke="#ffffff" stroke-width="1.5"/>
+    </g>
+
+    <!-- Facet Edge Specular Highlights -->
+    <line x1="0" y1="-210" x2="0" y2="185" stroke="#ffffff" stroke-width="2" opacity="0.85"/>
+    <line x1="-88" y1="-70" x2="35" y2="45" stroke="#ffffff" stroke-width="1" opacity="0.45"/>
+    <line x1="88" y1="-70" x2="-35" y2="45" stroke="#ffffff" stroke-width="1" opacity="0.45"/>
+  </g>
+
+  <!-- Sparkle Glints & Floating Particles -->
+  <g fill="#ffffff" filter="url(#glow_111)">
+    <path d="M 400 88 L 404 104 L 420 108 L 404 112 L 400 128 L 396 112 L 380 108 L 396 104 Z"/>
+    <path d="M 312 242 L 315 252 L 325 255 L 315 258 L 312 268 L 309 258 L 299 255 L 309 252 Z" fill="#fbbf24"/>
+    <path d="M 488 265 L 491 273 L 499 276 L 491 279 L 488 287 L 485 279 L 477 276 L 485 273 Z" fill="#06b6d4"/>
+  </g>
+  <g fill="#fbbf24" opacity="0.75">
+    <circle cx="225" cy="190" r="3"/>
+    <circle cx="575" cy="215" r="2.5"/>
+    <circle cx="265" cy="410" r="2"/>
+    <circle cx="540" cy="390" r="3"/>
+    <circle cx="190" cy="480" r="2"/>
+    <circle cx="615" cy="475" r="2.5"/>
+  </g>
+</svg>

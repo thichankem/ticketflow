@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Augmented Reality Glasses with Floating Heads-Up Display">
+  <defs>
+    <linearGradient id="bg039" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="hudGlow039" cx="50%" cy="44%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.42"/>
+      <stop offset="50%" stop-color="#14b8a6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow039" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg039)"/>
+  <rect width="800" height="800" rx="28" fill="url(#hudGlow039)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.35"/>
+
+  <!-- Floating AR Holographic HUD Widgets Around Glasses -->
+  <!-- Top Left Navigation Compass HUD -->
+  <g transform="translate(95, 115)">
+    <rect x="0" y="0" width="205" height="105" rx="12" fill="#041524" fill-opacity="0.78" stroke="#06b6d4" stroke-width="2" filter="url(#glow039)"/>
+    <circle cx="48" cy="52" r="28" fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-dasharray="8 5"/>
+    <polygon points="48,32 56,56 48,50 40,56" fill="#fbbf24"/>
+    <rect x="92" y="30" width="94" height="10" rx="4" fill="#06b6d4"/>
+    <rect x="92" y="52" width="72" height="8" rx="4" fill="#94a3b8"/>
+    <text x="92" y="82" fill="#14b8a6" font-family="monospace" font-size="13" font-weight="bold">GATE B4 • 40M</text>
+  </g>
+
+  <!-- Top Right Live Facial / Object Telemetry Card -->
+  <g transform="translate(500, 115)">
+    <rect x="0" y="0" width="205" height="105" rx="12" fill="#041524" fill-opacity="0.78" stroke="#fbbf24" stroke-width="2" filter="url(#glow039)"/>
+    <polyline points="20,76 55,58 95,64 135,34 182,22" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="135" cy="34" r="5" fill="#f43f5e"/>
+    <text x="20" y="28" fill="#fbbf24" font-family="monospace" font-size="13" font-weight="bold">HUD TELEMETRY</text>
+  </g>
+
+  <!-- Bottom Floating Spatial Schedule Panel -->
+  <g transform="translate(215, 575)">
+    <rect x="0" y="0" width="370" height="115" rx="14" fill="#041524" fill-opacity="0.82" stroke="#14b8a6" stroke-width="2.5" filter="url(#glow039)"/>
+    <circle cx="46" cy="58" r="24" fill="#083344" stroke="#06b6d4" stroke-width="2"/>
+    <polygon points="40,48 40,68 58,58" fill="#06b6d4"/>
+    <rect x="88" y="32" width="180" height="12" rx="4" fill="#e2e8f0"/>
+    <rect x="88" y="56" width="240" height="9" rx="4" fill="#14b8a6"/>
+    <rect x="88" y="78" width="140" height="9" rx="4" fill="#64748b"/>
+  </g>
+
+  <!-- Projection Light Cones Linking Glasses to HUD -->
+  <polygon points="260,375 180,220 320,220" fill="#06b6d4" opacity="0.1"/>
+  <polygon points="540,375 480,220 620,220" fill="#fbbf24" opacity="0.1"/>
+  <polygon points="400,435 240,575 560,575" fill="#14b8a6" opacity="0.1"/>
+
+  <!-- Sleek Augmented Reality Smart Glasses -->
+  <g id="arGlasses039" transform="translate(400, 390)">
+    <!-- Temple Arms Extending Back -->
+    <path d="M -235 -25 L -285 -95 Q -295 -108 -275 -112 L -195 -88" fill="none" stroke="#1e293b" stroke-width="18" stroke-linecap="round"/>
+    <path d="M 235 -25 L 285 -95 Q 295 -108 275 -112 L 195 -88" fill="none" stroke="#1e293b" stroke-width="18" stroke-linecap="round"/>
+
+    <!-- Top Brow Frame -->
+    <path d="M -242 -36 Q 0 -64 242 -36 L 235 -12 Q 0 -36 -235 -12 Z" fill="#1e293b" stroke="#06b6d4" stroke-width="3"/>
+
+    <!-- Left & Right Waveguide AR Lenses -->
+    <path d="M -226 -18 L -32 -18 Q -18 52 -66 72 Q -145 86 -212 52 Q -234 25 -226 -18 Z" fill="#083344" fill-opacity="0.58" stroke="#06b6d4" stroke-width="3.5" filter="url(#glow039)"/>
+    <path d="M 226 -18 L 32 -18 Q 18 52 66 72 Q 145 86 212 52 Q 234 25 226 -18 Z" fill="#083344" fill-opacity="0.58" stroke="#06b6d4" stroke-width="3.5" filter="url(#glow039)"/>
+
+    <!-- Nose Bridge -->
+    <path d="M -32 -18 Q 0 -30 32 -18" fill="none" stroke="#14b8a6" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- Reticle HUD Graphics Inside Lenses -->
+    <circle cx="-128" cy="26" r="24" fill="none" stroke="#14b8a6" stroke-width="2" stroke-dasharray="6 4"/>
+    <circle cx="-128" cy="26" r="6" fill="#06b6d4"/>
+    <rect x="82" y="10" width="90" height="8" rx="3" fill="#fbbf24"/>
+    <rect x="82" y="26" width="65" height="8" rx="3" fill="#06b6d4"/>
+    <rect x="82" y="42" width="78" height="8" rx="3" fill="#14b8a6"/>
+
+    <!-- Micro-Projector Cameras on Temples -->
+    <circle cx="-222" cy="-24" r="6" fill="#f43f5e" filter="url(#glow039)"/>
+    <circle cx="222" cy="-24" r="6" fill="#f43f5e" filter="url(#glow039)"/>
+  </g>
+</svg>

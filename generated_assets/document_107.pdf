@@ -1,0 +1,79 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<<
+  /Type /Catalog
+  /Pages 2 0 R
+>>
+endobj
+2 0 obj
+<<
+  /Type /Pages
+  /Kids [3 0 R]
+  /Count 1
+>>
+endobj
+3 0 obj
+<<
+  /Type /Page
+  /Parent 2 0 R
+  /MediaBox [0 0 612 792]
+  /Resources <<
+    /Font <<
+      /F1 4 0 R
+      /F2 5 0 R
+    >>
+  >>
+  /Contents 6 0 R
+>>
+endobj
+4 0 obj
+<<
+  /Type /Font
+  /Subtype /Type1
+  /BaseFont /Helvetica
+>>
+endobj
+5 0 obj
+<<
+  /Type /Font
+  /Subtype /Type1
+  /BaseFont /Helvetica-Bold
+>>
+endobj
+6 0 obj
+<<
+  /Length 600
+>>
+stream
+q
+0.10 0.25 0.45 RG 2 w 30 30 552 732 re S
+0.80 0.65 0.20 RG 1 w 36 36 540 720 re S
+0.10 0.25 0.45 rg 50 680 512 40 re f
+BT /F2 16 Tf 1 1 1 rg 70 695 Td (CERTIFICATE OF ATTENDANCE) Tj ET
+BT /F1 11 Tf 0.2 0.2 0.2 rg 70 640 Td (Awarded to:) Tj ET
+BT /F2 18 Tf 0.10 0.25 0.45 rg 70 610 Td (Marcus Vance) Tj ET
+BT /F1 11 Tf 0.2 0.2 0.2 rg 70 575 Td (For completing:) Tj ET
+BT /F2 14 Tf 0.1 0.1 0.1 rg 70 550 Td (Zero Trust Security Bootcamp) Tj ET
+BT /F1 10 Tf 0.3 0.3 0.3 rg 70 515 Td (Date: 2026-11-24 | ID: CERT-2026-107) Tj ET
+Q
+% ....................................................................
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000019 00000 n 
+0000000072 00000 n 
+0000000135 00000 n 
+0000000303 00000 n 
+0000000379 00000 n 
+0000000460 00000 n 
+trailer
+<<
+  /Size 7
+  /Root 1 0 R
+>>
+startxref
+1112
+%%EOF

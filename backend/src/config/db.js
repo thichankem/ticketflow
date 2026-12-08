@@ -43,11 +43,11 @@ const poolConfig = connectionString
       connectionTimeoutMillis: parseInt(process.env.DB_CONNECTION_TIMEOUT || '15000', 10),
     }
   : {
-      host: process.env.DB_HOST || 'localhost',
+      host: process.env.DB_HOST || '127.0.0.1',
       port: parseInt(process.env.DB_PORT || '5432', 10),
-      database: process.env.DB_DATABASE || process.env.DB_NAME || 'backend',
-      user: process.env.DB_USERNAME || process.env.DB_USER || 'username',
-      password: process.env.DB_PASSWORD || 'password',
+      database: process.env.DB_DATABASE || process.env.DB_NAME || 'ticketflow',
+      user: process.env.DB_USERNAME || process.env.DB_USER || 'postgres',
+      password: process.env.DB_PASSWORD || 'postgres',
       ssl: requiresSsl ? { rejectUnauthorized: false } : false,
       max: parseInt(process.env.DB_POOL_MAX || (isProduction ? '5' : '10'), 10),
       idleTimeoutMillis: parseInt(process.env.DB_IDLE_TIMEOUT || '30000', 10),

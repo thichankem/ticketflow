@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Electronic Variable Message LED Sign for Event Parking Guidance">
+  <defs>
+    <linearGradient id="bgGrad190" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#021b1a"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="ledGlow190" cx="50%" cy="38%" r="54%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.3"/>
+      <stop offset="55%" stop-color="#14b8a6" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gantryMetal190" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="50%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="shadow190" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000000" flood-opacity="0.75"/>
+    </filter>
+    <filter id="glow190" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bgGrad190)"/>
+  <circle cx="400" cy="300" r="350" fill="url(#ledGlow190)"/>
+
+  <!-- Venue Roadway & Lane Stripes -->
+  <polygon points="0,585 800,585 800,800 0,800" fill="#090d16"/>
+  <polygon points="150,585 650,585 780,800 20,800" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <line x1="400" y1="600" x2="400" y2="780" stroke="#fbbf24" stroke-width="6" stroke-dasharray="28 22"/>
+
+  <!-- STEEL GANTRY SUPPORT POSTS & TRUSS -->
+  <g filter="url(#shadow190)">
+    <rect x="70" y="215" width="32" height="410" fill="url(#gantryMetal190)" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="698" y="215" width="32" height="410" fill="url(#gantryMetal190)" stroke="#94a3b8" stroke-width="2"/>
+    <!-- Concrete Footings -->
+    <rect x="56" y="605" width="60" height="32" rx="4" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+    <rect x="684" y="605" width="60" height="32" rx="4" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  </g>
+
+  <!-- VARIABLE MESSAGE LED MATRIX SIGNBOARD -->
+  <g transform="translate(80, 115)" filter="url(#shadow190)">
+    <!-- Weatherproof Outer Housing -->
+    <rect width="640" height="335" rx="16" fill="#1e293b" stroke="#64748b" stroke-width="4"/>
+    <!-- Deep Black LED Matrix Screen -->
+    <rect x="18" y="18" width="604" height="299" rx="8" fill="#020617" stroke="#06b6d4" stroke-width="2"/>
+
+    <!-- Subtle LED Pixel Grid Overlay -->
+    <g stroke="#0f172a" stroke-width="1" opacity="0.6">
+      <line x1="20" y1="80" x2="620" y2="80"/>
+      <line x1="20" y1="155" x2="620" y2="155"/>
+      <line x1="20" y1="230" x2="620" y2="230"/>
+    </g>
+
+    <!-- Header Amber LED Alert Bar -->
+    <rect x="28" y="28" width="584" height="44" rx="6" fill="#451a03" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="320" y="57" fill="#fbbf24" font-family="monospace" font-size="22" font-weight="bold" text-anchor="middle" letter-spacing="3" filter="url(#glow190)">EVENT PARKING GUIDANCE</text>
+
+    <!-- Row 1: LOT A NORTH (OPEN + SPOTS) -->
+    <g transform="translate(32, 92)">
+      <!-- Blue Parking P Icon -->
+      <rect x="0" y="0" width="48" height="48" rx="8" fill="#0284c7" stroke="#38bdf8" stroke-width="2"/>
+      <text x="24" y="34" fill="#ffffff" font-family="sans-serif" font-size="30" font-weight="bold" text-anchor="middle">P</text>
+
+      <text x="68" y="32" fill="#ffffff" font-family="monospace" font-size="22" font-weight="bold">LOT A NORTH</text>
+      <text x="355" y="32" fill="#14b8a6" font-family="monospace" font-size="22" font-weight="bold" filter="url(#glow190)">248 SPOTS</text>
+      <!-- Green Left-Up Direction Arrow -->
+      <path d="M 525 38 L 525 14 L 508 14 L 535 -2 L 562 14 L 545 14 L 545 38 Z" fill="#14b8a6" filter="url(#glow190)"/>
+    </g>
+
+    <!-- Row 2: LOT B VIP GARAGE -->
+    <g transform="translate(32, 170)">
+      <rect x="0" y="0" width="48" height="48" rx="8" fill="#0284c7" stroke="#38bdf8" stroke-width="2"/>
+      <text x="24" y="34" fill="#ffffff" font-family="sans-serif" font-size="30" font-weight="bold" text-anchor="middle">P</text>
+
+      <text x="68" y="32" fill="#ffffff" font-family="monospace" font-size="22" font-weight="bold">LOT B VIP</text>
+      <text x="355" y="32" fill="#fbbf24" font-family="monospace" font-size="22" font-weight="bold">64 SPOTS</text>
+      <!-- Right Direction Arrow -->
+      <path d="M 510 16 L 545 16 L 545 4 L 568 24 L 545 44 L 545 32 L 510 32 Z" fill="#fbbf24" filter="url(#glow190)"/>
+    </g>
+
+    <!-- Row 3: LOT C SOUTH (FULL) -->
+    <g transform="translate(32, 248)">
+      <rect x="0" y="0" width="48" height="48" rx="8" fill="#9f1239" stroke="#f43f5e" stroke-width="2"/>
+      <text x="24" y="34" fill="#ffffff" font-family="sans-serif" font-size="30" font-weight="bold" text-anchor="middle">P</text>
+
+      <text x="68" y="32" fill="#94a3b8" font-family="monospace" font-size="22" font-weight="bold">LOT C SOUTH</text>
+      <rect x="352" y="6" width="120" height="36" rx="6" fill="#450a0a" stroke="#f43f5e" stroke-width="2"/>
+      <text x="412" y="31" fill="#f43f5e" font-family="monospace" font-size="20" font-weight="bold" text-anchor="middle" filter="url(#glow190)">FULL</text>
+      <text x="535" y="32" fill="#f43f5e" font-family="sans-serif" font-size="26" font-weight="bold" text-anchor="middle">✕</text>
+    </g>
+
+    <!-- Top Amber Flashing Warning Beacons -->
+    <circle cx="48" cy="-14" r="10" fill="#fbbf24" filter="url(#glow190)"/>
+    <circle cx="592" cy="-14" r="10" fill="#fbbf24" filter="url(#glow190)"/>
+  </g>
+</svg>

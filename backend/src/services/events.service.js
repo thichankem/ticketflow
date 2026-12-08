@@ -697,22 +697,26 @@ class EventsService {
           e.title,
           e.slug,
           e.status,
+          e.organizer_id,
+          org.name AS organizer_name,
           e.start_date AS starts_at,
           e.end_date AS ends_at,
           e.created_at,
+          COALESCE(COUNT(DISTINCT t.id), 0)::int AS tiers_count,
           COALESCE(SUM(t.initial_quantity), 0)::int AS total_tickets,
           COALESCE(
-            (SELECT SUM(oi.quantity) FROM order_items oi JOIN orders o ON oi.order_id = o.id WHERE o.event_id = e.id AND o.status = 'COMPLETED'),
+            (SELECT SUM(oi.quantity) FROM order_items oi JOIN orders o ON oi.order_id = o.id WHERE o.event_id = e.id AND o.status IN ('COMPLETED', 'PAID')),
             0
           )::int AS sold_tickets,
           COALESCE(
-            (SELECT SUM(total_gross) FROM orders o WHERE o.event_id = e.id AND o.status = 'COMPLETED'),
+            (SELECT SUM(total_gross) FROM orders o WHERE o.event_id = e.id AND o.status IN ('COMPLETED', 'PAID')),
             0
           )::numeric AS revenue
         FROM events e
-        LEFT JOIN ticket_tiers t ON e.id = t.event_id
+        LEFT JOIN organizers org ON e.organizer_id = org.id
+        LEFT JOIN ticket_tiers t ON e.id = t.event_id AND t.deleted_at IS NULL
         WHERE e.deleted_at IS NULL AND UPPER(e.status) != 'DRAFT'
-        GROUP BY e.id
+        GROUP BY e.id, org.name
         ORDER BY e.id ASC
       `;
       const res = await query(sql);
@@ -721,6 +725,9 @@ class EventsService {
         title: r.title,
         slug: r.slug,
         status: r.status,
+        organizer_id: r.organizer_id ? Number(r.organizer_id) : null,
+        organizer_name: r.organizer_name || null,
+        tiers_count: Number(r.tiers_count || 0),
         starts_at: r.starts_at,
         ends_at: r.ends_at,
         total_tickets: Number(r.total_tickets),
@@ -810,9 +817,12 @@ class EventsService {
           e.*,
           e.start_date AS starts_at,
           e.end_date AS ends_at,
-          COALESCE(SUM(t.initial_quantity - t.remaining_quantity), 0)::int AS tickets_sold,
+          GREATEST(
+            COALESCE(SUM(t.initial_quantity - t.remaining_quantity), 0),
+            COALESCE((SELECT SUM(oi.quantity) FROM order_items oi JOIN orders o ON oi.order_id = o.id WHERE o.event_id = e.id AND o.status IN ('COMPLETED', 'PAID')), 0)
+          )::int AS tickets_sold,
           COALESCE(
-            (SELECT SUM(total_gross) FROM orders o WHERE o.event_id = e.id AND o.status = 'COMPLETED'),
+            (SELECT SUM(total_gross) FROM orders o WHERE o.event_id = e.id AND o.status IN ('COMPLETED', 'PAID')),
             0
           )::numeric AS gross_revenue,
           COALESCE(
@@ -820,7 +830,7 @@ class EventsService {
             0
           )::int AS attendee_count
         FROM events e
-        LEFT JOIN ticket_tiers t ON e.id = t.event_id
+        LEFT JOIN ticket_tiers t ON e.id = t.event_id AND t.deleted_at IS NULL
         WHERE ($1 = TRUE OR e.account_id = $2) AND e.deleted_at IS NULL
         GROUP BY e.id
         ORDER BY e.id ASC

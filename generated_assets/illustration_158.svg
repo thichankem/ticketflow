@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Botanical Herbarium Glass Frame with Pressed Fern Leaves">
+  <defs>
+    <linearGradient id="bgGrad158" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#051412"/>
+      <stop offset="50%" stop-color="#0a1f1d"/>
+      <stop offset="100%" stop-color="#020d0c"/>
+    </linearGradient>
+    <radialGradient id="natureHalo158" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.3"/>
+      <stop offset="60%" stop-color="#059669" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="woodFrame158" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#78350f"/>
+      <stop offset="50%" stop-color="#451a03"/>
+      <stop offset="100%" stop-color="#290e02"/>
+    </linearGradient>
+    <linearGradient id="fernGrad158" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="40%" stop-color="#10b981"/>
+      <stop offset="80%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+    <linearGradient id="brassHardware158" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <filter id="glassReflect158" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#000000" flood-opacity="0.7"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bgGrad158)"/>
+  <circle cx="400" cy="420" r="300" fill="url(#natureHalo158)"/>
+
+  <!-- Botanical Herbarium Specimen Grid Lines -->
+  <g stroke="#14b8a6" stroke-width="1" stroke-dasharray="3 5" opacity="0.15">
+    <line x1="120" y1="120" x2="680" y2="120"/>
+    <line x1="120" y1="280" x2="680" y2="280"/>
+    <line x1="120" y1="440" x2="680" y2="440"/>
+    <line x1="120" y1="600" x2="680" y2="600"/>
+    <line x1="260" y1="100" x2="260" y2="700"/>
+    <line x1="400" y1="100" x2="400" y2="700"/>
+    <line x1="540" y1="100" x2="540" y2="700"/>
+  </g>
+
+  <!-- Brass Suspension Chain from Top Wall Peg -->
+  <circle cx="400" cy="70" r="8" fill="url(#brassHardware158)" stroke="#78350f" stroke-width="2"/>
+  <line x1="400" y1="70" x2="220" y2="170" stroke="url(#brassHardware158)" stroke-width="3" stroke-dasharray="6 3"/>
+  <line x1="400" y1="70" x2="580" y2="170" stroke="url(#brassHardware158)" stroke-width="3" stroke-dasharray="6 3"/>
+
+  <!-- HERBARIUM DOUBLE-GLASS FLOATING FRAME -->
+  <g transform="translate(180, 160)" filter="url(#glassReflect158)">
+    <!-- Outer Wooden / Brass Frame Molding -->
+    <rect width="440" height="520" rx="8" fill="url(#woodFrame158)" stroke="url(#brassHardware158)" stroke-width="4"/>
+    
+    <!-- Frame Corner Brass Brackets -->
+    <!-- Top-Left -->
+    <polygon points="0,0 35,0 0,35" fill="url(#brassHardware158)"/>
+    <circle cx="10" cy="10" r="2.5" fill="#451a03"/>
+    <!-- Top-Right -->
+    <polygon points="440,0 405,0 440,35" fill="url(#brassHardware158)"/>
+    <circle cx="430" cy="10" r="2.5" fill="#451a03"/>
+    <!-- Bottom-Left -->
+    <polygon points="0,520 35,520 0,485" fill="url(#brassHardware158)"/>
+    <circle cx="10" cy="510" r="2.5" fill="#451a03"/>
+    <!-- Bottom-Right -->
+    <polygon points="440,520 405,520 440,485" fill="url(#brassHardware158)"/>
+    <circle cx="430" cy="510" r="2.5" fill="#451a03"/>
+
+    <!-- Inner Floating Glass Pane Area -->
+    <rect x="25" y="25" width="390" height="470" rx="4" fill="#042f2e" fill-opacity="0.75" stroke="#14b8a6" stroke-width="1.5"/>
+
+    <!-- Glass Specular Reflection Streak -->
+    <polygon points="35,25 180,25 65,495 25,495" fill="#ffffff" opacity="0.06"/>
+
+    <!-- PRESSED FERN FROND (Main Botanical Specimen) -->
+    <g id="FernSpecimen">
+      <!-- Central Rachis (Fern Stem) -->
+      <path d="M 220 450 C 215 350, 195 250, 155 80" fill="none" stroke="#a3e635" stroke-width="4" stroke-linecap="round"/>
+
+      <!-- Pinnae (Side Fern Leaflets Left & Right) -->
+      <!-- Tier 1 (Base) -->
+      <path d="M 218 420 C 170 410, 120 425, 90 440 C 130 415, 175 400, 217 415" fill="url(#fernGrad158)"/>
+      <path d="M 218 415 C 265 405, 315 420, 345 435 C 305 410, 260 395, 218 410" fill="url(#fernGrad158)"/>
+
+      <!-- Tier 2 -->
+      <path d="M 213 380 C 160 365, 110 380, 80 390 C 120 365, 170 355, 212 375" fill="url(#fernGrad158)"/>
+      <path d="M 213 375 C 265 360, 315 375, 345 385 C 305 365, 260 350, 213 370" fill="url(#fernGrad158)"/>
+
+      <!-- Tier 3 -->
+      <path d="M 208 340 C 155 320, 110 330, 80 340 C 120 315, 165 310, 207 335" fill="url(#fernGrad158)"/>
+      <path d="M 208 335 C 260 315, 310 330, 340 340 C 300 315, 255 305, 208 330" fill="url(#fernGrad158)"/>
+
+      <!-- Tier 4 -->
+      <path d="M 201 300 C 150 275, 115 285, 90 295 C 130 275, 170 270, 200 295" fill="url(#fernGrad158)"/>
+      <path d="M 201 295 C 250 275, 295 285, 325 295 C 285 275, 245 265, 201 290" fill="url(#fernGrad158)"/>
+
+      <!-- Tier 5 -->
+      <path d="M 194 260 C 150 235, 120 240, 100 250 C 135 235, 168 230, 193 255" fill="url(#fernGrad158)"/>
+      <path d="M 194 255 C 240 235, 280 245, 305 255 C 270 235, 235 225, 194 250" fill="url(#fernGrad158)"/>
+
+      <!-- Tier 6 -->
+      <path d="M 186 220 C 145 195, 125 200, 110 210 C 140 195, 165 190, 185 215" fill="url(#fernGrad158)"/>
+      <path d="M 186 215 C 230 195, 265 205, 285 215 C 255 195, 225 185, 186 210" fill="url(#fernGrad158)"/>
+
+      <!-- Tier 7 -->
+      <path d="M 176 180 C 140 160, 125 165, 115 170 C 140 155, 160 155, 175 175" fill="url(#fernGrad158)"/>
+      <path d="M 176 175 C 215 155, 245 165, 260 170 C 235 155, 210 150, 176 170" fill="url(#fernGrad158)"/>
+
+      <!-- Frond Crown Tip -->
+      <path d="M 166 140 C 140 120, 130 125, 125 130 C 145 118, 160 120, 165 138" fill="url(#fernGrad158)"/>
+      <path d="M 166 138 C 195 120, 215 125, 225 130 C 205 118, 185 118, 166 135" fill="url(#fernGrad158)"/>
+      <path d="M 155 80 C 145 95, 150 110, 158 120 C 165 110, 165 95, 155 80 Z" fill="#34d399"/>
+    </g>
+
+    <!-- Secondary Specimen: Pressed Lavender Botanical Florets on Right -->
+    <g transform="translate(260, 280)">
+      <line x1="40" y1="140" x2="60" y2="20" stroke="#84cc16" stroke-width="2"/>
+      <!-- Tiny pressed petals -->
+      <circle cx="55" cy="30" r="5" fill="#c084fc" opacity="0.9"/>
+      <circle cx="65" cy="40" r="5" fill="#a855f7" opacity="0.9"/>
+      <circle cx="50" cy="50" r="5" fill="#c084fc" opacity="0.9"/>
+      <circle cx="62" cy="65" r="5" fill="#a855f7" opacity="0.9"/>
+      <circle cx="52" cy="80" r="5" fill="#c084fc" opacity="0.9"/>
+      <circle cx="60" cy="95" r="5" fill="#a855f7" opacity="0.9"/>
+    </g>
+
+    <!-- Classic Herbarium Field Label Slip (Bottom-Right) -->
+    <g transform="translate(195, 395)">
+      <!-- Aged Parchment Label Paper -->
+      <rect width="195" height="75" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+      <line x1="8" y1="8" x2="187" y2="8" stroke="#d97706" stroke-width="0.8"/>
+      <text x="97" y="24" fill="#451a03" font-family="serif" font-size="11" font-weight="bold" text-anchor="middle" letter-spacing="1">HERBARIUM ACADEMICUM</text>
+      <text x="14" y="42" fill="#78350f" font-family="serif" font-size="11" font-style="italic">Polypodiopsida (Fern)</text>
+      <text x="14" y="56" fill="#78716c" font-family="sans-serif" font-size="9">Loc: Alpine Highlands • 1892</text>
+      <text x="14" y="68" fill="#78716c" font-family="sans-serif" font-size="9">Legit: Dr. A. Vance • #HERB-44</text>
+    </g>
+  </g>
+
+  <!-- Glowing Bio-Spores in Atmosphere -->
+  <g fill="#2dd4bf" opacity="0.6">
+    <circle cx="150" cy="280" r="3"/>
+    <circle cx="640" cy="340" r="2.5"/>
+    <circle cx="160" cy="580" r="3.5"/>
+    <circle cx="630" cy="580" r="4"/>
+    <circle cx="480" cy="110" r="2"/>
+  </g>
+</svg>

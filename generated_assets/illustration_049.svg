@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Esports Gaming Battle Station with Mechanical Keyboard &amp; Curved Screen">
+  <defs>
+    <linearGradient id="bg049" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="esportsGlow049" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.38"/>
+      <stop offset="48%" stop-color="#06b6d4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow049" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg049)"/>
+  <rect width="800" height="800" rx="28" fill="url(#esportsGlow049)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.35"/>
+
+  <!-- RGB Hexagonal Wall Acoustic Panels -->
+  <g id="rgbPanels049" fill="none" stroke-width="2.5" opacity="0.6" filter="url(#glow049)">
+    <polygon points="145,105 185,128 185,172 145,195 105,172 105,128" stroke="#06b6d4"/>
+    <polygon points="225,105 265,128 265,172 225,195 185,172 185,128" stroke="#f43f5e"/>
+    <polygon points="575,105 615,128 615,172 575,195 535,172 535,128" stroke="#14b8a6"/>
+    <polygon points="655,105 695,128 695,172 655,195 615,172 615,128" stroke="#fbbf24"/>
+  </g>
+
+  <!-- Ultrawide Curved Gaming Monitor & Stand -->
+  <g id="curvedMonitor049">
+    <rect x="380" y="425" width="40" height="105" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+    <polygon points="310,535 490,535 520,555 280,555" fill="#0f172a" stroke="#f43f5e" stroke-width="2"/>
+    <!-- Ultrawide Curved Frame -->
+    <path d="M 85 185 Q 400 225 715 185 L 715 435 Q 400 475 85 435 Z" fill="#020617" stroke="#06b6d4" stroke-width="4" filter="url(#glow049)"/>
+    <path d="M 102 202 Q 400 238 698 202 L 698 418 Q 400 454 102 418 Z" fill="#070e1c"/>
+
+    <!-- In-Game HUD & Crosshair Arena Display -->
+    <circle cx="400" cy="318" r="54" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="10 6"/>
+    <circle cx="400" cy="318" r="18" fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+    <line x1="330" y1="318" x2="375" y2="318" stroke="#06b6d4" stroke-width="2"/>
+    <line x1="425" y1="318" x2="470" y2="318" stroke="#06b6d4" stroke-width="2"/>
+    <!-- Health & Mana HUD Bars -->
+    <rect x="128" y="232" width="145" height="14" rx="4" fill="#14b8a6"/>
+    <rect x="128" y="256" width="110" height="10" rx="4" fill="#06b6d4"/>
+    <rect x="527" y="232" width="145" height="14" rx="4" fill="#f43f5e"/>
+    <text x="545" y="274" fill="#fbbf24" font-family="monospace" font-size="14" font-weight="bold">SCORE 24:19</text>
+  </g>
+
+  <!-- Gaming Desk, RGB Mechanical Keyboard, Mouse & Headset -->
+  <g id="gamingDesk049">
+    <polygon points="40,535 760,535 795,705 5,705" fill="#0f172a" stroke="#f43f5e" stroke-width="3"/>
+    <!-- RGB Mousepad -->
+    <polygon points="150,558 650,558 675,682 125,682" fill="#020617" stroke="#06b6d4" stroke-width="2.5"/>
+
+    <!-- RGB Mechanical Keyboard -->
+    <polygon points="205,575 495,575 512,650 188,650" fill="#1e293b" stroke="#f43f5e" stroke-width="2.5"/>
+    <g filter="url(#glow049)">
+      <rect x="215" y="586" width="24" height="11" rx="2" fill="#f43f5e"/>
+      <rect x="246" y="586" width="24" height="11" rx="2" fill="#fbbf24"/>
+      <rect x="277" y="586" width="24" height="11" rx="2" fill="#14b8a6"/>
+      <rect x="308" y="586" width="24" height="11" rx="2" fill="#06b6d4"/>
+      <rect x="339" y="586" width="24" height="11" rx="2" fill="#06b6d4"/>
+      <rect x="370" y="586" width="24" height="11" rx="2" fill="#14b8a6"/>
+      <rect x="401" y="586" width="24" height="11" rx="2" fill="#fbbf24"/>
+      <rect x="432" y="586" width="46" height="11" rx="2" fill="#f43f5e"/>
+
+      <rect x="208" y="606" width="32" height="11" rx="2" fill="#06b6d4"/>
+      <rect x="248" y="606" width="24" height="11" rx="2" fill="#fbbf24"/>
+      <rect x="279" y="606" width="24" height="11" rx="2" fill="#fbbf24"/>
+      <rect x="310" y="606" width="24" height="11" rx="2" fill="#14b8a6"/>
+      <rect x="341" y="606" width="24" height="11" rx="2" fill="#06b6d4"/>
+      <rect x="372" y="606" width="24" height="11" rx="2" fill="#f43f5e"/>
+      <rect x="403" y="606" width="24" height="11" rx="2" fill="#f43f5e"/>
+      <rect x="434" y="606" width="52" height="11" rx="2" fill="#14b8a6"/>
+
+      <rect x="270" y="626" width="155" height="12" rx="3" fill="#06b6d4"/>
+    </g>
+
+    <!-- Esports Pro Wireless Mouse -->
+    <ellipse cx="585" cy="618" rx="24" ry="34" fill="#1e293b" stroke="#14b8a6" stroke-width="2.5"/>
+    <line x1="585" y1="590" x2="585" y2="614" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- RGB Gaming Headset Resting on Left Corner -->
+    <g transform="translate(115, 608)">
+      <path d="M -28 8 A 28 28 0 0 1 28 8" fill="none" stroke="#06b6d4" stroke-width="7"/>
+      <rect x="-36" y="4" width="16" height="30" rx="6" fill="#090d16" stroke="#f43f5e" stroke-width="2"/>
+      <rect x="20" y="4" width="16" height="30" rx="6" fill="#090d16" stroke="#f43f5e" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

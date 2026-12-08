@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="n144-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0503" />
+      <stop offset="50%" stop-color="#1c0e08" />
+      <stop offset="100%" stop-color="#381c10" />
+    </linearGradient>
+
+    <!-- Charred Oak & Bourbon Amber Gradients -->
+    <linearGradient id="n144-bourbon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <radialGradient id="n144-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d97706" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#0a0503" stop-opacity="0" />
+    </radialGradient>
+
+    <filter id="n144-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.75" />
+    </filter>
+  </defs>
+
+  <!-- Charred Bourbon & Espresso Canvas Base -->
+  <rect width="1200" height="675" fill="url(#n144-bg)" />
+
+  <!-- Ambient Light -->
+  <circle cx="960" cy="280" r="300" fill="url(#n144-glow)" />
+
+  <!-- Barrel Stave Geometry Lines Background -->
+  <g opacity="0.12" stroke="#d97706" stroke-width="2" fill="none">
+    <ellipse cx="960" cy="280" rx="190" ry="240" stroke-dasharray="8 6" />
+    <line x1="960" y1="40" x2="960" y2="520" />
+    <path d="M 680,280 L 1240,280" />
+  </g>
+
+  <!-- Left Content Column -->
+  <!-- Category Badge -->
+  <g transform="translate(80, 110)">
+    <rect width="215" height="38" rx="19" fill="#241108" stroke="url(#n144-bourbon)" stroke-width="1.5" />
+    <circle cx="22" cy="19" r="5" fill="#f59e0b" />
+    <text x="120" y="24" fill="#fef3c7" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="2" text-anchor="middle">BARREL-AGED STOUTS</text>
+  </g>
+
+  <!-- News Subhead / Date -->
+  <text x="80" y="180" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="1.5">
+    JULY 8, 2027 • CHICAGO WINTER BEER EXPO
+  </text>
+
+  <!-- Headline Title -->
+  <text x="80" y="240" fill="#ffffff" font-family="system-ui, sans-serif" font-size="44" font-weight="800" filter="url(#n144-shadow)">
+    <tspan x="80" dy="0">Imperial Stout Invitational:</tspan>
+    <tspan x="80" dy="56" fill="url(#n144-bourbon)">Aged Bourbon &amp; Rye Barrels</tspan>
+    <tspan x="80" dy="56">Headline Windy City Tap Gala</tspan>
+  </text>
+
+  <!-- Summary Description -->
+  <text x="80" y="440" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="19" font-weight="400">
+    <tspan x="80" dy="0">Sample deeply complex 14% ABV imperial stouts conditioned for two years in charred</tspan>
+    <tspan x="80" dy="30">Kentucky oak, infused with Madagascar vanilla beans, roasted cacao, and dark espresso.</tspan>
+  </text>
+
+  <!-- Metadata Footer Bar -->
+  <g transform="translate(80, 520)">
+    <rect width="180" height="46" rx="8" fill="url(#n144-bourbon)" />
+    <text x="90" y="28" fill="#260e04" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1" text-anchor="middle">SEE CELLAR TAPS →</text>
+
+    <rect x="200" y="0" width="130" height="46" rx="8" fill="#241108" stroke="#452312" stroke-width="1" />
+    <text x="265" y="19" fill="#fde68a" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">READ TIME</text>
+    <text x="265" y="37" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle">4 MINS</text>
+
+    <g transform="translate(350, 27)">
+      <circle cx="6" cy="-2" r="3" fill="#ea580c" />
+      <text x="16" y="2" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14" font-weight="500">Navy Pier, Chicago, IL</text>
+    </g>
+  </g>
+
+  <!-- Thematic Right-Hand Vector Artwork (Oak Barrel & Stout Snifter Glass) -->
+  <g transform="translate(860, 150)" filter="url(#n144-shadow)">
+    <!-- Charred Bourbon Barrel Silhouette -->
+    <ellipse cx="120" cy="190" rx="120" ry="155" fill="#1c0e08" stroke="#78350f" stroke-width="3" />
+    <!-- Steel Barrel Hoops -->
+    <path d="M 15,100 Q 120,130 225,100" fill="none" stroke="#d97706" stroke-width="3" />
+    <path d="M 5,190 Q 120,220 235,190" fill="none" stroke="#d97706" stroke-width="3" />
+    <path d="M 15,280 Q 120,310 225,280" fill="none" stroke="#d97706" stroke-width="3" />
+    <!-- Bunghole / Cork in Center -->
+    <circle cx="120" cy="190" r="10" fill="#451a03" stroke="#f59e0b" stroke-width="2" />
+
+    <!-- Stout Snifter Tasting Glass -->
+    <g transform="translate(110, 80)">
+      <!-- Stem and Base -->
+      <path d="M 50,170 L 50,230" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" />
+      <ellipse cx="50" cy="232" rx="35" ry="6" fill="#b45309" />
+      <!-- Wide Snifter Bowl -->
+      <path d="M 10,70 C 0,140 25,170 50,170 C 75,170 100,140 90,70 Z" fill="#0d0502" stroke="#d97706" stroke-width="2.5" />
+      <!-- Deep Pitch Black Stout Liquid -->
+      <path d="M 13,95 C 8,145 28,166 50,166 C 72,166 92,145 87,95 Z" fill="#050201" />
+      <!-- Tan Mocha Head of Foam -->
+      <ellipse cx="50" cy="94" rx="37" ry="8" fill="#d97706" />
+      <ellipse cx="50" cy="91" rx="34" ry="6" fill="#fde68a" opacity="0.9" />
+    </g>
+
+    <!-- Roasted Coffee Beans & Cacao Nib Motif -->
+    <g transform="translate(30, 230)">
+      <!-- Coffee Bean 1 -->
+      <ellipse cx="25" cy="25" rx="14" ry="18" fill="#3b1706" stroke="#d97706" stroke-width="1.5" transform="rotate(25 25 25)" />
+      <path d="M 23,12 Q 28,25 23,38" fill="none" stroke="#1c0a03" stroke-width="2" />
+      <!-- Coffee Bean 2 -->
+      <ellipse cx="50" cy="35" rx="12" ry="16" fill="#3b1706" stroke="#d97706" stroke-width="1.5" transform="rotate(-30 50 35)" />
+      <path d="M 52,22 Q 47,35 52,48" fill="none" stroke="#1c0a03" stroke-width="2" />
+    </g>
+  </g>
+
+  <!-- TicketFlow News Watermark Badge -->
+  <g transform="translate(1030, 595)">
+    <rect x="-80" y="-14" width="160" height="28" rx="6" fill="#180b06" stroke="#381c10" stroke-width="1" />
+    <text x="0" y="5" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">TICKETFLOW NEWS</text>
+  </g>
+</svg>

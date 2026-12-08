@@ -9,7 +9,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const backendDir = path.resolve(__dirname, '../..');
 const pgDataDir = path.resolve(process.env.PGDATA_LOCAL || path.resolve(__dirname, '../.pgdata'));
-const logFile = path.join(pgDataDir, 'postgres.log');
+const logFile = path.join(os.tmpdir(), 'ticketflow-local-postgres.log');
 
 dotenv.config({ path: path.join(backendDir, '.env') });
 dotenv.config();
@@ -130,22 +130,45 @@ function startLocalCluster(binDir, cfg) {
 
   ensureInitDb(binDir, cfg);
 
+  // Remove any legacy postgres.log inside pgDataDir so crash-recovery SyncDataDirectory never hits a Windows sharing violation
+  const legacyInternalLog = path.join(pgDataDir, 'postgres.log');
+  if (fs.existsSync(legacyInternalLog)) {
+    try {
+      fs.unlinkSync(legacyInternalLog);
+    } catch {
+      // Ignore if currently held by another process
+    }
+  }
+
   const pidFile = path.join(pgDataDir, 'postmaster.pid');
+  let alreadyRunning = false;
   if (fs.existsSync(pidFile)) {
     try {
       execFileSync(pgTool(binDir, 'pg_ctl'), ['-D', pgDataDir, 'status'], { stdio: 'ignore' });
+      alreadyRunning = true;
     } catch {
       console.log('[LocalDB] Cleaning up stale postmaster.pid...');
       fs.unlinkSync(pidFile);
     }
   }
 
-  console.log(`[LocalDB] Starting PostgreSQL cluster on ${cfg.host}:${cfg.port}...`);
-  execFileSync(
-    pgTool(binDir, 'pg_ctl'),
-    ['-D', pgDataDir, '-l', logFile, '-o', `-p ${cfg.port}`, '-w', 'start'],
-    { stdio: 'inherit' }
-  );
+  if (alreadyRunning) {
+    console.log(`[LocalDB] PostgreSQL is starting on ${cfg.host}:${cfg.port}; waiting until ready...`);
+    const deadline = Date.now() + 30000;
+    while (!isPgReady(binDir, cfg.host, cfg.port)) {
+      if (Date.now() > deadline) {
+        throw new Error(`Timed out waiting for PostgreSQL on ${cfg.host}:${cfg.port}`);
+      }
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250);
+    }
+  } else {
+    console.log(`[LocalDB] Starting PostgreSQL cluster on ${cfg.host}:${cfg.port}...`);
+    execFileSync(
+      pgTool(binDir, 'pg_ctl'),
+      ['-D', pgDataDir, '-l', logFile, '-o', `-p ${cfg.port}`, '-w', 'start'],
+      { stdio: 'inherit' }
+    );
+  }
 
   ensureRoleAndDatabase(binDir, cfg);
   console.log(`[LocalDB] Ready: postgresql://${cfg.user}:***@${cfg.host}:${cfg.port}/${cfg.database}`);

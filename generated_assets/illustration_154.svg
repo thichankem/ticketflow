@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Debate Tournament Podium with Gavel and Sand Glass Timer">
+  <defs>
+    <linearGradient id="bgGrad154" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="50%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+    <radialGradient id="spotlight154" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.25"/>
+      <stop offset="60%" stop-color="#3b82f6" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="podiumWood154" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="30%" stop-color="#312e81"/>
+      <stop offset="70%" stop-color="#3730a3"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="goldTrim154" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="gavelWood154" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#92400e"/>
+      <stop offset="50%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <filter id="softGlow154" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bgGrad154)"/>
+  <circle cx="400" cy="400" r="320" fill="url(#spotlight154)"/>
+
+  <!-- Background Stage Drapes & Debate Crest -->
+  <path d="M 60 0 C 140 180, 100 360, 60 720 L 0 720 L 0 0 Z" fill="#1e1b4b" opacity="0.6"/>
+  <path d="M 740 0 C 660 180, 700 360, 740 720 L 800 720 L 800 0 Z" fill="#1e1b4b" opacity="0.6"/>
+  
+  <!-- Tournament Seal / Laurel Crest in Background -->
+  <g transform="translate(400, 160)" stroke="#fbbf24" stroke-width="2" fill="none" opacity="0.4">
+    <circle cx="0" cy="0" r="60"/>
+    <circle cx="0" cy="0" r="52" stroke-dasharray="4 4"/>
+    <path d="M -40 20 C -50 -10, -40 -40, -10 -50" stroke-width="3"/>
+    <path d="M 40 20 C 50 -10, 40 -40, 10 -50" stroke-width="3"/>
+  </g>
+
+  <!-- Debate Tournament Motion Card Floating in Midground -->
+  <g transform="translate(240, 130)">
+    <rect width="320" height="56" rx="8" fill="#0f172a" stroke="#6366f1" stroke-width="1.5" opacity="0.95"/>
+    <text x="160" y="24" fill="#fbbf24" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" letter-spacing="2">DEBATE CHAMPIONSHIP</text>
+    <text x="160" y="44" fill="#e2e8f0" font-family="sans-serif" font-size="14" font-weight="600" text-anchor="middle">MOTION: THIS HOUSE WOULD...</text>
+  </g>
+
+  <!-- Main Tournament Podium / Lectern -->
+  <!-- Base Pedestal -->
+  <ellipse cx="400" cy="730" rx="220" ry="25" fill="#020617" opacity="0.8"/>
+  <polygon points="220,720 580,720 560,670 240,670" fill="url(#podiumWood154)" stroke="#4338ca" stroke-width="2"/>
+  <rect x="235" y="660" width="330" height="15" rx="3" fill="url(#goldTrim154)"/>
+
+  <!-- Podium Main Column / Body -->
+  <polygon points="260,660 540,660 500,380 300,380" fill="url(#podiumWood154)" stroke="#3730a3" stroke-width="2"/>
+  
+  <!-- Architectural Fluting & Front Inset Panel -->
+  <polygon points="320,640 480,640 460,400 340,400" fill="#1e1b4b" stroke="url(#goldTrim154)" stroke-width="2"/>
+  <text x="400" y="530" fill="#fbbf24" font-family="serif" font-size="32" font-weight="bold" text-anchor="middle" opacity="0.8">§</text>
+  
+  <!-- Podium Slanted Top Desk -->
+  <polygon points="190,380 610,380 570,320 230,320" fill="#312e81" stroke="url(#goldTrim154)" stroke-width="3"/>
+  <polygon points="205,370 595,370 565,330 235,330" fill="#1e1b4b"/>
+
+  <!-- Dual Gooseneck Microphones on Podium -->
+  <!-- Mic 1 -->
+  <path d="M 280 330 C 270 270, 310 240, 330 210" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="335" cy="205" rx="8" ry="14" transform="rotate(-30 335 205)" fill="#334155" stroke="#38bdf8" stroke-width="1.5"/>
+  <circle cx="332" cy="200" r="3" fill="#10b981" filter="url(#softGlow154)"/>
+  <!-- Mic 2 -->
+  <path d="M 520 330 C 530 270, 490 240, 470 210" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="465" cy="205" rx="8" ry="14" transform="rotate(30 465 205)" fill="#334155" stroke="#38bdf8" stroke-width="1.5"/>
+  <circle cx="468" cy="200" r="3" fill="#10b981" filter="url(#softGlow154)"/>
+
+  <!-- Sand Glass Timer (Hourglass) on Right Side of Desk -->
+  <g transform="translate(500, 270)">
+    <!-- Top & Bottom Plates -->
+    <ellipse cx="25" cy="0" rx="25" ry="6" fill="url(#goldTrim154)"/>
+    <ellipse cx="25" cy="70" rx="25" ry="6" fill="url(#goldTrim154)"/>
+    <!-- Brass Support Columns -->
+    <rect x="3.5" y="0" width="3" height="70" fill="url(#goldTrim154)"/>
+    <rect x="43.5" y="0" width="3" height="70" fill="url(#goldTrim154)"/>
+    <!-- Glass Bulbs -->
+    <path d="M 8 6 C 8 25, 20 35, 25 35 C 30 35, 42 25, 42 6 Z" fill="#38bdf8" fill-opacity="0.2" stroke="#bae6fd" stroke-width="1.5"/>
+    <path d="M 8 64 C 8 45, 20 35, 25 35 C 30 35, 42 45, 42 64 Z" fill="#38bdf8" fill-opacity="0.2" stroke="#bae6fd" stroke-width="1.5"/>
+    <!-- Flowing Golden Sand -->
+    <path d="M 12 18 C 14 30, 22 34, 25 34 C 28 34, 36 30, 38 18 Z" fill="#fbbf24"/>
+    <line x1="25" y1="35" x2="25" y2="58" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="2 2"/>
+    <path d="M 14 62 C 16 56, 34 56, 36 62 Z" fill="#fbbf24"/>
+  </g>
+
+  <!-- Wooden Gavel and Sounding Block on Left Side of Desk -->
+  <g transform="translate(230, 300)">
+    <!-- Round Sound Block Base -->
+    <ellipse cx="50" cy="55" rx="35" ry="12" fill="#451a03" stroke="url(#goldTrim154)" stroke-width="1.5"/>
+    <ellipse cx="50" cy="50" rx="32" ry="10" fill="url(#gavelWood154)"/>
+
+    <!-- Gavel Striking Head & Handle -->
+    <!-- Handle extending up and left -->
+    <line x1="50" y1="35" x2="15" y2="0" stroke="url(#gavelWood154)" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="12" cy="-2" r="6" fill="url(#goldTrim154)"/>
+    <!-- Gavel Mallet Barrel -->
+    <g transform="rotate(-30 50 35)">
+      <rect x="35" y="20" width="30" height="24" rx="4" fill="url(#gavelWood154)" stroke="#451a03" stroke-width="1.5"/>
+      <rect x="32" y="18" width="6" height="28" rx="2" fill="url(#goldTrim154)"/>
+      <rect x="62" y="18" width="6" height="28" rx="2" fill="url(#goldTrim154)"/>
+    </g>
+  </g>
+
+  <!-- Podium Digital Timer Readout Screen in Center -->
+  <g transform="translate(350, 345)">
+    <rect width="100" height="28" rx="4" fill="#020617" stroke="#6366f1" stroke-width="1.5"/>
+    <text x="50" y="20" fill="#f43f5e" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle" filter="url(#softGlow154)">07:00</text>
+  </g>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b166-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14061a" />
+      <stop offset="50%" stop-color="#0a0a0f" />
+      <stop offset="100%" stop-color="#210515" />
+    </linearGradient>
+    <linearGradient id="b166-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fb7185" />
+      <stop offset="100%" stop-color="#facc15" />
+    </linearGradient>
+    <linearGradient id="b166-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f43f5e" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+    <filter id="b166-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b166-bg)" />
+
+  <!-- Comedy Arena Ring & Impact Burst Vectors -->
+  <g transform="translate(960, 200)" opacity="0.85">
+    <!-- Boxing Ring Perspective Ropes -->
+    <line x1="-150" y1="-80" x2="150" y2="-40" stroke="#f43f5e" stroke-width="4" />
+    <line x1="-150" y1="-30" x2="150" y2="10" stroke="#facc15" stroke-width="4" />
+    <line x1="-150" y1="20" x2="150" y2="60" stroke="#8b5cf6" stroke-width="4" />
+    <line x1="-150" y1="70" x2="150" y2="110" stroke="#fb7185" stroke-width="4" />
+    <!-- Ring Corner Turnbuckle Post -->
+    <rect x="-160" y="-120" width="20" height="240" rx="4" fill="#18181b" stroke="#facc15" stroke-width="2" />
+
+    <!-- Comic Impact Fist Starburst -->
+    <g transform="translate(40, -10)">
+      <path d="M 0,-60 L 18,-25 L 55,-40 L 35,-5 L 70,10 L 30,22 L 50,60 L 15,35 L 0,70 L -15,35 L -50,60 L -30,22 L -70,10 L -35,-5 L -55,-40 L -18,-25 Z"
+            fill="#f43f5e" fill-opacity="0.3" stroke="#facc15" stroke-width="2.5" />
+      <!-- Stylized Boxing Glove Silhouette with Laughing Mouth -->
+      <path d="M -25,-25 C -25,-45 25,-45 25,-25 C 35,-25 45,-15 45,5 C 45,25 20,35 -5,35 C -20,35 -25,20 -25,-25 Z"
+            fill="#120d1c" stroke="#fb7185" stroke-width="3" />
+      <ellipse cx="5" cy="5" rx="14" ry="10" fill="#facc15" stroke="#f43f5e" stroke-width="2" />
+    </g>
+
+    <!-- Radiating Crowd Cheers / Floating Stars -->
+    <circle cx="120" cy="-90" r="4" fill="#facc15" />
+    <circle cx="140" cy="-60" r="2.5" fill="#ffffff" />
+    <circle cx="80" cy="100" r="3" fill="#fb7185" />
+    <circle cx="-90" cy="-110" r="3.5" fill="#facc15" />
+  </g>
+
+  <!-- Category Pill Badge -->
+  <g transform="translate(80, 50)">
+    <rect width="190" height="32" rx="16" fill="#210515" stroke="#fb7185" stroke-width="1.5" />
+    <circle cx="20" cy="16" r="5" fill="#facc15" />
+    <text x="105" y="21" fill="#ffe4e6" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">COMEDY SLAM</text>
+  </g>
+
+  <!-- Event Title & Subtitle -->
+  <text x="80" y="140" fill="#ffffff" font-family="system-ui, sans-serif" font-size="40" font-weight="800" filter="url(#b166-shadow)">
+    PUNCHLINE ARENA: COMEDY SLAM
+  </text>
+  <text x="80" y="185" fill="#fbcfe8" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+    Head-to-head comedic battle where 16 comedians clash and audience voting crowns the champion
+  </text>
+
+  <!-- Metadata -->
+  <g transform="translate(80, 230)">
+    <rect width="380" height="28" rx="6" fill="#18181b" opacity="0.8" />
+    <text x="14" y="19" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14" font-weight="500">
+      📅 DEC 05, 2026   📍 METRO ARENA, TORONTO
+    </text>
+  </g>
+
+  <!-- CTA Button & Price Badge -->
+  <g transform="translate(80, 285)">
+    <rect width="200" height="46" rx="8" fill="url(#b166-accent)" />
+    <text x="100" y="29" fill="#120d1c" font-family="system-ui, sans-serif" font-size="15" font-weight="800" text-anchor="middle">
+      RINGSIDE SEATS
+    </text>
+  </g>
+  <g transform="translate(295, 285)">
+    <rect width="130" height="46" rx="8" fill="#18181b" stroke="#f43f5e" stroke-width="1.5" />
+    <text x="65" y="18" fill="#fbcfe8" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">ENTRY FROM</text>
+    <text x="65" y="37" fill="#facc15" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">$40 CAD</text>
+  </g>
+
+  <!-- TicketFlow Branding -->
+  <g transform="translate(1080, 350)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#18181b" stroke="#f43f5e" stroke-width="1" />
+    <text x="0" y="16" fill="#fb7185" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+      TICKETFLOW
+    </text>
+  </g>
+</svg>

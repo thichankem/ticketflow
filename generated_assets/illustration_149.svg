@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Circular Red Carpet Stage Rug for Thought-Leadership Keynote">
+  <defs>
+    <linearGradient id="bg_149" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="spot_149" cx="50%" cy="62%" r="42%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#fbbf24" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow_149" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" rx="28" fill="url(#bg_149)"/>
+  <rect width="800" height="800" rx="28" fill="url(#spot_149)"/>
+  <rect x="4" y="4" width="792" height="792" rx="25" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Dramatic Overhead Keynote Spotlight Cone -->
+  <polygon points="290,0 510,0 645,560 155,560" fill="#ffffff" opacity="0.06"/>
+  <polygon points="340,0 460,0 560,560 240,560" fill="#f43f5e" opacity="0.08"/>
+
+  <!-- Stage Backdrop Signage -->
+  <g transform="translate(400, 145)">
+    <text x="0" y="0" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#06b6d4" text-anchor="middle" letter-spacing="5">THOUGHT LEADERSHIP</text>
+    <text x="0" y="44" font-family="system-ui, sans-serif" font-size="38" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="4">IDEAS WORTH</text>
+    <text x="0" y="84" font-family="system-ui, sans-serif" font-size="38" font-weight="900" fill="#f43f5e" text-anchor="middle" letter-spacing="4" filter="url(#glow_149)">SHARING</text>
+  </g>
+
+  <!-- Dark Auditorium Stage Deck -->
+  <polygon points="0,480 800,480 800,800 0,800" fill="#090d16"/>
+  <line x1="0" y1="480" x2="800" y2="480" stroke="#334155" stroke-width="2"/>
+
+  <!-- Hero Circular Red Carpet Stage Rug (Perspective Ellipse) -->
+  <g transform="translate(400, 610)">
+    <ellipse cx="0" cy="14" rx="285" ry="96" fill="#020617" opacity="0.9"/>
+    <ellipse cx="0" cy="0" rx="270" ry="88" fill="#9f1239" stroke="#f43f5e" stroke-width="4" filter="url(#glow_149)"/>
+    <ellipse cx="0" cy="0" rx="242" ry="76" fill="#e11d48" stroke="#fda4af" stroke-width="1.5"/>
+    <ellipse cx="0" cy="0" rx="185" ry="54" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="10 6" opacity="0.75"/>
+    <!-- Center Speaker Standing Spot Marker -->
+    <ellipse cx="0" cy="6" rx="68" ry="20" fill="#881337" stroke="#ffffff" stroke-width="1.5" opacity="0.8"/>
+  </g>
+
+  <!-- Sleek Studio Microphone on Stand & High Stool on Red Rug -->
+  <g transform="translate(400, 560)">
+    <!-- Mic Base -->
+    <ellipse cx="-65" cy="50" rx="22" ry="7" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.5"/>
+    <line x1="-65" y1="50" x2="-65" y2="-135" stroke="#cbd5e1" stroke-width="4"/>
+    <rect x="-71" y="-158" width="12" height="26" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+    <!-- Speaker Stool -->
+    <ellipse cx="95" cy="-12" rx="34" ry="10" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+    <line x1="80" y1="-4" x2="70" y2="62" stroke="#64748b" stroke-width="4"/>
+    <line x1="110" y1="-4" x2="120" y2="62" stroke="#64748b" stroke-width="4"/>
+    <line x1="95" y1="-2" x2="95" y2="64" stroke="#475569" stroke-width="4"/>
+  </g>
+
+  <!-- Glowing Stage Perimeter Letters / Decor Block (Left) -->
+  <g transform="translate(120, 455)">
+    <rect x="-42" y="-32" width="84" height="64" rx="8" fill="#0f172a" stroke="#f43f5e" stroke-width="2"/>
+    <text x="0" y="10" font-family="system-ui, sans-serif" font-size="28" font-weight="900" fill="#f43f5e" text-anchor="middle" filter="url(#glow_149)">LIVE</text>
+  </g>
+</svg>

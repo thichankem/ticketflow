@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-077" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14061a" />
+      <stop offset="50%" stop-color="#2b0a33" />
+      <stop offset="100%" stop-color="#3d0e35" />
+    </linearGradient>
+    <linearGradient id="orchid-rose" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e" />
+      <stop offset="100%" stop-color="#e879f9" />
+    </linearGradient>
+    <filter id="shadow-077" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.75" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg-077)" />
+
+  <!-- Radiant Starburst & Geometric Prism Motif -->
+  <g transform="translate(850, 320)" opacity="0.85">
+    <!-- Outer radiant polygon star -->
+    <polygon points="0,-120 35,-35 120,0 35,35 0,120 -35,35 -120,0 -35,-35" fill="#4a044e" stroke="#e879f9" stroke-width="3" />
+    <polygon points="0,-80 25,-25 80,0 25,25 0,80 -25,25 -80,0 -25,-25" fill="#701a75" stroke="#f43f5e" stroke-width="2" />
+
+    <!-- Center core crystal -->
+    <circle cx="0" cy="0" r="22" fill="#fdf4ff" />
+
+    <!-- Concentric diamond glow -->
+    <polygon points="0,-150 150,0 0,150 -150,0" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="6 6" fill="none" opacity="0.4" />
+  </g>
+
+  <!-- Category Badge -->
+  <g transform="translate(100, 95)">
+    <rect width="210" height="38" rx="19" fill="#2d0b28" stroke="url(#orchid-rose)" stroke-width="1.5" />
+    <circle cx="24" cy="19" r="6" fill="#e879f9" />
+    <text x="117" y="24" fill="#f5d0fe" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="2" text-anchor="middle">LEADERSHIP SUMMIT</text>
+  </g>
+
+  <!-- Headline & Subtitle -->
+  <text x="100" y="210" fill="#ffffff" font-family="system-ui, sans-serif" font-size="52" font-weight="800" filter="url(#shadow-077)">
+    Women in Tech Global Summit
+  </text>
+  <text x="100" y="275" fill="#f472b6" font-family="system-ui, sans-serif" font-size="44" font-weight="700" filter="url(#shadow-077)">
+    Engineering Excellence &amp; Impact
+  </text>
+
+  <text x="100" y="340" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="22" font-weight="400">
+    Global tech executives, startup founders, and engineering vice presidents
+  </text>
+  <text x="100" y="375" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="22" font-weight="400">
+    champion diverse tech leadership, patent portfolios, and venture funding.
+  </text>
+
+  <!-- Info Strip -->
+  <g transform="translate(100, 480)">
+    <rect width="520" height="70" rx="14" fill="#1e0921" stroke="#831843" stroke-width="1.5" />
+    <text x="35" y="42" fill="#e879f9" font-family="system-ui, sans-serif" font-size="16" font-weight="bold">LEAD</text>
+    <text x="90" y="32" fill="#f472b6" font-family="system-ui, sans-serif" font-size="13" font-weight="600">SUMMIT VENUE</text>
+    <text x="90" y="52" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="700">OCT 14–16, 2026 • ROYAL FESTIVAL HALL, LONDON</text>
+  </g>
+
+  <g transform="translate(100, 580)">
+    <rect width="180" height="34" rx="17" fill="#831843" stroke="#f472b6" stroke-width="1" />
+    <circle cx="20" cy="17" r="5" fill="#f472b6" />
+    <text x="100" y="22" fill="#fce7f3" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">REGISTRATION PASS</text>
+  </g>
+</svg>

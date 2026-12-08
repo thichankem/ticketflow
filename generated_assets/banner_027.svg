@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b027-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080e1e" />
+      <stop offset="50%" stop-color="#141c3b" />
+      <stop offset="100%" stop-color="#2d1d40" />
+    </linearGradient>
+    <linearGradient id="b027-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+    <filter id="b027-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b027-bg)" />
+
+  <!-- Thematic Ambient Vector Art: Balearic Sunset Ocean Waves & Deep House Grooves -->
+  <circle cx="1020" cy="180" r="100" fill="#f59e0b" opacity="0.35" />
+  <g opacity="0.35" fill="none">
+    <!-- Gentle Ocean Sine Waves -->
+    <path d="M 650,260 Q 750,220 850,260 T 1050,260 T 1200,260" stroke="#f59e0b" stroke-width="2.5" />
+    <path d="M 680,290 Q 780,250 880,290 T 1080,290 T 1200,290" stroke="#ec4899" stroke-width="2" />
+    <path d="M 720,320 Q 820,280 920,320 T 1120,320 T 1200,320" stroke="#f59e0b" stroke-width="1.5" />
+    <circle cx="1020" cy="180" r="130" stroke="#ec4899" stroke-width="1" stroke-dasharray="8 6" />
+  </g>
+
+  <!-- Category Badge -->
+  <g transform="translate(80, 55)">
+    <rect width="180" height="32" rx="16" fill="#0f172a" stroke="url(#b027-accent)" stroke-width="1.5" />
+    <circle cx="20" cy="16" r="4" fill="#f59e0b" />
+    <text x="100" y="21" fill="#fde68a" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">DEEP HOUSE</text>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="80" y="145" fill="#ffffff" font-family="system-ui, sans-serif" font-size="42" font-weight="800" filter="url(#b027-shadow)">
+    Deep House Sunset Cruise
+  </text>
+  <text x="80" y="188" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+    Balearic Melodic Grooves, Golden Hour Warmth &amp; Open Sea Sound System
+  </text>
+
+  <!-- Date & Location -->
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      JUL 15, 2026 • 5:30 PM   |   Ocean Pier 54, Ibiza, Spain
+    </text>
+  </g>
+
+  <!-- CTA Button & Price Badge -->
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b027-accent)" />
+    <text x="95" y="29" fill="#0f172a" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1" text-anchor="middle">
+      BOOK TICKETS
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="130" height="46" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1" />
+    <text x="65" y="19" fill="#64748b" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">FROM</text>
+    <text x="65" y="37" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">€55.00</text>
+  </g>
+
+  <!-- TicketFlow Brand Watermark -->
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1" />
+    <text x="0" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1" text-anchor="middle">
+      TICKETFLOW
+    </text>
+  </g>
+</svg>

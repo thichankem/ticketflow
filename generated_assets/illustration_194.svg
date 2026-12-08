@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Illuminated Emergency Exit Green Running Man Sign">
+  <defs>
+    <linearGradient id="bgGrad194" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#021b1a"/>
+      <stop offset="55%" stop-color="#0a051b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="exitGlow194" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#10b981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#021b1a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="signFace194" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="55%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <filter id="shadow194" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000000" flood-opacity="0.8"/>
+    </filter>
+    <filter id="neonExit194" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Dark Venue Corridor Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bgGrad194)"/>
+  <circle cx="400" cy="350" r="360" fill="url(#exitGlow194)"/>
+
+  <!-- Subtle Corridor Architectural Lines -->
+  <g stroke="#1e293b" stroke-width="2" opacity="0.65">
+    <line x1="90" y1="0" x2="90" y2="800"/>
+    <line x1="710" y1="0" x2="710" y2="800"/>
+    <polygon points="0,655 800,655 800,800 0,800" fill="#090d16"/>
+  </g>
+
+  <!-- Downward Emergency Floor Illumination Cone -->
+  <polygon points="120,470 680,470 760,720 40,720" fill="#10b981" opacity="0.09"/>
+
+  <!-- Ceiling Suspension Rods -->
+  <g stroke="#64748b" stroke-width="8">
+    <line x1="210" y1="0" x2="210" y2="215"/>
+    <line x1="590" y1="0" x2="590" y2="215"/>
+  </g>
+  <rect x="192" y="195" width="36" height="22" rx="4" fill="#334155"/>
+  <rect x="572" y="195" width="36" height="22" rx="4" fill="#334155"/>
+
+  <!-- ILLUMINATED EMERGENCY EXIT SIGN BOX -->
+  <g transform="translate(100, 210)" filter="url(#shadow194)">
+    <!-- Brushed Aluminum Housing -->
+    <rect width="600" height="285" rx="22" fill="#1e293b" stroke="#64748b" stroke-width="4"/>
+    <!-- Glowing Green Acrylic Backlit Faceplate -->
+    <rect x="18" y="18" width="564" height="249" rx="14" fill="url(#signFace194)" stroke="#a7f3d0" stroke-width="3" filter="url(#neonExit194)"/>
+
+    <!-- ISO White Doorway & Running Person Pictogram (Left-Center) -->
+    <g transform="translate(55, 42)" fill="#ffffff">
+      <!-- Doorway Frame -->
+      <path d="M 10 0 L 145 0 L 145 202 L 105 202 L 105 162 L 125 162 L 125 22 L 30 22 L 30 162 L 50 162 L 50 202 L 10 202 Z"/>
+      <!-- Running Man Head -->
+      <circle cx="95" cy="46" r="18"/>
+      <!-- Running Man Torso & Limbs -->
+      <path d="M 78 72 L 108 72 L 136 94 L 126 108 L 104 92 L 96 124 L 128 152 L 116 195 L 98 188 L 106 158 L 80 138 L 58 175 L 25 168 L 32 150 L 54 155 L 74 118 L 62 96 L 42 114 L 30 100 L 62 72 Z"/>
+    </g>
+
+    <!-- Bold Directional Arrow (Right) -->
+    <g transform="translate(265, 58)" fill="#ffffff">
+      <!-- Arrow Shaft & Chevron -->
+      <path d="M 12 66 L 175 66 L 122 14 L 160 14 L 245 86 L 160 158 L 122 158 L 175 106 L 12 106 Z"/>
+    </g>
+
+    <!-- Bottom EXIT Label Pill Inside Housing -->
+    <g transform="translate(215, 298)">
+      <rect width="170" height="44" rx="10" fill="#0f172a" stroke="#14b8a6" stroke-width="2.5"/>
+      <text x="85" y="29" fill="#5eead4" font-family="sans-serif" font-size="20" font-weight="bold" text-anchor="middle" letter-spacing="5">EXIT</text>
+    </g>
+  </g>
+
+  <!-- Battery Backup Status LEDs on Bottom Edge of Sign -->
+  <g transform="translate(155, 495)">
+    <circle cx="0" cy="18" r="6" fill="#10b981" filter="url(#neonExit194)"/>
+    <text x="16" y="22" fill="#94a3b8" font-family="sans-serif" font-size="11" font-weight="bold">BATTERY BACKUP ACTIVE</text>
+  </g>
+
+  <!-- Venue Exit Door Silhouette Below Sign (Background Context) -->
+  <g transform="translate(265, 575)" opacity="0.45">
+    <rect width="270" height="145" rx="6" fill="#0f172a" stroke="#14b8a6" stroke-width="2"/>
+    <rect x="25" y="75" width="220" height="14" rx="4" fill="#cbd5e1"/>
+  </g>
+</svg>

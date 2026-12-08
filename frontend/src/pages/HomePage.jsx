@@ -262,7 +262,7 @@ export const HomePage = () => {
       )}
 
       {/* Clean Empty State when no events exist (UI-20: Contextual CTA based on user role) */}
-      {events.length === 0 && (
+      {!loading && events.length === 0 && (
         <section className="card empty-state-card">
           <h2 className="empty-state-card-heading">
             Chưa có sự kiện nào

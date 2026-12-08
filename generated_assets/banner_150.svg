@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b150-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#191508" />
+      <stop offset="50%" stop-color="#2d250e" />
+      <stop offset="100%" stop-color="#443715" />
+    </linearGradient>
+    <linearGradient id="b150-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#eab308" />
+      <stop offset="100%" stop-color="#ca8a04" />
+    </linearGradient>
+    <filter id="b150-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b150-bg)" />
+
+  <!-- Thematic Ambient Vector Art: Artisan Cheese Wheel & Knife -->
+  <g opacity="0.35" stroke="url(#b150-accent)" stroke-width="2" fill="none">
+    <ellipse cx="980" cy="240" rx="100" ry="40" fill="#382e11" />
+    <path d="M 880 240 L 880 200 C 880 180 980 160 1080 200 L 1080 240 Z" fill="#4a3e18" />
+    <polygon points="980,200 1050,220 1010,240 940,220" fill="#eab308" />
+    <line x1="910" y1="140" x2="1000" y2="230" stroke="#facc15" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- Category Badge -->
+  <g transform="translate(80, 55)">
+    <rect width="180" height="32" rx="16" fill="#241e0a" stroke="url(#b150-accent)" stroke-width="1.5" />
+    <circle cx="20" cy="16" r="4" fill="#eab308" />
+    <text x="100" y="21" fill="#fef08a" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">ARTISAN CHEESE</text>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="80" y="145" fill="#ffffff" font-family="system-ui, sans-serif" font-size="40" font-weight="800" filter="url(#b150-shadow)">
+    World Fromage &amp; Dairy Fair
+  </text>
+  <text x="80" y="188" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+    Alpine Cave-Aged Gruyerès, Farmhouse Cheddar Turophiles &amp; Pairing Seminars
+  </text>
+
+  <!-- Date & Location -->
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      APR 02–04, 2027   |   Beaune Wine &amp; Food Centre, Burgundy, France
+    </text>
+  </g>
+
+  <!-- CTA Button & Price Badge -->
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b150-accent)" />
+    <text x="95" y="29" fill="#191508" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1" text-anchor="middle">
+      CHEESE PASS
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="130" height="46" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1" />
+    <text x="65" y="19" fill="#64748b" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">FROM</text>
+    <text x="65" y="37" fill="#facc15" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">€48.00</text>
+  </g>
+
+  <!-- TicketFlow Brand Watermark -->
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1" />
+    <text x="0" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1" text-anchor="middle">
+      TICKETFLOW
+    </text>
+  </g>
+</svg>

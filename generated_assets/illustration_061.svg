@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Theater Velvet Red Curtains Opening onto Lit Stage">
+  <defs>
+    <linearGradient id="bg_grad_061" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a030e"/>
+      <stop offset="50%" stop-color="#180515"/>
+      <stop offset="100%" stop-color="#050107"/>
+    </linearGradient>
+    <linearGradient id="velvet_fold_061" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#450a0a"/>
+      <stop offset="25%" stop-color="#991b1b"/>
+      <stop offset="50%" stop-color="#ef4444"/>
+      <stop offset="75%" stop-color="#b91c1c"/>
+      <stop offset="100%" stop-color="#450a0a"/>
+    </linearGradient>
+    <linearGradient id="valance_grad_061" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#991b1b"/>
+      <stop offset="50%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#450a0a"/>
+    </linearGradient>
+    <linearGradient id="gold_trim_061" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="40%" stop-color="#f59e0b"/>
+      <stop offset="80%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <linearGradient id="stage_floor_061" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#451a03"/>
+      <stop offset="50%" stop-color="#78350f"/>
+      <stop offset="100%" stop-color="#291003"/>
+    </linearGradient>
+    <radialGradient id="center_spot_061" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0a030e" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow_061" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Deep Auditorium Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_grad_061)"/>
+
+  <!-- Golden Stage Spotlight Beams -->
+  <polygon points="400,0 200,680 600,680" fill="url(#center_spot_061)"/>
+  <polygon points="150,0 350,680 450,680" fill="#38bdf8" opacity="0.08"/>
+  <polygon points="650,0 350,680 450,680" fill="#f43f5e" opacity="0.08"/>
+
+  <!-- Stage Wooden Floor Planks -->
+  <polygon points="0,580 800,580 800,800 0,800" fill="url(#stage_floor_061)"/>
+  <!-- Perspective Planking Lines -->
+  <line x1="400" y1="580" x2="400" y2="800" stroke="#291003" stroke-width="2.5"/>
+  <line x1="300" y1="580" x2="160" y2="800" stroke="#291003" stroke-width="2.5"/>
+  <line x1="500" y1="580" x2="640" y2="800" stroke="#291003" stroke-width="2.5"/>
+  <line x1="200" y1="580" x2="0" y2="760" stroke="#291003" stroke-width="2"/>
+  <line x1="600" y1="580" x2="800" y2="760" stroke="#291003" stroke-width="2"/>
+
+  <!-- Stage Floor Spotlight Reflection -->
+  <ellipse cx="400" cy="650" rx="140" ry="40" fill="#fbbf24" opacity="0.3" filter="url(#glow_061)"/>
+
+  <!-- Golden Footlight Fixtures on Front Stage Apron -->
+  <path d="M 120 770 L 680 770" stroke="#78350f" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="200" cy="766" r="8" fill="#fef08a" filter="url(#glow_061)"/>
+  <circle cx="300" cy="766" r="8" fill="#fef08a" filter="url(#glow_061)"/>
+  <circle cx="400" cy="766" r="9" fill="#fef08a" filter="url(#glow_061)"/>
+  <circle cx="500" cy="766" r="8" fill="#fef08a" filter="url(#glow_061)"/>
+  <circle cx="600" cy="766" r="8" fill="#fef08a" filter="url(#glow_061)"/>
+
+  <!-- OPENING RED VELVET THEATER CURTAINS -->
+  <!-- Left Velvet Curtain Drapes -->
+  <g>
+    <!-- Drape Body with Deep Folds and Swags -->
+    <path d="M 0 60 C 140 60, 240 180, 160 380 C 120 480, 90 560, 20 620 L 0 620 Z" fill="url(#valance_grad_061)"/>
+    <path d="M 0 60 C 80 120, 180 260, 140 400 C 110 500, 70 570, 0 620 Z" fill="url(#velvet_fold_061)" opacity="0.85"/>
+    <path d="M 0 60 C 50 180, 130 320, 100 460 C 80 540, 40 590, 0 620 Z" fill="url(#velvet_fold_061)" opacity="0.7"/>
+
+    <!-- Golden Tieback Rope & Tassel (Left) -->
+    <path d="M 40 420 Q 130 440, 160 410" fill="none" stroke="url(#gold_trim_061)" stroke-width="8" stroke-linecap="round"/>
+    <!-- Hanging Tassel -->
+    <g transform="translate(145, 415)">
+      <circle cx="0" cy="0" r="10" fill="url(#gold_trim_061)"/>
+      <path d="M -8 10 L 8 10 L 14 55 L -14 55 Z" fill="url(#gold_trim_061)" stroke="#b45309" stroke-width="1.5"/>
+      <line x1="-12" y1="55" x2="12" y2="55" stroke="#fef08a" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- Right Velvet Curtain Drapes -->
+  <g>
+    <!-- Drape Body -->
+    <path d="M 800 60 C 660 60, 560 180, 640 380 C 680 480, 710 560, 780 620 L 800 620 Z" fill="url(#valance_grad_061)"/>
+    <path d="M 800 60 C 720 120, 620 260, 660 400 C 690 500, 730 570, 800 620 Z" fill="url(#velvet_fold_061)" opacity="0.85"/>
+    <path d="M 800 60 C 750 180, 670 320, 700 460 C 720 540, 760 590, 800 620 Z" fill="url(#velvet_fold_061)" opacity="0.7"/>
+
+    <!-- Golden Tieback Rope & Tassel (Right) -->
+    <path d="M 760 420 Q 670 440, 640 410" fill="none" stroke="url(#gold_trim_061)" stroke-width="8" stroke-linecap="round"/>
+    <!-- Hanging Tassel -->
+    <g transform="translate(655, 415)">
+      <circle cx="0" cy="0" r="10" fill="url(#gold_trim_061)"/>
+      <path d="M -8 10 L 8 10 L 14 55 L -14 55 Z" fill="url(#gold_trim_061)" stroke="#b45309" stroke-width="1.5"/>
+      <line x1="-12" y1="55" x2="12" y2="55" stroke="#fef08a" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- TOP PROSCENIUM VALANCE / SWAG (Overhead Pelmet) -->
+  <!-- Scalloped Velvet Swag Across Top -->
+  <path d="M 0 50 Q 133 130, 266 50 Q 400 140, 533 50 Q 666 130, 800 50 L 800 0 L 0 0 Z" fill="url(#valance_grad_061)"/>
+  <path d="M 0 40 Q 133 110, 266 40 Q 400 120, 533 40 Q 666 110, 800 40" fill="none" stroke="url(#gold_trim_061)" stroke-width="5" filter="url(#glow_061)"/>
+
+  <!-- Golden Fringe Droplets on Pelmet -->
+  <g fill="url(#gold_trim_061)">
+    <circle cx="133" cy="110" r="6"/>
+    <circle cx="400" cy="120" r="7"/>
+    <circle cx="666" cy="110" r="6"/>
+  </g>
+
+  <!-- Grand Golden Archway Border Frame -->
+  <path d="M 20 780 L 20 60 Q 400 10, 780 60 L 780 780" fill="none" stroke="url(#gold_trim_061)" stroke-width="6"/>
+
+  <!-- Floating Golden Dust Motes in Lit Center Stage -->
+  <g fill="#fef08a" opacity="0.8" filter="url(#glow_061)">
+    <circle cx="380" cy="360" r="2.5"/>
+    <circle cx="420" cy="320" r="3"/>
+    <circle cx="360" cy="440" r="2"/>
+    <circle cx="450" cy="410" r="2.5"/>
+    <circle cx="390" cy="490" r="2"/>
+    <circle cx="430" cy="470" r="3"/>
+    <circle cx="330" cy="380" r="1.5"/>
+    <circle cx="470" cy="350" r="2"/>
+  </g>
+
+  <!-- Frame Corners -->
+  <circle cx="40" cy="40" r="6" fill="#fbbf24" opacity="0.7"/>
+  <circle cx="760" cy="40" r="6" fill="#fbbf24" opacity="0.7"/>
+  <circle cx="40" cy="760" r="6" fill="#fbbf24" opacity="0.7"/>
+  <circle cx="760" cy="760" r="6" fill="#fbbf24" opacity="0.7"/>
+</svg>

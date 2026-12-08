@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Charity 5K Ribbon and Donation Drop Box">
+  <defs>
+    <linearGradient id="bgGrad161" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="glow161" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#06b6d4" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="boxFront161" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="boxTop161" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="ribbonGrad161" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="50%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+    <linearGradient id="coinGold161" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <filter id="neon161" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="shadow161" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#000000" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas & Ambient Glow -->
+  <rect width="800" height="800" rx="28" fill="url(#bgGrad161)"/>
+  <circle cx="400" cy="390" r="330" fill="url(#glow161)"/>
+
+  <!-- Subtle 5K Track Grid Rings -->
+  <g stroke="#334155" stroke-width="1.5" fill="none" opacity="0.35">
+    <ellipse cx="400" cy="635" rx="310" ry="62"/>
+    <ellipse cx="400" cy="635" rx="260" ry="48" stroke-dasharray="10 8" stroke="#06b6d4"/>
+  </g>
+
+  <!-- Floating Charity Stars & Sparkles -->
+  <g fill="#fbbf24" opacity="0.75">
+    <circle cx="150" cy="180" r="3"/>
+    <circle cx="645" cy="165" r="3.5"/>
+    <circle cx="685" cy="295" r="2.5"/>
+    <circle cx="120" cy="330" r="2.5"/>
+    <path d="M210 140 L214 150 L224 154 L214 158 L210 168 L206 158 L196 154 L206 150 Z" fill="#06b6d4"/>
+    <path d="M590 215 L593 223 L601 226 L593 229 L590 237 L587 229 L579 226 L587 223 Z" fill="#fbbf24"/>
+  </g>
+
+  <!-- 5K Bib Banner Ribbon Behind Box -->
+  <g transform="translate(155, 130)" filter="url(#shadow161)">
+    <path d="M 30 35 L 460 35 L 490 85 L 460 135 L 30 135 L 0 85 Z" fill="#0f172a" stroke="#06b6d4" stroke-width="2.5"/>
+    <path d="M 38 45 L 452 45 L 478 85 L 452 125 L 38 125 L 12 85 Z" fill="#190a36" stroke="#14b8a6" stroke-width="1" stroke-dasharray="6 4"/>
+    <text x="245" y="80" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="3">CHARITY 5K RUN</text>
+    <text x="245" y="108" fill="#14b8a6" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" letter-spacing="4">COMMUNITY FUNDRAISER</text>
+    <!-- Pin holes -->
+    <circle cx="28" cy="85" r="6" fill="#fbbf24"/>
+    <circle cx="462" cy="85" r="6" fill="#fbbf24"/>
+  </g>
+
+  <!-- Donation Drop Box (3D Isometric Front View) -->
+  <g filter="url(#shadow161)">
+    <!-- Shadow Base -->
+    <ellipse cx="420" cy="635" rx="185" ry="26" fill="#020617" opacity="0.85"/>
+
+    <!-- Box Side Face (Right) -->
+    <polygon points="520,335 585,295 585,575 520,620" fill="#0b1324" stroke="#334155" stroke-width="2"/>
+    <!-- Box Lock Latch on Side -->
+    <rect x="546" y="430" width="16" height="32" rx="4" fill="#fbbf24" stroke="#92400e" stroke-width="1.5"/>
+    <circle cx="554" cy="442" r="3" fill="#0f172a"/>
+    <rect x="552.5" y="444" width="3" height="8" fill="#0f172a"/>
+
+    <!-- Box Top Face -->
+    <polygon points="240,335 305,295 585,295 520,335" fill="url(#boxTop161)" stroke="#475569" stroke-width="2"/>
+    <!-- Donation Coin/Envelope Slot on Top -->
+    <polygon points="345,319 495,319 505,311 355,311" fill="#020617" stroke="#06b6d4" stroke-width="2"/>
+
+    <!-- Box Front Face -->
+    <rect x="240" y="335" width="280" height="285" rx="8" fill="url(#boxFront161)" stroke="#475569" stroke-width="2.5"/>
+    <!-- Inner Recessed Acrylic Window Panel -->
+    <rect x="262" y="360" width="236" height="235" rx="10" fill="#090d16" stroke="#14b8a6" stroke-width="2"/>
+
+    <!-- Acrylic Progress Meter & Heart Emblem Inside Box -->
+    <g transform="translate(280, 380)">
+      <text x="100" y="22" fill="#06b6d4" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" letter-spacing="2">DROP DONATIONS</text>
+      <!-- Heart Emblem -->
+      <path d="M 100 130 C 100 130, 42 92, 42 62 C 42 44, 57 32, 74 32 C 86 32, 95 39, 100 48 C 105 39, 114 32, 126 32 C 143 32, 158 44, 158 62 C 158 92, 100 130, 100 130 Z" fill="#f43f5e" opacity="0.22" stroke="#f43f5e" stroke-width="2.5"/>
+      <!-- 5K Badge Inside Heart -->
+      <text x="100" y="84" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="bold" text-anchor="middle">5K</text>
+      <!-- Goal Thermometer Bar -->
+      <rect x="18" y="152" width="164" height="16" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+      <rect x="20" y="154" width="132" height="12" rx="6" fill="#14b8a6" filter="url(#neon161)"/>
+      <text x="100" y="190" fill="#fbbf24" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">82% OF GOAL REACHED</text>
+    </g>
+  </g>
+
+  <!-- Dropping Envelope & Gold Coins Entering Slot -->
+  <g transform="translate(365, 225)">
+    <!-- Envelope -->
+    <g transform="rotate(-12 40 30)">
+      <rect x="12" y="12" width="74" height="50" rx="5" fill="#ffffff" stroke="#06b6d4" stroke-width="2"/>
+      <polyline points="12,14 49,40 86,14" fill="none" stroke="#06b6d4" stroke-width="2"/>
+      <circle cx="49" cy="36" r="8" fill="#f43f5e"/>
+    </g>
+    <!-- Gold Coins -->
+    <circle cx="-18" cy="48" r="14" fill="url(#coinGold161)" stroke="#fef3c7" stroke-width="2"/>
+    <text x="-18" y="53" fill="#78350f" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">$</text>
+    <circle cx="110" cy="42" r="12" fill="url(#coinGold161)" stroke="#fef3c7" stroke-width="2"/>
+    <text x="110" y="47" fill="#78350f" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">$</text>
+  </g>
+
+  <!-- Glowing Awareness Charity Ribbon (Left Foreground) -->
+  <g transform="translate(135, 375)" filter="url(#shadow161)">
+    <!-- Back loop -->
+    <path d="M 65 180 L 125 65 C 140 35, 115 0, 82 0 C 50 0, 26 35, 42 65 L 118 210 L 90 228 L 28 100" fill="url(#ribbonGrad161)" stroke="#fda4af" stroke-width="2"/>
+    <!-- Front crossover tail -->
+    <path d="M 38 65 C 24 36, 48 0, 82 0 C 110 0, 132 28, 122 60 L 42 225 L 12 208 Z" fill="url(#ribbonGrad161)" stroke="#fecdd3" stroke-width="2"/>
+    <!-- Highlight fold -->
+    <path d="M 55 32 C 62 16, 84 12, 98 22" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  </g>
+
+  <!-- Finish Ribbon / Runner Bib Tag (Bottom Right Foreground) -->
+  <g transform="translate(515, 535) rotate(8)" filter="url(#shadow161)">
+    <rect width="120" height="82" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5"/>
+    <rect x="8" y="8" width="104" height="22" rx="4" fill="#06b6d4"/>
+    <text x="60" y="23" fill="#020617" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">RUNNER BIB</text>
+    <text x="60" y="64" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="bold" text-anchor="middle">0512</text>
+  </g>
+</svg>

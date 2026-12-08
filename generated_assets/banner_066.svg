@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b066-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a141e" />
+      <stop offset="50%" stop-color="#0e2336" />
+      <stop offset="100%" stop-color="#143644" />
+    </linearGradient>
+    <linearGradient id="b066-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+    <filter id="b066-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b066-bg)" />
+
+  <!-- Bicycle Wheels & Mountain Elevation Profile -->
+  <g opacity="0.32" stroke="url(#b066-accent)" fill="none" stroke-width="2">
+    <!-- Mountain topography path -->
+    <path d="M720 280 L820 180 L910 240 L1020 120 L1110 220 L1200 160" stroke-width="3" />
+    <!-- Bicycle wheel circles with spokes -->
+    <circle cx="860" cy="270" r="45" />
+    <circle cx="1060" cy="270" r="45" />
+    <line x1="860" y1="270" x2="960" y2="270" stroke-width="3" />
+    <line x1="960" y1="270" x2="1010" y2="210" stroke-width="3" />
+    <line x1="1010" y1="210" x2="890" y2="210" stroke-width="3" />
+    <line x1="890" y1="210" x2="860" y2="270" stroke-width="3" />
+    <line x1="1010" y1="210" x2="1060" y2="270" stroke-width="3" />
+  </g>
+
+  <g transform="translate(80, 50)">
+    <rect width="175" height="30" rx="15" fill="#0d1f2e" stroke="url(#b066-accent)" stroke-width="1.5" />
+    <text x="87" y="20" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">PRO ROAD CYCLING</text>
+  </g>
+
+  <text x="80" y="142" fill="#ffffff" font-family="system-ui, sans-serif" font-size="42" font-weight="800" filter="url(#b066-shadow)">
+    Tour de Riviera Cycling
+  </text>
+  <text x="80" y="185" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="19" font-weight="400">
+    Stage 7 Mountain Time Trial &amp; Coastal Sprint Championship
+  </text>
+
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#64748b" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      📅 JUL 08, 2027   📍 PROMENADE DES ANGLAIS, NICE, FRANCE
+    </text>
+  </g>
+
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b066-accent)" />
+    <text x="95" y="29" fill="#0a141e" font-family="system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="0.5" text-anchor="middle">
+      BOOK TICKETS
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="130" height="46" rx="8" fill="#10202e" stroke="#233a50" stroke-width="1.5" />
+    <text x="65" y="18" fill="#6a829a" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">VIP PASS FROM</text>
+    <text x="65" y="36" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">€95</text>
+  </g>
+
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#090d16" stroke="#1e293b" stroke-width="1" />
+    <text x="0" y="16" fill="#64748b" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">TICKETFLOW</text>
+  </g>
+</svg>

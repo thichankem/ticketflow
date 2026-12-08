@@ -1,0 +1,81 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<<
+  /Type /Catalog
+  /Pages 2 0 R
+>>
+endobj
+2 0 obj
+<<
+  /Type /Pages
+  /Kids [3 0 R]
+  /Count 1
+>>
+endobj
+3 0 obj
+<<
+  /Type /Page
+  /Parent 2 0 R
+  /MediaBox [0 0 612 792]
+  /Resources <<
+    /Font <<
+      /F1 4 0 R
+      /F2 5 0 R
+    >>
+  >>
+  /Contents 6 0 R
+>>
+endobj
+4 0 obj
+<<
+  /Type /Font
+  /Subtype /Type1
+  /BaseFont /Helvetica
+>>
+endobj
+5 0 obj
+<<
+  /Type /Font
+  /Subtype /Type1
+  /BaseFont /Helvetica-Bold
+>>
+endobj
+6 0 obj
+<<
+  /Length 600
+>>
+stream
+q
+0.15 0.25 0.40 rg 50 710 512 40 re f
+Q
+BT
+/F2 14 Tf 1 1 1 rg 65 724 Td (EDTECH DELEGATION TAX INVOICE) Tj
+0 -48 Td /F2 10 Tf 0 0 0 rg (Invoice: INV-2026-098 | Ref: TF-ORD-89545) Tj
+0 -18 Td /F1 10 Tf (Customer: Global STEM Found. | VAT: US-991820491) Tj
+0 -24 Td /F1 9 Tf (STEM Educator Pass - 10 x $150 = $1,500.00) Tj
+0 -15 Td (AI Curriculum Workshop - 10 x $50 = $500.00) Tj
+0 -15 Td (Institutional Toolkit - 10 x $35 = $350.00) Tj
+0 -22 Td /F1 10 Tf (Subtotal: $2,350.00 | VAT 0% Exempt: $0.00) Tj
+0 -18 Td /F2 11 Tf (Total Paid: $2,350.00 USD | Auth: ACH-99180) Tj
+ET
+%-----------------------
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000019 00000 n 
+0000000072 00000 n 
+0000000135 00000 n 
+0000000303 00000 n 
+0000000379 00000 n 
+0000000460 00000 n 
+trailer
+<<
+  /Size 7
+  /Root 1 0 R
+>>
+startxref
+1112
+%%EOF

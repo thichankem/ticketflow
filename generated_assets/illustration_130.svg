@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Spun Pink Cotton Candy Cone at Vendor Concession Cart">
+  <defs>
+    <linearGradient id="bg_130" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="cotton_pink_130" cx="45%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#fbcfe8"/>
+      <stop offset="55%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#9f1239"/>
+    </radialGradient>
+    <filter id="glow_130" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" rx="28" fill="url(#bg_130)"/>
+  <rect x="4" y="4" width="792" height="792" rx="25" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Midway Ground -->
+  <polygon points="0,665 800,665 800,800 0,800" fill="#090d16"/>
+  <ellipse cx="400" cy="692" rx="255" ry="26" fill="#020617" opacity="0.9"/>
+
+  <!-- Concession Cart Striped Canopy -->
+  <line x1="165" y1="185" x2="165" y2="415" stroke="#cbd5e1" stroke-width="6"/>
+  <line x1="635" y1="185" x2="635" y2="415" stroke="#cbd5e1" stroke-width="6"/>
+  <polygon points="115,190 685,190 635,105 165,105" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <polygon points="115,190 210,190 225,105 165,105" fill="#f43f5e"/>
+  <polygon points="305,190 400,190 400,105 315,105" fill="#f43f5e"/>
+  <polygon points="495,190 590,190 575,105 485,105" fill="#f43f5e"/>
+  <rect x="275" y="172" width="250" height="36" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+  <text x="400" y="196" font-family="system-ui, sans-serif" font-size="14" font-weight="900" fill="#fbbf24" text-anchor="middle" letter-spacing="2.5">COTTON CANDY</text>
+
+  <!-- Stainless Steel Sugar Spinning Bowl on Cart -->
+  <ellipse cx="520" cy="410" rx="75" ry="18" fill="#64748b" stroke="#e2e8f0" stroke-width="2"/>
+  <path d="M 445 410 L 458 452 L 582 452 L 595 410 Z" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="520" cy="405" r="18" fill="#06b6d4" opacity="0.7" filter="url(#glow_130)"/>
+
+  <!-- Hero Spun Pink Cotton Candy Cloud on Paper Cone -->
+  <g transform="translate(345, 315)">
+    <!-- Fluffy Spun Sugar Cloud -->
+    <g filter="url(#glow_130)">
+      <circle cx="0" cy="-25" r="68" fill="url(#cotton_pink_130)"/>
+      <circle cx="-48" cy="12" r="52" fill="url(#cotton_pink_130)"/>
+      <circle cx="48" cy="12" r="52" fill="url(#cotton_pink_130)"/>
+      <circle cx="0" cy="36" r="56" fill="url(#cotton_pink_130)"/>
+      <circle cx="-28" cy="-54" r="42" fill="#fda4af" opacity="0.75"/>
+      <circle cx="30" cy="-52" r="40" fill="#fbcfe8" opacity="0.65"/>
+    </g>
+    <!-- Sugar Strand Swirl Highlights -->
+    <path d="M -55 -15 Q 0 -48 55 -15" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.55" stroke-linecap="round"/>
+    <path d="M -48 25 Q 0 -5 48 25" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.45" stroke-linecap="round"/>
+    <!-- Striped Paper Cone -->
+    <polygon points="-24,78 24,78 0,210" fill="#ffffff" stroke="#06b6d4" stroke-width="2"/>
+    <line x1="-16" y1="115" x2="16" y2="115" stroke="#06b6d4" stroke-width="4"/>
+    <line x1="-10" y1="150" x2="10" y2="150" stroke="#f43f5e" stroke-width="4"/>
+  </g>
+
+  <!-- Secondary Cotton Candy Cones on Rack -->
+  <g transform="translate(205, 395) scale(0.5)">
+    <circle cx="0" cy="0" r="55" fill="#06b6d4" opacity="0.9"/>
+    <polygon points="-18,45 18,45 0,140" fill="#ffffff"/>
+  </g>
+
+  <!-- Vendor Concession Cart Body & Spoked Wheels -->
+  <rect x="145" y="450" width="490" height="175" rx="14" fill="#0f172a" stroke="#06b6d4" stroke-width="3"/>
+  <rect x="165" y="468" width="450" height="138" rx="8" fill="#1e1b4b" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="390" y="545" font-family="system-ui, sans-serif" font-size="24" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="3">SWEET TREATS</text>
+  <!-- Push Handle -->
+  <path d="M 635 470 L 685 450 L 685 470" fill="none" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Cart Spoked Wheels -->
+  <g transform="translate(230, 640)">
+    <circle cx="0" cy="0" r="52" fill="#020617" stroke="#fbbf24" stroke-width="6"/>
+    <line x1="-48" y1="0" x2="48" y2="0" stroke="#fbbf24" stroke-width="3"/>
+    <line x1="0" y1="-48" x2="0" y2="48" stroke="#fbbf24" stroke-width="3"/>
+    <line x1="-34" y1="-34" x2="34" y2="34" stroke="#fbbf24" stroke-width="3"/>
+    <line x1="34" y1="-34" x2="-34" y2="34" stroke="#fbbf24" stroke-width="3"/>
+    <circle cx="0" cy="0" r="12" fill="#06b6d4"/>
+  </g>
+  <g transform="translate(550, 640)">
+    <circle cx="0" cy="0" r="52" fill="#020617" stroke="#fbbf24" stroke-width="6"/>
+    <line x1="-48" y1="0" x2="48" y2="0" stroke="#fbbf24" stroke-width="3"/>
+    <line x1="0" y1="-48" x2="0" y2="48" stroke="#fbbf24" stroke-width="3"/>
+    <line x1="-34" y1="-34" x2="34" y2="34" stroke="#fbbf24" stroke-width="3"/>
+    <line x1="34" y1="-34" x2="-34" y2="34" stroke="#fbbf24" stroke-width="3"/>
+    <circle cx="0" cy="0" r="12" fill="#06b6d4"/>
+  </g>
+</svg>

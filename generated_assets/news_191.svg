@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-191" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071324" />
+      <stop offset="50%" stop-color="#0e2646" />
+      <stop offset="100%" stop-color="#040b15" />
+    </linearGradient>
+    <radialGradient id="glow-191" cx="72%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.35" />
+      <stop offset="60%" stop-color="#3b82f6" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#071324" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="robot-191" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a5f3fc" />
+      <stop offset="50%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+    <linearGradient id="amber-191" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <filter id="shadow-191" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bg-191)" />
+  <rect width="1200" height="675" fill="url(#glow-191)" />
+
+  <!-- Humanoid Robotic Torso & Cybernetics Grid (Right) -->
+  <g transform="translate(660, 45)" filter="url(#shadow-191)">
+    <!-- Circuit Trace Lines & Telemetry HUD -->
+    <g stroke="url(#robot-191)" stroke-width="1.5" fill="none" opacity="0.45">
+      <ellipse cx="230" cy="230" rx="190" ry="190" stroke-dasharray="12 8" />
+      <line x1="230" y1="40" x2="230" y2="120" />
+      <line x1="230" y1="340" x2="230" y2="420" />
+      <line x1="40" y1="230" x2="120" y2="230" />
+      <line x1="340" y1="230" x2="420" y2="230" />
+      <rect x="70" y="70" width="320" height="320" stroke-dasharray="4 6" />
+    </g>
+
+    <!-- Bipedal Humanoid Robotic Silhouette Profile -->
+    <g transform="translate(140, 90)">
+      <!-- Head & Optical Sensor Visor -->
+      <path d="M 80,40 C 60,40 50,60 55,90 L 65,110 L 115,110 L 125,90 C 130,60 120,40 100,40 Z" fill="#0f172a" stroke="url(#robot-191)" stroke-width="3" />
+      <!-- Visor Glowing Strip -->
+      <path d="M 62,75 L 118,75" stroke="url(#amber-191)" stroke-width="5" stroke-linecap="round" />
+
+      <!-- Neck & Cervical Actuator Joint -->
+      <rect x="80" y="110" width="20" height="25" fill="#334155" stroke="#38bdf8" stroke-width="1.5" />
+      <circle cx="90" cy="122" r="5" fill="#67e8f9" />
+
+      <!-- Chest Armor Plating & Core Arc Reactor -->
+      <path d="M 40,135 L 140,135 L 155,230 L 120,280 L 60,280 L 25,230 Z" fill="#0f172a" stroke="url(#robot-191)" stroke-width="3.5" />
+      <!-- Central Core Arc Reactor Glow -->
+      <circle cx="90" cy="195" r="22" fill="#083344" stroke="#06b6d4" stroke-width="3" />
+      <circle cx="90" cy="195" r="10" fill="url(#amber-191)" />
+
+      <!-- Shoulder Articulation Spheres -->
+      <circle cx="30" cy="150" r="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+      <circle cx="150" cy="150" r="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+    </g>
+
+    <!-- Robotic Telemetry Indicators -->
+    <text x="360" y="100" fill="#a5f3fc" font-family="system-ui, monospace" font-size="11" font-weight="700">SYS: ACTIVE</text>
+    <text x="360" y="120" fill="#a5f3fc" font-family="system-ui, monospace" font-size="11" font-weight="700">DOF: 64 AXIS</text>
+    <text x="360" y="140" fill="#a5f3fc" font-family="system-ui, monospace" font-size="11" font-weight="700">RESP: 0.4MS</text>
+  </g>
+
+  <!-- Editorial Info & Headline Block (Left) -->
+  <g transform="translate(80, 80)">
+    <!-- Badge -->
+    <g>
+      <rect width="210" height="36" rx="18" fill="#082f49" stroke="#06b6d4" stroke-width="1.5" />
+      <circle cx="22" cy="18" r="5" fill="#06b6d4" />
+      <text x="36" y="23" fill="#e0f2fe" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2">ROBOTICS EXPO</text>
+    </g>
+
+    <!-- Sub-tag -->
+    <text x="0" y="80" fill="#06b6d4" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" letter-spacing="3">TOKYO ROBOTICS SUMMIT</text>
+
+    <!-- Headline -->
+    <text x="0" y="150" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" filter="url(#shadow-191)">
+      <tspan x="0" dy="0">Humanoid Robotics Expo</tspan>
+      <tspan x="0" dy="54">Showcases Agile Alpine</tspan>
+      <tspan x="0" dy="54" fill="url(#robot-191)">Disaster Relief Units</tspan>
+    </text>
+
+    <!-- Synopsis -->
+    <text x="0" y="340" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="400">
+      <tspan x="0" dy="0">Tokyo exhibition halls fill with agile bipedal rescue robots capable</tspan>
+      <tspan x="0" dy="28">of navigating rugged terrains and high-risk collapse zones.</tspan>
+    </text>
+
+    <!-- Footer Metadata -->
+    <g transform="translate(0, 420)">
+      <line x1="0" y1="0" x2="480" y2="0" stroke="#334155" stroke-width="1" opacity="0.6" />
+      <circle cx="10" cy="30" r="4" fill="#06b6d4" />
+      <text x="24" y="34" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1">5 MIN READ • FUTURE ROBOTICS FORUM</text>
+    </g>
+  </g>
+</svg>

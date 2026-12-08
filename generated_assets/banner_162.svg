@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b162-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0f" />
+      <stop offset="50%" stop-color="#1e0a38" />
+      <stop offset="100%" stop-color="#090514" />
+    </linearGradient>
+    <linearGradient id="b162-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#facc15" />
+    </linearGradient>
+    <linearGradient id="b162-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f43f5e" />
+      <stop offset="100%" stop-color="#fb7185" />
+    </linearGradient>
+    <filter id="b162-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b162-bg)" />
+
+  <!-- Magic Hat & Hovering Mystical Rings Vector Art -->
+  <g transform="translate(970, 190)" opacity="0.9">
+    <!-- Glowing Levitation Orbits -->
+    <ellipse cx="0" cy="-60" rx="140" ry="40" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="8 6" opacity="0.7" transform="rotate(-15)" />
+    <ellipse cx="0" cy="-60" rx="110" ry="28" fill="none" stroke="#a855f7" stroke-width="2.5" opacity="0.8" transform="rotate(20)" />
+
+    <!-- Magician Top Hat -->
+    <g transform="translate(0, 30)">
+      <!-- Hat Crown Body -->
+      <path d="M -50,-80 L -42,30 L 42,30 L 50,-80 Z" fill="#120d1c" stroke="#a855f7" stroke-width="2.5" />
+      <!-- Silk Ribbon Band -->
+      <path d="M -44,5 L -42,30 L 42,30 L 44,5 Z" fill="#f43f5e" />
+      <rect x="-10" y="8" width="20" height="20" rx="3" fill="#facc15" />
+      <!-- Hat Rim -->
+      <ellipse cx="0" cy="30" rx="85" ry="18" fill="#18181b" stroke="#a855f7" stroke-width="2.5" />
+      <!-- Hat Top Oval -->
+      <ellipse cx="0" cy="-80" rx="50" ry="12" fill="#18181b" stroke="#facc15" stroke-width="2" />
+    </g>
+
+    <!-- Magic Wand Vector -->
+    <line x1="-120" y1="120" x2="-20" y2="-40" stroke="#facc15" stroke-width="6" stroke-linecap="round" />
+    <line x1="-30" y1="-25" x2="-20" y2="-40" stroke="#ffffff" stroke-width="6" stroke-linecap="round" />
+
+    <!-- Sparkle Stars Bursting from Hat -->
+    <path d="M 0,-120 L 5,-100 L 25,-95 L 5,-90 L 0,-70 L -5,-90 L -25,-95 L -5,-100 Z" fill="#facc15" />
+    <path d="M 60,-110 L 63,-98 L 75,-95 L 63,-92 L 60,-80 L 57,-92 L 45,-95 L 57,-98 Z" fill="#fb7185" />
+    <path d="M -60,-130 L -57,-120 L -45,-117 L -57,-114 L -60,-104 L -63,-114 L -75,-117 L -63,-120 Z" fill="#c084fc" />
+    <circle cx="35" cy="-145" r="3" fill="#facc15" />
+    <circle cx="-30" cy="-80" r="2.5" fill="#ffffff" />
+    <circle cx="90" cy="-60" r="3.5" fill="#facc15" />
+  </g>
+
+  <!-- Category Pill Badge -->
+  <g transform="translate(80, 50)">
+    <rect width="180" height="32" rx="16" fill="#1e0a38" stroke="#a855f7" stroke-width="1.5" />
+    <circle cx="20" cy="16" r="5" fill="#facc15" />
+    <text x="100" y="21" fill="#f3e8ff" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">MAGIC SPECTACLE</text>
+  </g>
+
+  <!-- Event Title & Subtitle -->
+  <text x="80" y="140" fill="#ffffff" font-family="system-ui, sans-serif" font-size="40" font-weight="800" filter="url(#b162-shadow)">
+    THE ILLUSIONISTS: BEYOND REALITY
+  </text>
+  <text x="80" y="185" fill="#f5d0fe" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+    Mind-bending grand illusions, impossible levitations &amp; breathtaking mentalism
+  </text>
+
+  <!-- Metadata -->
+  <g transform="translate(80, 230)">
+    <rect width="420" height="28" rx="6" fill="#18181b" opacity="0.8" />
+    <text x="14" y="19" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14" font-weight="500">
+      📅 NOV 07, 2026   📍 PALACE OF WONDERS, LAS VEGAS
+    </text>
+  </g>
+
+  <!-- CTA Button & Price Badge -->
+  <g transform="translate(80, 285)">
+    <rect width="200" height="46" rx="8" fill="url(#b162-accent)" />
+    <text x="100" y="29" fill="#0a0a0f" font-family="system-ui, sans-serif" font-size="15" font-weight="800" text-anchor="middle">
+      GET TICKETS
+    </text>
+  </g>
+  <g transform="translate(295, 285)">
+    <rect width="130" height="46" rx="8" fill="#18181b" stroke="#a855f7" stroke-width="1.5" />
+    <text x="65" y="18" fill="#f5d0fe" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">SEATS FROM</text>
+    <text x="65" y="37" fill="#facc15" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">$69 USD</text>
+  </g>
+
+  <!-- TicketFlow Branding -->
+  <g transform="translate(1080, 350)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#18181b" stroke="#a855f7" stroke-width="1" />
+    <text x="0" y="16" fill="#facc15" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+      TICKETFLOW
+    </text>
+  </g>
+</svg>

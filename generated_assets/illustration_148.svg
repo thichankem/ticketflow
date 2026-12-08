@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Graduation Diploma Parchment Scroll with Red Wax Ribbon Seal">
+  <defs>
+    <linearGradient id="bg_148" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <linearGradient id="parchment_148" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="55%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <filter id="glow_148" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" rx="28" fill="url(#bg_148)"/>
+  <rect x="4" y="4" width="792" height="792" rx="25" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Soft Ceremonial Halo -->
+  <circle cx="400" cy="400" r="245" fill="#fbbf24" opacity="0.08" filter="url(#glow_148)"/>
+  <circle cx="400" cy="400" r="235" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="10 8" opacity="0.4"/>
+
+  <!-- Rolled Secondary Diploma Scroll in Background -->
+  <g transform="translate(415, 585) rotate(-10)">
+    <rect x="-215" y="-32" width="430" height="64" rx="30" fill="url(#parchment_148)" stroke="#92400e" stroke-width="3"/>
+    <ellipse cx="215" cy="0" rx="14" ry="32" fill="#92400e" stroke="#fbbf24" stroke-width="2"/>
+    <rect x="-24" y="-34" width="48" height="68" rx="4" fill="#be123c" stroke="#fda4af" stroke-width="1.5"/>
+  </g>
+
+  <!-- Hero Unrolled Diploma Parchment Certificate -->
+  <g transform="translate(400, 345) rotate(-6)">
+    <!-- Parchment Drop Shadow -->
+    <rect x="-248" y="-172" width="516" height="356" rx="16" fill="#020617" opacity="0.65"/>
+
+    <!-- Main Parchment Body -->
+    <rect x="-260" y="-185" width="520" height="360" rx="14" fill="url(#parchment_148)" stroke="#92400e" stroke-width="3"/>
+    <!-- Top & Bottom Curled Scroll Cylinders -->
+    <rect x="-272" y="-195" width="544" height="34" rx="17" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>
+    <ellipse cx="272" cy="-178" rx="10" ry="17" fill="#92400e"/>
+    <rect x="-272" y="156" width="544" height="34" rx="17" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>
+    <ellipse cx="272" cy="173" rx="10" ry="17" fill="#92400e"/>
+
+    <!-- Ornate Inner Gold & Navy Border -->
+    <rect x="-232" y="-142" width="464" height="278" rx="8" fill="none" stroke="#451a03" stroke-width="2.5"/>
+    <rect x="-224" y="-134" width="448" height="262" rx="4" fill="none" stroke="#b45309" stroke-width="1.2" stroke-dasharray="6 4"/>
+
+    <!-- Diploma Calligraphy Header & Lines -->
+    <text x="0" y="-88" font-family="Georgia, serif" font-size="28" font-weight="900" fill="#1e1b4b" text-anchor="middle" letter-spacing="3">DIPLOMA</text>
+    <text x="0" y="-58" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#92400e" text-anchor="middle" letter-spacing="3">OF ACADEMIC EXCELLENCE</text>
+    <line x1="-130" y1="-42" x2="130" y2="-42" stroke="#92400e" stroke-width="1.5"/>
+
+    <!-- Faux Text Lines -->
+    <rect x="-155" y="-18" width="310" height="8" rx="3" fill="#451a03" opacity="0.65"/>
+    <rect x="-125" y="4" width="250" height="8" rx="3" fill="#451a03" opacity="0.5"/>
+    <rect x="-140" y="26" width="280" height="8" rx="3" fill="#451a03" opacity="0.5"/>
+
+    <!-- Signature Line -->
+    <line x1="-175" y1="88" x2="-45" y2="88" stroke="#451a03" stroke-width="2"/>
+    <path d="M -160 80 Q -135 60 -110 82 Q -95 92 -70 72" fill="none" stroke="#1e1b4b" stroke-width="2.5"/>
+
+    <!-- Crimson Satin Ribbons & Embossed Red Wax Seal -->
+    <g transform="translate(125, 76)">
+      <polygon points="-24,10 0,10 12,115 -8,95 -28,115" fill="#be123c" stroke="#881337" stroke-width="1.5"/>
+      <polygon points="0,10 24,10 38,115 18,95 -2,115" fill="#e11d48" stroke="#881337" stroke-width="1.5"/>
+      <!-- Wax Seal Scalloped Medallion -->
+      <circle cx="0" cy="0" r="42" fill="#9f1239" stroke="#fda4af" stroke-width="2.5" filter="url(#glow_148)"/>
+      <circle cx="0" cy="0" r="30" fill="#e11d48" stroke="#fbbf24" stroke-width="2"/>
+      <polygon points="0,-16 5,-5 17,-5 7,3 11,15 0,8 -11,15 -7,3 -17,-5 -5,-5" fill="#fbbf24"/>
+    </g>
+  </g>
+</svg>

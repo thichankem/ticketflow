@@ -13,10 +13,14 @@ export const AnalyticsKpiCards = ({
   const attendeeCount = users.filter((u) => u.role === 'ATTENDEE').length;
   const organizerCount = users.filter((u) => u.role === 'ORGANIZER').length;
   const adminCount = users.filter((u) => u.role === 'ADMIN').length;
+  const completedOrdersSum = orders
+    .filter((o) => o.status === 'COMPLETED' || o.status === 'PAID')
+    .reduce((acc, o) => acc + Number(o.total_gross || o.total || 0), 0);
   const totalGrossRevenue =
-    stats?.gross_sales ||
-    stats?.grossRevenue ||
-    eventPurchasesList.reduce((acc, curr) => acc + (curr.revenue || 0), 0);
+    stats?.total_revenue ??
+    stats?.gross_sales ??
+    stats?.grossRevenue ??
+    (eventPurchasesList.reduce((acc, curr) => acc + (curr.revenue || 0), 0) || completedOrdersSum);
 
   return (
     <KpiStatGrid

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Artisan Cheese and Charcuterie Wooden Board with Grapes">
+  <defs>
+    <linearGradient id="bg_093" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="board_093" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b45309"/>
+      <stop offset="50%" stop-color="#92400e"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+    <filter id="glow_093" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Tasting Table Backdrop -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_093)"/>
+  <circle cx="400" cy="400" r="300" fill="#fbbf24" opacity="0.1" filter="url(#glow_093)"/>
+
+  <!-- Wooden Charcuterie Paddle Board (Top-Down 3/4 View) -->
+  <g transform="translate(400, 420) rotate(-8)">
+    <!-- Paddle Handle -->
+    <rect x="-32" y="-310" width="64" height="115" rx="22" fill="url(#board_093)" stroke="#fbbf24" stroke-width="3"/>
+    <circle cx="0" cy="-275" r="11" fill="#0a051b" stroke="#fbbf24" stroke-width="2"/>
+    <!-- Main Serving Plank -->
+    <rect x="-260" y="-210" width="520" height="440" rx="44" fill="url(#board_093)" stroke="#fbbf24" stroke-width="4"/>
+    <rect x="-242" y="-192" width="484" height="404" rx="34" fill="none" stroke="#fef08a" stroke-width="1.5" opacity="0.35"/>
+
+    <!-- Wedge of Aged Swiss / Cheddar Cheese -->
+    <g transform="translate(-115, -70)">
+      <polygon points="-80,45 70,45 35,-65 -55,-25" fill="#fbbf24" stroke="#fef08a" stroke-width="2"/>
+      <polygon points="-80,45 70,45 70,82 -80,82" fill="#d97706" stroke="#fef08a" stroke-width="2"/>
+      <circle cx="-35" cy="64" r="7" fill="#78350f"/>
+      <circle cx="15" cy="60" r="9" fill="#78350f"/>
+      <circle cx="45" cy="68" r="6" fill="#78350f"/>
+    </g>
+
+    <!-- Creamy Brie Wheel with Cut Slice -->
+    <g transform="translate(105, -80)">
+      <path d="M 0 0 L 72 -18 A 75 55 0 1 1 -15 -54 Z" fill="#ffffff" stroke="#06b6d4" stroke-width="2"/>
+      <path d="M 0 0 L 72 -18 L 72 15 L 0 32 Z" fill="#fef08a"/>
+      <path d="M 0 0 L -15 -54 L -15 -22 L 0 32 Z" fill="#fef08a"/>
+    </g>
+
+    <!-- Folded Prosciutto & Salami Slices -->
+    <g transform="translate(-115, 110)">
+      <circle cx="0" cy="0" r="34" fill="#f43f5e" stroke="#ffffff" stroke-width="1.5"/>
+      <circle cx="36" cy="-12" r="34" fill="#e11d48" stroke="#ffffff" stroke-width="1.5"/>
+      <circle cx="68" cy="6" r="34" fill="#f43f5e" stroke="#ffffff" stroke-width="1.5"/>
+      <circle cx="26" cy="24" r="34" fill="#be123c" stroke="#ffffff" stroke-width="1.5"/>
+      <!-- Fat Marbling Dots -->
+      <circle cx="68" cy="-2" r="4" fill="#fef2f2"/><circle cx="58" cy="14" r="3.5" fill="#fef2f2"/>
+      <circle cx="78" cy="16" r="4" fill="#fef2f2"/>
+    </g>
+
+    <!-- Cluster of Fresh Grapes -->
+    <g transform="translate(105, 95)" fill="#14b8a6" stroke="#06b6d4" stroke-width="1.5">
+      <circle cx="-25" cy="-25" r="18"/>
+      <circle cx="5" cy="-30" r="18"/>
+      <circle cx="35" cy="-20" r="18"/>
+      <circle cx="-38" cy="2" r="18"/>
+      <circle cx="-8" cy="0" r="18"/>
+      <circle cx="24" cy="6" r="18"/>
+      <circle cx="-22" cy="30" r="18"/>
+      <circle cx="10" cy="32" r="18"/>
+      <circle cx="-6" cy="56" r="16"/>
+    </g>
+
+    <!-- Artisan Crackers & Honey Bowl -->
+    <g transform="translate(0, 15)">
+      <circle cx="0" cy="0" r="34" fill="#0f172a" stroke="#06b6d4" stroke-width="2.5"/>
+      <circle cx="0" cy="0" r="24" fill="#fbbf24" filter="url(#glow_093)"/>
+    </g>
+    <g fill="#fef08a" stroke="#b45309" stroke-width="1.5">
+      <rect x="-210" y="35" width="44" height="34" rx="6" transform="rotate(-14 -188 52)"/>
+      <rect x="-185" y="12" width="44" height="34" rx="6" transform="rotate(8 -163 29)"/>
+    </g>
+
+    <!-- Cheese Knife -->
+    <g transform="translate(195, -10) rotate(22)">
+      <rect x="-8" y="-65" width="16" height="55" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+      <polygon points="-8,-10 8,-10 10,65 0,80 -8,65" fill="#e2e8f0"/>
+    </g>
+  </g>
+</svg>

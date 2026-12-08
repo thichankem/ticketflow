@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b006-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#120c1c" />
+      <stop offset="50%" stop-color="#241432" />
+      <stop offset="100%" stop-color="#441a36" />
+    </linearGradient>
+    <linearGradient id="b006-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fb923c" />
+      <stop offset="100%" stop-color="#f43f5e" />
+    </linearGradient>
+    <filter id="b006-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b006-bg)" />
+
+  <!-- Thematic Ambient Vector Art: Desert Canyon Mesas & Full Moon Acoustic Glow -->
+  <circle cx="1000" cy="150" r="90" fill="#fb923c" opacity="0.3" />
+  <g opacity="0.4" fill="none">
+    <!-- Mountain Ridges / Sound Peaks -->
+    <path d="M 680,400 L 780,260 L 880,380 L 980,220 L 1080,350 L 1200,200 L 1200,400 Z" fill="#2d1330" />
+    <path d="M 750,400 L 840,290 L 930,390 L 1020,270 L 1110,380 L 1200,280" stroke="#f43f5e" stroke-width="2" />
+    <circle cx="1000" cy="150" r="110" stroke="#fb923c" stroke-width="1.5" stroke-dasharray="8 8" />
+  </g>
+
+  <!-- Category Badge -->
+  <g transform="translate(80, 55)">
+    <rect width="170" height="32" rx="16" fill="#0f172a" stroke="url(#b006-accent)" stroke-width="1.5" />
+    <circle cx="20" cy="16" r="4" fill="#fb923c" />
+    <text x="95" y="21" fill="#fdba74" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">DESERT ROOTS</text>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="80" y="145" fill="#ffffff" font-family="system-ui, sans-serif" font-size="42" font-weight="800" filter="url(#b006-shadow)">
+    Desert Moon Acoustic Jam
+  </text>
+  <text x="80" y="188" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+    Canyon Campfire Folk, Resonator Guitars &amp; Mountain Starlight
+  </text>
+
+  <!-- Date & Location -->
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      JUL 25, 2026 • 8:00 PM   |   Red Rocks Amphitheatre, Morrison, CO
+    </text>
+  </g>
+
+  <!-- CTA Button & Price Badge -->
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b006-accent)" />
+    <text x="95" y="29" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1" text-anchor="middle">
+      BOOK TICKETS
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="130" height="46" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1" />
+    <text x="65" y="19" fill="#64748b" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">FROM</text>
+    <text x="65" y="37" fill="#fb923c" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">$58.00</text>
+  </g>
+
+  <!-- TicketFlow Brand Watermark -->
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1" />
+    <text x="0" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1" text-anchor="middle">
+      TICKETFLOW
+    </text>
+  </g>
+</svg>

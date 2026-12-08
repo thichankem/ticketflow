@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="n100-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071124" />
+      <stop offset="50%" stop-color="#0e234a" />
+      <stop offset="100%" stop-color="#183664" />
+    </linearGradient>
+    <linearGradient id="n100-ball" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="50%" stop-color="#facc15" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+    <linearGradient id="n100-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#facc15" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#n100-bg)" />
+
+  <!-- Volleyball Net Mesh & Court Attack Line Geometry -->
+  <g opacity="0.25" stroke="#ffffff" stroke-width="2" fill="none">
+    <!-- Top Net Tape & Net Antenna -->
+    <line x1="600" y1="260" x2="1200" y2="260" stroke="#facc15" stroke-width="6" />
+    <line x1="900" y1="140" x2="900" y2="460" stroke="#ef4444" stroke-width="4" />
+    <!-- Net Grid Pattern -->
+    <path d="M 600 290 L 1200 290 M 600 320 L 1200 320 M 600 350 L 1200 350 M 600 380 L 1200 380 M 600 410 L 1200 410" stroke-dasharray="4 4" />
+    <path d="M 660 260 L 660 410 M 720 260 L 720 410 M 780 260 L 780 410 M 840 260 L 840 410 M 960 260 L 960 410 M 1020 260 L 1020 410 M 1080 260 L 1080 410 M 1140 260 L 1140 410" stroke-dasharray="4 4" />
+    <!-- Attack Line on Court -->
+    <line x1="600" y1="560" x2="1200" y2="560" stroke="#38bdf8" stroke-width="3" />
+  </g>
+
+  <!-- Volleyball Sphere Vector Graphic with Dynamic Swirl Panels -->
+  <g transform="translate(860, 150)" opacity="0.85">
+    <!-- Ball Core -->
+    <circle cx="120" cy="120" r="95" fill="#facc15" stroke="#1d4ed8" stroke-width="5" />
+    <!-- Blue Curved Swirls -->
+    <path d="M 35 70 Q 120 40 185 85 Q 140 140 35 70 Z" fill="#1d4ed8" />
+    <path d="M 60 180 Q 120 200 205 155 Q 160 100 60 180 Z" fill="#1d4ed8" />
+    <!-- White Seam Outlines -->
+    <path d="M 35 70 Q 120 40 185 85" fill="none" stroke="#ffffff" stroke-width="3" />
+    <path d="M 60 180 Q 120 200 205 155" fill="none" stroke="#ffffff" stroke-width="3" />
+    <!-- Spike Trajectory Lines -->
+    <path d="M -20 20 L 50 60 M -40 60 L 30 100 M -20 100 L 40 130" stroke="#facc15" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- Category & Badges -->
+  <g transform="translate(80, 75)">
+    <rect width="210" height="36" rx="18" fill="#2563eb" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1.5" />
+    <circle cx="20" cy="18" r="5" fill="#38bdf8" />
+    <text x="115" y="23" fill="#bae6fd" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" letter-spacing="1.5" text-anchor="middle">VOLLEYBALL NATIONS LEAGUE</text>
+  </g>
+
+  <g transform="translate(305, 75)">
+    <rect width="160" height="36" rx="18" fill="#facc15" fill-opacity="0.2" stroke="#facc15" stroke-width="1.2" />
+    <text x="80" y="23" fill="#fef08a" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" text-anchor="middle">GOLD MEDAL MATCH</text>
+  </g>
+
+  <!-- Headline -->
+  <text x="80" y="195" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="900" letter-spacing="-0.5">
+    VNL Championship Finals
+  </text>
+  <text x="80" y="255" fill="url(#n100-accent)" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800">
+    Spikers Battle in Lodz Arena
+  </text>
+
+  <!-- Lead Paragraph -->
+  <text x="80" y="320" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400">
+    Top eight volleyball powerhouses contest quarter-finals and the grand title match in front of 13,000 fans.
+  </text>
+  <text x="80" y="355" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400">
+    Tournament rosters, jump-serve velocity leaderboards, and courtside ticket categories published.
+  </text>
+
+  <!-- Matchup Card -->
+  <g transform="translate(80, 415)">
+    <rect width="700" height="135" rx="16" fill="#0b1e3b" fill-opacity="0.85" stroke="#1d447f" stroke-width="1.5" />
+
+    <g transform="translate(40, 45)">
+      <text x="0" y="0" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">POLAND MENS</text>
+      <text x="0" y="24" fill="#ef4444" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">HOST NATION • RANK #1</text>
+    </g>
+
+    <circle cx="280" cy="52" r="22" fill="#132f5e" stroke="#facc15" stroke-width="1.5" />
+    <text x="280" y="58" fill="#facc15" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="900" text-anchor="middle">VS</text>
+
+    <g transform="translate(340, 45)">
+      <text x="0" y="0" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">ITALY AZZURRI</text>
+      <text x="0" y="24" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">WORLD CHAMPIONS</text>
+    </g>
+
+    <line x1="530" y1="20" x2="530" y2="115" stroke="#1d447f" stroke-width="1.5" />
+    <g transform="translate(555, 48)">
+      <text x="0" y="0" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800">SUN, JUL 5, 2026</text>
+      <text x="0" y="22" fill="#facc15" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">20:30 CEST • ATLAS ARENA</text>
+      <text x="0" y="44" fill="#4ade80" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">TICKETS RELEASED</text>
+    </g>
+  </g>
+
+  <!-- TicketFlow Brand Bottom Bar -->
+  <g transform="translate(80, 605)">
+    <rect width="180" height="34" rx="8" fill="#facc15" />
+    <text x="90" y="22" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="1" text-anchor="middle">COURTSIDE PASSES</text>
+  </g>
+
+  <text x="1120" y="626" fill="#facc15" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1.5" text-anchor="end">
+    TICKETFLOW VOLLEYBALL #100
+  </text>
+</svg>

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="n092-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814" />
+      <stop offset="50%" stop-color="#0c1730" />
+      <stop offset="100%" stop-color="#240c2e" />
+    </linearGradient>
+    <linearGradient id="n092-speed" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="50%" stop-color="#ec4899" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <linearGradient id="n092-curb" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#n092-bg)" />
+
+  <!-- Race Track Apex Curbs & Perspective Velocity Lines -->
+  <g opacity="0.3">
+    <!-- Neon trajectory curves -->
+    <path d="M 0 540 Q 400 360 800 500 T 1200 320" fill="none" stroke="url(#n092-speed)" stroke-width="8" />
+    <path d="M 0 570 Q 420 390 820 530 T 1200 350" fill="none" stroke="#06b6d4" stroke-width="3" stroke-dasharray="14 10" />
+    <!-- Track Edge Kerb Stripes -->
+    <path d="M 720 530 Q 860 550 1020 480" fill="none" stroke="url(#n092-curb)" stroke-width="12" stroke-dasharray="24 24" />
+  </g>
+
+  <!-- Formula Car Aerodynamic Silhouette Graphic -->
+  <g transform="translate(840, 160)" opacity="0.85">
+    <!-- Cockpit & Halo Ring -->
+    <ellipse cx="140" cy="110" rx="35" ry="18" fill="none" stroke="#06b6d4" stroke-width="5" />
+    <!-- Rear Wing -->
+    <rect x="220" y="40" width="18" height="90" rx="4" fill="#ec4899" />
+    <line x1="220" y1="45" x2="280" y2="45" stroke="#ec4899" stroke-width="6" />
+    <line x1="220" y1="65" x2="280" y2="65" stroke="#ec4899" stroke-width="4" />
+    <!-- Front Wing & Nose Cone -->
+    <path d="M 230 110 L 120 120 L 30 145 L 10 155 L 70 160" fill="none" stroke="url(#n092-speed)" stroke-width="6" stroke-linejoin="round" />
+    <line x1="0" y1="165" x2="80" y2="165" stroke="#06b6d4" stroke-width="8" stroke-linecap="round" />
+    <!-- Wheels -->
+    <rect x="200" y="125" width="40" height="55" rx="10" fill="#0f172a" stroke="#ec4899" stroke-width="3" />
+    <rect x="50" y="145" width="34" height="45" rx="8" fill="#0f172a" stroke="#06b6d4" stroke-width="3" />
+    <!-- Checkered Flag Micro Pattern -->
+    <g transform="translate(190, 220)" opacity="0.6">
+      <rect x="0" y="0" width="16" height="16" fill="#ffffff" />
+      <rect x="16" y="0" width="16" height="16" fill="#000000" />
+      <rect x="0" y="16" width="16" height="16" fill="#000000" />
+      <rect x="16" y="16" width="16" height="16" fill="#ffffff" />
+      <rect x="32" y="0" width="16" height="16" fill="#ffffff" />
+      <rect x="32" y="16" width="16" height="16" fill="#000000" />
+    </g>
+  </g>
+
+  <!-- Category & Badges -->
+  <g transform="translate(80, 75)">
+    <rect width="210" height="36" rx="18" fill="#06b6d4" fill-opacity="0.2" stroke="#06b6d4" stroke-width="1.5" />
+    <circle cx="20" cy="18" r="5" fill="#06b6d4" />
+    <text x="115" y="23" fill="#a5f3fc" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" letter-spacing="1.5" text-anchor="middle">MOTORSPORT GRAND PRIX</text>
+  </g>
+
+  <g transform="translate(305, 75)">
+    <rect width="160" height="36" rx="18" fill="#ec4899" fill-opacity="0.15" stroke="#ec4899" stroke-width="1.2" />
+    <text x="80" y="23" fill="#fbcfe8" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" text-anchor="middle">NIGHT RACE FINALS</text>
+  </g>
+
+  <!-- Headline -->
+  <text x="80" y="195" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="900" letter-spacing="-0.5">
+    Formula Velocity Grand Prix
+  </text>
+  <text x="80" y="255" fill="url(#n092-speed)" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800">
+    Marina Bay Floodlit Night Race
+  </text>
+
+  <!-- Lead Paragraph -->
+  <text x="80" y="320" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400">
+    Twenty world-class drivers push 1,000 HP hybrid machines through 61 punishing laps of night street racing.
+  </text>
+  <text x="80" y="355" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400">
+    Paddock Club access, grandstand sound stage concerts, and pit walk reservations available.
+  </text>
+
+  <!-- Race Event Card -->
+  <g transform="translate(80, 415)">
+    <rect width="700" height="135" rx="16" fill="#0c1626" fill-opacity="0.85" stroke="#1f3b60" stroke-width="1.5" />
+
+    <g transform="translate(45, 45)">
+      <text x="0" y="0" fill="#06b6d4" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="900">308 KM</text>
+      <text x="0" y="24" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">61 LAPS • STREET CIRCUIT</text>
+    </g>
+
+    <line x1="190" y1="20" x2="190" y2="115" stroke="#1f3b60" stroke-width="1.5" />
+
+    <g transform="translate(220, 45)">
+      <text x="0" y="0" fill="#ec4899" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="900">325 KM/H</text>
+      <text x="0" y="24" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">PEEK SPEED TRAP</text>
+    </g>
+
+    <line x1="390" y1="20" x2="390" y2="115" stroke="#1f3b60" stroke-width="1.5" />
+
+    <g transform="translate(420, 42)">
+      <text x="0" y="0" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="800">SUN, OCT 4, 2026</text>
+      <text x="0" y="22" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">20:00 LOCAL TIME • UNDER LIGHTS</text>
+      <text x="0" y="44" fill="#4ade80" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">GRANDSTAND TICKETS LIVE</text>
+    </g>
+  </g>
+
+  <!-- TicketFlow Brand Bottom Bar -->
+  <g transform="translate(80, 605)">
+    <rect width="180" height="34" rx="8" fill="#06b6d4" />
+    <text x="90" y="22" fill="#04121e" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="1" text-anchor="middle">PADDOCK &amp; TICKET</text>
+  </g>
+
+  <text x="1120" y="626" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1.5" text-anchor="end">
+    TICKETFLOW MOTORSPORT #092
+  </text>
+</svg>

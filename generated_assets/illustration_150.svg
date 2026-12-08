@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Medical Science Anatomical Model for Healthcare Conference">
+  <defs>
+    <linearGradient id="bg_150" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="holo_150" cx="50%" cy="46%" r="45%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#14b8a6" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow_150" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" rx="28" fill="url(#bg_150)"/>
+  <rect width="800" height="800" rx="28" fill="url(#holo_150)"/>
+  <rect x="4" y="4" width="792" height="792" rx="25" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Healthcare Conference Display Pedestal -->
+  <polygon points="0,635 800,635 800,800 0,800" fill="#090d16"/>
+  <g transform="translate(400, 615)">
+    <polygon points="-145,0 145,0 175,65 -175,65" fill="#0f172a" stroke="#06b6d4" stroke-width="2.5"/>
+    <ellipse cx="0" cy="0" rx="145" ry="22" fill="#1e293b" stroke="#14b8a6" stroke-width="2"/>
+    <text x="0" y="42" font-family="system-ui, sans-serif" font-size="13" font-weight="900" fill="#22d3ee" text-anchor="middle" letter-spacing="2.5">CARDIOTHORACIC SYMPOSIUM</text>
+  </g>
+
+  <!-- Medical Anatomical Bust & Ribcage Model -->
+  <g transform="translate(400, 385)">
+    <!-- Transparent Outer Anatomical Torso Silhouette -->
+    <path d="M -52 -205 C -52 -245, 52 -245, 52 -205 L 48 -148 L 132 -118 C 165 -105, 175 -55, 165 45 L 145 215 L -145 215 L -165 45 C -175 -55, -165 -105, -132 -118 L -48 -148 Z" fill="#06b6d4" fill-opacity="0.14" stroke="#67e8f9" stroke-width="2.5"/>
+
+    <!-- Spinal Column & Sternum -->
+    <rect x="-10" y="-155" width="20" height="310" rx="6" fill="#e2e8f0" opacity="0.75"/>
+
+    <!-- Ribcage Pairs -->
+    <g fill="none" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round" opacity="0.7">
+      <path d="M -12 -95 C -85 -98, -110 -65, -92 -42"/>
+      <path d="M 12 -95 C 85 -98, 110 -65, 92 -42"/>
+      <path d="M -12 -58 C -98 -60, -124 -22, -102 4"/>
+      <path d="M 12 -58 C 98 -60, 124 -22, 102 4"/>
+      <path d="M -12 -20 C -104 -20, -124 22, -96 48"/>
+      <path d="M 12 -20 C 104 -20, 124 22, 96 48"/>
+      <path d="M -12 18 C -95 18, -110 56, -78 82"/>
+      <path d="M 12 18 C 95 18, 110 56, 78 82"/>
+    </g>
+
+    <!-- Stylized Translucent Lungs -->
+    <path d="M -22 -88 C -75 -88, -98 -10, -82 42 C -65 65, -26 52, -22 25 Z" fill="#14b8a6" fill-opacity="0.45" stroke="#5eead4" stroke-width="2"/>
+    <path d="M 22 -88 C 75 -88, 98 -10, 82 42 C 65 65, 26 52, 22 25 Z" fill="#14b8a6" fill-opacity="0.45" stroke="#5eead4" stroke-width="2"/>
+
+    <!-- Illuminated Anatomical Heart Centerpiece -->
+    <g transform="translate(8, -28)" filter="url(#glow_150)">
+      <path d="M 0 -24 C 24 -44, 52 -18, 42 18 C 32 48, 0 68, -12 68 C -24 68, -42 40, -40 8 C -38 -20, -16 -36, 0 -24 Z" fill="#e11d48" stroke="#fda4af" stroke-width="2.5"/>
+      <!-- Aorta & Coronary Vessels -->
+      <path d="M -8 -24 C -10 -52, 14 -58, 22 -36" fill="none" stroke="#f43f5e" stroke-width="8" stroke-linecap="round"/>
+      <path d="M -18 4 Q 0 18 14 42" fill="none" stroke="#06b6d4" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- Brain / Neural Network Highlight in Cranium -->
+    <ellipse cx="0" cy="-200" rx="34" ry="26" fill="#06b6d4" fill-opacity="0.55" stroke="#fbbf24" stroke-width="2" filter="url(#glow_150)"/>
+  </g>
+
+  <!-- Floating Medical Telemetry ECG Callouts -->
+  <g transform="translate(135, 235)">
+    <rect x="-78" y="-36" width="156" height="72" rx="10" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+    <text x="-62" y="-14" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#22d3ee">CARDIAC TELEMETRY</text>
+    <path d="M -62 12 L -36 12 L -26 -8 L -14 22 L -4 -2 L 8 12 L 62 12" fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow_150)"/>
+  </g>
+
+  <g transform="translate(665, 255)">
+    <rect x="-78" y="-36" width="156" height="72" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+    <text x="0" y="-12" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#fbbf24" text-anchor="middle">ANATOMY 3D SCAN</text>
+    <text x="0" y="16" font-family="monospace" font-size="18" font-weight="900" fill="#ffffff" text-anchor="middle">72 BPM</text>
+  </g>
+</svg>

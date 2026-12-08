@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="n015-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#110519" />
+      <stop offset="50%" stop-color="#240a33" />
+      <stop offset="100%" stop-color="#3d0a40" />
+    </linearGradient>
+    <linearGradient id="n015-hyper" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ec4899" />
+      <stop offset="50%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#22d3ee" />
+    </linearGradient>
+    <radialGradient id="n015-sparkle" cx="80%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#110519" stop-opacity="0" />
+    </radialGradient>
+    <filter id="n015-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.8" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#n015-bg)" />
+  <rect width="1200" height="675" fill="url(#n015-sparkle)" />
+
+  <!-- Hyperpop Sparkles & Glitch Geometry -->
+  <g opacity="0.4">
+    <!-- Starbursts -->
+    <path d="M 980,120 L 985,155 L 1020,160 L 985,165 L 980,200 L 975,165 L 940,160 L 975,155 Z" fill="#ec4899" />
+    <path d="M 880,220 L 884,245 L 910,250 L 884,255 L 880,280 L 876,255 L 850,250 L 876,245 Z" fill="#22d3ee" />
+    <path d="M 1060,260 L 1063,280 L 1085,283 L 1063,287 L 1060,310 L 1057,287 L 1035,283 L 1057,280 Z" fill="#a855f7" />
+    <circle cx="980" cy="220" r="130" fill="none" stroke="url(#n015-hyper)" stroke-width="2" stroke-dasharray="4 8" />
+    <circle cx="980" cy="220" r="75" fill="none" stroke="#22d3ee" stroke-width="1.5" />
+  </g>
+
+  <!-- Tag Pill -->
+  <g transform="translate(80, 70)">
+    <rect width="160" height="34" rx="17" fill="#2b0d38" stroke="#ec4899" stroke-width="1.5" />
+    <circle cx="20" cy="17" r="4" fill="#22d3ee" />
+    <text x="90" y="22" fill="#f472b6" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">HYPERPOP</text>
+    <text x="190" y="22" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="14" font-weight="500">
+      NOV 10, 2026 • CYBER TOUR
+    </text>
+  </g>
+
+  <!-- Headline -->
+  <g transform="translate(80, 160)" filter="url(#n015-shadow)">
+    <text x="0" y="48" fill="#ffffff" font-family="system-ui, sans-serif" font-size="46" font-weight="900" letter-spacing="-0.5">
+      Hyperpop Explosion Tour:
+    </text>
+    <text x="0" y="108" fill="url(#n015-hyper)" font-family="system-ui, sans-serif" font-size="46" font-weight="900" letter-spacing="-0.5">
+      24-City Neon Odyssey
+    </text>
+  </g>
+
+  <!-- Description -->
+  <g transform="translate(80, 310)">
+    <text x="0" y="24" fill="#fbcfe8" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+      Experimental pop disruptors launch a kaleidoscopic world tour packed
+    </text>
+    <text x="0" y="56" fill="#fbcfe8" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+      with pitched vocals, heavy 808 distortion, and maximalist strobe production.
+    </text>
+  </g>
+
+  <!-- Highlights -->
+  <g transform="translate(80, 420)">
+    <rect width="210" height="42" rx="8" fill="#360f47" stroke="#ec4899" stroke-width="1" />
+    <text x="105" y="26" fill="#f472b6" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="0.5" text-anchor="middle">
+      24 GLOBAL METROPOLISES
+    </text>
+
+    <g transform="translate(230, 0)">
+      <rect width="180" height="42" rx="8" fill="#360f47" stroke="#ec4899" stroke-width="1" />
+      <text x="90" y="26" fill="#22d3ee" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="0.5" text-anchor="middle">
+        IMMERSIVE VISUALS
+      </text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <g transform="translate(80, 560)">
+    <line x1="0" y1="0" x2="1040" y2="0" stroke="#581c6b" stroke-width="1" />
+    <text x="0" y="42" fill="#ec4899" font-family="system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="1">
+      AVANT-POP RADAR
+    </text>
+    <text x="210" y="42" fill="#a855f7" font-family="system-ui, sans-serif" font-size="14">
+      |  Tour Launch Announcement
+    </text>
+
+    <g transform="translate(940, 22)">
+      <rect x="0" y="0" width="100" height="28" rx="6" fill="#3c114f" />
+      <text x="50" y="18" fill="#fbcfe8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1" text-anchor="middle">TICKETFLOW</text>
+    </g>
+  </g>
+</svg>

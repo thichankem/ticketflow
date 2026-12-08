@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Product Launch Countdown Clock on Stage Screen">
+  <defs>
+    <linearGradient id="bg040" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#05020d"/>
+    </linearGradient>
+    <radialGradient id="launchGlow040" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.42"/>
+      <stop offset="48%" stop-color="#06b6d4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow040" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg040)"/>
+  <rect width="800" height="800" rx="28" fill="url(#launchGlow040)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.35"/>
+
+  <!-- Overhead Stage Beams -->
+  <polygon points="180,55 40,600 320,600" fill="#06b6d4" opacity="0.09"/>
+  <polygon points="620,55 480,600 760,600" fill="#f43f5e" opacity="0.09"/>
+
+  <!-- Giant Widescreen Stage LED Wall -->
+  <g id="stageLedWall040">
+    <rect x="65" y="135" width="670" height="390" rx="18" fill="#090d16" stroke="#06b6d4" stroke-width="4" filter="url(#glow040)"/>
+    <rect x="85" y="155" width="630" height="350" rx="10" fill="#020617" stroke="#1e293b" stroke-width="2"/>
+
+    <!-- Header Label ("LAUNCHING IN") -->
+    <rect x="275" y="182" width="250" height="36" rx="18" fill="#4c0519" stroke="#f43f5e" stroke-width="2"/>
+    <text x="315" y="206" fill="#fda4af" font-family="monospace" font-size="18" font-weight="bold">T-MINUS LAUNCH</text>
+
+    <!-- Countdown Digital Segment Cards (00 : 00 : 03) -->
+    <!-- Minutes Box -->
+    <rect x="130" y="250" width="145" height="160" rx="14" fill="#0f172a" stroke="#06b6d4" stroke-width="3"/>
+    <text x="150" y="352" fill="#06b6d4" font-family="monospace" font-size="84" font-weight="bold" filter="url(#glow040)">00</text>
+    <text x="176" y="392" fill="#94a3b8" font-family="monospace" font-size="15">MIN</text>
+
+    <!-- Colon 1 -->
+    <circle cx="300" cy="308" r="8" fill="#fbbf24" filter="url(#glow040)"/>
+    <circle cx="300" cy="352" r="8" fill="#fbbf24" filter="url(#glow040)"/>
+
+    <!-- Seconds Box -->
+    <rect x="328" y="250" width="145" height="160" rx="14" fill="#0f172a" stroke="#14b8a6" stroke-width="3"/>
+    <text x="348" y="352" fill="#14b8a6" font-family="monospace" font-size="84" font-weight="bold" filter="url(#glow040)">03</text>
+    <text x="374" y="392" fill="#94a3b8" font-family="monospace" font-size="15">SEC</text>
+
+    <!-- Colon 2 -->
+    <circle cx="498" cy="308" r="8" fill="#fbbf24" filter="url(#glow040)"/>
+    <circle cx="498" cy="352" r="8" fill="#fbbf24" filter="url(#glow040)"/>
+
+    <!-- Milliseconds Box -->
+    <rect x="526" y="250" width="145" height="160" rx="14" fill="#190a36" stroke="#f43f5e" stroke-width="3"/>
+    <text x="546" y="352" fill="#f43f5e" font-family="monospace" font-size="84" font-weight="bold" filter="url(#glow040)">48</text>
+    <text x="572" y="392" fill="#fda4af" font-family="monospace" font-size="15">MS</text>
+
+    <!-- Progress Loading Bar Below Clock -->
+    <rect x="130" y="438" width="540" height="20" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <rect x="134" y="442" width="490" height="12" rx="6" fill="#fbbf24" filter="url(#glow040)"/>
+  </g>
+
+  <!-- Stage Deck & Glowing Pedestal Reveal Box -->
+  <g id="stageDeck040">
+    <polygon points="75,565 725,565 775,675 25,675" fill="#0f172a" stroke="#06b6d4" stroke-width="2.5"/>
+    <!-- Central Product Reveal Pedestal -->
+    <rect x="330" y="545" width="140" height="65" rx="8" fill="#1e1b4b" stroke="#fbbf24" stroke-width="2.5"/>
+    <ellipse cx="400" cy="545" rx="68" ry="14" fill="#06b6d4" opacity="0.45" filter="url(#glow040)"/>
+  </g>
+
+  <!-- Audience Silhouettes Holding Smartphones -->
+  <g id="crowd040" fill="#04020a">
+    <path d="M 0 715 Q 65 660 130 715 Q 200 655 270 715 Q 335 660 400 715 Q 465 655 530 715 Q 600 660 670 715 Q 735 660 800 715 L 800 800 L 0 800 Z"/>
+    <rect x="215" y="655" width="20" height="32" rx="3" fill="#e2e8f0" stroke="#06b6d4" stroke-width="2"/>
+    <rect x="565" y="655" width="20" height="32" rx="3" fill="#e2e8f0" stroke="#f43f5e" stroke-width="2"/>
+  </g>
+</svg>

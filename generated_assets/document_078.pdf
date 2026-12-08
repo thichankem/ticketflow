@@ -1,0 +1,84 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<<
+  /Type /Catalog
+  /Pages 2 0 R
+>>
+endobj
+2 0 obj
+<<
+  /Type /Pages
+  /Kids [3 0 R]
+  /Count 1
+>>
+endobj
+3 0 obj
+<<
+  /Type /Page
+  /Parent 2 0 R
+  /MediaBox [0 0 612 792]
+  /Resources <<
+    /Font <<
+      /F1 4 0 R
+      /F2 5 0 R
+    >>
+  >>
+  /Contents 6 0 R
+>>
+endobj
+4 0 obj
+<<
+  /Type /Font
+  /Subtype /Type1
+  /BaseFont /Helvetica
+>>
+endobj
+5 0 obj
+<<
+  /Type /Font
+  /Subtype /Type1
+  /BaseFont /Helvetica-Bold
+>>
+endobj
+6 0 obj
+<<
+  /Length 1000
+>>
+stream
+q
+0.15 0.25 0.40 rg 50 710 512 40 re f
+1 1 1 rg BT /F2 15 Tf 65 724 Td (EARLY BIRD DEVELOPER RECEIPT  ) Tj ET
+0 0 0 rg
+BT /F2 11 Tf 50 675 Td (Invoice #: INV-2026-078  Order Ref: TF-ORD-88241       ) Tj ET
+BT /F1 10 Tf 50 655 Td (Customer: CodeCraft Studio LLC  VAT ID: US-472910482   ) Tj ET
+0.8 0.8 0.8 RG 50 638 m 562 638 l S
+BT /F2 10 Tf 50 620 Td (Item Description                 Qty    Rate     Total) Tj ET
+BT /F1 9 Tf 50 600 Td (Early Bird Developer 3-Day Pass  4  $250.00 $1,000.00 ) Tj ET
+BT /F1 9 Tf 50 584 Td (Developer Swag & Hardware Bundle 4   $45.00   $180.00 ) Tj ET
+BT /F1 9 Tf 50 568 Td (Networking Luncheon Access       4   $30.00   $120.00 ) Tj ET
+0.8 0.8 0.8 RG 50 552 m 562 552 l S
+BT /F1 10 Tf 50 534 Td (Subtotal: $1,300.00     VAT (15%): $195.00            ) Tj ET
+BT /F2 11 Tf 50 514 Td (Total Paid: $1,495.00 USD   Auth ID: BRAINTREE-449102X) Tj ET
+BT /F1 8 Tf 50 480 Td (TicketFlow Ltd - Registered in England & Wales #10928374   ) Tj ET
+Q
+% ----------------------------
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000019 00000 n 
+0000000072 00000 n 
+0000000135 00000 n 
+0000000303 00000 n 
+0000000379 00000 n 
+0000000460 00000 n 
+trailer
+<<
+  /Size 7
+  /Root 1 0 R
+>>
+startxref
+1514
+%%EOF

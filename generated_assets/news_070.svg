@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-070" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#051226" />
+      <stop offset="50%" stop-color="#0c234a" />
+      <stop offset="100%" stop-color="#083859" />
+    </linearGradient>
+    <linearGradient id="k8s-blue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+    <filter id="shadow-070" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.7" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg-070)" />
+
+  <!-- Kubernetes Helm Wheel & Pod Orchestration Motif -->
+  <g transform="translate(850, 320)" opacity="0.85">
+    <!-- Helm Wheel Outer Ring -->
+    <circle cx="0" cy="0" r="100" stroke="#38bdf8" stroke-width="6" fill="#0d2552" />
+    <circle cx="0" cy="0" r="45" fill="#1e40af" stroke="#60a5fa" stroke-width="3" />
+    <circle cx="0" cy="0" r="18" fill="#38bdf8" />
+
+    <!-- 7 Helm Spokes -->
+    <line x1="0" y1="-45" x2="0" y2="-130" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" />
+    <line x1="35" y1="-28" x2="100" y2="-80" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" />
+    <line x1="43" y1="12" x2="125" y2="35" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" />
+    <line x1="20" y1="40" x2="60" y2="120" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" />
+    <line x1="-20" y1="40" x2="-60" y2="120" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" />
+    <line x1="-43" y1="12" x2="-125" y2="35" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" />
+    <line x1="-35" y1="-28" x2="-100" y2="-80" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" />
+  </g>
+
+  <!-- Category Badge -->
+  <g transform="translate(100, 95)">
+    <rect width="210" height="38" rx="19" fill="#09254d" stroke="url(#k8s-blue)" stroke-width="1.5" />
+    <circle cx="24" cy="19" r="6" fill="#38bdf8" />
+    <text x="117" y="24" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="2" text-anchor="middle">KUBERNETES CON 2026</text>
+  </g>
+
+  <!-- Headline & Subtitle -->
+  <text x="100" y="210" fill="#ffffff" font-family="system-ui, sans-serif" font-size="52" font-weight="800" filter="url(#shadow-070)">
+    Kubernetes &amp; Platform Con
+  </text>
+  <text x="100" y="275" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="44" font-weight="700" filter="url(#shadow-070)">
+    Multi-Cluster GitOps Pipelines
+  </text>
+
+  <text x="100" y="340" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="22" font-weight="400">
+    DevOps architects explore automated drift detection, ephemeral dev environments,
+  </text>
+  <text x="100" y="375" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="22" font-weight="400">
+    eBPF networking plugins, and federated control planes at massive scale.
+  </text>
+
+  <!-- Info Strip -->
+  <g transform="translate(100, 480)">
+    <rect width="520" height="70" rx="14" fill="#091d3d" stroke="#1d4ed8" stroke-width="1.5" />
+    <text x="35" y="42" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="16" font-weight="bold">K8S</text>
+    <text x="85" y="32" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="13" font-weight="600">VENUE DETAILS</text>
+    <text x="85" y="52" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="700">NOV 10–13, 2026 • BELLA CENTER, COPENHAGEN</text>
+  </g>
+
+  <g transform="translate(100, 580)">
+    <rect width="180" height="34" rx="17" fill="#1e40af" stroke="#38bdf8" stroke-width="1" />
+    <circle cx="20" cy="17" r="5" fill="#38bdf8" />
+    <text x="100" y="22" fill="#dbeafe" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">PLATFORM PASS</text>
+  </g>
+</svg>

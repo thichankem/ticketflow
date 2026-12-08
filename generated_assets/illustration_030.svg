@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Cloud Infrastructure Isometric Network Diagram">
+  <defs>
+    <linearGradient id="bg030" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#021b1a"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0a051b"/>
+    </linearGradient>
+    <radialGradient id="cloudGlow030" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#14b8a6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#021b1a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow030" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg030)"/>
+  <rect width="800" height="800" rx="28" fill="url(#cloudGlow030)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.35"/>
+
+  <!-- Isometric Base Platform -->
+  <polygon points="400,260 720,445 400,630 80,445" fill="#040d18" stroke="#1e293b" stroke-width="3"/>
+  <polygon points="400,295 660,445 400,595 140,445" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.5"/>
+
+  <!-- Isometric Data Link Pipes -->
+  <g fill="none" stroke-width="4" stroke-linecap="round" filter="url(#glow030)">
+    <polyline points="400,235 400,375" stroke="#06b6d4"/>
+    <polyline points="400,445 225,540" stroke="#14b8a6"/>
+    <polyline points="400,445 575,540" stroke="#fbbf24"/>
+    <polyline points="400,445 225,355" stroke="#f43f5e"/>
+    <polyline points="400,445 575,355" stroke="#06b6d4"/>
+  </g>
+
+  <!-- Top Central Glowing Cloud Core -->
+  <g id="cloudCore030" transform="translate(400, 170)">
+    <path d="M -85 30 C -115 30 -125 -15 -88 -25 C -82 -68 -20 -82 12 -50 C 45 -72 95 -45 88 -10 C 122 0 112 30 80 30 Z" fill="#083344" stroke="#06b6d4" stroke-width="3.5" filter="url(#glow030)"/>
+    <circle cx="-25" cy="-12" r="7" fill="#14b8a6"/>
+    <circle cx="10" cy="-12" r="7" fill="#fbbf24"/>
+    <circle cx="45" cy="-12" r="7" fill="#f43f5e"/>
+  </g>
+
+  <!-- Center Isometric API Load Balancer Cube -->
+  <g id="centerNode030" transform="translate(400, 425)">
+    <polygon points="0,-52 60,-18 0,16 -60,-18" fill="#0e7490" stroke="#67e8f9" stroke-width="2"/>
+    <polygon points="-60,-18 0,16 0,72 -60,38" fill="#083344" stroke="#06b6d4" stroke-width="2"/>
+    <polygon points="60,-18 0,16 0,72 60,38" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+  </g>
+
+  <!-- Left Isometric Database Cylinder -->
+  <g id="dbNode030" transform="translate(210, 520)">
+    <path d="M -48 -15 L -48 45 A 48 22 0 0 0 48 45 L 48 -15 Z" fill="#042f2e" stroke="#14b8a6" stroke-width="2.5"/>
+    <ellipse cx="0" cy="-15" rx="48" ry="22" fill="#0d9488" stroke="#5eead4" stroke-width="2"/>
+    <path d="M -48 15 A 48 22 0 0 0 48 15" fill="none" stroke="#14b8a6" stroke-width="2"/>
+  </g>
+
+  <!-- Right Isometric Compute Microservice Stack -->
+  <g id="computeNode030" transform="translate(590, 520)">
+    <polygon points="0,-40 48,-14 0,12 -48,-14" fill="#d97706" stroke="#fde68a" stroke-width="2"/>
+    <polygon points="-48,-14 0,12 0,58 -48,32" fill="#78350f" stroke="#fbbf24" stroke-width="2"/>
+    <polygon points="48,-14 0,12 0,58 48,32" fill="#451a03" stroke="#fbbf24" stroke-width="2"/>
+  </g>
+
+  <!-- Upper Left Security Firewall Cube -->
+  <g id="firewallNode030" transform="translate(215, 345)">
+    <polygon points="0,-36 42,-12 0,12 -42,-12" fill="#be123c" stroke="#fda4af" stroke-width="2"/>
+    <polygon points="-42,-12 0,12 0,52 -42,28" fill="#881337" stroke="#f43f5e" stroke-width="2"/>
+    <polygon points="42,-12 0,12 0,52 42,28" fill="#4c0519" stroke="#f43f5e" stroke-width="2"/>
+  </g>
+
+  <!-- Upper Right CDN Edge Cache Cube -->
+  <g id="cdnNode030" transform="translate(585, 345)">
+    <polygon points="0,-36 42,-12 0,12 -42,-12" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+    <polygon points="-42,-12 0,12 0,52 -42,28" fill="#075985" stroke="#06b6d4" stroke-width="2"/>
+    <polygon points="42,-12 0,12 0,52 42,28" fill="#0c4a6e" stroke="#06b6d4" stroke-width="2"/>
+  </g>
+
+  <!-- Floating Packet Pulses -->
+  <g filter="url(#glow030)">
+    <circle cx="400" cy="305" r="6" fill="#fbbf24"/>
+    <circle cx="310" cy="492" r="5" fill="#14b8a6"/>
+    <circle cx="490" cy="492" r="5" fill="#fbbf24"/>
+    <circle cx="310" cy="395" r="5" fill="#f43f5e"/>
+    <circle cx="490" cy="395" r="5" fill="#06b6d4"/>
+  </g>
+</svg>

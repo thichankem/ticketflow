@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b141-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#180b14" />
+      <stop offset="50%" stop-color="#2c1023" />
+      <stop offset="100%" stop-color="#421332" />
+    </linearGradient>
+    <linearGradient id="b141-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#be185d" />
+      <stop offset="100%" stop-color="#f43f5e" />
+    </linearGradient>
+    <filter id="b141-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b141-bg)" />
+
+  <!-- Thematic Ambient Vector Art: Bordeaux Wine Bottle & Goblet Silhouette -->
+  <g opacity="0.35" stroke="url(#b141-accent)" stroke-width="2" fill="none">
+    <path d="M 920 300 L 920 180 C 920 150 940 140 940 100 L 950 100 L 950 80 L 960 80 L 960 100 L 970 100 C 970 140 990 150 990 180 L 990 300 Z" fill="#2d0b20" />
+    <path d="M 1030 160 C 1030 220 1070 240 1070 240 L 1070 280 L 1050 280 L 1050 290 L 1090 290 L 1090 280 L 1070 280 L 1070 240 C 1070 240 1110 220 1110 160 Z" fill="#3b0d2a" />
+    <circle cx="1070" cy="180" r="18" fill="#f43f5e" opacity="0.5" />
+  </g>
+
+  <!-- Category Badge -->
+  <g transform="translate(80, 55)">
+    <rect width="180" height="32" rx="16" fill="#22091c" stroke="url(#b141-accent)" stroke-width="1.5" />
+    <circle cx="20" cy="16" r="4" fill="#f43f5e" />
+    <text x="100" y="21" fill="#fda4af" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">VINTAGE WINE EXPO</text>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="80" y="145" fill="#ffffff" font-family="system-ui, sans-serif" font-size="40" font-weight="800" filter="url(#b141-shadow)">
+    Grand Cru Reserve Gala 2027
+  </text>
+  <text x="80" y="188" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+    Sommelier Masterclasses, Rare Bordeaux Vintages &amp; Charcuterie Pairings
+  </text>
+
+  <!-- Date & Location -->
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      JAN 22–24, 2027   |   Bordeaux Palais de la Bourse, France
+    </text>
+  </g>
+
+  <!-- CTA Button & Price Badge -->
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b141-accent)" />
+    <text x="95" y="29" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1" text-anchor="middle">
+      RESERVE TICKET
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="130" height="46" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1" />
+    <text x="65" y="19" fill="#64748b" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">FROM</text>
+    <text x="65" y="37" fill="#fb7185" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">€125.00</text>
+  </g>
+
+  <!-- TicketFlow Brand Watermark -->
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1" />
+    <text x="0" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1" text-anchor="middle">
+      TICKETFLOW
+    </text>
+  </g>
+</svg>

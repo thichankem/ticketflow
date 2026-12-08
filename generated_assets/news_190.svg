@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-190" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#021727" />
+      <stop offset="50%" stop-color="#062d4d" />
+      <stop offset="100%" stop-color="#010d17" />
+    </linearGradient>
+    <radialGradient id="glow-190" cx="72%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.38" />
+      <stop offset="60%" stop-color="#14b8a6" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#021727" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ship-190" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7dd3fc" />
+      <stop offset="50%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0f766e" />
+    </linearGradient>
+    <linearGradient id="teal-190" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5eead4" />
+      <stop offset="100%" stop-color="#0d9488" />
+    </linearGradient>
+    <filter id="shadow-190" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bg-190)" />
+  <rect width="1200" height="675" fill="url(#glow-190)" />
+
+  <!-- Wind-Assisted Autonomous Freight Vessel & Mediterranean Waves (Right) -->
+  <g transform="translate(660, 50)" filter="url(#shadow-190)">
+    <!-- Sea Horizon & Wave Lines -->
+    <g opacity="0.4" stroke="#38bdf8" stroke-width="2" fill="none">
+      <path d="M 20,400 C 120,380 220,420 340,390 C 420,370 460,400 500,390" />
+      <path d="M 0,440 C 100,420 200,460 320,430 C 400,410 440,440 500,430" />
+      <path d="M 30,470 C 130,450 230,490 350,460 C 420,440 470,470 500,460" />
+    </g>
+
+    <!-- Cargo Vessel Hull & Vertical Rotor Wing Sails (Flettner Rotors) -->
+    <g transform="translate(100, 150)">
+      <!-- Vessel Hull -->
+      <path d="M 20,240 L 40,240 L 60,190 L 260,190 L 300,210 L 270,240 Z" fill="#082f49" stroke="url(#ship-190)" stroke-width="3" />
+      <polygon points="260,190 280,140 250,140 240,190" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+
+      <!-- Modern Composite Wing Sail Towers (Zero Carbon Wind Sails) -->
+      <!-- Tower 1 -->
+      <rect x="80" y="30" width="22" height="150" rx="4" fill="url(#teal-190)" opacity="0.9" />
+      <line x1="91" y1="30" x2="91" y2="180" stroke="#ffffff" stroke-width="2" opacity="0.6" />
+      <!-- Tower 2 -->
+      <rect x="135" y="20" width="22" height="160" rx="4" fill="url(#teal-190)" opacity="0.95" />
+      <line x1="146" y1="20" x2="146" y2="180" stroke="#ffffff" stroke-width="2" opacity="0.6" />
+      <!-- Tower 3 -->
+      <rect x="190" y="30" width="22" height="150" rx="4" fill="url(#teal-190)" opacity="0.9" />
+      <line x1="201" y1="30" x2="201" y2="180" stroke="#ffffff" stroke-width="2" opacity="0.6" />
+
+      <!-- Clean Green Propulsion Symbol on Hull -->
+      <circle cx="160" cy="215" r="8" fill="#22c55e" />
+    </g>
+
+    <!-- Wind Stream Vector Ribbons -->
+    <g stroke="#67e8f9" stroke-width="2" fill="none" opacity="0.6">
+      <path d="M 60,100 Q 180,70 300,100" stroke-dasharray="6 6" />
+      <path d="M 80,70 Q 200,40 320,70" stroke-dasharray="4 4" />
+    </g>
+
+    <!-- Navigation Satellites / Lighthouse Star -->
+    <polygon points="400,90 402,96 408,98 402,100 400,106 398,100 392,98 398,96" fill="#fde047" />
+  </g>
+
+  <!-- Editorial Info & Headline Block (Left) -->
+  <g transform="translate(80, 80)">
+    <!-- Badge -->
+    <g>
+      <rect width="210" height="36" rx="18" fill="#0c2f4a" stroke="#0284c7" stroke-width="1.5" />
+      <circle cx="22" cy="18" r="5" fill="#0284c7" />
+      <text x="36" y="23" fill="#e0f2fe" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2">MARITIME EXPO</text>
+    </g>
+
+    <!-- Sub-tag -->
+    <text x="0" y="80" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" letter-spacing="3">POSIDONIA BLUE ECONOMY</text>
+
+    <!-- Headline -->
+    <text x="0" y="150" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" filter="url(#shadow-190)">
+      <tspan x="0" dy="0">Posidonia International</tspan>
+      <tspan x="0" dy="54">Shipping Expo Steers</tspan>
+      <tspan x="0" dy="54" fill="url(#ship-190)">Toward Zero Carbon</tspan>
+    </text>
+
+    <!-- Synopsis -->
+    <text x="0" y="340" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="400">
+      <tspan x="0" dy="0">Autonomous wind-assisted freight vessels and green ammonia</tspan>
+      <tspan x="0" dy="28">bunker facilities debut in Athens amid maritime energy overhaul.</tspan>
+    </text>
+
+    <!-- Footer Metadata -->
+    <g transform="translate(0, 420)">
+      <line x1="0" y1="0" x2="480" y2="0" stroke="#334155" stroke-width="1" opacity="0.6" />
+      <circle cx="10" cy="30" r="4" fill="#0284c7" />
+      <text x="24" y="34" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1">4 MIN READ • MARITIME MONITOR GLOBAL</text>
+    </g>
+  </g>
+</svg>

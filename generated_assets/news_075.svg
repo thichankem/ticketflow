@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-075" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#02161b" />
+      <stop offset="50%" stop-color="#052c33" />
+      <stop offset="100%" stop-color="#09382f" />
+    </linearGradient>
+    <linearGradient id="clinical-teal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14b8a6" />
+      <stop offset="100%" stop-color="#22c55e" />
+    </linearGradient>
+    <filter id="shadow-075" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg-075)" />
+
+  <!-- Medical Cross & Neural Pulse Electrocardiogram Motif -->
+  <g transform="translate(850, 320)" opacity="0.85">
+    <!-- Heart pulse ECG grid line -->
+    <path d="M -160,0 L -80,0 L -60,-60 L -40,50 L -20,-20 L 0,0 L 160,0" stroke="#22c55e" stroke-width="3" fill="none" />
+    
+    <!-- Medical Cross Badge in center background -->
+    <path d="M -30,-80 L 30,-80 L 30,-30 L 80,-30 L 80,30 L 30,30 L 30,80 L -30,80 L -30,30 L -80,30 L -80,-30 L -30,-30 Z" fill="#0f766e" fill-opacity="0.25" stroke="#14b8a6" stroke-width="2" />
+    
+    <!-- Pulse glowing blips -->
+    <circle cx="-60" cy="-60" r="6" fill="#22c55e" />
+    <circle cx="-40" cy="50" r="6" fill="#14b8a6" />
+    <circle cx="0" cy="0" r="8" fill="#a7f3d0" />
+  </g>
+
+  <!-- Category Badge -->
+  <g transform="translate(100, 95)">
+    <rect width="210" height="38" rx="19" fill="#042f2b" stroke="url(#clinical-teal)" stroke-width="1.5" />
+    <circle cx="24" cy="19" r="6" fill="#14b8a6" />
+    <text x="117" y="24" fill="#5eead4" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="2" text-anchor="middle">AI HEALTHCARE 2026</text>
+  </g>
+
+  <!-- Headline & Subtitle -->
+  <text x="100" y="210" fill="#ffffff" font-family="system-ui, sans-serif" font-size="52" font-weight="800" filter="url(#shadow-075)">
+    AI in Healthcare Keynote
+  </text>
+  <text x="100" y="275" fill="#2dd4bf" font-family="system-ui, sans-serif" font-size="44" font-weight="700" filter="url(#shadow-075)">
+    Clinical LLMs &amp; Diagnostic Vision
+  </text>
+
+  <text x="100" y="340" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="22" font-weight="400">
+    Medical researchers and clinicians present FDA-approved diagnostic models,
+  </text>
+  <text x="100" y="375" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="22" font-weight="400">
+    real-time surgical assistance HUDs, and privacy-preserving federated health networks.
+  </text>
+
+  <!-- Info Strip -->
+  <g transform="translate(100, 480)">
+    <rect width="520" height="70" rx="14" fill="#042023" stroke="#115e59" stroke-width="1.5" />
+    <text x="35" y="42" fill="#14b8a6" font-family="system-ui, sans-serif" font-size="16" font-weight="bold">MED</text>
+    <text x="85" y="32" fill="#99f6e4" font-family="system-ui, sans-serif" font-size="13" font-weight="600">VENUE &amp; ACCREDITATION</text>
+    <text x="85" y="52" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="700">OCT 18–20, 2026 • WALTER E. WASHINGTON CC, DC</text>
+  </g>
+
+  <g transform="translate(100, 580)">
+    <rect width="180" height="34" rx="17" fill="#115e59" stroke="#14b8a6" stroke-width="1" />
+    <circle cx="20" cy="17" r="5" fill="#14b8a6" />
+    <text x="100" y="22" fill="#ccfbf1" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">CME CREDITS AVAIL</text>
+  </g>
+</svg>

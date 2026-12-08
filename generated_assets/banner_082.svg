@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b082-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0818" />
+      <stop offset="50%" stop-color="#161033" />
+      <stop offset="100%" stop-color="#241438" />
+    </linearGradient>
+    <linearGradient id="b082-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#e0e7ff" />
+    </linearGradient>
+    <filter id="b082-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b082-bg)" />
+
+  <!-- Swan Silhouette Wings & Ballet Pointe Curves -->
+  <g opacity="0.32" stroke="url(#b082-accent)" fill="none" stroke-width="2">
+    <!-- Graceful Swan Wing Arcs -->
+    <path d="M780 240 C840 140, 920 100, 1020 90 C960 140, 940 200, 980 250" stroke-width="3" />
+    <path d="M840 250 C890 170, 960 140, 1060 120 C1010 180, 990 230, 1020 270" stroke-width="2" />
+    <path d="M1020 90 C1060 80, 1100 100, 1120 140 C1100 135, 1080 140, 1070 155" stroke-width="2.5" />
+    <!-- Feather accents -->
+    <circle cx="1020" cy="90" r="4" fill="#e0e7ff" />
+    <circle cx="1060" cy="120" r="4" fill="#a855f7" />
+    <!-- Starlight sparkles -->
+    <polygon points="900,70 903,77 910,77 905,82 907,89 900,85 893,89 895,82 890,77 897,77" fill="#e0e7ff" stroke="none" />
+    <polygon points="1120,200 1123,207 1130,207 1125,212 1127,219 1120,215 1113,219 1115,212 1110,207 1117,207" fill="#e0e7ff" stroke="none" />
+  </g>
+
+  <g transform="translate(80, 50)">
+    <rect width="180" height="30" rx="15" fill="#181136" stroke="url(#b082-accent)" stroke-width="1.5" />
+    <text x="90" y="20" fill="#c084fc" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">CLASSICAL BALLET</text>
+  </g>
+
+  <text x="80" y="142" fill="#ffffff" font-family="system-ui, sans-serif" font-size="42" font-weight="800" filter="url(#b082-shadow)">
+    Swan Lake Symphony
+  </text>
+  <text x="80" y="185" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="19" font-weight="400">
+    Tchaikovsky&apos;s Immortal Masterpiece in Four Magnificent Acts
+  </text>
+
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#64748b" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      📅 NOV 18-22, 2026   📍 ROYAL OPERA HOUSE, COVENT GARDEN, LONDON
+    </text>
+  </g>
+
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b082-accent)" />
+    <text x="95" y="29" fill="#0a0818" font-family="system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="0.5" text-anchor="middle">
+      BOOK TICKETS
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="130" height="46" rx="8" fill="#15102a" stroke="#2d2254" stroke-width="1.5" />
+    <text x="65" y="18" fill="#715e98" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">STALLS FROM</text>
+    <text x="65" y="36" fill="#c084fc" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">£120</text>
+  </g>
+
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#090d16" stroke="#1e293b" stroke-width="1" />
+    <text x="0" y="16" fill="#64748b" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">TICKETFLOW</text>
+  </g>
+</svg>

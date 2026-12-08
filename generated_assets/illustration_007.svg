@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Arena Stadium Crowd with Cheering Hands and Glowing Phone Screens">
+  <defs>
+    <linearGradient id="bg007" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b061b"/>
+      <stop offset="50%" stop-color="#180b33"/>
+      <stop offset="100%" stop-color="#040108"/>
+    </linearGradient>
+    <radialGradient id="arenaFlood007" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.45"/>
+      <stop offset="35%" stop-color="#8b5cf6" stop-opacity="0.25"/>
+      <stop offset="70%" stop-color="#06b6d4" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0b061b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam1" x1="0%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="beam2" x1="100%" y1="0%" x2="20%" y2="100%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0.02"/>
+    </linearGradient>
+    <filter id="glow007" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bg007)"/>
+  <rect width="800" height="800" rx="28" fill="url(#arenaFlood007)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.3"/>
+
+  <!-- Upper Arena Roof Structure & Stadium Truss Lighting -->
+  <g id="stadiumRoof" opacity="0.5">
+    <path d="M 0 60 Q 400 120 800 60 L 800 0 L 0 0 Z" fill="#130e26"/>
+    <!-- Truss arches -->
+    <path d="M 40 80 Q 400 150 760 80" fill="none" stroke="#312e81" stroke-width="6"/>
+    <path d="M 40 100 Q 400 170 760 100" fill="none" stroke="#312e81" stroke-width="4"/>
+    <!-- Cross struts -->
+    <line x1="150" y1="90" x2="150" y2="110" stroke="#4338ca" stroke-width="3"/>
+    <line x1="280" y1="110" x2="280" y2="130" stroke="#4338ca" stroke-width="3"/>
+    <line x1="400" y1="120" x2="400" y2="140" stroke="#4338ca" stroke-width="3"/>
+    <line x1="520" y1="110" x2="520" y2="130" stroke="#4338ca" stroke-width="3"/>
+    <line x1="650" y1="90" x2="650" y2="110" stroke="#4338ca" stroke-width="3"/>
+  </g>
+
+  <!-- Massive Stadium Laser Searchlights Crossing in Sky -->
+  <g id="searchlights" opacity="0.7">
+    <polygon points="120,70 0,600 120,620" fill="url(#beam1)"/>
+    <polygon points="680,70 680,620 800,600" fill="url(#beam2)"/>
+    <polygon points="260,110 550,700 640,700" fill="url(#beam1)"/>
+    <polygon points="540,110 160,700 250,700" fill="url(#beam2)"/>
+    <polygon points="400,120 320,650 480,650" fill="url(#beam1)" opacity="0.5"/>
+  </g>
+
+  <!-- Far Distant Stage Center Glow -->
+  <ellipse cx="400" cy="360" rx="140" ry="40" fill="#ffffff" filter="url(#glow007)" opacity="0.7"/>
+  <ellipse cx="400" cy="360" rx="90" ry="25" fill="#fef08a" filter="url(#glow007)"/>
+
+  <!-- Tiered Stadium Balconies in Midground (Upper Stands) -->
+  <g id="stadiumTiers" opacity="0.6">
+    <path d="M 0 260 C 200 280, 600 280, 800 260 L 800 310 C 600 330, 200 330, 0 310 Z" fill="#140f2b" stroke="#312e81" stroke-width="1.5"/>
+    <path d="M 0 330 C 220 355, 580 355, 800 330 L 800 390 C 580 415, 220 415, 0 390 Z" fill="#0f0b21" stroke="#251c42" stroke-width="1.5"/>
+    <!-- Distant crowd dots on balcony tiers -->
+    <path d="M 20 280 Q 200 300 400 300 Q 600 300 780 280" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="2 4" opacity="0.7"/>
+    <path d="M 20 355 Q 220 375 400 375 Q 580 375 780 355" fill="none" stroke="#f43f5e" stroke-width="2" stroke-dasharray="2 4" opacity="0.7"/>
+  </g>
+
+  <!-- Mid-Depth Crowd Layer (Dense Sea of Silhouettes) -->
+  <g id="midCrowd" fill="#080414" opacity="0.9">
+    <path d="M 0 460 C 60 440, 140 450, 220 435 C 300 455, 420 435, 500 455 C 580 440, 660 455, 740 440 C 770 445, 790 450, 800 455 L 800 800 L 0 800 Z"/>
+    <!-- Thousands of Distant Phone Screens (Constellation Effect) -->
+    <g fill="#ffffff" filter="url(#glow007)">
+      <circle cx="90" cy="455" r="2.5" fill="#38bdf8"/>
+      <circle cx="140" cy="445" r="2.5" fill="#fef08a"/>
+      <circle cx="185" cy="460" r="3" fill="#ffffff"/>
+      <circle cx="230" cy="440" r="2.5" fill="#f43f5e"/>
+      <circle cx="280" cy="455" r="3" fill="#38bdf8"/>
+      <circle cx="330" cy="445" r="2.5" fill="#ffffff"/>
+      <circle cx="375" cy="450" r="3" fill="#fef08a"/>
+      <circle cx="420" cy="440" r="3" fill="#ffffff"/>
+      <circle cx="465" cy="455" r="2.5" fill="#f43f5e"/>
+      <circle cx="510" cy="445" r="3" fill="#38bdf8"/>
+      <circle cx="560" cy="460" r="2.5" fill="#ffffff"/>
+      <circle cx="610" cy="445" r="3" fill="#fef08a"/>
+      <circle cx="660" cy="450" r="2.5" fill="#ffffff"/>
+      <circle cx="710" cy="445" r="3" fill="#38bdf8"/>
+    </g>
+  </g>
+
+  <!-- Foreground Stadium Floor Crowd with Prominent Cheering Hands and Phones -->
+  <g id="foregroundCrowd">
+    <!-- Base Foreground Body Silhouettes -->
+    <path d="M 0 580 C 70 540, 150 560, 240 535 C 330 560, 430 530, 530 560 C 620 535, 710 560, 800 540 L 800 800 L 0 800 Z" fill="#030108"/>
+
+    <!-- Prominent Detailed Hands Raised -->
+    <!-- 1. Left Rocker Hand (Horns) -->
+    <path d="M 80 580 L 85 490 L 76 450 M 90 495 L 90 520 M 102 490 L 110 452 M 80 530 L 105 580" stroke="#030108" stroke-width="12" stroke-linecap="round"/>
+
+    <!-- 2. Cheering Smartphone Held High (Left Mid) -->
+    <path d="M 190 620 L 200 480 Q 205 460 215 460 L 225 620 Z" fill="#030108"/>
+    <!-- Phone Device -->
+    <rect x="195" y="420" width="36" height="60" rx="6" fill="#18181b" stroke="#475569" stroke-width="2"/>
+    <!-- Phone Screen Glowing Bright Cyan/White with Camera UI -->
+    <rect x="200" y="426" width="26" height="48" rx="3" fill="#e0f2fe" filter="url(#glow007)"/>
+    <circle cx="213" cy="450" r="7" fill="#0284c7"/>
+    <!-- Screen Flare Light -->
+    <circle cx="213" cy="450" r="16" fill="#38bdf8" opacity="0.5" filter="url(#glow007)"/>
+
+    <!-- 3. Heart Hands Gesture (Center-Left) -->
+    <g transform="translate(320, 460)">
+      <path d="M 0 60 C -15 30, -35 15, -45 35 C -55 55, -25 75, 0 95 C 25 75, 55 55, 45 35 C 35 15, 15 30, 0 60 Z" fill="none" stroke="#030108" stroke-width="16" stroke-linecap="round"/>
+      <!-- Glowing stage light shining through the heart opening -->
+      <circle cx="0" cy="55" r="14" fill="#fbbf24" filter="url(#glow007)"/>
+    </g>
+
+    <!-- 4. Smartphone Capturing Video with Red Record Dot (Center-Right) -->
+    <path d="M 465 620 L 475 490 Q 480 470 490 470 L 500 620 Z" fill="#030108"/>
+    <rect x="470" y="430" width="36" height="60" rx="6" fill="#18181b" stroke="#475569" stroke-width="2"/>
+    <!-- Glowing Video Screen -->
+    <rect x="475" y="436" width="26" height="48" rx="3" fill="#fdf2f8" filter="url(#glow007)"/>
+    <circle cx="488" cy="445" r="3" fill="#ef4444" filter="url(#glow007)"/>
+    <rect x="480" y="455" width="16" height="8" rx="1" fill="#ec4899"/>
+
+    <!-- 5. Cheering Open Palm Hand (Right-Mid) -->
+    <path d="M 600 610 L 610 500 L 595 440 M 612 490 L 612 435 M 620 490 L 626 440 M 628 500 L 640 455 M 600 540 L 625 610" stroke="#030108" stroke-width="10" stroke-linecap="round"/>
+
+    <!-- 6. Smartphone Glowing Sunset Gold (Far Right) -->
+    <path d="M 695 620 L 705 500 L 725 620 Z" fill="#030108"/>
+    <rect x="700" y="440" width="34" height="58" rx="6" fill="#18181b" stroke="#475569" stroke-width="2"/>
+    <rect x="705" y="446" width="24" height="46" rx="3" fill="#fef3c7" filter="url(#glow007)"/>
+    <circle cx="717" cy="469" r="6" fill="#f59e0b"/>
+  </g>
+
+  <!-- Cascading Confetti Particles Floating in Stadium Atmosphere -->
+  <g opacity="0.85">
+    <rect x="140" y="240" width="8" height="5" rx="1" fill="#f43f5e" transform="rotate(25 140 240)"/>
+    <rect x="220" y="190" width="7" height="4" rx="1" fill="#fbbf24" transform="rotate(-35 220 190)"/>
+    <rect x="310" y="220" width="9" height="5" rx="1" fill="#22d3ee" transform="rotate(45 310 220)"/>
+    <rect x="480" y="200" width="8" height="5" rx="1" fill="#a855f7" transform="rotate(-15 480 200)"/>
+    <rect x="570" y="230" width="7" height="4" rx="1" fill="#fbbf24" transform="rotate(60 570 230)"/>
+    <rect x="660" y="180" width="8" height="5" rx="1" fill="#f43f5e" transform="rotate(-40 660 180)"/>
+    <rect x="390" y="270" width="6" height="4" rx="1" fill="#ffffff" transform="rotate(10 390 270)"/>
+    <rect x="250" y="310" width="8" height="4" rx="1" fill="#14b8a6" transform="rotate(-20 250 310)"/>
+    <rect x="520" y="320" width="7" height="5" rx="1" fill="#f43f5e" transform="rotate(30 520 320)"/>
+  </g>
+</svg>

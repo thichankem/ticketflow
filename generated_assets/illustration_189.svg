@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Traditional Foil-Stamped Ticket Stub with Perforation Line">
+  <defs>
+    <linearGradient id="bgGrad189" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="foilGlow189" cx="50%" cy="48%" r="54%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#f43f5e" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="foilGold189" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="45%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="ticketPaper189" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="shadow189" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000000" flood-opacity="0.75"/>
+    </filter>
+    <filter id="glow189" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bgGrad189)"/>
+  <circle cx="400" cy="390" r="350" fill="url(#foilGlow189)"/>
+
+  <!-- Background Secondary Ticket Stub (Depth) -->
+  <g transform="translate(115, 295) rotate(-14)" opacity="0.45">
+    <rect width="560" height="235" rx="14" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+  </g>
+
+  <!-- HERO FOIL-STAMPED COMMEMORATIVE TICKET STUB -->
+  <g transform="translate(88, 255) rotate(-6 312 135)" filter="url(#shadow189)">
+    <!-- Main Ticket Body with Semi-Circular Perforation Notches -->
+    <path d="M 18 0 L 445 0 A 18 18 0 0 0 481 0 L 606 0 Q 624 0 624 18 L 624 95 A 22 22 0 0 0 624 175 L 624 252 Q 624 270 606 270 L 481 270 A 18 18 0 0 0 445 270 L 18 270 Q 0 270 0 252 L 0 175 A 22 22 0 0 0 0 95 L 0 18 Q 0 0 18 0 Z" fill="url(#ticketPaper189)" stroke="url(#foilGold189)" stroke-width="4"/>
+
+    <!-- Inner Foil-Stamped Filigree Border -->
+    <rect x="18" y="18" width="424" height="234" rx="10" fill="#090d16" stroke="#fbbf24" stroke-width="2"/>
+    <rect x="26" y="26" width="408" height="218" rx="6" fill="none" stroke="#06b6d4" stroke-width="1" stroke-dasharray="6 4"/>
+
+    <!-- Left Crimson Velvet Accent Stripe -->
+    <rect x="26" y="26" width="54" height="218" rx="4" fill="#9f1239"/>
+    <text x="53" y="135" fill="#fde68a" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" transform="rotate(-90 53 135)" letter-spacing="4">ADMIT ONE</text>
+
+    <!-- Main Ticket Event Typography -->
+    <g transform="translate(96, 42)">
+      <text x="160" y="22" fill="#fbbf24" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle" letter-spacing="4">★ PREMIERE GALA CONCERT ★</text>
+      <text x="160" y="64" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="1.5">SYMPHONY HALL</text>
+      <rect x="25" y="79" width="270" height="2" fill="url(#foilGold189)"/>
+
+      <!-- Seat Details Boxes -->
+      <rect x="18" y="96" width="84" height="58" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+      <text x="60" y="116" fill="#94a3b8" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">SECTION</text>
+      <text x="60" y="142" fill="#fde68a" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle">GRAND</text>
+
+      <rect x="118" y="96" width="84" height="58" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+      <text x="160" y="116" fill="#94a3b8" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">ROW</text>
+      <text x="160" y="142" fill="#06b6d4" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle">AA</text>
+
+      <rect x="218" y="96" width="84" height="58" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+      <text x="260" y="116" fill="#94a3b8" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">SEAT</text>
+      <text x="260" y="142" fill="#f43f5e" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle">101</text>
+
+      <text x="160" y="185" fill="#14b8a6" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" letter-spacing="2">SAT OCT 24 • DOORS 7:00 PM</text>
+    </g>
+
+    <!-- Foil Authenticity Hologram Seal -->
+    <g transform="translate(396, 198)">
+      <circle cx="0" cy="0" r="24" fill="url(#foilGold189)" filter="url(#glow189)"/>
+      <text x="0" y="5" fill="#451a03" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">VIP</text>
+    </g>
+
+    <!-- PERFORATION TEAR LINE -->
+    <line x1="463" y1="22" x2="463" y2="248" stroke="#fbbf24" stroke-width="3" stroke-dasharray="6 8"/>
+
+    <!-- RIGHT DETACHABLE STUB -->
+    <g transform="translate(480, 22)">
+      <rect width="124" height="226" rx="8" fill="#090d16" stroke="#fbbf24" stroke-width="1.5"/>
+      <text x="62" y="34" fill="#fbbf24" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" letter-spacing="2">STUB</text>
+      <text x="62" y="64" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle">AA • 101</text>
+      <!-- Vertical Barcode on Stub -->
+      <g transform="translate(26, 84)" fill="#e2e8f0">
+        <rect x="0" y="0" width="72" height="5"/><rect x="0" y="9" width="72" height="3"/>
+        <rect x="0" y="16" width="72" height="7"/><rect x="0" y="27" width="72" height="4"/>
+        <rect x="0" y="35" width="72" height="8"/><rect x="0" y="47" width="72" height="3"/>
+        <rect x="0" y="54" width="72" height="6"/><rect x="0" y="64" width="72" height="4"/>
+        <rect x="0" y="72" width="72" height="7"/>
+      </g>
+      <text x="62" y="196" fill="#06b6d4" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">#0049281</text>
+    </g>
+  </g>
+</svg>

@@ -28,7 +28,7 @@ const mapOrderAttendeeRow = (a, tierFallback = undefined) => ({
   name: a.first_name || '',
   email: a.email,
   ...(a.ticket_tier_id != null && { ticket_tier_id: Number(a.ticket_tier_id) }),
-  ...(tierFallback !== undefined && { tier_name: a.tier_name || tierFallback }),
+  ...((a.tier_name || tierFallback !== undefined) && { tier_name: a.tier_name || tierFallback }),
   ticket_code: a.barcode,
   qr_hash: a.barcode,
   barcode: a.barcode,
@@ -473,7 +473,14 @@ class OrdersService {
 
           let attendees = [];
           try {
-            const attRes = await query('SELECT * FROM attendees WHERE order_id = $1', [numId]);
+            const attRes = await query(
+              `SELECT a.*, tt.title AS tier_name
+               FROM attendees a
+               LEFT JOIN ticket_tiers tt ON a.ticket_tier_id = tt.id
+               WHERE a.order_id = $1
+               ORDER BY a.id ASC`,
+              [numId]
+            );
             attendees = (attRes.rows || []).map((a) => mapOrderAttendeeRow(a));
           } catch {}
 
@@ -819,18 +826,21 @@ class OrdersService {
       payment_gateway: order.payment_gateway || (order.total === 0 ? 'FREE' : 'ONLINE'),
       transaction_id: order.payment_transaction_id || `TXN-SIM-${order.id}`,
       issued_at: order.paid_at || order.created_at || new Date().toISOString(),
-      attendees: (order.attendees || []).map((a) => ({
-        id: a.id,
-        name: isAuthorized ? (a.name || a.first_name || 'Ticket Buyer') : maskName(a.name || a.first_name || 'Ticket Buyer'),
-        email: isAuthorized ? a.email : maskEmail(a.email),
-        ticket_tier_id: a.ticket_tier_id,
-        tier_name: a.tier_name || 'General Admission',
-        ticket_code: isAuthorized ? a.barcode || a.ticket_code : 'REDACTED_PUBLIC_VIEW',
-        qr_hash: isAuthorized ? a.barcode || a.ticket_code : 'REDACTED_PUBLIC_VIEW',
-        barcode: isAuthorized ? a.barcode : 'REDACTED_PUBLIC_VIEW',
-        seat: null,
-        status: a.status,
-      })),
+      attendees: (order.attendees || []).map((a) => {
+        const matchedItem = (order.items || []).find((it) => Number(it.ticket_tier_id) === Number(a.ticket_tier_id));
+        return {
+          id: a.id,
+          name: isAuthorized ? (a.name || a.first_name || 'Ticket Buyer') : maskName(a.name || a.first_name || 'Ticket Buyer'),
+          email: isAuthorized ? a.email : maskEmail(a.email),
+          ticket_tier_id: a.ticket_tier_id,
+          tier_name: a.tier_name || matchedItem?.name || 'General Admission',
+          ticket_code: isAuthorized ? a.barcode || a.ticket_code : 'REDACTED_PUBLIC_VIEW',
+          qr_hash: isAuthorized ? a.barcode || a.ticket_code : 'REDACTED_PUBLIC_VIEW',
+          barcode: isAuthorized ? a.barcode : 'REDACTED_PUBLIC_VIEW',
+          seat: null,
+          status: a.status,
+        };
+      }),
     };
   }
 
@@ -883,28 +893,44 @@ class OrdersService {
     try {
       const sql = `
         SELECT 
-          id,
-          short_id,
-          event_id,
-          COALESCE(email, '') AS customer_email,
-          COALESCE(email, '') AS email,
-          total_gross,
-          status,
-          created_at
-        FROM orders
-        ORDER BY id DESC
+          o.id,
+          o.short_id,
+          o.event_id,
+          COALESCE(e.title, '') AS event_title,
+          o.first_name,
+          o.last_name,
+          TRIM(CONCAT(COALESCE(o.first_name, ''), ' ', COALESCE(o.last_name, ''))) AS customer_name,
+          COALESCE(o.email, '') AS customer_email,
+          COALESCE(o.email, '') AS email,
+          o.total_gross,
+          o.payment_gateway,
+          o.status,
+          o.created_at
+        FROM orders o
+        LEFT JOIN events e ON o.event_id = e.id
+        ORDER BY o.id DESC
       `;
       const res = await query(sql);
-      return (res.rows || []).map((r) => ({
-        id: Number(r.id),
-        short_id: r.short_id,
-        event_id: Number(r.event_id || 0),
-        customer_email: r.customer_email || r.email || '',
-        email: r.customer_email || r.email || '',
-        total_gross: Number(r.total_gross),
-        status: r.status,
-        created_at: r.created_at,
-      }));
+      return (res.rows || []).map((r) => {
+        const fullName = r.customer_name || r.first_name || '';
+        return {
+          id: Number(r.id),
+          short_id: r.short_id,
+          orderShortId: r.short_id,
+          event_id: Number(r.event_id || 0),
+          event_title: r.event_title || '',
+          first_name: r.first_name || '',
+          last_name: r.last_name || '',
+          customer_name: fullName,
+          buyer_name: fullName,
+          customer_email: r.customer_email || r.email || '',
+          email: r.customer_email || r.email || '',
+          payment_gateway: r.payment_gateway || 'VNPAY',
+          total_gross: Number(r.total_gross),
+          status: r.status,
+          created_at: r.created_at,
+        };
+      });
     } catch (dbErr) {
       console.warn('[OrdersService.getAllOrders] DB error, using fallback:', dbErr.message);
     }

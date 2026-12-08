@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-168" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#031626" />
+      <stop offset="50%" stop-color="#082947" />
+      <stop offset="100%" stop-color="#020d18" />
+    </linearGradient>
+    <radialGradient id="glow-168" cx="72%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.35" />
+      <stop offset="60%" stop-color="#3b82f6" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#031626" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="holo-168" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#67e8f9" />
+      <stop offset="50%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+    <filter id="shadow-168" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bg-168)" />
+  <rect width="1200" height="675" fill="url(#glow-168)" />
+
+  <!-- Holographic Scenography & Stage Virtual Grid Artwork (Right) -->
+  <g transform="translate(650, 60)" filter="url(#shadow-168)">
+    <!-- 3D Perspective Stage Grid -->
+    <g stroke="#0ea5e9" stroke-width="1.5" opacity="0.4">
+      <!-- Converging Stage Lines -->
+      <line x1="240" y1="180" x2="20" y2="480" />
+      <line x1="240" y1="180" x2="110" y2="480" />
+      <line x1="240" y1="180" x2="200" y2="480" />
+      <line x1="240" y1="180" x2="280" y2="480" />
+      <line x1="240" y1="180" x2="370" y2="480" />
+      <line x1="240" y1="180" x2="460" y2="480" />
+      <!-- Horizontal Depth Rungs -->
+      <line x1="170" y1="260" x2="310" y2="260" />
+      <line x1="120" y1="330" x2="360" y2="330" />
+      <line x1="70" y1="400" x2="410" y2="400" />
+      <line x1="20" y1="480" x2="460" y2="480" />
+    </g>
+
+    <!-- Holographic Volumetric Pyramid & Floating Polygonal Actor Form -->
+    <g transform="translate(140, 100)">
+      <!-- Projection emitter base -->
+      <ellipse cx="100" cy="280" rx="90" ry="25" fill="#0284c7" opacity="0.4" />
+      <ellipse cx="100" cy="280" rx="60" ry="16" stroke="#38bdf8" stroke-width="2" fill="none" />
+
+      <!-- Hologram Light Cones -->
+      <polygon points="100,50 10,280 190,280" fill="url(#holo-168)" opacity="0.18" />
+
+      <!-- Floating 3D Geometric Facets (Holographic Prism) -->
+      <polygon points="100,60 145,130 100,180 55,130" fill="none" stroke="#67e8f9" stroke-width="2.5" />
+      <polygon points="100,60 145,130 100,105" fill="#06b6d4" opacity="0.5" />
+      <polygon points="100,60 55,130 100,105" fill="#38bdf8" opacity="0.4" />
+      <polygon points="100,180 145,130 100,105" fill="#818cf8" opacity="0.6" />
+      <polygon points="100,180 55,130 100,105" fill="#0284c7" opacity="0.5" />
+
+      <!-- Digital Laser Scan Rings -->
+      <ellipse cx="100" cy="120" rx="75" ry="18" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="6 4" />
+      <ellipse cx="100" cy="155" rx="55" ry="14" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 4" />
+    </g>
+  </g>
+
+  <!-- Editorial Info & Headline Block (Left) -->
+  <g transform="translate(80, 80)">
+    <!-- Badge -->
+    <g>
+      <rect width="210" height="36" rx="18" fill="#082f49" stroke="#06b6d4" stroke-width="1.5" />
+      <circle cx="22" cy="18" r="5" fill="#06b6d4" />
+      <text x="36" y="23" fill="#e0f2fe" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2">IMMERSIVE THEATRE</text>
+    </g>
+
+    <!-- Sub-tag -->
+    <text x="0" y="80" fill="#06b6d4" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" letter-spacing="3">INNOVATION SPOTLIGHT</text>
+
+    <!-- Headline -->
+    <text x="0" y="150" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" filter="url(#shadow-168)">
+      <tspan x="0" dy="0">Next-Gen Holographic</tspan>
+      <tspan x="0" dy="54">Scenography Transforms</tspan>
+      <tspan x="0" dy="54" fill="url(#holo-168)">Broadway Productions</tspan>
+    </text>
+
+    <!-- Synopsis -->
+    <text x="0" y="340" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="400">
+      <tspan x="0" dy="0">Director roundtable reveals behind-the-scenes engineering of</tspan>
+      <tspan x="0" dy="28">360-degree illusion sets and spatial audio environments.</tspan>
+    </text>
+
+    <!-- Footer Metadata -->
+    <g transform="translate(0, 420)">
+      <line x1="0" y1="0" x2="480" y2="0" stroke="#334155" stroke-width="1" opacity="0.6" />
+      <circle cx="10" cy="30" r="4" fill="#06b6d4" />
+      <text x="24" y="34" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1">5 MIN READ • TECH IN ARTS FORUM</text>
+    </g>
+  </g>
+</svg>

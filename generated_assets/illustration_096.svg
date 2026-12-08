@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Vintage Ice Cream Cart with Striped Umbrella and Cones">
+  <defs>
+    <linearGradient id="bg_096" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="cart_096" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <filter id="glow_096" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Boardwalk Twilight Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_096)"/>
+  <circle cx="400" cy="360" r="290" fill="#f43f5e" opacity="0.1" filter="url(#glow_096)"/>
+
+  <!-- Pavement -->
+  <rect x="0" y="645" width="800" height="155" fill="#021b1a"/>
+  <ellipse cx="400" cy="672" rx="260" ry="22" fill="#020617" opacity="0.85"/>
+
+  <!-- Umbrella Pole -->
+  <line x1="400" y1="150" x2="400" y2="435" stroke="#fbbf24" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Striped Vintage Parasol Umbrella -->
+  <g transform="translate(400, 175)">
+    <path d="M -215 60 Q -150 -45, 0 -45 Q 150 -45, 215 60 Z" fill="#f43f5e" stroke="#ffffff" stroke-width="3"/>
+    <path d="M -125 60 Q -80 -45, 0 -45 Q -35 -10, -45 60 Z" fill="#ffffff"/>
+    <path d="M 45 60 Q 35 -10, 0 -45 Q 80 -45, 125 60 Z" fill="#ffffff"/>
+    <!-- Scalloped Fringe -->
+    <path d="M -215 60 Q -180 82, -145 60 Q -110 82, -75 60 Q -40 82, -5 60 Q 30 82, 65 60 Q 100 82, 135 60 Q 175 82, 215 60" fill="none" stroke="#fbbf24" stroke-width="5"/>
+    <!-- Brass Finial -->
+    <circle cx="0" cy="-52" r="10" fill="#fbbf24" filter="url(#glow_096)"/>
+  </g>
+
+  <!-- Ice Cream Cart Freezer Body -->
+  <!-- Push Handle (Left) -->
+  <path d="M 185 450 L 125 415 L 115 430 L 185 470" fill="none" stroke="#fbbf24" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Main Refrigerated Box -->
+  <rect x="195" y="420" width="380" height="175" rx="16" fill="url(#cart_096)" stroke="#ffffff" stroke-width="3"/>
+  <rect x="180" y="405" width="410" height="24" rx="8" fill="#e2e8f0" stroke="#06b6d4" stroke-width="2"/>
+  <!-- Decorative Sign Panel on Cart -->
+  <rect x="235" y="452" width="300" height="112" rx="12" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>
+  <text x="385" y="502" font-family="'Georgia', serif" font-size="28" font-weight="bold" fill="#fbbf24" text-anchor="middle" letter-spacing="2">GELATO</text>
+  <text x="385" y="535" font-family="'Arial', sans-serif" font-size="14" fill="#06b6d4" text-anchor="middle" letter-spacing="3">ARTISAN CONES</text>
+
+  <!-- Spoked Vintage Bicycle Wheels -->
+  <g transform="translate(310, 610)">
+    <circle cx="0" cy="0" r="62" fill="#0a051b" stroke="#fbbf24" stroke-width="6"/>
+    <g stroke="#e2e8f0" stroke-width="2">
+      <line x1="-56" y1="0" x2="56" y2="0"/><line x1="0" y1="-56" x2="0" y2="56"/>
+      <line x1="-40" y1="-40" x2="40" y2="40"/><line x1="-40" y1="40" x2="40" y2="-40"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="#fbbf24"/>
+  </g>
+  <g transform="translate(525, 610)">
+    <circle cx="0" cy="0" r="62" fill="#0a051b" stroke="#fbbf24" stroke-width="6"/>
+    <g stroke="#e2e8f0" stroke-width="2">
+      <line x1="-56" y1="0" x2="56" y2="0"/><line x1="0" y1="-56" x2="0" y2="56"/>
+      <line x1="-40" y1="-40" x2="40" y2="40"/><line x1="-40" y1="40" x2="40" y2="-40"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="#fbbf24"/>
+  </g>
+
+  <!-- Waffle Cones with Scoops Displayed on Cart Top -->
+  <g transform="translate(275, 365)">
+    <polygon points="-20,0 20,0 0,48" fill="#d97706" stroke="#fef08a" stroke-width="1.5"/>
+    <circle cx="0" cy="-12" r="22" fill="#f43f5e"/>
+    <circle cx="0" cy="-34" r="18" fill="#ffffff"/>
+    <circle cx="0" cy="-54" r="6" fill="#f43f5e"/>
+  </g>
+  <g transform="translate(515, 365)">
+    <polygon points="-20,0 20,0 0,48" fill="#d97706" stroke="#fef08a" stroke-width="1.5"/>
+    <circle cx="0" cy="-12" r="22" fill="#14b8a6"/>
+    <circle cx="0" cy="-34" r="18" fill="#fbbf24"/>
+  </g>
+</svg>

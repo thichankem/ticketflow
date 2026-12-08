@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b119-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#181512" />
+      <stop offset="50%" stop-color="#2a221a" />
+      <stop offset="100%" stop-color="#3d3024" />
+    </linearGradient>
+    <linearGradient id="b119-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <linearGradient id="b119-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#fef08a" />
+    </linearGradient>
+    <filter id="b119-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b119-bg)" />
+
+  <!-- Family Office Crest & Swiss Alpine Peak Vectors -->
+  <g opacity="0.25" transform="translate(680, 35)">
+    <!-- Alpine Mountain Peaks Silhouettes -->
+    <polygon points="120,330 240,160 360,330" fill="#2a221a" stroke="#d97706" stroke-width="1.5" />
+    <polygon points="200,215 240,160 280,215 260,205 240,215 220,205" fill="#fef08a" opacity="0.7" />
+    <polygon points="260,330 380,110 500,330" fill="#3d3024" stroke="#fbbf24" stroke-width="2" />
+    <polygon points="330,195 380,110 430,195 405,185 380,195 355,185" fill="#fef08a" opacity="0.8" />
+    <!-- Family Crest Heraldic Shield Frame -->
+    <path d="M 380 40 L 440 65 L 440 135 Q 440 185 380 205 Q 320 185 320 135 L 320 65 Z" fill="none" stroke="url(#b119-gold)" stroke-width="2" />
+    <circle cx="380" cy="120" r="18" fill="none" stroke="#f59e0b" stroke-width="1.5" />
+    <text x="380" y="126" fill="#fbbf24" font-family="serif" font-size="16" font-weight="700" text-anchor="middle">FO</text>
+  </g>
+
+  <!-- Category Pill Badge -->
+  <g transform="translate(80, 55)">
+    <rect width="180" height="32" rx="16" fill="#241b12" stroke="url(#b119-accent)" stroke-width="1.5" />
+    <circle cx="20" cy="16" r="5" fill="#f59e0b" />
+    <text x="34" y="21" fill="#fde68a" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">WEALTH SYMPOSIUM</text>
+  </g>
+
+  <!-- Typography Hierarchy -->
+  <text x="80" y="145" fill="#ffffff" font-family="system-ui, sans-serif" font-size="40" font-weight="800" filter="url(#b119-shadow)">
+    Family Office &amp; Wealth Symposium
+  </text>
+  <text x="80" y="190" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="18" font-weight="400">
+    Intergenerational Preservation, Private Equity Co-Investments &amp; Impact Assets
+  </text>
+
+  <!-- Metadata Badges -->
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      📅 DEC 14-15, 2026   📍 Badrutt's Palace Hotel, St. Moritz, Switzerland
+    </text>
+  </g>
+
+  <!-- CTA & Pricing -->
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b119-accent)" />
+    <text x="95" y="29" fill="#181512" font-family="system-ui, sans-serif" font-size="14" font-weight="800" text-anchor="middle">
+      BOOK TICKETS
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="140" height="46" rx="8" fill="#241b12" stroke="#451a03" stroke-width="1" />
+    <text x="70" y="20" fill="#a8a29e" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">FROM</text>
+    <text x="70" y="37" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="15" font-weight="700" text-anchor="middle">CHF 1,500</text>
+  </g>
+
+  <!-- TicketFlow Branding -->
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#241b12" stroke="#451a03" stroke-width="1" />
+    <text x="0" y="16" fill="#fde68a" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">
+      TICKETFLOW
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Scientific Poster Session Tri-Fold Display Board with Charts">
+  <defs>
+    <linearGradient id="bgGrad159" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <radialGradient id="spotlight159" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.25"/>
+      <stop offset="60%" stop-color="#0284c7" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="posterPaper159" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="headerGrad159" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="50%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <filter id="shadow159" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bgGrad159)"/>
+  <circle cx="400" cy="380" r="320" fill="url(#spotlight159)"/>
+
+  <!-- Conference Hall Ambient Lighting & Floor -->
+  <polygon points="40,580 760,580 800,800 0,800" fill="#0b0f19" stroke="#1e293b" stroke-width="2"/>
+  <ellipse cx="400" cy="590" rx="340" ry="25" fill="#020617" opacity="0.8"/>
+
+  <!-- Poster Display Table Top -->
+  <polygon points="80,570 720,570 760,630 40,630" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <polygon points="40,630 760,630 760,650 40,650" fill="#0f172a"/>
+
+  <!-- TRI-FOLD SCIENTIFIC DISPLAY BOARD (Angled Perspective Wings) -->
+  <g filter="url(#shadow159)">
+    <!-- Left Angled Panel Wing (Trapezoid Perspective) -->
+    <polygon points="120,230 260,200 260,560 120,530" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+    <polygon points="125,235 255,205 255,555 125,525" fill="#0f172a"/>
+
+    <!-- Center Main Panel (Facing Straight) -->
+    <rect x="260" y="200" width="280" height="360" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+    <rect x="268" y="208" width="264" height="344" fill="#0f172a"/>
+
+    <!-- Right Angled Panel Wing (Trapezoid Perspective) -->
+    <polygon points="540,200 680,230 680,530 540,560" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+    <polygon points="545,205 675,235 675,525 545,555" fill="#0f172a"/>
+  </g>
+
+  <!-- Poster Push Pins at Corners -->
+  <circle cx="135" cy="245" r="4" fill="#f43f5e"/>
+  <circle cx="275" cy="215" r="4" fill="#38bdf8"/>
+  <circle cx="525" cy="215" r="4" fill="#38bdf8"/>
+  <circle cx="665" cy="245" r="4" fill="#f43f5e"/>
+
+  <!-- CENTER PANEL CONTENT -->
+  <!-- Top Title Banner Across Center & Wings -->
+  <g transform="translate(275, 215)">
+    <rect width="250" height="42" rx="4" fill="url(#headerGrad159)"/>
+    <text x="125" y="18" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle" letter-spacing="1">QUANTUM NEURAL DYNAMICS</text>
+    <text x="125" y="32" fill="#e0f2fe" font-family="sans-serif" font-size="9" text-anchor="middle">Dept. of Applied Physics • Session 4B</text>
+  </g>
+
+  <!-- Center Panel Section 1: Comparative Bar Chart -->
+  <g transform="translate(280, 275)">
+    <rect width="240" height="110" rx="4" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="15" y="16" fill="#38bdf8" font-family="sans-serif" font-size="10" font-weight="bold">FIGURE 1: EFFICIENCY BENCHMARKS</text>
+    <!-- Axes -->
+    <line x1="25" y1="25" x2="25" y2="95" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="25" y1="95" x2="225" y2="95" stroke="#64748b" stroke-width="1.5"/>
+    <!-- Bars -->
+    <rect x="40" y="55" width="22" height="40" rx="2" fill="#f43f5e"/>
+    <rect x="75" y="42" width="22" height="53" rx="2" fill="#fbbf24"/>
+    <rect x="110" y="32" width="22" height="63" rx="2" fill="#38bdf8"/>
+    <rect x="145" y="24" width="22" height="71" rx="2" fill="#10b981"/>
+    <rect x="180" y="15" width="22" height="80" rx="2" fill="#a855f7"/>
+  </g>
+
+  <!-- Center Panel Section 2: Mathematical Regression Curve -->
+  <g transform="translate(280, 395)">
+    <rect width="240" height="145" rx="4" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="15" y="18" fill="#10b981" font-family="sans-serif" font-size="10" font-weight="bold">FIGURE 2: SIGNAL-TO-NOISE RATIO</text>
+    <!-- Axes & Grid -->
+    <line x1="25" y1="30" x2="25" y2="125" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="25" y1="125" x2="225" y2="125" stroke="#64748b" stroke-width="1.5"/>
+    <!-- Grid dotted lines -->
+    <line x1="25" y1="60" x2="225" y2="60" stroke="#334155" stroke-width="1" stroke-dasharray="2 2"/>
+    <line x1="25" y1="90" x2="225" y2="90" stroke="#334155" stroke-width="1" stroke-dasharray="2 2"/>
+    <!-- Spline Curve with Confidence Interval Band -->
+    <path d="M 30 115 Q 100 110 140 70 T 220 38" fill="none" stroke="#22d3ee" stroke-width="3"/>
+    <!-- Data Points with Error Bars -->
+    <circle cx="50" cy="112" r="3" fill="#fbbf24"/>
+    <line x1="50" y1="106" x2="50" y2="118" stroke="#fbbf24" stroke-width="1.5"/>
+    <circle cx="95" cy="100" r="3" fill="#fbbf24"/>
+    <line x1="95" y1="92" x2="95" y2="108" stroke="#fbbf24" stroke-width="1.5"/>
+    <circle cx="140" cy="70" r="3" fill="#fbbf24"/>
+    <line x1="140" y1="62" x2="140" y2="78" stroke="#fbbf24" stroke-width="1.5"/>
+    <circle cx="185" cy="48" r="3" fill="#fbbf24"/>
+    <line x1="185" y1="40" x2="185" y2="56" stroke="#fbbf24" stroke-width="1.5"/>
+  </g>
+
+  <!-- LEFT WING CONTENT (Abstract, Methodology & Molecular Diagram) -->
+  <g transform="translate(135, 250)">
+    <rect width="110" height="20" rx="3" fill="#0284c7"/>
+    <text x="55" y="14" fill="#ffffff" font-family="sans-serif" font-size="9" font-weight="bold" text-anchor="middle">ABSTRACT</text>
+    <!-- Text Lines -->
+    <g stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" opacity="0.6">
+      <line x1="5" y1="30" x2="105" y2="30"/>
+      <line x1="5" y1="38" x2="105" y2="38"/>
+      <line x1="5" y1="46" x2="85" y2="46"/>
+    </g>
+    <!-- Methodology Flowchart -->
+    <rect x="5" y="65" width="100" height="75" rx="3" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+    <rect x="15" y="75" width="80" height="16" rx="2" fill="#0369a1"/>
+    <line x1="55" y1="91" x2="55" y2="105" stroke="#38bdf8" stroke-width="2"/>
+    <polygon points="50,105 60,105 55,110" fill="#38bdf8"/>
+    <rect x="15" y="112" width="80" height="16" rx="2" fill="#065f46"/>
+
+    <!-- Molecular Hexagon Grid -->
+    <polygon points="55,160 75,172 75,195 55,207 35,195 35,172" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+    <circle cx="55" cy="160" r="3" fill="#fbbf24"/>
+    <circle cx="75" cy="172" r="3" fill="#fbbf24"/>
+    <circle cx="75" cy="195" r="3" fill="#fbbf24"/>
+    <circle cx="55" cy="207" r="3" fill="#fbbf24"/>
+    <circle cx="35" cy="195" r="3" fill="#fbbf24"/>
+    <circle cx="35" cy="172" r="3" fill="#fbbf24"/>
+  </g>
+
+  <!-- RIGHT WING CONTENT (Conclusions, QR Code & Researcher Card) -->
+  <g transform="translate(555, 250)">
+    <rect width="110" height="20" rx="3" fill="#059669"/>
+    <text x="55" y="14" fill="#ffffff" font-family="sans-serif" font-size="9" font-weight="bold" text-anchor="middle">CONCLUSIONS</text>
+    <!-- Bullet points -->
+    <circle cx="10" cy="34" r="2.5" fill="#10b981"/>
+    <line x1="18" y1="34" x2="105" y2="34" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="10" cy="46" r="2.5" fill="#10b981"/>
+    <line x1="18" y1="46" x2="95" y2="46" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="10" cy="58" r="2.5" fill="#10b981"/>
+    <line x1="18" y1="58" x2="105" y2="58" stroke="#94a3b8" stroke-width="1.5"/>
+
+    <!-- QR Code Scan Box -->
+    <rect x="25" y="80" width="60" height="60" fill="#ffffff" rx="4"/>
+    <!-- QR Finder Patterns -->
+    <rect x="30" y="85" width="16" height="16" fill="#020617"/>
+    <rect x="34" y="89" width="8" height="8" fill="#ffffff"/>
+    <rect x="63" y="85" width="16" height="16" fill="#020617"/>
+    <rect x="67" y="89" width="8" height="8" fill="#ffffff"/>
+    <rect x="30" y="118" width="16" height="16" fill="#020617"/>
+    <rect x="34" y="122" width="8" height="8" fill="#ffffff"/>
+    <!-- QR Data Matrix Dots -->
+    <rect x="52" y="90" width="5" height="5" fill="#020617"/>
+    <rect x="52" y="115" width="5" height="5" fill="#020617"/>
+    <rect x="62" y="115" width="5" height="5" fill="#020617"/>
+    <text x="55" y="152" fill="#38bdf8" font-family="sans-serif" font-size="8" text-anchor="middle">SCAN FOR PDF</text>
+
+    <!-- Researcher Contact Card -->
+    <rect x="10" y="170" width="90" height="48" rx="3" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+    <text x="55" y="186" fill="#fbbf24" font-family="sans-serif" font-size="8" font-weight="bold" text-anchor="middle">PRESENTER</text>
+    <text x="55" y="198" fill="#e2e8f0" font-family="sans-serif" font-size="8" text-anchor="middle">Dr. Elena Rostova</text>
+    <text x="55" y="208" fill="#94a3b8" font-family="sans-serif" font-size="7" text-anchor="middle">elena@inst.edu</text>
+  </g>
+
+  <!-- Attendee Badge / Lanyard Resting on Table -->
+  <g transform="translate(180, 595)">
+    <!-- Cyan Lanyard Ribbon Loop -->
+    <path d="M 0 35 C 20 10, 50 15, 70 30" fill="none" stroke="#06b6d4" stroke-width="4"/>
+    <!-- Badge Case -->
+    <rect x="40" y="15" width="70" height="45" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="40" y="15" width="70" height="12" fill="#0284c7"/>
+    <circle cx="75" cy="18" r="2" fill="#ffffff"/>
+    <text x="75" y="38" fill="#0f172a" font-family="sans-serif" font-size="7" font-weight="bold" text-anchor="middle">POSTER PRESENTER</text>
+  </g>
+</svg>

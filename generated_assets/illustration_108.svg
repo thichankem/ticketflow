@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Convention Center Exhibition Hall Birdseye Floor Plan Perspective">
+  <defs>
+    <linearGradient id="bg_108" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#060212"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="glow_108" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.3"/>
+      <stop offset="60%" stop-color="#14b8a6" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#060212" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="booth_anchor_108" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0891b2"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="booth_green_108" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="booth_amber_108" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <filter id="glow_filter_108" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_108)"/>
+  <rect width="800" height="800" rx="28" fill="url(#glow_108)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="8 6" opacity="0.3"/>
+
+  <!-- Blueprint Header Legend & Navigation Status -->
+  <g transform="translate(60, 50)">
+    <rect x="0" y="0" width="680" height="48" rx="8" fill="#0b1329" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="24" y="28" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#ffffff" letter-spacing="2">HALL A • INTERACTIVE EXHIBITION FLOOR PLAN</text>
+    <rect x="490" y="14" width="75" height="20" rx="4" fill="#0891b2"/>
+    <text x="527" y="28" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">LEVEL 1</text>
+    <rect x="580" y="14" width="85" height="20" rx="4" fill="#047857"/>
+    <text x="622" y="28" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">240 BOOTHS</text>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- ISOMETRIC / BIRDSEYE PERSPECTIVE EXPO HALL MAT       -->
+  <!-- ==================================================== -->
+  <!-- Isometric Hall Floor Polygon -->
+  <polygon points="400,120 730,280 400,680 70,520" fill="#0a101f" stroke="#1e293b" stroke-width="2"/>
+  <!-- Floor Depth Edge -->
+  <polygon points="70,520 400,680 400,705 70,545" fill="#050a14"/>
+  <polygon points="400,680 730,280 730,305 400,705" fill="#03070f"/>
+
+  <!-- Isometric Coordinate Grid Lines -->
+  <g stroke="#1e293b" stroke-width="1" opacity="0.6">
+    <!-- North-East Lines -->
+    <line x1="136" y1="440" x2="466" y2="200"/>
+    <line x1="202" y1="360" x2="532" y2="120"/>
+    <line x1="268" y1="520" x2="598" y2="280"/>
+    <line x1="334" y1="600" x2="664" y2="360"/>
+
+    <!-- South-East Lines (Main Concourse Avenues) -->
+    <line x1="400" y1="120" x2="70" y2="520"/>
+    <line x1="482" y1="160" x2="152" y2="560"/>
+    <line x1="565" y1="200" x2="235" y2="600"/>
+    <line x1="648" y1="240" x2="318" y2="640"/>
+  </g>
+
+  <!-- Central Grand Concourse Ribbon (Illuminated Aisle) -->
+  <polygon points="340,192 460,250 250,505 130,447" fill="#06b6d4" fill-opacity="0.08" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text transform="translate(265, 330) rotate(-31)" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#38bdf8" letter-spacing="4">MAIN CONCOURSE AISLE</text>
+
+  <!-- ZONE 1: KEYNOTE ARENA & AMPHITHEATER (Top-Right Zone) -->
+  <g transform="translate(520, 220)">
+    <!-- Stage Area -->
+    <polygon points="0,-30 40,-10 20,20 -20,0" fill="#f43f5e" stroke="#fb7185" stroke-width="1.5"/>
+    <!-- Curved Audience Rows -->
+    <path d="M -30 20 Q 20 50 60 10" fill="none" stroke="#64748b" stroke-width="3"/>
+    <path d="M -45 35 Q 20 75 80 20" fill="none" stroke="#64748b" stroke-width="3"/>
+    <path d="M -60 50 Q 20 100 100 30" fill="none" stroke="#64748b" stroke-width="3"/>
+    <text x="15" y="-35" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#ffffff">KEYNOTE STAGE</text>
+  </g>
+
+  <!-- ZONE 2: DIAMOND SPONSOR ISLAND BOOTHS (Isometric 3D Blocks) -->
+  <!-- Booth 101: Mega Tech Island -->
+  <g transform="translate(300, 360)">
+    <polygon points="0,-20 40,0 0,20 -40,0" fill="url(#booth_anchor_108)" stroke="#22d3ee" stroke-width="1.5"/>
+    <polygon points="-40,0 0,20 0,35 -40,15" fill="#0e7490"/>
+    <polygon points="0,20 40,0 40,15 0,35" fill="#0369a1"/>
+    <text x="0" y="2" font-family="system-ui, sans-serif" font-size="8" font-weight="900" fill="#ffffff" text-anchor="middle">BOOTH 101</text>
+  </g>
+
+  <!-- Booth 102: Cloud Infrastructure Pavilion -->
+  <g transform="translate(420, 320)">
+    <polygon points="0,-20 40,0 0,20 -40,0" fill="url(#booth_anchor_108)" stroke="#22d3ee" stroke-width="1.5"/>
+    <polygon points="-40,0 0,20 0,35 -40,15" fill="#0e7490"/>
+    <polygon points="0,20 40,0 40,15 0,35" fill="#0369a1"/>
+    <text x="0" y="2" font-family="system-ui, sans-serif" font-size="8" font-weight="900" fill="#ffffff" text-anchor="middle">BOOTH 102</text>
+  </g>
+
+  <!-- Booth 201: Fintech & Payments -->
+  <g transform="translate(370, 430)">
+    <polygon points="0,-18 36,0 0,18 -36,0" fill="url(#booth_green_108)" stroke="#34d399" stroke-width="1.5"/>
+    <polygon points="-36,0 0,18 0,30 -36,12" fill="#065f46"/>
+    <polygon points="0,18 36,0 36,12 0,30" fill="#047857"/>
+    <text x="0" y="2" font-family="system-ui, sans-serif" font-size="8" font-weight="900" fill="#ffffff" text-anchor="middle">BOOTH 201</text>
+  </g>
+
+  <!-- ZONE 3: STARTUP ALLEY (Rows of Compact Modular Pods) -->
+  <g transform="translate(200, 440)">
+    <!-- Row A -->
+    <polygon points="0,-10 20,0 0,10 -20,0" fill="url(#booth_amber_108)"/>
+    <polygon points="25,-12 45,-2 25,8 5,-2" fill="url(#booth_amber_108)"/>
+    <polygon points="50,-14 70,-4 50,6 30,-4" fill="url(#booth_amber_108)"/>
+    <polygon points="75,-16 95,-6 75,4 55,-6" fill="url(#booth_amber_108)"/>
+
+    <!-- Row B -->
+    <polygon points="-15,18 5,28 -15,38 -35,28" fill="#d946ef"/>
+    <polygon points="10,16 30,26 10,36 -10,26" fill="#d946ef"/>
+    <polygon points="35,14 55,24 35,34 15,24" fill="#d946ef"/>
+    <polygon points="60,12 80,22 60,32 40,22" fill="#d946ef"/>
+    <text x="25" y="-20" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#fbbf24">STARTUP ALLEY</text>
+  </g>
+
+  <!-- ZONE 4: VIP NETWORKING LOUNGE & CAFE (Left Wing) -->
+  <g transform="translate(230, 260)">
+    <ellipse cx="0" cy="0" rx="45" ry="24" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <ellipse cx="0" cy="0" rx="16" ry="8" fill="#312e81"/>
+    <!-- Lounge tables / seating dots -->
+    <circle cx="-25" cy="-6" r="4" fill="#a855f7"/>
+    <circle cx="-15" cy="10" r="4" fill="#a855f7"/>
+    <circle cx="20" cy="-8" r="4" fill="#a855f7"/>
+    <circle cx="25" cy="8" r="4" fill="#a855f7"/>
+    <text x="0" y="-30" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#c084fc" text-anchor="middle">VIP LOUNGE</text>
+  </g>
+
+  <!-- ZONE 5: REGISTRATION & MAIN ENTRANCE TURNSTILES (Bottom-Left Apex) -->
+  <g transform="translate(140, 500)">
+    <polygon points="-25,12 25,-12 35,-6 -15,18" fill="#14b8a6" stroke="#2dd4bf" stroke-width="1.5"/>
+    <circle cx="-12" cy="6" r="3" fill="#22c55e" filter="url(#glow_filter_108)"/>
+    <circle cx="0" cy="0" r="3" fill="#22c55e" filter="url(#glow_filter_108)"/>
+    <circle cx="12" cy="-6" r="3" fill="#22c55e" filter="url(#glow_filter_108)"/>
+    <text x="-40" y="35" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#2dd4bf">ENTRANCE GATES</text>
+  </g>
+
+  <!-- "YOU ARE HERE" RADAR LOCATION PIN -->
+  <g transform="translate(270, 390)" filter="url(#glow_filter_108)">
+    <circle cx="0" cy="0" r="18" fill="none" stroke="#f43f5e" stroke-width="2" opacity="0.6"/>
+    <circle cx="0" cy="0" r="8" fill="#f43f5e"/>
+    <circle cx="0" cy="0" r="3" fill="#ffffff"/>
+    <line x1="0" y1="-8" x2="0" y2="-28" stroke="#f43f5e" stroke-width="2"/>
+    <rect x="-45" y="-46" width="90" height="18" rx="4" fill="#f43f5e"/>
+    <text x="0" y="-33" font-family="system-ui, sans-serif" font-size="9" font-weight="900" fill="#ffffff" text-anchor="middle">YOU ARE HERE</text>
+  </g>
+
+  <!-- Map Compass Rose (Lower Right Corner) -->
+  <g transform="translate(680, 680)">
+    <circle cx="0" cy="0" r="32" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <polygon points="0,-24 7,0 0,-4 -7,0" fill="#ef4444"/>
+    <polygon points="0,24 7,0 0,4 -7,0" fill="#64748b"/>
+    <polygon points="24,0 0,7 4,0 0,-7" fill="#64748b"/>
+    <polygon points="-24,0 0,7 -4,0 0,-7" fill="#64748b"/>
+    <text x="0" y="-28" font-family="system-ui, sans-serif" font-size="9" font-weight="900" fill="#ef4444" text-anchor="middle">N</text>
+  </g>
+
+  <!-- Atmospheric Glow & Particles -->
+  <circle cx="180" cy="220" r="2" fill="#06b6d4" opacity="0.6"/>
+  <circle cx="640" cy="420" r="2.5" fill="#14b8a6" opacity="0.6"/>
+  <circle cx="480" cy="580" r="2" fill="#fbbf24" opacity="0.5"/>
+</svg>

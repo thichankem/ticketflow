@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Stand-Up Comedy Single Spotlight on Vintage Microphone">
+  <defs>
+    <linearGradient id="bg_grad_063" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#08020d"/>
+      <stop offset="60%" stop-color="#14051a"/>
+      <stop offset="100%" stop-color="#020004"/>
+    </linearGradient>
+    <linearGradient id="chrome_mic_063" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="25%" stop-color="#cbd5e1"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="75%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="wood_stool_063" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b45309"/>
+      <stop offset="50%" stop-color="#78350f"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+    <radialGradient id="spotlight_pool_063" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.35"/>
+      <stop offset="85%" stop-color="#f59e0b" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#08020d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="spot_beam_063" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.8"/>
+      <stop offset="40%" stop-color="#fef3c7" stop-opacity="0.35"/>
+      <stop offset="80%" stop-color="#fde68a" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#08020d" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="neon_red_063" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Dark Comedy Club Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_grad_063)"/>
+
+  <!-- Exposed Comedy Club Brick Wall in Background (Subtle Texture) -->
+  <g stroke="#26102e" stroke-width="2" opacity="0.4">
+    <line x1="0" y1="180" x2="800" y2="180"/><line x1="0" y1="220" x2="800" y2="220"/>
+    <line x1="0" y1="260" x2="800" y2="260"/><line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="340" x2="800" y2="340"/><line x1="0" y1="380" x2="800" y2="380"/>
+    <line x1="0" y1="420" x2="800" y2="420"/><line x1="0" y1="460" x2="800" y2="460"/>
+    <line x1="0" y1="500" x2="800" y2="500"/><line x1="0" y1="540" x2="800" y2="540"/>
+  </g>
+
+  <!-- Distant Neon "COMEDY" Sign on Brick Wall (Top Center) -->
+  <g filter="url(#neon_red_063)" opacity="0.6">
+    <rect x="290" y="80" width="220" height="60" rx="8" fill="none" stroke="#f43f5e" stroke-width="2"/>
+    <text x="400" y="122" font-family="'Impact', 'Arial Black', sans-serif" font-size="28" fill="#f43f5e" text-anchor="middle" letter-spacing="4">COMEDY</text>
+  </g>
+
+  <!-- THE SINGLE SPOTLIGHT BEAM CONE (Cutting Down from Ceiling) -->
+  <polygon points="400,0 210,750 590,750" fill="url(#spot_beam_063)"/>
+  <ellipse cx="400" cy="730" rx="190" ry="45" fill="url(#spotlight_pool_063)"/>
+
+  <!-- Stage Hardwood Floor Planks -->
+  <line x1="0" y1="640" x2="800" y2="640" stroke="#1f0e24" stroke-width="2"/>
+  <line x1="0" y1="720" x2="800" y2="720" stroke="#1f0e24" stroke-width="2"/>
+
+  <!-- STAND-UP WOODEN BAR STOOL (Positioned Stage Left / Center-Right) -->
+  <g transform="translate(490, 480)">
+    <!-- Round Wooden Stool Top Seat -->
+    <ellipse cx="60" cy="0" rx="42" ry="14" fill="url(#wood_stool_063)" stroke="#d97706" stroke-width="1.5"/>
+
+    <!-- Stool 4 Turned Wooden Legs -->
+    <line x1="30" y1="10" x2="10" y2="240" stroke="url(#wood_stool_063)" stroke-width="6" stroke-linecap="round"/>
+    <line x1="45" y1="12" x2="35" y2="240" stroke="url(#wood_stool_063)" stroke-width="5" stroke-linecap="round"/>
+    <line x1="75" y1="12" x2="85" y2="240" stroke="url(#wood_stool_063)" stroke-width="5" stroke-linecap="round"/>
+    <line x1="90" y1="10" x2="110" y2="240" stroke="url(#wood_stool_063)" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Circular Footrest Rungs -->
+    <ellipse cx="60" cy="140" rx="34" ry="10" fill="none" stroke="url(#wood_stool_063)" stroke-width="4"/>
+    <ellipse cx="60" cy="190" rx="42" ry="11" fill="none" stroke="url(#wood_stool_063)" stroke-width="4"/>
+
+    <!-- Pint Glass of Water Resting on Stool -->
+    <polygon points="50,-4 52,-38 72,-38 74,-4" fill="#38bdf8" opacity="0.3" stroke="#e0f2fe" stroke-width="1.5"/>
+    <line x1="51" y1="-12" x2="73" y2="-12" stroke="#38bdf8" stroke-width="1"/>
+  </g>
+
+  <!-- COILED MICROPHONE CABLE ON STAGE FLOOR -->
+  <path d="M 330 730 C 350 740, 390 755, 340 765 C 290 775, 260 740, 290 720 C 320 700, 370 710, 360 740 C 350 770, 430 760, 470 750" fill="none" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 330 730 C 350 740, 390 755, 340 765 C 290 775, 260 740, 290 720 C 320 700, 370 710, 360 740 C 350 770, 430 760, 470 750" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- VINTAGE CHROME MICROPHONE ON STAND (Center Stage Focal Hero) -->
+  <!-- Heavy Round Cast-Iron Base Plate -->
+  <ellipse cx="340" cy="735" rx="46" ry="15" fill="#1e293b" stroke="#cbd5e1" stroke-width="2.5"/>
+  <ellipse cx="340" cy="732" rx="34" ry="10" fill="#334155"/>
+
+  <!-- Chrome Stand Vertical Shaft with Height Adjustment Clutch Collar -->
+  <rect x="335" y="345" width="10" height="390" rx="5" fill="url(#chrome_mic_063)"/>
+  <rect x="333" y="520" width="14" height="24" rx="4" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Angled Swivel Mount Bracket -->
+  <g transform="translate(340, 350)">
+    <circle cx="0" cy="0" r="10" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+    <line x1="0" y1="0" x2="-8" y2="-24" stroke="url(#chrome_mic_063)" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <!-- CLASSIC SHURE 55SH VINTAGE ART-DECO MICROPHONE HEAD -->
+  <g transform="translate(330, 270) rotate(-6)">
+    <!-- Mic Drop Shadow & Highlight Glow -->
+    <!-- Teardrop Aerodynamic Chrome Outer Shell -->
+    <path d="M -30 40 C -38 20, -38 -20, -20 -45 C -10 -55, 10 -55, 20 -45 C 38 -20, 38 20, 30 40 C 20 54, -20 54, -30 40 Z" fill="url(#chrome_mic_063)" stroke="#f8fafc" stroke-width="2.5"/>
+
+    <!-- Black Velvet Acoustic Foam Inlay inside Grille -->
+    <path d="M -24 34 C -30 18, -30 -16, -16 -38 C -8 -46, 8 -46, 16 -38 C 30 -16, 30 18, 24 34 Z" fill="#020617"/>
+
+    <!-- Art-Deco Chrome Ribbed Horizontal Grille Louvers -->
+    <rect x="-16" y="-37.5" width="32" height="3" fill="url(#chrome_mic_063)"/>
+    <rect x="-22" y="-27.75" width="44" height="3.5" fill="url(#chrome_mic_063)"/>
+    <rect x="-26" y="-17.75" width="52" height="3.5" fill="url(#chrome_mic_063)"/>
+    <rect x="-28" y="-8" width="56" height="4" fill="url(#chrome_mic_063)"/>
+    <rect x="-28" y="2" width="56" height="4" fill="url(#chrome_mic_063)"/>
+    <rect x="-26" y="12.25" width="52" height="3.5" fill="url(#chrome_mic_063)"/>
+    <rect x="-22" y="22.25" width="44" height="3.5" fill="url(#chrome_mic_063)"/>
+    <rect x="-16" y="32.5" width="32" height="3" fill="url(#chrome_mic_063)"/>
+
+    <!-- Center Vertical Chrome Fin Spine -->
+    <line x1="0" y1="-50" x2="0" y2="48" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- On/Off Slide Switch -->
+    <rect x="-6" y="28" width="12" height="18" rx="2" fill="#dc2626"/>
+    <rect x="-4" y="30" width="8" height="8" rx="1" fill="#ffffff"/>
+  </g>
+
+  <!-- Glowing Dust Specks Floating in the Light -->
+  <g fill="#fef08a" opacity="0.85">
+    <circle cx="320" cy="200" r="2"/>
+    <circle cx="370" cy="180" r="2.5"/>
+    <circle cx="410" cy="230" r="2"/>
+    <circle cx="280" cy="310" r="1.5"/>
+    <circle cx="390" cy="380" r="2"/>
+    <circle cx="300" cy="450" r="2.5"/>
+    <circle cx="430" cy="490" r="1.5"/>
+  </g>
+
+  <!-- Frame Corners -->
+  <circle cx="40" cy="40" r="6" fill="#fbbf24" opacity="0.7"/>
+  <circle cx="760" cy="40" r="6" fill="#fbbf24" opacity="0.7"/>
+  <circle cx="40" cy="760" r="6" fill="#fbbf24" opacity="0.7"/>
+  <circle cx="760" cy="760" r="6" fill="#fbbf24" opacity="0.7"/>
+</svg>

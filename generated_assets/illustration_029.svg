@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Hackathon Coding Team Desks with Laptops and Energy Drinks">
+  <defs>
+    <linearGradient id="bg029" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="hackGlow029" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#f43f5e" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow029" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg029)"/>
+  <rect width="800" height="800" rx="28" fill="url(#hackGlow029)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.35"/>
+
+  <!-- Hackathon Banner & Countdown Clock on Wall -->
+  <g id="hackHeader029">
+    <rect x="135" y="75" width="530" height="78" rx="12" fill="#090d16" stroke="#06b6d4" stroke-width="2.5"/>
+    <text x="165" y="122" fill="#06b6d4" font-family="monospace" font-size="24" font-weight="bold">HACKATHON 48H</text>
+    <rect x="445" y="93" width="195" height="42" rx="6" fill="#020617" stroke="#f43f5e" stroke-width="2"/>
+    <text x="466" y="121" fill="#f43f5e" font-family="monospace" font-size="22" font-weight="bold" filter="url(#glow029)">03:42:18</text>
+  </g>
+
+  <!-- Team Whiteboard / Sticky Notes Behind Desks -->
+  <g id="whiteboard029" transform="translate(170, 185)">
+    <rect x="0" y="0" width="460" height="165" rx="8" fill="#0f172a" stroke="#334155" stroke-width="2.5"/>
+    <path d="M 35 125 L 95 75 L 155 95 L 220 45" fill="none" stroke="#14b8a6" stroke-width="3"/>
+    <rect x="255" y="26" width="48" height="48" rx="4" fill="#fbbf24"/>
+    <rect x="318" y="26" width="48" height="48" rx="4" fill="#06b6d4"/>
+    <rect x="381" y="26" width="48" height="48" rx="4" fill="#f43f5e"/>
+    <rect x="255" y="90" width="48" height="48" rx="4" fill="#14b8a6"/>
+    <rect x="318" y="90" width="110" height="48" rx="4" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+  </g>
+
+  <!-- Team Desk Surface (Isometric Table) -->
+  <g id="teamDesk029">
+    <polygon points="65,455 735,455 775,675 25,675" fill="#0f172a" stroke="#06b6d4" stroke-width="3"/>
+    <rect x="25" y="675" width="750" height="26" rx="4" fill="#1e293b"/>
+
+    <!-- Laptop 1 (Left Developer) -->
+    <g transform="translate(105, 425)">
+      <polygon points="0,0 165,0 155,108 10,108" fill="#020617" stroke="#06b6d4" stroke-width="2.5"/>
+      <rect x="18" y="16" width="90" height="7" rx="3" fill="#06b6d4"/>
+      <rect x="18" y="34" width="115" height="7" rx="3" fill="#14b8a6"/>
+      <rect x="18" y="52" width="75" height="7" rx="3" fill="#fbbf24"/>
+      <rect x="18" y="70" width="105" height="7" rx="3" fill="#f43f5e"/>
+      <polygon points="10,108 155,108 175,148 -10,148" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+    </g>
+
+    <!-- Laptop 2 (Center Lead Dev) -->
+    <g transform="translate(318, 415)">
+      <polygon points="0,0 165,0 155,112 10,112" fill="#020617" stroke="#14b8a6" stroke-width="2.5"/>
+      <circle cx="82" cy="56" r="28" fill="none" stroke="#14b8a6" stroke-width="3"/>
+      <polyline points="68,56 78,66 98,46" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+      <polygon points="10,112 155,112 175,152 -10,152" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+    </g>
+
+    <!-- Laptop 3 (Right Designer / ML Dev) -->
+    <g transform="translate(530, 425)">
+      <polygon points="0,0 165,0 155,108 10,108" fill="#020617" stroke="#f43f5e" stroke-width="2.5"/>
+      <rect x="20" y="18" width="124" height="32" rx="4" fill="#190a36" stroke="#f43f5e" stroke-width="1.5"/>
+      <rect x="20" y="60" width="56" height="30" rx="4" fill="#083344"/>
+      <rect x="86" y="60" width="58" height="30" rx="4" fill="#451a03"/>
+      <polygon points="10,108 155,108 175,148 -10,148" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+    </g>
+
+    <!-- Neon Energy Drink Cans on Desk -->
+    <!-- Can 1 (Cyan Bolt) -->
+    <g transform="translate(278, 565)">
+      <rect x="0" y="0" width="32" height="58" rx="6" fill="#083344" stroke="#06b6d4" stroke-width="2"/>
+      <ellipse cx="16" cy="2" rx="14" ry="4" fill="#94a3b8"/>
+      <polygon points="18,14 10,30 16,30 13,44 23,26 17,26" fill="#fbbf24" filter="url(#glow029)"/>
+    </g>
+    <!-- Can 2 (Rose Bolt) -->
+    <g transform="translate(490, 565)">
+      <rect x="0" y="0" width="32" height="58" rx="6" fill="#4c0519" stroke="#f43f5e" stroke-width="2"/>
+      <ellipse cx="16" cy="2" rx="14" ry="4" fill="#94a3b8"/>
+      <polygon points="18,14 10,30 16,30 13,44 23,26 17,26" fill="#06b6d4" filter="url(#glow029)"/>
+    </g>
+    <!-- Pizza / Snack Box Corner -->
+    <polygon points="78,595 162,595 178,645 62,645" fill="#451a03" stroke="#fbbf24" stroke-width="2"/>
+  </g>
+</svg>

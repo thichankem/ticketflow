@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Grand Concert Piano with Floating Musical Notes">
+  <defs>
+    <linearGradient id="bg004" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051d"/>
+      <stop offset="60%" stop-color="#140a32"/>
+      <stop offset="100%" stop-color="#04020a"/>
+    </linearGradient>
+    <radialGradient id="pianoAura" cx="45%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#6366f1" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0a051d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pianoLid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2d2a3e"/>
+      <stop offset="40%" stop-color="#181524"/>
+      <stop offset="100%" stop-color="#0c0a14"/>
+    </linearGradient>
+    <linearGradient id="pianoRim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3b3553"/>
+      <stop offset="50%" stop-color="#1a162b"/>
+      <stop offset="100%" stop-color="#0e0a1a"/>
+    </linearGradient>
+    <linearGradient id="noteGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="soundboard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="50%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <filter id="glow004" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bg004)"/>
+  <rect width="800" height="800" rx="28" fill="url(#pianoAura)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.3"/>
+
+  <!-- Polished Concert Stage Floor with Piano Reflection -->
+  <polygon points="50,600 750,600 800,800 0,800" fill="#080512"/>
+  <ellipse cx="400" cy="680" rx="280" ry="70" fill="#17122b" opacity="0.6"/>
+
+  <!-- Grand Piano Body in Three-Quarter Perspective -->
+  <!-- Piano Rim (Outer Curving Case) -->
+  <g id="pianoBody">
+    <!-- Golden Cast-Iron Plate & Soundboard visible inside -->
+    <path d="M 220 380 Q 250 260 450 240 Q 560 230 620 290 Q 640 340 590 410 L 220 410 Z" fill="url(#soundboard)" stroke="#f59e0b" stroke-width="1.5"/>
+    <!-- Iron Plate Struts & Golden Cast Framework -->
+    <line x1="280" y1="380" x2="520" y2="260" stroke="#fde047" stroke-width="4" opacity="0.8"/>
+    <line x1="340" y1="390" x2="580" y2="290" stroke="#fde047" stroke-width="4" opacity="0.8"/>
+    <line x1="420" y1="400" x2="610" y2="330" stroke="#fde047" stroke-width="3" opacity="0.7"/>
+
+    <!-- Raised Piano Lid (Top Prop) -->
+    <path d="M 220 380 L 290 140 Q 480 120 620 170 Q 670 210 630 260 L 220 380 Z" fill="url(#pianoLid)" stroke="#818cf8" stroke-width="2.5"/>
+    <!-- Lid Prop Stick (Brass support) -->
+    <line x1="510" y1="300" x2="540" y2="185" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Piano Case Rim Lower Wall -->
+    <path d="M 180 410 L 180 470 L 610 470 Q 650 470 650 430 L 650 380 Q 630 330 590 410 Z" fill="url(#pianoRim)" stroke="#4338ca" stroke-width="2"/>
+
+    <!-- Keyboard Bed & Keys (Front) -->
+    <rect x="175" y="440" width="320" height="40" rx="3" fill="#1e1b4b" stroke="#6366f1" stroke-width="2"/>
+    <!-- Ivory White Keys -->
+    <g id="whiteKeys">
+      <rect x="180" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="190" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="200" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="210" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="220" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="230" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="240" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="250" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="260" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="270" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="280" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="290" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="300" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="310" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="320" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="330" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="340" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="350" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="360" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="370" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="380" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="390" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="400" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="410" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="420" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="430" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="440" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="450" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="460" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="470" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="480" y="445" width="10" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+    </g>
+    <!-- Ebony Black Keys -->
+    <g id="blackKeys" fill="#09090b">
+      <rect x="186" y="445" width="6" height="18" rx="1"/>
+      <rect x="196" y="445" width="6" height="18" rx="1"/>
+      <rect x="216" y="445" width="6" height="18" rx="1"/>
+      <rect x="226" y="445" width="6" height="18" rx="1"/>
+      <rect x="236" y="445" width="6" height="18" rx="1"/>
+      <rect x="256" y="445" width="6" height="18" rx="1"/>
+      <rect x="266" y="445" width="6" height="18" rx="1"/>
+      <rect x="286" y="445" width="6" height="18" rx="1"/>
+      <rect x="296" y="445" width="6" height="18" rx="1"/>
+      <rect x="306" y="445" width="6" height="18" rx="1"/>
+      <rect x="326" y="445" width="6" height="18" rx="1"/>
+      <rect x="336" y="445" width="6" height="18" rx="1"/>
+      <rect x="356" y="445" width="6" height="18" rx="1"/>
+      <rect x="366" y="445" width="6" height="18" rx="1"/>
+      <rect x="376" y="445" width="6" height="18" rx="1"/>
+      <rect x="396" y="445" width="6" height="18" rx="1"/>
+      <rect x="406" y="445" width="6" height="18" rx="1"/>
+      <rect x="426" y="445" width="6" height="18" rx="1"/>
+      <rect x="436" y="445" width="6" height="18" rx="1"/>
+      <rect x="446" y="445" width="6" height="18" rx="1"/>
+      <rect x="466" y="445" width="6" height="18" rx="1"/>
+      <rect x="476" y="445" width="6" height="18" rx="1"/>
+    </g>
+
+    <!-- Music Desk / Sheet Music Holder -->
+    <path d="M 280 405 L 390 405 L 385 365 L 285 365 Z" fill="#1e1b4b" stroke="#fbbf24" stroke-width="1.5"/>
+    <rect x="295" y="370" width="38" height="30" rx="1" fill="#f8fafc"/>
+    <rect x="338" y="370" width="38" height="30" rx="1" fill="#f8fafc"/>
+    <line x1="298" y1="376" x2="330" y2="376" stroke="#475569" stroke-width="1"/>
+    <line x1="298" y1="382" x2="330" y2="382" stroke="#475569" stroke-width="1"/>
+    <line x1="298" y1="388" x2="330" y2="388" stroke="#475569" stroke-width="1"/>
+    <line x1="341" y1="376" x2="373" y2="376" stroke="#475569" stroke-width="1"/>
+    <line x1="341" y1="382" x2="373" y2="382" stroke="#475569" stroke-width="1"/>
+    <line x1="341" y1="388" x2="373" y2="388" stroke="#475569" stroke-width="1"/>
+
+    <!-- Piano Legs with Brass Casters -->
+    <!-- Front Left Leg -->
+    <path d="M 200 480 L 195 640 L 210 640 L 215 480 Z" fill="#181524" stroke="#4338ca" stroke-width="1.5"/>
+    <circle cx="202" cy="646" r="6" fill="#fbbf24"/>
+    <!-- Front Right Leg -->
+    <path d="M 470 480 L 465 640 L 480 640 L 485 480 Z" fill="#181524" stroke="#4338ca" stroke-width="1.5"/>
+    <circle cx="472" cy="646" r="6" fill="#fbbf24"/>
+    <!-- Back Leg -->
+    <path d="M 590 440 L 595 610 L 610 610 L 605 440 Z" fill="#13101e" stroke="#312e81" stroke-width="1.5"/>
+    <circle cx="602" cy="616" r="6" fill="#fbbf24"/>
+
+    <!-- Lyre & 3 Brass Pedals (Center) -->
+    <rect x="330" y="480" width="20" height="130" rx="3" fill="#1e1b4b" stroke="#312e81" stroke-width="1.5"/>
+    <polygon points="325,620 335,620 335,635 320,635" fill="#fde047"/>
+    <polygon points="338,620 348,620 348,635 338,635" fill="#fde047"/>
+    <polygon points="351,620 361,620 366,635 351,635" fill="#fde047"/>
+  </g>
+
+  <!-- Floating Glowing Musical Notes Drifting in Swirling Arc -->
+  <g id="floatingNotes" filter="url(#glow004)">
+    <!-- Swirling Magic Path Line -->
+    <path d="M 330 360 C 310 280, 240 220, 210 160 C 180 100, 260 60, 360 80 C 460 100, 500 40, 570 60 C 640 80, 680 160, 650 240" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6 6" opacity="0.4"/>
+
+    <!-- Treble Clef -->
+    <g transform="translate(230, 110) scale(0.7)">
+      <path d="M 50 120 C 35 110, 20 85, 35 60 C 45 40, 70 45, 65 75 C 60 100, 30 115, 20 145 C 5 190, 55 210, 65 170 C 70 140, 50 30, 50 0 C 45 30, 35 70, 35 120 C 35 170, 10 190, 20 220 C 30 240, 55 235, 50 210" fill="none" stroke="url(#noteGlow)" stroke-width="8" stroke-linecap="round"/>
+    </g>
+
+    <!-- Eighth Note 1 -->
+    <g transform="translate(360, 60) scale(0.85)">
+      <ellipse cx="20" cy="40" rx="12" ry="8" fill="url(#noteGlow)" transform="rotate(-20 20 40)"/>
+      <rect x="28" y="6" width="4" height="32" rx="2" fill="url(#noteGlow)"/>
+      <path d="M 30 8 C 45 10, 50 25, 45 35" fill="none" stroke="url(#noteGlow)" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Beamed Sixteenth Notes (Double Note) -->
+    <g transform="translate(480, 45) scale(0.9)">
+      <ellipse cx="15" cy="45" rx="12" ry="8" fill="url(#noteGlow)" transform="rotate(-20 15 45)"/>
+      <ellipse cx="55" cy="35" rx="12" ry="8" fill="url(#noteGlow)" transform="rotate(-20 55 35)"/>
+      <rect x="23" y="10" width="4" height="30" fill="url(#noteGlow)"/>
+      <rect x="63" y="0" width="4" height="30" fill="url(#noteGlow)"/>
+      <line x1="25" y1="10" x2="65" y2="0" stroke="url(#noteGlow)" stroke-width="5"/>
+      <line x1="25" y1="18" x2="65" y2="8" stroke="url(#noteGlow)" stroke-width="4"/>
+    </g>
+
+    <!-- Quarter Note -->
+    <g transform="translate(630, 120) scale(0.8)">
+      <ellipse cx="20" cy="35" rx="12" ry="8" fill="url(#noteGlow)" transform="rotate(-20 20 35)"/>
+      <rect x="28" y="3" width="4" height="31" rx="2" fill="url(#noteGlow)"/>
+    </g>
+
+    <!-- Small Eighth Note -->
+    <g transform="translate(160, 220) scale(0.7)">
+      <ellipse cx="20" cy="40" rx="12" ry="8" fill="url(#noteGlow)" transform="rotate(-20 20 40)"/>
+      <rect x="28" y="6" width="4" height="32" rx="2" fill="url(#noteGlow)"/>
+      <path d="M 30 8 C 45 10, 50 25, 45 35" fill="none" stroke="url(#noteGlow)" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Ambient Light Stars & Stage Glow Specks -->
+  <g opacity="0.8">
+    <circle cx="280" cy="220" r="3" fill="#ffffff"/>
+    <circle cx="430" cy="140" r="2.5" fill="#f43f5e"/>
+    <circle cx="580" cy="220" r="3.5" fill="#22d3ee"/>
+    <circle cx="670" cy="290" r="2.5" fill="#fbbf24"/>
+    <circle cx="140" cy="360" r="2" fill="#ffffff"/>
+  </g>
+</svg>

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Opera Proscenium Stage with Golden Trim and Red Drapes">
+  <defs>
+    <linearGradient id="bg012" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#060210"/>
+    </linearGradient>
+    <radialGradient id="stageLight012" cx="50%" cy="48%" r="45%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#f43f5e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="velvetRed012" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4c0519"/>
+      <stop offset="30%" stop-color="#9f1239"/>
+      <stop offset="60%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#4c0519"/>
+    </linearGradient>
+    <linearGradient id="goldTrim012" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="45%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <filter id="glow012" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg012)"/>
+  <rect width="800" height="800" rx="28" fill="url(#stageLight012)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.35"/>
+
+  <!-- Interior Stage Backdrop & Chandelier -->
+  <g id="stageInterior012">
+    <rect x="130" y="130" width="540" height="450" fill="#070314"/>
+    <!-- Dramatic Spotlight Beam on Stage -->
+    <polygon points="400,110 210,580 590,580" fill="#fbbf24" opacity="0.14"/>
+    <ellipse cx="400" cy="560" rx="165" ry="30" fill="#fbbf24" opacity="0.25" filter="url(#glow012)"/>
+
+    <!-- Hanging Crystal Chandelier -->
+    <rect x="398" y="120" width="4" height="55" fill="url(#goldTrim012)"/>
+    <ellipse cx="400" cy="200" rx="68" ry="18" fill="none" stroke="url(#goldTrim012)" stroke-width="3"/>
+    <ellipse cx="400" cy="222" rx="45" ry="12" fill="none" stroke="url(#goldTrim012)" stroke-width="2.5"/>
+    <circle cx="350" cy="195" r="5" fill="#fde68a" filter="url(#glow012)"/>
+    <circle cx="375" cy="205" r="5" fill="#fde68a" filter="url(#glow012)"/>
+    <circle cx="400" cy="208" r="6" fill="#fde68a" filter="url(#glow012)"/>
+    <circle cx="425" cy="205" r="5" fill="#fde68a" filter="url(#glow012)"/>
+    <circle cx="450" cy="195" r="5" fill="#fde68a" filter="url(#glow012)"/>
+    <polygon points="390,234 410,234 400,256" fill="#06b6d4" opacity="0.7"/>
+
+    <!-- Stage Floor Planks & Footlights -->
+    <polygon points="100,560 700,560 740,650 60,650" fill="#1e1b4b" stroke="#fbbf24" stroke-width="2"/>
+    <line x1="150" y1="560" x2="100" y2="650" stroke="#312e81" stroke-width="1.5"/>
+    <line x1="275" y1="560" x2="245" y2="650" stroke="#312e81" stroke-width="1.5"/>
+    <line x1="400" y1="560" x2="400" y2="650" stroke="#312e81" stroke-width="1.5"/>
+    <line x1="525" y1="560" x2="555" y2="650" stroke="#312e81" stroke-width="1.5"/>
+    <line x1="650" y1="560" x2="700" y2="650" stroke="#312e81" stroke-width="1.5"/>
+
+    <!-- Aria Vocalist Silhouette & Grand Piano Hint -->
+    <ellipse cx="400" cy="408" rx="14" ry="17" fill="#090514" stroke="#fbbf24" stroke-width="1.5"/>
+    <path d="M 378 430 Q 400 422 422 430 L 442 560 L 358 560 Z" fill="#090514" stroke="#f43f5e" stroke-width="1.5"/>
+    <path d="M 380 445 L 348 418 M 420 445 L 452 418" stroke="#090514" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- Stage Footlights -->
+    <circle cx="220" cy="642" r="6" fill="#fbbf24" filter="url(#glow012)"/>
+    <circle cx="310" cy="642" r="6" fill="#fbbf24" filter="url(#glow012)"/>
+    <circle cx="400" cy="642" r="6" fill="#fbbf24" filter="url(#glow012)"/>
+    <circle cx="490" cy="642" r="6" fill="#fbbf24" filter="url(#glow012)"/>
+    <circle cx="580" cy="642" r="6" fill="#fbbf24" filter="url(#glow012)"/>
+  </g>
+
+  <!-- Crimson Velvet Side Drapes -->
+  <g id="redDrapes012">
+    <!-- Left Curtain Tied Back -->
+    <path d="M 90 130 L 235 130 C 225 270 205 360 155 430 C 200 480 210 530 225 605 L 90 605 Z" fill="url(#velvetRed012)" stroke="#fbbf24" stroke-width="2"/>
+    <path d="M 125 130 C 125 260 135 350 155 430 C 140 490 135 550 140 605" fill="none" stroke="#4c0519" stroke-width="4"/>
+    <path d="M 180 130 C 175 250 165 340 155 430" fill="none" stroke="#fda4af" stroke-width="2" opacity="0.45"/>
+    <!-- Gold Tie-Back Cord -->
+    <path d="M 90 420 Q 130 440 162 430" fill="none" stroke="url(#goldTrim012)" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Right Curtain Tied Back -->
+    <path d="M 710 130 L 565 130 C 575 270 595 360 645 430 C 600 480 590 530 575 605 L 710 605 Z" fill="url(#velvetRed012)" stroke="#fbbf24" stroke-width="2"/>
+    <path d="M 675 130 C 675 260 665 350 645 430 C 660 490 665 550 660 605" fill="none" stroke="#4c0519" stroke-width="4"/>
+    <path d="M 620 130 C 625 250 635 340 645 430" fill="none" stroke="#fda4af" stroke-width="2" opacity="0.45"/>
+    <path d="M 710 420 Q 670 440 638 430" fill="none" stroke="url(#goldTrim012)" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Top Valance Swags -->
+    <path d="M 90 115 Q 190 195 295 125 Q 400 205 505 125 Q 610 195 710 115 L 710 85 L 90 85 Z" fill="url(#velvetRed012)" stroke="url(#goldTrim012)" stroke-width="2.5"/>
+  </g>
+
+  <!-- Ornate Golden Proscenium Arch Frame -->
+  <g id="prosceniumArch012">
+    <path d="M 55 660 L 55 150 Q 55 55 150 55 L 650 55 Q 745 55 745 150 L 745 660 L 705 660 L 705 150 Q 705 95 650 95 L 150 95 Q 95 95 95 150 L 95 660 Z" fill="#1e1b4b" stroke="url(#goldTrim012)" stroke-width="4"/>
+    <!-- Decorative Columns & Capitals -->
+    <rect x="64" y="160" width="22" height="480" fill="none" stroke="url(#goldTrim012)" stroke-width="2"/>
+    <rect x="714" y="160" width="22" height="480" fill="none" stroke="url(#goldTrim012)" stroke-width="2"/>
+    <!-- Royal Crest Medallion at Top Center -->
+    <circle cx="400" cy="75" r="26" fill="#0f172a" stroke="url(#goldTrim012)" stroke-width="4"/>
+    <polygon points="400,56 406,69 420,71 410,80 412,94 400,87 388,94 390,80 380,71 394,69" fill="#fbbf24" filter="url(#glow012)"/>
+  </g>
+
+  <!-- Orchestra Pit Silhouette (Foreground) -->
+  <g id="orchestraPit012">
+    <path d="M 60 660 Q 400 620 740 660 L 740 755 L 60 755 Z" fill="#060210" stroke="#fbbf24" stroke-width="2"/>
+    <!-- Conductor Silhouette & Baton -->
+    <circle cx="400" cy="685" r="13" fill="#0f172a" stroke="#06b6d4" stroke-width="1.5"/>
+    <path d="M 378 745 Q 400 700 422 745 Z" fill="#0f172a"/>
+    <line x1="418" y1="705" x2="462" y2="665" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Music Stands -->
+    <rect x="220" y="695" width="42" height="26" rx="2" fill="#1e1b4b" stroke="#fbbf24" stroke-width="1.5"/>
+    <rect x="538" y="695" width="42" height="26" rx="2" fill="#1e1b4b" stroke="#fbbf24" stroke-width="1.5"/>
+  </g>
+</svg>

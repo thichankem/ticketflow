@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-170" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#041e3a" />
+      <stop offset="50%" stop-color="#0c2d54" />
+      <stop offset="100%" stop-color="#020e1d" />
+    </linearGradient>
+    <radialGradient id="glow-170" cx="72%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.32" />
+      <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#041e3a" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="palme-170" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+    <filter id="shadow-170" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bg-170)" />
+  <rect width="1200" height="675" fill="url(#glow-170)" />
+
+  <!-- Cannes Palme d'Or & French Riviera Coast Artwork (Right) -->
+  <g transform="translate(660, 45)" filter="url(#shadow-170)">
+    <!-- Mediterranean Wave Curves & Croisette Palm Silhouettes -->
+    <g opacity="0.35" stroke="#38bdf8" stroke-width="2" fill="none">
+      <path d="M 20,440 C 140,410 240,470 360,430 C 420,410 460,440 500,430" />
+      <path d="M 0,470 C 120,440 220,500 340,460 C 400,440 440,470 500,460" />
+    </g>
+
+    <!-- Crystal Clear Plinth Base -->
+    <polygon points="120,380 320,380 340,320 100,320" fill="#0f2b48" stroke="url(#palme-170)" stroke-width="2" />
+    <text x="220" y="358" fill="#fef08a" font-family="system-ui, sans-serif" font-size="13" font-weight="900" letter-spacing="4" text-anchor="middle">FESTIVAL DE CANNES</text>
+
+    <!-- Palme d'Or Golden Palm Branch Motif -->
+    <g transform="translate(220, 190)">
+      <!-- Main Stem Curve -->
+      <path d="M -30,120 Q 20,20 10,-90" fill="none" stroke="url(#palme-170)" stroke-width="5" stroke-linecap="round" />
+
+      <!-- Palm Leaflets Left Side -->
+      <path d="M -20,95 Q -70,80 -100,90" fill="none" stroke="url(#palme-170)" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M -10,65 Q -65,45 -95,45" fill="none" stroke="url(#palme-170)" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M 2,35 Q -55,10 -85,5" fill="none" stroke="url(#palme-170)" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M 8,5 Q -40,-25 -70,-35" fill="none" stroke="url(#palme-170)" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M 12,-30 Q -30,-65 -50,-80" fill="none" stroke="url(#palme-170)" stroke-width="3" stroke-linecap="round" />
+      <path d="M 12,-65 Q -15,-95 -30,-115" fill="none" stroke="url(#palme-170)" stroke-width="2.5" stroke-linecap="round" />
+
+      <!-- Palm Leaflets Right Side -->
+      <path d="M -10,85 Q 40,75 75,90" fill="none" stroke="url(#palme-170)" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M 0,55 Q 55,40 85,45" fill="none" stroke="url(#palme-170)" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M 7,25 Q 65,5 95,-5" fill="none" stroke="url(#palme-170)" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M 11,-5 Q 65,-30 85,-50" fill="none" stroke="url(#palme-170)" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M 12,-40 Q 50,-70 65,-95" fill="none" stroke="url(#palme-170)" stroke-width="3" stroke-linecap="round" />
+      <path d="M 11,-70 Q 30,-105 40,-125" fill="none" stroke="url(#palme-170)" stroke-width="2.5" stroke-linecap="round" />
+
+      <!-- Tip Leaf -->
+      <path d="M 10,-90 Q 5,-130 0,-145" fill="none" stroke="url(#palme-170)" stroke-width="3" stroke-linecap="round" />
+    </g>
+
+    <!-- Golden Anniversary Badge "80" -->
+    <g transform="translate(350, 90)">
+      <circle cx="0" cy="0" r="32" fill="#1e3a8a" stroke="url(#palme-170)" stroke-width="2.5" />
+      <text x="0" y="8" fill="#fef08a" font-family="system-ui, sans-serif" font-size="22" font-weight="900" text-anchor="middle">80</text>
+      <text x="0" y="24" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="9" font-weight="700" letter-spacing="1" text-anchor="middle">ANS</text>
+    </g>
+  </g>
+
+  <!-- Editorial Info & Headline Block (Left) -->
+  <g transform="translate(80, 80)">
+    <!-- Badge -->
+    <g>
+      <rect width="210" height="36" rx="18" fill="#0c2d54" stroke="#38bdf8" stroke-width="1.5" />
+      <circle cx="22" cy="18" r="5" fill="#f59e0b" />
+      <text x="36" y="23" fill="#e0f2fe" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2">CANNES SPOTLIGHT</text>
+    </g>
+
+    <!-- Sub-tag -->
+    <text x="0" y="80" fill="#f59e0b" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" letter-spacing="3">PALME D'OR 80TH ANNIVERSARY</text>
+
+    <!-- Headline -->
+    <text x="0" y="150" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" filter="url(#shadow-170)">
+      <tspan x="0" dy="0">Cannes Film Festival</tspan>
+      <tspan x="0" dy="54">Celebrates 80 Years</tspan>
+      <tspan x="0" dy="54" fill="url(#palme-170)">On The Croisette</tspan>
+    </text>
+
+    <!-- Synopsis -->
+    <text x="0" y="340" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="400">
+      <tspan x="0" dy="0">Legendary retrospectives, beachfront midnight screenings, and</tspan>
+      <tspan x="0" dy="28">star-studded red carpet galas commence on the French Riviera.</tspan>
+    </text>
+
+    <!-- Footer Metadata -->
+    <g transform="translate(0, 420)">
+      <line x1="0" y1="0" x2="480" y2="0" stroke="#334155" stroke-width="1" opacity="0.6" />
+      <circle cx="10" cy="30" r="4" fill="#38bdf8" />
+      <text x="24" y="34" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1">6 MIN READ • FESTIVAL DAILY DISPATCH</text>
+    </g>
+  </g>
+</svg>

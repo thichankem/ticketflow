@@ -37,15 +37,17 @@ export class AdminService {
         (SELECT COUNT(*) FROM events WHERE deleted_at IS NULL AND UPPER(status) != 'DRAFT') AS total_events,
         (SELECT COUNT(*) FROM events WHERE deleted_at IS NULL AND UPPER(status) IN ('LIVE', 'OPEN', 'PUBLISHED')) AS open_events,
         (SELECT COUNT(*) FROM orders) AS total_orders,
-        (SELECT COALESCE(SUM(total_gross), 0) FROM orders WHERE status = 'COMPLETED') AS total_revenue
+        (SELECT COALESCE(SUM(total_gross), 0) FROM orders WHERE status IN ('COMPLETED', 'PAID')) AS total_revenue
     `);
     const r = res.rows?.[0] || {};
+    const totalRevenue = Number(r.total_revenue || 0);
     return {
       total_users: Number(r.total_users || 0),
       total_events: Number(r.total_events || 0),
       open_events: Number(r.open_events || 0),
       total_orders: Number(r.total_orders || 0),
-      total_revenue: Number(r.total_revenue || 0),
+      total_revenue: totalRevenue,
+      platform_fee: Math.round(totalRevenue * 0.1),
     };
   }
 

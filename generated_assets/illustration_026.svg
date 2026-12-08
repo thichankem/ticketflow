@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Tech Summit NFC Smart Badge and Lanyard">
+  <defs>
+    <linearGradient id="bg026" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="nfcGlow026" cx="50%" cy="56%" r="48%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.38"/>
+      <stop offset="50%" stop-color="#14b8a6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lanyard026" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+    <linearGradient id="badgeCard026" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <filter id="glow026" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg026)"/>
+  <rect width="800" height="800" rx="28" fill="url(#nfcGlow026)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.35"/>
+
+  <!-- NFC Contactless Signal Waves Behind Badge -->
+  <g fill="none" stroke-linecap="round" opacity="0.55">
+    <circle cx="400" cy="495" r="215" stroke="#06b6d4" stroke-width="2" stroke-dasharray="12 10"/>
+    <circle cx="400" cy="495" r="265" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="6 12"/>
+  </g>
+
+  <!-- Woven Conference Lanyard Strap -->
+  <g id="lanyardStrap026">
+    <path d="M 275 40 L 385 268 L 415 268 L 525 40" fill="none" stroke="url(#lanyard026)" stroke-width="34" stroke-linejoin="round"/>
+    <path d="M 275 40 L 385 268" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="14 14" opacity="0.45"/>
+    <path d="M 525 40 L 415 268" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="14 14" opacity="0.45"/>
+    <!-- Metallic Swivel Clasp & Buckle -->
+    <rect x="378" y="248" width="44" height="28" rx="6" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+    <path d="M 400 276 L 400 308" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="400" cy="312" r="9" fill="#0f172a" stroke="#e2e8f0" stroke-width="3"/>
+  </g>
+
+  <!-- Smart NFC Conference Badge -->
+  <g id="smartBadge026" transform="translate(245, 315)">
+    <!-- Outer Card Chassis -->
+    <rect x="0" y="0" width="310" height="415" rx="20" fill="url(#badgeCard026)" stroke="#06b6d4" stroke-width="3.5"/>
+    <!-- Slot Punch -->
+    <rect x="122" y="16" width="66" height="14" rx="7" fill="#020617" stroke="#475569" stroke-width="1.5"/>
+
+    <!-- Header Banner ("TECH SUMMIT") -->
+    <rect x="18" y="44" width="274" height="58" rx="10" fill="#021b1a" stroke="#14b8a6" stroke-width="2"/>
+    <text x="36" y="76" fill="#06b6d4" font-family="sans-serif" font-size="18" font-weight="bold">TECH SUMMIT 2026</text>
+    <rect x="220" y="56" width="58" height="24" rx="5" fill="#f43f5e"/>
+    <text x="234" y="73" fill="#ffffff" font-family="monospace" font-size="13" font-weight="bold">VIP</text>
+
+    <!-- Attendee Avatar & Info Block -->
+    <rect x="26" y="122" width="96" height="106" rx="12" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+    <circle cx="74" cy="160" r="22" fill="#14b8a6" opacity="0.85"/>
+    <path d="M 44 218 Q 74 184 104 218 Z" fill="#06b6d4"/>
+
+    <rect x="138" y="132" width="146" height="16" rx="4" fill="#e2e8f0"/>
+    <rect x="138" y="160" width="112" height="11" rx="4" fill="#06b6d4"/>
+    <rect x="138" y="182" width="132" height="10" rx="4" fill="#64748b"/>
+    <rect x="138" y="202" width="88" height="18" rx="4" fill="#451a03" stroke="#fbbf24" stroke-width="1.5"/>
+
+    <!-- Embedded Gold NFC Smart Chip & Contactless Icon -->
+    <g transform="translate(30, 250)">
+      <rect x="0" y="0" width="64" height="48" rx="7" fill="#fbbf24" stroke="#fef3c7" stroke-width="2"/>
+      <line x1="20" y1="0" x2="20" y2="48" stroke="#78350f" stroke-width="2"/>
+      <line x1="44" y1="0" x2="44" y2="48" stroke="#78350f" stroke-width="2"/>
+      <line x1="0" y1="24" x2="64" y2="24" stroke="#78350f" stroke-width="2"/>
+    </g>
+
+    <!-- Glowing NFC Radio Arcs -->
+    <g transform="translate(132, 274)" fill="none" stroke="#06b6d4" stroke-width="4" stroke-linecap="round" filter="url(#glow026)">
+      <path d="M 10 -12 Q 24 0 10 12"/>
+      <path d="M 24 -22 Q 44 0 24 22"/>
+      <path d="M 38 -32 Q 64 0 38 32"/>
+    </g>
+
+    <!-- Dynamic QR Matrix Code (Bottom Right) -->
+    <g transform="translate(212, 245)" fill="#e2e8f0">
+      <rect x="0" y="0" width="76" height="76" rx="6" fill="#020617" stroke="#14b8a6" stroke-width="1.5"/>
+      <rect x="10" y="10" width="20" height="20" rx="2" fill="none" stroke="#06b6d4" stroke-width="3"/>
+      <rect x="16" y="16" width="8" height="8" fill="#06b6d4"/>
+      <rect x="46" y="10" width="20" height="20" rx="2" fill="none" stroke="#06b6d4" stroke-width="3"/>
+      <rect x="52" y="16" width="8" height="8" fill="#06b6d4"/>
+      <rect x="10" y="46" width="20" height="20" rx="2" fill="none" stroke="#14b8a6" stroke-width="3"/>
+      <rect x="16" y="52" width="8" height="8" fill="#14b8a6"/>
+      <rect x="46" y="46" width="8" height="8" fill="#fbbf24"/>
+      <rect x="58" y="46" width="8" height="8"/>
+      <rect x="46" y="58" width="20" height="8"/>
+    </g>
+
+    <!-- Bottom Access Status Bar -->
+    <rect x="24" y="346" width="262" height="44" rx="8" fill="#022c22" stroke="#14b8a6" stroke-width="2"/>
+    <circle cx="48" cy="368" r="7" fill="#14b8a6" filter="url(#glow026)"/>
+    <text x="68" y="373" fill="#5eead4" font-family="monospace" font-size="15" font-weight="bold">NFC ACCESS VERIFIED</text>
+  </g>
+</svg>

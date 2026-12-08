@@ -106,8 +106,8 @@ export const ReceiptPage = () => {
                   <tr key={idx}>
                     <td><strong className="font-medium text-slate-900 dark:text-slate-100">{it.name || it.item_name}</strong></td>
                     <td className="receipt-align-center text-center tabular-nums">{it.quantity}</td>
-                    <td className="receipt-align-right text-right tabular-nums">{money(it.unit_price || it.price)}</td>
-                    <td className="receipt-align-right text-right tabular-nums font-semibold">{money(it.total_price || it.total_gross)}</td>
+                    <td className="receipt-align-right text-right tabular-nums">{money(it.unit_price ?? it.price ?? 0)}</td>
+                    <td className="receipt-align-right text-right tabular-nums font-semibold">{money(it.total_price ?? it.total_gross ?? 0)}</td>
                   </tr>
                 ))}
               </tbody>
