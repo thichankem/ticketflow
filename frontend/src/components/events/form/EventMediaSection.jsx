@@ -22,12 +22,12 @@ export const EventMediaSection = ({
   return (
     <div className="card mb-lg p-lg">
       <h2 className="card-title text-lg font-bold mb-md">
-        3. Hình ảnh bìa & Banner quảng bá
+        3. Hình ảnh bìa & Banner
       </h2>
       <div className="grid grid-2 gap-lg">
         <div>
           <label className="form-label font-semibold mb-xs">
-            Ảnh bìa (Cover Image - 1:1 hoặc 4:3)
+            Ảnh bìa
           </label>
           <ImageUploader
             id="event-cover-uploader"
@@ -40,7 +40,7 @@ export const EventMediaSection = ({
         </div>
         <div>
           <label className="form-label font-semibold mb-xs">
-            Ảnh biểu ngữ (Banner Image - 16:9)
+            Ảnh biểu ngữ (Banner)
           </label>
           <ImageUploader
             id="event-banner-uploader"

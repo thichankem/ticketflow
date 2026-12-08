@@ -4,7 +4,8 @@
 --   Remediates Audit V10 findings:
 --   - V10-P0-03: Escrow deficit modeling and recovery ledger (prevents ledger divergence on settled refunds)
 --   - V10-P1-03 & V10-P1-05: Reset speculative regex-based verification; establish authoritative verification_source
---   - V10-P2-01 & V10-P2-02: Comprehensive historical financial audit checkpoint covering all historical orders without LIMIT
+-- NOTE: currency_normalization_audit INSERT (V10-P2-02) removed — logging already-normalized VND rows
+--       is audit noise, not audit evidence. The audit table only records actual currency changes (see 014).
 -- ============================================================================
 
 -- 1. Escrow deficit recovery tracking & deficit ledger (V10-P0-03)
@@ -44,9 +45,6 @@ SET provider_ref_verified = FALSE,
 WHERE (verification_source IS NULL OR verification_source = 'UNVERIFIED_LEGACY')
   AND (settlement_audit_note LIKE '%Migration 016%' OR settlement_audit_note IS NULL);
 
--- 3. Comprehensive historical financial audit checkpoint covering ALL historical records without LIMIT (V10-P2-02)
-INSERT INTO currency_normalization_audit (order_id, old_currency, new_currency, total_gross, reason)
-SELECT id, COALESCE(currency, 'VND'), 'VND', total_gross, 'Migration 017 audit checkpoint: evidence-based historical financial audit applied'
-FROM orders
-WHERE id NOT IN (SELECT order_id FROM currency_normalization_audit WHERE reason LIKE 'Migration 017%')
-ON CONFLICT DO NOTHING;
+-- NOTE: Step 3 (currency_normalization_audit INSERT) removed.
+-- Logging every historical VND order into the audit table on each migration run
+-- is meaningless inflation. Currency audit only records actual conversions (see migration 014).

@@ -49,120 +49,118 @@ ALTER TABLE "public"."escrow_accounts" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "public"."escrow_payouts" ENABLE ROW LEVEL SECURITY;
 
 -- ----------------------------------------------------------------------------
--- 4. REVOKE ANONYMOUS/AUTHENTICATED DIRECT ACCESS ON SYSTEM & MIGRATION TABLES
+-- 4 & 5. SUPABASE ROLE REVOKE & ROW LEVEL SECURITY POLICIES
+-- Guarded with role checks so migrations also succeed cleanly on vanilla local PostgreSQL.
 -- ----------------------------------------------------------------------------
-REVOKE ALL ON TABLE "public"."migrations" FROM anon, authenticated;
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon')
+     AND EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN
+    EXECUTE $rls$
+      REVOKE ALL ON TABLE "public"."migrations" FROM anon, authenticated;
 
--- ----------------------------------------------------------------------------
--- 5. ROW LEVEL SECURITY (RLS) POLICIES FOR SUPABASE CLIENTS
--- Note: Table owner (ticketflow_app) bypasses RLS by PostgreSQL standard behavior.
--- Policies below control direct PostgREST / anon / authenticated client queries.
--- ----------------------------------------------------------------------------
+      DROP POLICY IF EXISTS "public_read_live_events" ON events;
+      DROP POLICY IF EXISTS "organizer_manage_own_events" ON events;
+      DROP POLICY IF EXISTS "events_select_policy" ON events;
+      DROP POLICY IF EXISTS "organizer_modify_own_events" ON events;
+      DROP POLICY IF EXISTS "organizer_insert_own_events" ON events;
+      DROP POLICY IF EXISTS "organizer_update_own_events" ON events;
+      DROP POLICY IF EXISTS "organizer_delete_own_events" ON events;
 
--- A. EVENTS (Single SELECT policy, distinct write policies to avoid multiple permissive warnings)
-DROP POLICY IF EXISTS "public_read_live_events" ON events;
-DROP POLICY IF EXISTS "organizer_manage_own_events" ON events;
-DROP POLICY IF EXISTS "events_select_policy" ON events;
-DROP POLICY IF EXISTS "organizer_modify_own_events" ON events;
-DROP POLICY IF EXISTS "organizer_insert_own_events" ON events;
-DROP POLICY IF EXISTS "organizer_update_own_events" ON events;
-DROP POLICY IF EXISTS "organizer_delete_own_events" ON events;
+      CREATE POLICY "events_select_policy" ON events
+        FOR SELECT
+        TO anon, authenticated
+        USING (
+          status = 'LIVE'
+          OR user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint)
+          OR (SELECT current_setting('request.jwt.claim.role', true)) = 'ADMIN'
+        );
 
-CREATE POLICY "events_select_policy" ON events
-  FOR SELECT
-  TO anon, authenticated
-  USING (
-    status = 'LIVE'
-    OR user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint)
-    OR (SELECT current_setting('request.jwt.claim.role', true)) = 'ADMIN'
-  );
+      CREATE POLICY "organizer_insert_own_events" ON events
+        FOR INSERT
+        TO authenticated
+        WITH CHECK (
+          user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint)
+          OR (SELECT current_setting('request.jwt.claim.role', true)) = 'ADMIN'
+        );
 
-CREATE POLICY "organizer_insert_own_events" ON events
-  FOR INSERT
-  TO authenticated
-  WITH CHECK (
-    user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint)
-    OR (SELECT current_setting('request.jwt.claim.role', true)) = 'ADMIN'
-  );
+      CREATE POLICY "organizer_update_own_events" ON events
+        FOR UPDATE
+        TO authenticated
+        USING (
+          user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint)
+          OR (SELECT current_setting('request.jwt.claim.role', true)) = 'ADMIN'
+        )
+        WITH CHECK (
+          user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint)
+          OR (SELECT current_setting('request.jwt.claim.role', true)) = 'ADMIN'
+        );
 
-CREATE POLICY "organizer_update_own_events" ON events
-  FOR UPDATE
-  TO authenticated
-  USING (
-    user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint)
-    OR (SELECT current_setting('request.jwt.claim.role', true)) = 'ADMIN'
-  )
-  WITH CHECK (
-    user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint)
-    OR (SELECT current_setting('request.jwt.claim.role', true)) = 'ADMIN'
-  );
+      CREATE POLICY "organizer_delete_own_events" ON events
+        FOR DELETE
+        TO authenticated
+        USING (
+          user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint)
+          OR (SELECT current_setting('request.jwt.claim.role', true)) = 'ADMIN'
+        );
 
-CREATE POLICY "organizer_delete_own_events" ON events
-  FOR DELETE
-  TO authenticated
-  USING (
-    user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint)
-    OR (SELECT current_setting('request.jwt.claim.role', true)) = 'ADMIN'
-  );
+      DROP POLICY IF EXISTS "public_read_visible_tiers" ON ticket_tiers;
+      CREATE POLICY "public_read_visible_tiers" ON ticket_tiers
+        FOR SELECT
+        TO anon, authenticated
+        USING (is_hidden = false);
 
--- B. TICKET TIERS
-DROP POLICY IF EXISTS "public_read_visible_tiers" ON ticket_tiers;
-CREATE POLICY "public_read_visible_tiers" ON ticket_tiers
-  FOR SELECT
-  TO anon, authenticated
-  USING (is_hidden = false);
+      DROP POLICY IF EXISTS "authenticated_view_own_orders" ON orders;
+      CREATE POLICY "authenticated_view_own_orders" ON orders
+        FOR SELECT
+        TO authenticated
+        USING (
+          user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint)
+          OR (SELECT current_setting('request.jwt.claim.role', true)) = 'ADMIN'
+        );
 
--- C. ORDERS
-DROP POLICY IF EXISTS "authenticated_view_own_orders" ON orders;
-CREATE POLICY "authenticated_view_own_orders" ON orders
-  FOR SELECT
-  TO authenticated
-  USING (
-    user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint)
-    OR (SELECT current_setting('request.jwt.claim.role', true)) = 'ADMIN'
-  );
+      DROP POLICY IF EXISTS "authenticated_view_own_notifications" ON notifications;
+      CREATE POLICY "authenticated_view_own_notifications" ON notifications
+        FOR SELECT
+        TO authenticated
+        USING (user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint));
 
--- D. NOTIFICATIONS
-DROP POLICY IF EXISTS "authenticated_view_own_notifications" ON notifications;
-CREATE POLICY "authenticated_view_own_notifications" ON notifications
-  FOR SELECT
-  TO authenticated
-  USING (user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint));
+      DROP POLICY IF EXISTS "authenticated_update_own_notifications" ON notifications;
+      CREATE POLICY "authenticated_update_own_notifications" ON notifications
+        FOR UPDATE
+        TO authenticated
+        USING (user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint))
+        WITH CHECK (user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint));
 
-DROP POLICY IF EXISTS "authenticated_update_own_notifications" ON notifications;
-CREATE POLICY "authenticated_update_own_notifications" ON notifications
-  FOR UPDATE
-  TO authenticated
-  USING (user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint))
-  WITH CHECK (user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint));
+      DROP POLICY IF EXISTS "authenticated_manage_favorites" ON event_favorites;
+      CREATE POLICY "authenticated_manage_favorites" ON event_favorites
+        FOR ALL
+        TO authenticated
+        USING (user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint))
+        WITH CHECK (user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint));
 
--- E. EVENT FAVORITES
-DROP POLICY IF EXISTS "authenticated_manage_favorites" ON event_favorites;
-CREATE POLICY "authenticated_manage_favorites" ON event_favorites
-  FOR ALL
-  TO authenticated
-  USING (user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint))
-  WITH CHECK (user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint));
+      DROP POLICY IF EXISTS "organizers_view_own_escrow" ON escrow_accounts;
+      CREATE POLICY "organizers_view_own_escrow" ON escrow_accounts
+        FOR SELECT
+        TO authenticated
+        USING (
+          event_id IN (
+            SELECT id FROM events 
+            WHERE user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint)
+          )
+          OR (SELECT current_setting('request.jwt.claim.role', true)) = 'ADMIN'
+        );
 
--- F. ESCROW ACCOUNTS
-DROP POLICY IF EXISTS "organizers_view_own_escrow" ON escrow_accounts;
-CREATE POLICY "organizers_view_own_escrow" ON escrow_accounts
-  FOR SELECT
-  TO authenticated
-  USING (
-    event_id IN (
-      SELECT id FROM events 
-      WHERE user_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint)
-    )
-    OR (SELECT current_setting('request.jwt.claim.role', true)) = 'ADMIN'
-  );
-
--- G. ESCROW PAYOUTS
-DROP POLICY IF EXISTS "organizers_view_own_payouts" ON escrow_payouts;
-CREATE POLICY "organizers_view_own_payouts" ON escrow_payouts
-  FOR SELECT
-  TO authenticated
-  USING (
-    organizer_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint)
-    OR (SELECT current_setting('request.jwt.claim.role', true)) = 'ADMIN'
-  );
+      DROP POLICY IF EXISTS "organizers_view_own_payouts" ON escrow_payouts;
+      CREATE POLICY "organizers_view_own_payouts" ON escrow_payouts
+        FOR SELECT
+        TO authenticated
+        USING (
+          organizer_id = (SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::text::bigint)
+          OR (SELECT current_setting('request.jwt.claim.role', true)) = 'ADMIN'
+        );
+    $rls$;
+  ELSE
+    RAISE NOTICE '[004] Supabase anon/authenticated roles not found; skipping Supabase RLS policies on local PostgreSQL.';
+  END IF;
+END $$;

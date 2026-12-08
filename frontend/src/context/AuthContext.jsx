@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { api, setAuthToken, getAuthToken } from '../services/api';
+import { toast } from './ToastContext';
 
 const AuthContext = createContext(null);
 
@@ -17,7 +18,7 @@ export const AuthProvider = ({ children }) => {
         return;
       }
       try {
-        const res = await api.get('/auth/me');
+        const res = await api.get('/auth/me', { skipAuthRedirect: true });
         if (isMounted && res.user) {
           setUser(res.user);
         }
@@ -28,7 +29,7 @@ export const AuthProvider = ({ children }) => {
           if (refreshRes.token) {
             setAuthToken(refreshRes.token);
             setToken(refreshRes.token);
-            const userRes = await api.get('/auth/me');
+            const userRes = await api.get('/auth/me', { skipAuthRedirect: true });
             if (isMounted) setUser(userRes.user);
           }
         } catch {
@@ -46,6 +47,17 @@ export const AuthProvider = ({ children }) => {
     fetchMe();
     return () => { isMounted = false; };
   }, [token]);
+
+  // Active online presence heartbeat while user has web app open
+  useEffect(() => {
+    if (!token || !user) return;
+    const sendHeartbeat = () => {
+      api.post('/auth/heartbeat', {}).catch(() => {});
+    };
+    sendHeartbeat();
+    const interval = setInterval(sendHeartbeat, 60000);
+    return () => clearInterval(interval);
+  }, [token, user]);
 
   const login = async (email, password) => {
     const res = await api.post('/auth/login', { email, password });
@@ -65,30 +77,18 @@ export const AuthProvider = ({ children }) => {
 
   const logout = async () => {
     try {
-      await api.post('/auth/logout', {});
+      await api.auth.logout();
     } catch {
       // ignore
     }
     setAuthToken(null);
     setToken(null);
     setUser(null);
+    toast.info('Bạn đã đăng xuất an toàn khỏi tài khoản.', 'Đăng xuất');
   };
 
-  const switchDemoRole = async (targetRole) => {
-    if (!import.meta.env.DEV) {
-      console.warn('[SECURITY] Demo role switching is strictly disabled in production builds.');
-      return;
-    }
-    let email = 'attendee@ticketflow.local';
-    if (targetRole === 'ADMIN') email = 'admin@ticketflow.local';
-    else if (targetRole === 'ORGANIZER') email = 'organizer@ticketflow.local';
-    else email = 'attendee@ticketflow.local';
-
-    return await login(email, 'password123');
-  };
-
-  const updateProfile = async ({ name, email, phone }) => {
-    const res = await api.put('/auth/profile', { name, email, phone });
+  const updateProfile = async ({ name, email, phone, avatar_url, description, ...rest }) => {
+    const res = await api.auth.updateProfile({ name, email, phone, avatar_url, description, ...rest });
     if (res?.user) {
       setUser(res.user);
     }
@@ -100,12 +100,12 @@ export const AuthProvider = ({ children }) => {
   };
 
   const changePassword = async ({ currentPassword, newPassword }) => {
-    return await api.put('/auth/password', { currentPassword, newPassword });
+    return await api.auth.changePassword({ currentPassword, newPassword });
   };
 
   const refreshUser = async () => {
     try {
-      const res = await api.get('/auth/me');
+      const res = await api.auth.getProfile();
       if (res?.user) {
         setUser(res.user);
         return res.user;
@@ -128,7 +128,6 @@ export const AuthProvider = ({ children }) => {
         login,
         register,
         logout,
-        switchDemoRole,
         updateProfile,
         changePassword,
         refreshUser,

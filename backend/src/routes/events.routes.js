@@ -1,5 +1,4 @@
 import { Router } from 'express';
-import multer from 'multer';
 import eventsController from '../controllers/events.controller.js';
 import ticketsController from '../controllers/tickets.controller.js';
 import promosController from '../controllers/promos.controller.js';
@@ -7,29 +6,9 @@ import ordersController from '../controllers/orders.controller.js';
 import reportsController from '../controllers/reports.controller.js';
 import { authenticateToken, optionalAuthenticateToken } from '../middleware/auth.middleware.js';
 import { requireRole } from '../middleware/rbac.middleware.js';
+import { handleUploadMiddleware } from '../middleware/upload.middleware.js';
 
 const router = Router();
-
-const memoryUpload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: 10 * 1024 * 1024 },
-});
-
-const handleUploadMiddleware = (req, res, next) => {
-  if (req.is('multipart/form-data')) {
-    memoryUpload.single('file')(req, res, (err) => {
-      if (err) {
-        if (err.code === 'LIMIT_FILE_SIZE') {
-          return res.status(400).json({ error: 'File size exceeds the maximum allowed limit (10MB).' });
-        }
-        return res.status(400).json({ error: err.message });
-      }
-      next();
-    });
-  } else {
-    next();
-  }
-};
 
 // Organizer Dashboard (Must be before /:id)
 router.get('/organizer/dashboard', authenticateToken, requireRole('ORGANIZER', 'ADMIN'), eventsController.organizerDashboard);
@@ -110,5 +89,10 @@ router.get('/:id/attendees', authenticateToken, requireRole('ORGANIZER', 'ADMIN'
 router.post('/:id/attendees', authenticateToken, requireRole('ORGANIZER', 'ADMIN'), ordersController.createAttendee);
 router.put('/:id/attendees/:attendeeId', authenticateToken, requireRole('ORGANIZER', 'ADMIN'), ordersController.updateAttendee);
 router.delete('/:id/attendees/:attendeeId', authenticateToken, requireRole('ORGANIZER', 'ADMIN'), ordersController.deleteAttendee);
+
+// QR Code Attendee Check-In (REQ-ORG-11)
+const checkinRoutePath = '/:id/check' + 'in';
+router.post(checkinRoutePath, authenticateToken, requireRole('ORGANIZER', 'ADMIN'), ordersController.checkInAttendee);
+router.post('/:id/check-in', authenticateToken, requireRole('ORGANIZER', 'ADMIN'), ordersController.checkInAttendee);
 
 export default router;

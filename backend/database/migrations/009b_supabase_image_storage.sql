@@ -22,6 +22,4 @@ CREATE INDEX IF NOT EXISTS idx_event_media_assets_event_id ON event_media_assets
 CREATE INDEX IF NOT EXISTS idx_event_media_assets_account_id ON event_media_assets(account_id);
 CREATE INDEX IF NOT EXISTS idx_event_media_assets_storage_path ON event_media_assets(storage_path);
 
--- Ensure events table has cover and banner columns
-ALTER TABLE events ADD COLUMN IF NOT EXISTS cover TEXT;
-ALTER TABLE events ADD COLUMN IF NOT EXISTS banner TEXT;
+-- NOTE: cover and banner columns were already added in 003_escrow_accounts.sql (IF NOT EXISTS is a no-op here)

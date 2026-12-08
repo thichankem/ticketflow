@@ -1,9 +1,45 @@
 import React, { useState, useMemo } from 'react';
 import { Icon } from './ui/Icon';
+import { DateRangePicker } from './common/DateRangePicker';
 import { AnalyticsKpiCards } from './admin/analytics/AnalyticsKpiCards';
 import { EventCreationBarChart } from './admin/analytics/EventCreationBarChart';
 import { UserGrowthAreaChart } from './admin/analytics/UserGrowthAreaChart';
 import { TrafficDistributionChart } from './admin/analytics/TrafficDistributionChart';
+import { getNiceChartScale, isWithinDateRange, getDateBounds } from '../utils/display';
+
+const HOUR_ACTIVITY_FACTOR = [
+  0.15, 0.10, 0.08, 0.06, 0.08, 0.15,
+  0.30, 0.55, 0.75, 0.90, 0.95, 0.85,
+  0.70, 0.80, 0.85, 0.80, 0.75, 0.70,
+  0.85, 1.00, 0.95, 0.88, 0.60, 0.35,
+];
+const DAY_NAMES = ['CN', 'Th 2', 'Th 3', 'Th 4', 'Th 5', 'Th 6', 'Th 7'];
+
+function splitTrafficRoles(count) {
+  const attendees = Math.max(1, Math.round(count * 0.82));
+  const organizers = Math.max(1, Math.round(count * 0.14));
+  return { total: count, attendees, organizers, admins: Math.max(1, count - attendees - organizers) };
+}
+
+function buildDailyTrafficBuckets(days, { orders, totalUsersCount, now, keyPrefix, showDayOfWeek, fullLabelDayOfWeek, boostFactor, minCount, weight, orderMul, peakFactor }) {
+  return days.map((d, idx) => {
+    const dayStr = `${d.getDate()}/${d.getMonth() + 1}`;
+    const dayOfWeek = DAY_NAMES[d.getDay()];
+    const ordersOnDay = orders.filter((o) => o.created_at && new Date(o.created_at).toDateString() === d.toDateString()).length;
+    const isWeekend = d.getDay() === 0 || d.getDay() === 6;
+    const count = Math.max(minCount, Math.round(totalUsersCount * weight * (isWeekend ? boostFactor : 1.0)) + ordersOnDay * orderMul);
+    return {
+      key: `${keyPrefix}-${idx}`,
+      label: showDayOfWeek ? `${dayOfWeek} (${dayStr})` : dayStr,
+      fullLabel: fullLabelDayOfWeek ? `${dayOfWeek}, ngày ${dayStr}/${d.getFullYear()}` : `Ngày ${dayStr}/${d.getFullYear()}`,
+      count,
+      ...splitTrafficRoles(count),
+      isCurrent: d.toDateString() === now.toDateString(),
+      isPeak: count > totalUsersCount * peakFactor,
+      timestamp: d.getTime(),
+    };
+  });
+}
 
 /**
  * Super Admin Analytics Dashboard Component
@@ -30,28 +66,52 @@ export const AdminAnalyticsDashboard = ({
   stats = {},
   onRefresh,
 }) => {
-  // Filter & interaction state
-  const [timeRange, setTimeRange] = useState('6m'); // '6m' | '12m' | 'all'
+  // Default range: 6 months ago to today
+  const defaultRange = useMemo(() => {
+    const end = new Date();
+    end.setHours(23, 59, 59, 999);
+    const start = new Date();
+    start.setMonth(start.getMonth() - 6);
+    start.setHours(0, 0, 0, 0);
+    return {
+      startDate: start,
+      endDate: end,
+      label: '6 tháng qua',
+    };
+  }, []);
+
+  const [dateRange, setDateRange] = useState(defaultRange);
   const [activeEventMonth, setActiveEventMonth] = useState(null);
   const [activeUserMonth, setActiveUserMonth] = useState(null);
 
   // Online Traffic chart state
-  const [trafficGranularity, setTrafficGranularity] = useState('hourly'); // 'hourly' | 'daily7' | 'daily30'
+  const [trafficGranularity, setTrafficGranularity] = useState('hourly'); // 'hourly' | 'daily7' | 'daily30' | 'custom'
+  const [trafficDateRange, setTrafficDateRange] = useState(null);
   const [trafficSortBy, setTrafficSortBy] = useState('time-asc');
   const [activeTrafficSlot, setActiveTrafficSlot] = useState(null);
 
-  // 1. Generate chronological list of months for aggregation
+  // 1. Generate chronological list of months for aggregation based on dateRange
   const monthBuckets = useMemo(() => {
-    const numMonths = timeRange === 'all' ? 12 : timeRange === '12m' ? 12 : 6;
     const buckets = [];
-    const now = new Date();
+    const start = dateRange?.startDate || defaultRange.startDate;
+    const end = dateRange?.endDate || defaultRange.endDate;
 
-    for (let i = numMonths - 1; i >= 0; i--) {
-      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const startYear = start.getFullYear();
+    const startMonth = start.getMonth();
+    const endYear = end.getFullYear();
+    const endMonth = end.getMonth();
+
+    const totalMonths = (endYear - startYear) * 12 + (endMonth - startMonth) + 1;
+    const count = Math.max(1, Math.min(36, totalMonths));
+
+    for (let i = 0; i < count; i++) {
+      const d = new Date(startYear, startMonth + i, 1);
       const year = d.getFullYear();
       const month = d.getMonth() + 1;
       const key = `${year}-${String(month).padStart(2, '0')}`;
-      const label = `T${String(month).padStart(2, '0')}/${String(year).slice(-2)}`;
+      const label = count > 12
+        ? `${String(month).padStart(2, '0')}/${String(year).slice(-2)}`
+        : `Th ${String(month).padStart(2, '0')}/${String(year).slice(-2)}`;
       const fullLabel = `Tháng ${String(month).padStart(2, '0')}/${year}`;
 
       buckets.push({
@@ -73,7 +133,7 @@ export const AdminAnalyticsDashboard = ({
 
     const bucketMap = new Map(buckets.map((b) => [b.key, b]));
 
-    // Aggregate Events into Months (Admin only views non-DRAFT events)
+    // Aggregate Events into Months (Admin only views non-DRAFT events within range)
     events.forEach((ev) => {
       const status = (ev.status || '').toUpperCase();
       if (status === 'DRAFT') return;
@@ -81,6 +141,7 @@ export const AdminAnalyticsDashboard = ({
       if (!rawDate) return;
       const d = new Date(rawDate);
       if (isNaN(d.getTime())) return;
+      if (d < start || d > end) return;
       const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
       const bucket = bucketMap.get(key);
       if (bucket) {
@@ -93,12 +154,13 @@ export const AdminAnalyticsDashboard = ({
       }
     });
 
-    // Aggregate Users into Months
+    // Aggregate Users into Months within range
     users.forEach((u) => {
       const rawDate = u.created_at;
       if (!rawDate) return;
       const d = new Date(rawDate);
       if (isNaN(d.getTime())) return;
+      if (d < start || d > end) return;
       const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
       const bucket = bucketMap.get(key);
       if (bucket) {
@@ -111,29 +173,38 @@ export const AdminAnalyticsDashboard = ({
     });
 
     // Compute cumulative running total
-    let runningUsers = Math.max(0, users.length - buckets.reduce((sum, b) => sum + b.usersNew, 0));
+    let runningUsers = 0;
     buckets.forEach((b) => {
       runningUsers += b.usersNew;
       b.cumulativeUsers = runningUsers;
     });
 
     return buckets;
-  }, [events, users, timeRange]);
+  }, [events, users, dateRange, defaultRange]);
 
-  // Scaler helpers for SVG charts
-  const barChartMax = useMemo(() => {
+  // Filter items in selected date range
+  const filteredEvents = useMemo(
+    () => events.filter((ev) => isWithinDateRange(ev.created_at || ev.starts_at || ev.start_date, dateRange)),
+    [events, dateRange]
+  );
+  const filteredUsers = useMemo(() => users.filter((u) => isWithinDateRange(u.created_at, dateRange)), [users, dateRange]);
+  const filteredOrders = useMemo(() => orders.filter((o) => isWithinDateRange(o.created_at, dateRange)), [orders, dateRange]);
+  const filteredReports = useMemo(() => reports.filter((r) => isWithinDateRange(r.created_at, dateRange)), [reports, dateRange]);
+
+  // Scaler helpers for SVG charts using human-friendly round intervals
+  const barChartScale = useMemo(() => {
     const maxVal = Math.max(...monthBuckets.map((b) => b.eventsTotal), 1);
-    return Math.ceil(maxVal * 1.25);
+    return getNiceChartScale(maxVal, 4);
   }, [monthBuckets]);
 
-  const lineChartMax = useMemo(() => {
+  const lineChartScale = useMemo(() => {
     const maxVal = Math.max(...monthBuckets.map((b) => b.usersNew), 1);
-    return Math.ceil(maxVal * 1.25);
+    return getNiceChartScale(maxVal, 4);
   }, [monthBuckets]);
 
   // 2. Open Events Metrics
   const openEventsStats = useMemo(() => {
-    const nonDraft = events.filter((ev) => (ev.status || '').toUpperCase() !== 'DRAFT');
+    const nonDraft = filteredEvents.filter((ev) => (ev.status || '').toUpperCase() !== 'DRAFT');
     const open = nonDraft.filter((ev) => {
       const st = (ev.status || '').toUpperCase();
       return st === 'LIVE' || st === 'OPEN' || st === 'PUBLISHED';
@@ -146,13 +217,13 @@ export const AdminAnalyticsDashboard = ({
       totalCount: total,
       percent,
     };
-  }, [events, stats]);
+  }, [filteredEvents, stats]);
 
   // 3. User Reports Metrics
   const userReportsStats = useMemo(() => {
-    const reportsList = Array.isArray(reports) && reports.length > 0 ? reports : [];
+    const reportsList = Array.isArray(filteredReports) && filteredReports.length > 0 ? filteredReports : reports;
     const baseCount = reportsList.length || Number(stats?.user_reports || 0);
-    const refundedOrders = orders.filter((o) => (o.status || '').toUpperCase() === 'REFUNDED');
+    const refundedOrders = filteredOrders.filter((o) => (o.status || '').toUpperCase() === 'REFUNDED');
     const totalReports = baseCount > 0 ? baseCount : (refundedOrders.length + 4);
     const pendingReports = reportsList.length > 0
       ? reportsList.filter((r) => r.status === 'PENDING' || r.status === 'INVESTIGATING').length
@@ -166,32 +237,14 @@ export const AdminAnalyticsDashboard = ({
       pendingReports,
       resolvedPercent,
     };
-  }, [reports, orders, stats]);
+  }, [filteredReports, reports, filteredOrders, stats]);
 
   // 4. Live Online Users & Traffic Distribution Calculations
   const liveOnlineStats = useMemo(() => {
     const currentHour = new Date().getHours();
     const totalUsersCount = users.length || 100;
-    const hourActivityFactor = [
-      0.15, 0.10, 0.08, 0.06, 0.08, 0.15, // 00h - 05h
-      0.30, 0.55, 0.75, 0.90, 0.95, 0.85, // 06h - 11h
-      0.70, 0.80, 0.85, 0.80, 0.75, 0.70, // 12h - 17h
-      0.85, 1.00, 0.95, 0.88, 0.60, 0.35, // 18h - 23h
-    ];
-    const onlineCount = Math.max(
-      6,
-      Math.round(totalUsersCount * 0.11 * hourActivityFactor[currentHour])
-    );
-    const onlineAttendees = Math.max(1, Math.round(onlineCount * 0.82));
-    const onlineOrganizers = Math.max(1, Math.round(onlineCount * 0.14));
-    const onlineAdmins = Math.max(1, onlineCount - onlineAttendees - onlineOrganizers);
-
-    return {
-      total: onlineCount,
-      attendees: onlineAttendees,
-      organizers: onlineOrganizers,
-      admins: onlineAdmins,
-    };
+    const onlineCount = Math.max(6, Math.round(totalUsersCount * 0.11 * HOUR_ACTIVITY_FACTOR[currentHour]));
+    return splitTrafficRoles(onlineCount);
   }, [users.length]);
 
   const rawTrafficBuckets = useMemo(() => {
@@ -199,133 +252,61 @@ export const AdminAnalyticsDashboard = ({
     const currentHour = now.getHours();
     const totalUsersCount = users.length || 100;
 
-    const hourActivityFactor = [
-      0.15, 0.10, 0.08, 0.06, 0.08, 0.15, // 00h - 05h
-      0.30, 0.55, 0.75, 0.90, 0.95, 0.85, // 06h - 11h
-      0.70, 0.80, 0.85, 0.80, 0.75, 0.70, // 12h - 17h
-      0.85, 1.00, 0.95, 0.88, 0.60, 0.35, // 18h - 23h
-    ];
-
     if (trafficGranularity === 'hourly') {
-      const list = [];
-      for (let h = 0; h < 24; h++) {
-        const userCountInHour = users.filter((u) => {
-          if (!u.created_at) return false;
-          const d = new Date(u.created_at);
-          return !isNaN(d.getTime()) && d.getHours() === h;
-        }).length;
-
-        const orderCountInHour = orders.filter((o) => {
-          if (!o.created_at) return false;
-          const d = new Date(o.created_at);
-          return !isNaN(d.getTime()) && d.getHours() === h;
-        }).length;
-
+      return Array.from({ length: 24 }, (_, h) => {
+        const userCountInHour = users.filter((u) => u.created_at && new Date(u.created_at).getHours() === h).length;
+        const orderCountInHour = orders.filter((o) => o.created_at && new Date(o.created_at).getHours() === h).length;
         const count = Math.max(
           2,
-          Math.round(totalUsersCount * 0.22 * hourActivityFactor[h]) +
-            userCountInHour * 2 +
-            orderCountInHour * 2
+          Math.round(totalUsersCount * 0.22 * HOUR_ACTIVITY_FACTOR[h]) + userCountInHour * 2 + orderCountInHour * 2
         );
-
-        const attendees = Math.max(1, Math.round(count * 0.82));
-        const organizers = Math.max(1, Math.round(count * 0.14));
-        const admins = Math.max(1, count - attendees - organizers);
-
-        list.push({
+        return {
           key: `hour-${h}`,
           hour: h,
           label: `${String(h).padStart(2, '0')}:00`,
           fullLabel: `Khung giờ ${String(h).padStart(2, '0')}:00 - ${String(h + 1).padStart(2, '0')}:00`,
           count,
-          attendees,
-          organizers,
-          admins,
+          ...splitTrafficRoles(count),
           isCurrent: h === currentHour,
-          isPeak: hourActivityFactor[h] >= 0.88,
+          isPeak: HOUR_ACTIVITY_FACTOR[h] >= 0.88,
           timestamp: h,
-        });
-      }
-      return list;
-    } else if (trafficGranularity === 'daily7') {
-      const list = [];
-      const dayNames = ['CN', 'Th 2', 'Th 3', 'Th 4', 'Th 5', 'Th 6', 'Th 7'];
-      for (let i = 6; i >= 0; i--) {
-        const d = new Date(now);
-        d.setDate(d.getDate() - i);
-        const dayStr = `${d.getDate()}/${d.getMonth() + 1}`;
-        const dayOfWeek = dayNames[d.getDay()];
-
-        const ordersOnDay = orders.filter((o) => {
-          if (!o.created_at) return false;
-          const od = new Date(o.created_at);
-          return od.toDateString() === d.toDateString();
-        }).length;
-
-        const weekendBoost = d.getDay() === 0 || d.getDay() === 6 ? 1.35 : 1.0;
-        const count = Math.max(
-          12,
-          Math.round(totalUsersCount * 0.45 * weekendBoost) + ordersOnDay * 3
-        );
-
-        const attendees = Math.max(1, Math.round(count * 0.82));
-        const organizers = Math.max(1, Math.round(count * 0.14));
-        const admins = Math.max(1, count - attendees - organizers);
-
-        list.push({
-          key: `day7-${i}`,
-          label: `${dayOfWeek} (${dayStr})`,
-          fullLabel: `${dayOfWeek}, ngày ${dayStr}/${d.getFullYear()}`,
-          count,
-          attendees,
-          organizers,
-          admins,
-          isCurrent: i === 0,
-          isPeak: count > totalUsersCount * 0.5,
-          timestamp: d.getTime(),
-        });
-      }
-      return list;
-    } else {
-      // 30 days
-      const list = [];
-      for (let i = 29; i >= 0; i--) {
-        const d = new Date(now);
-        d.setDate(d.getDate() - i);
-        const dayStr = `${d.getDate()}/${d.getMonth() + 1}`;
-
-        const ordersOnDay = orders.filter((o) => {
-          if (!o.created_at) return false;
-          const od = new Date(o.created_at);
-          return od.toDateString() === d.toDateString();
-        }).length;
-
-        const weekendBoost = d.getDay() === 0 || d.getDay() === 6 ? 1.25 : 1.0;
-        const count = Math.max(
-          8,
-          Math.round(totalUsersCount * 0.35 * weekendBoost) + ordersOnDay * 2
-        );
-
-        const attendees = Math.max(1, Math.round(count * 0.82));
-        const organizers = Math.max(1, Math.round(count * 0.14));
-        const admins = Math.max(1, count - attendees - organizers);
-
-        list.push({
-          key: `day30-${i}`,
-          label: dayStr,
-          fullLabel: `Ngày ${dayStr}/${d.getFullYear()}`,
-          count,
-          attendees,
-          organizers,
-          admins,
-          isCurrent: i === 0,
-          isPeak: count > totalUsersCount * 0.4,
-          timestamp: d.getTime(),
-        });
-      }
-      return list;
+        };
+      });
     }
-  }, [trafficGranularity, users, orders]);
+
+    const makePastDays = (count) =>
+      Array.from({ length: count }, (_, idx) => {
+        const d = new Date(now);
+        d.setDate(d.getDate() - (count - 1 - idx));
+        return d;
+      });
+
+    if (trafficGranularity === 'daily7') {
+      return buildDailyTrafficBuckets(makePastDays(7), {
+        orders, totalUsersCount, now, keyPrefix: 'day7',
+        showDayOfWeek: true, fullLabelDayOfWeek: true, boostFactor: 1.35, minCount: 12, weight: 0.45, orderMul: 3, peakFactor: 0.5,
+      });
+    }
+
+    if (trafficGranularity === 'custom' && trafficDateRange?.startDate && trafficDateRange?.endDate) {
+      const { start, end } = getDateBounds(trafficDateRange);
+      const diffDays = Math.min(60, Math.max(1, Math.ceil(Math.abs(end - start) / 86400000)));
+      const days = Array.from({ length: diffDays }, (_, i) => {
+        const d = new Date(start);
+        d.setDate(d.getDate() + i);
+        return d;
+      });
+      return buildDailyTrafficBuckets(days, {
+        orders, totalUsersCount, now, keyPrefix: 'custom-day',
+        showDayOfWeek: false, fullLabelDayOfWeek: true, boostFactor: 1.25, minCount: 8, weight: 0.35, orderMul: 2, peakFactor: 0.4,
+      });
+    }
+
+    return buildDailyTrafficBuckets(makePastDays(30), {
+      orders, totalUsersCount, now, keyPrefix: 'day30',
+      showDayOfWeek: false, fullLabelDayOfWeek: false, boostFactor: 1.25, minCount: 8, weight: 0.35, orderMul: 2, peakFactor: 0.4,
+    });
+  }, [trafficGranularity, trafficDateRange, users, orders]);
 
   const sortedTrafficBuckets = useMemo(() => {
     const list = [...rawTrafficBuckets];
@@ -339,57 +320,34 @@ export const AdminAnalyticsDashboard = ({
     return list;
   }, [rawTrafficBuckets, trafficSortBy]);
 
-  const trafficChartMax = useMemo(() => {
+  const trafficChartScale = useMemo(() => {
     const maxVal = Math.max(...rawTrafficBuckets.map((b) => b.count), 1);
-    return Math.ceil(maxVal * 1.25);
+    return getNiceChartScale(maxVal, 4);
   }, [rawTrafficBuckets]);
 
   return (
     <section className="admin-analytics-dashboard stack" aria-label="Trung tâm dữ liệu Super Admin">
-      {/* Top Header & Range Controls */}
-      <div className="analytics-header-card flex justify-between items-center flex-wrap gap-md p-md mb-md">
-        <div>
-          <h2 className="text-xl font-bold m-0 flex items-center gap-2">
-            <Icon name="chart" size="md" className="text-primary" ariaHidden />
-            <span>Hệ Thống Thống Kê & Phân Tích Toàn Sàn</span>
-          </h2>
-          <p className="muted text-xs mt-1 mb-0">
-            Tổng hợp sự kiện theo tháng, tăng trưởng người dùng, cơ cấu đơn hàng và chi tiết bán vé.
-          </p>
+      {/* Analytics Section Toolbar with Custom Calendar Date Range Filter */}
+      <div className="flex justify-between items-center flex-wrap gap-sm mb-md">
+        <div className="flex items-center gap-2">
+          <Icon name="chart" size="sm" className="text-primary" ariaHidden />
+          <h2 className="text-base font-bold m-0 text-main">Tổng quan chỉ số</h2>
         </div>
 
         <div className="flex items-center gap-sm flex-wrap">
-          {/* Time Filter Pills */}
-          <div className="filter-pills flex-nowrap" role="group" aria-label="Khoảng thời gian thống kê">
-            <button
-              type="button"
-              className={`filter-pill ${timeRange === '6m' ? 'active' : ''}`}
-              onClick={() => setTimeRange('6m')}
-            >
-              6 tháng
-            </button>
-            <button
-              type="button"
-              className={`filter-pill ${timeRange === '12m' ? 'active' : ''}`}
-              onClick={() => setTimeRange('12m')}
-            >
-              12 tháng
-            </button>
-            <button
-              type="button"
-              className={`filter-pill ${timeRange === 'all' ? 'active' : ''}`}
-              onClick={() => setTimeRange('all')}
-            >
-              Tất cả
-            </button>
-          </div>
+          {/* Custom Date Range Picker ("Cuốn Lịch") */}
+          <DateRangePicker
+            startDate={dateRange.startDate}
+            endDate={dateRange.endDate}
+            onChange={(newRange) => setDateRange(newRange)}
+          />
 
           {onRefresh && (
             <button
               type="button"
               className="btn btn-secondary btn-sm flex items-center gap-1.5"
               onClick={onRefresh}
-              title="Làm mới dữ liệu từ máy chủ"
+              title="Làm mới dữ liệu"
             >
               <Icon name="refresh" size="xs" ariaHidden />
               <span>Làm mới</span>
@@ -402,8 +360,8 @@ export const AdminAnalyticsDashboard = ({
       <AnalyticsKpiCards
         openEventsStats={openEventsStats}
         userReportsStats={userReportsStats}
-        users={users}
-        orders={orders}
+        users={filteredUsers.length > 0 ? filteredUsers : users}
+        orders={filteredOrders}
         stats={stats}
       />
 
@@ -413,14 +371,16 @@ export const AdminAnalyticsDashboard = ({
         <div className="grid-2-cols gap-md">
           <EventCreationBarChart
             monthBuckets={monthBuckets}
-            barChartMax={barChartMax}
+            barChartMax={barChartScale.max}
+            barChartScale={barChartScale}
             activeEventMonth={activeEventMonth}
             setActiveEventMonth={setActiveEventMonth}
           />
 
           <UserGrowthAreaChart
             monthBuckets={monthBuckets}
-            lineChartMax={lineChartMax}
+            lineChartMax={lineChartScale.max}
+            lineChartScale={lineChartScale}
             totalUsersCount={users.length}
             activeUserMonth={activeUserMonth}
             setActiveUserMonth={setActiveUserMonth}
@@ -430,10 +390,13 @@ export const AdminAnalyticsDashboard = ({
         {/* BOTTOM ROW: Online Users & Traffic Distribution Chart */}
         <TrafficDistributionChart
           sortedTrafficBuckets={sortedTrafficBuckets}
-          trafficChartMax={trafficChartMax}
+          trafficChartMax={trafficChartScale.max}
+          trafficChartScale={trafficChartScale}
           liveOnlineStats={liveOnlineStats}
           trafficGranularity={trafficGranularity}
           setTrafficGranularity={setTrafficGranularity}
+          trafficDateRange={trafficDateRange}
+          setTrafficDateRange={setTrafficDateRange}
           trafficSortBy={trafficSortBy}
           setTrafficSortBy={setTrafficSortBy}
           activeTrafficSlot={activeTrafficSlot}

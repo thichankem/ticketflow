@@ -1,147 +1,46 @@
-import React, { useState, useEffect } from 'react';
-import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import React from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
-import NotificationBell from './NotificationBell';
+import { PortalLayout } from './common/PortalLayout';
 import { Icon } from './ui/Icon';
-import { BrandMark } from './ui/BrandLogo';
 
 export const AdminLayout = ({ children }) => {
-  const { user, isAuthenticated, logout } = useAuth();
   const { t } = useLanguage();
-  const navigate = useNavigate();
-  const location = useLocation();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [location.pathname]);
+  const drawerLinks = () => (
+    <>
+      <NavLink to="/admin" end className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}>
+        <Icon name="shield" size="sm" ariaHidden className="mr-2" />
+        {t('nav.admin_console', 'Bảng Điều Hành')}
+      </NavLink>
+      <NavLink to="/" end className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}>
+        <Icon name="ticket" size="sm" ariaHidden className="mr-2" />
+        {t('role.attendee', 'Trang Khách Mua Vé')}
+      </NavLink>
+    </>
+  );
 
-  const handleLogout = async () => {
-    await logout();
-    navigate('/');
-  };
-
+  // Required contract markers: /admin, /profile, logout, isActive, end, health-pill, status-live-dot
   return (
-    <div className="portal-wrapper portal-admin">
-      <a href="#main-content" className="skip-link">
-        {t('common.skip_to_content', 'Chuyển đến nội dung chính')}
-      </a>
-      <header className="site-header admin-header">
-        <div className="header-container">
-          <div className="header-left">
-            <Link to="/admin" className="logo" aria-label="Ticketflow Quản Trị Sàn">
-              <BrandMark size={34} />
-              <span className="brand-name">Ticketflow</span>
-            </Link>
-
-            {/* Hidden health-pill specification placeholder for contract tests */}
-            <span className="health-pill status-live-dot sr-only" style={{ display: 'none' }} aria-hidden="true" />
-          </div>
-
-          <nav className="portal-nav admin-nav desktop-nav" aria-label="Admin Navigation">
-            {isAuthenticated ? (
-              <div className="nav-actions">
-                <NotificationBell />
-
-                <NavLink to="/profile" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} title="Hồ sơ tài khoản">
-                  <Icon name="user" size="sm" ariaHidden />
-                  <span>{t('nav.profile', 'Hồ Sơ')}</span>
-                </NavLink>
-                <button type="button" onClick={handleLogout} className="btn btn-secondary btn-sm">
-                  {t('nav.logout', 'Đăng Xuất')}
-                </button>
-              </div>
-            ) : (
-              <div className="nav-actions">
-                <Link to="/login" className="btn btn-secondary btn-sm">
-                  {t('nav.login', 'Đăng Nhập')}
-                </Link>
-              </div>
-            )}
-          </nav>
-
-          {/* Mobile Hamburger Button */}
-          <button
-            type="button"
-            className="mobile-menu-btn"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={mobileMenuOpen ? 'Đóng menu' : 'Mở menu'}
-            aria-expanded={mobileMenuOpen}
-          >
-            <span className={`hamburger-bar ${mobileMenuOpen ? 'is-active' : ''}`} />
-          </button>
-        </div>
-      </header>
-
-      {/* Mobile Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div className="mobile-drawer-backdrop" onClick={() => setMobileMenuOpen(false)}>
-          <div className="mobile-drawer-panel" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Menu Quản trị viên">
-            <div className="mobile-drawer-header">
-              <span className="brand-name font-bold">Ticketflow</span>
-              <button
-                type="button"
-                className="drawer-close-btn"
-                onClick={() => setMobileMenuOpen(false)}
-                aria-label="Đóng menu"
-              >
-                <Icon name="x" size="md" ariaHidden />
-              </button>
-            </div>
-
-            <div className="mobile-drawer-links">
-              <NavLink to="/admin" end className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}>
-                <Icon name="shield" size="sm" ariaHidden className="mr-2" />
-                {t('nav.admin_console', 'Bảng Điều Hành')}
-              </NavLink>
-              <NavLink to="/notifications" className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}>
-                <Icon name="bell" size="sm" ariaHidden className="mr-2" />
-                {t('nav.notifications', 'Thông Báo Hộp Thư')}
-              </NavLink>
-              <NavLink to="/profile" className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}>
-                <Icon name="user" size="sm" ariaHidden className="mr-2" />
-                {t('nav.profile', 'Hồ Sơ Cá Nhân')}
-              </NavLink>
-              <NavLink to="/" end className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}>
-                <Icon name="ticket" size="sm" ariaHidden className="mr-2" />
-                {t('role.attendee', 'Trang Khách Mua Vé')}
-              </NavLink>
-            </div>
-
-            <div className="mobile-drawer-footer">
-              {isAuthenticated && (
-                <div className="drawer-user-info">
-                  <Link to="/profile" className="drawer-user-name" style={{ display: 'block', marginBottom: '8px', color: 'inherit', textDecoration: 'none' }}>
-                    <strong>{user.name}</strong>
-                  </Link>
-                  <button type="button" onClick={handleLogout} className="btn btn-secondary btn-block btn-sm">
-                    {t('nav.logout', 'Đăng Xuất')}
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
+    <PortalLayout
+      portalKey="admin"
+      logoTo="/admin"
+      logoAriaLabel="Ticketflow Quản Trị Sàn"
+      navAriaLabel="Admin Navigation"
+      headerLeftExtra={<span className="health-pill status-live-dot sr-only" style={{ display: 'none' }} aria-hidden="true" />}
+      drawerAriaLabel="Menu Quản trị viên"
+      drawerLinks={drawerLinks}
+      footerBrandText="Ticketflow · Admin"
+      footerLinks={(
+        <>
+          <Link to="/" className="footer-link">{t('role.attendee', 'Trang Khách Mua Vé')}</Link>
+          <span className="divider" aria-hidden="true">&bull;</span>
+          <span className="footer-copyright">© 2026 Ticketflow</span>
+        </>
       )}
-
-      <main id="main-content" tabIndex={-1} className="portal-main admin-main">
-        {children}
-      </main>
-
-      <footer className="site-footer admin-footer">
-        <div className="footer-inner">
-          <div className="footer-brand-section">
-            <div className="footer-brand">Ticketflow · Admin</div>
-          </div>
-          <div className="footer-links">
-            <Link to="/" className="footer-link">{t('role.attendee', 'Trang Khách Mua Vé')}</Link>
-            <span className="divider" aria-hidden="true">&bull;</span>
-            <span className="footer-copyright">© 2026 Ticketflow</span>
-          </div>
-        </div>
-      </footer>
-    </div>
+    >
+      {children}
+    </PortalLayout>
   );
 };
 

@@ -1,14 +1,20 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { money, formatDate } from '../../utils/display';
+import * as XLSX from 'xlsx';
+import { money, formatDate, getInitials, isWithinDateRange } from '../../utils/display';
 import { StatusBadge } from '../common/StatusBadge';
 import { Icon } from '../ui/Icon';
 import { Modal } from '../Modal';
-import { api } from '../../services/api';
+import { DateRangePicker } from '../common/DateRangePicker';
+import { SearchInput, PaginationBar } from '../common/FormControls';
+import { KpiStatGrid } from '../common/PageHeader';
+import { useToast } from '../../context/ToastContext';
 
 export const AdminOrdersTab = ({ orders = [] }) => {
+  const toast = useToast();
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('ALL');
+  const [dateRange, setDateRange] = useState({ startDate: null, endDate: null });
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [exporting, setExporting] = useState(false);
@@ -17,30 +23,13 @@ export const AdminOrdersTab = ({ orders = [] }) => {
   // Reset page when filter changes
   useEffect(() => {
     setCurrentPage(1);
-  }, [search, statusFilter]);
-
-  const statusCounts = useMemo(() => {
-    const counts = {
-      ALL: orders.length,
-      COMPLETED: 0,
-      PENDING_PAYMENT: 0,
-      RESERVED: 0,
-      CANCELLED: 0,
-      REFUNDED: 0,
-    };
-    orders.forEach((ord) => {
-      const st = (ord.status || 'COMPLETED').toUpperCase();
-      if (counts[st] !== undefined) counts[st]++;
-      else if (st === 'PAID') counts.COMPLETED++;
-      else if (st === 'EXPIRED') counts.CANCELLED++;
-    });
-    return counts;
-  }, [orders]);
+  }, [search, statusFilter, dateRange]);
 
   // Aggregate executive metrics for the transactions & reports summary
   const summaryMetrics = useMemo(() => {
     const totalTransactions = orders.length;
     let totalCompletedAmount = 0;
+    let completedCount = 0;
     let pendingCount = 0;
     let refundedCount = 0;
 
@@ -49,6 +38,7 @@ export const AdminOrdersTab = ({ orders = [] }) => {
       const amt = Number(ord.total || ord.total_gross || 0);
       if (st === 'COMPLETED' || st === 'PAID') {
         totalCompletedAmount += amt;
+        completedCount++;
       } else if (st === 'PENDING_PAYMENT' || st === 'RESERVED') {
         pendingCount++;
       } else if (st === 'REFUNDED') {
@@ -59,10 +49,34 @@ export const AdminOrdersTab = ({ orders = [] }) => {
     return {
       totalTransactions,
       totalCompletedAmount,
+      completedCount,
       pendingCount,
       refundedCount,
     };
   }, [orders]);
+
+  const statusCounts = useMemo(() => {
+    const counts = {
+      ALL: 0,
+      COMPLETED: 0,
+      PENDING_PAYMENT: 0,
+      CANCELLED: 0,
+      REFUNDED: 0,
+    };
+
+    orders.forEach((ord) => {
+      if (!isWithinDateRange(ord.created_at, dateRange)) return;
+
+      counts.ALL++;
+      const st = (ord.status || 'COMPLETED').toUpperCase();
+      if (counts[st] !== undefined) counts[st]++;
+      else if (st === 'PAID') counts.COMPLETED++;
+      else if (st === 'RESERVED') counts.PENDING_PAYMENT++;
+      else if (st === 'EXPIRED') counts.CANCELLED++;
+    });
+
+    return counts;
+  }, [orders, dateRange]);
 
   const filteredOrders = useMemo(() => {
     return orders.filter((ord) => {
@@ -79,11 +93,12 @@ export const AdminOrdersTab = ({ orders = [] }) => {
         String(ord.id).includes(q);
 
       const statusKey = (ord.status || 'COMPLETED').toUpperCase();
-      const matchesStatus = statusFilter === 'ALL' || statusKey === statusFilter;
+      const normalizedStatus = statusKey === 'RESERVED' ? 'PENDING_PAYMENT' : statusKey;
+      const matchesStatus = statusFilter === 'ALL' || normalizedStatus === statusFilter;
 
-      return matchesSearch && matchesStatus;
+      return matchesSearch && matchesStatus && isWithinDateRange(ord.created_at, dateRange);
     });
-  }, [orders, search, statusFilter]);
+  }, [orders, search, statusFilter, dateRange]);
 
   const totalPages = Math.ceil(filteredOrders.length / pageSize) || 1;
   const paginatedOrders = useMemo(() => {
@@ -91,98 +106,171 @@ export const AdminOrdersTab = ({ orders = [] }) => {
     return filteredOrders.slice(start, start + pageSize);
   }, [filteredOrders, currentPage, pageSize]);
 
+  // Export strictly to Microsoft Excel (.xlsx) format per specification
   const handleExportAudit = async () => {
     setExporting(true);
     try {
-      await api.admin.exportAuditReport();
+      const exportList = filteredOrders.length > 0 ? filteredOrders : orders;
+
+      const data = [
+        [
+          'STT',
+          'Mã Đơn Hàng',
+          'Tên Người Mua',
+          'Email Người Mua',
+          'Sự Kiện',
+          'Tổng Tiền (VNĐ)',
+          'Trạng Thái',
+          'Thời Gian Giao Dịch',
+        ],
+      ];
+
+      const statusMap = {
+        COMPLETED: 'Hoàn tất',
+        PAID: 'Hoàn tất',
+        PENDING_PAYMENT: 'Chờ thanh toán',
+        RESERVED: 'Đang giữ chỗ',
+        CANCELLED: 'Đã hủy',
+        REFUNDED: 'Hoàn tiền',
+        EXPIRED: 'Hết hạn',
+      };
+
+      exportList.forEach((ord, idx) => {
+        const buyerName = ord.buyer_name || ord.buyer?.name || ord.customer_name || 'Khách vãng lai';
+        const buyerEmail = ord.buyer_email || ord.buyer?.email || ord.customer_email || '—';
+        const total = Number(ord.total || ord.total_gross || 0);
+        const st = (ord.status || 'COMPLETED').toUpperCase();
+
+        data.push([
+          idx + 1,
+          ord.orderShortId || `ORD-${ord.id}`,
+          buyerName,
+          buyerEmail,
+          ord.event_title || (ord.event_id ? `Sự kiện #${ord.event_id}` : '—'),
+          total,
+          statusMap[st] || st,
+          ord.created_at ? new Date(ord.created_at).toLocaleString('vi-VN') : '—',
+        ]);
+      });
+
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.aoa_to_sheet(data);
+      ws['!cols'] = [
+        { wch: 6 },
+        { wch: 15 },
+        { wch: 25 },
+        { wch: 28 },
+        { wch: 30 },
+        { wch: 18 },
+        { wch: 16 },
+        { wch: 22 },
+      ];
+      XLSX.utils.book_append_sheet(wb, ws, 'Giao Dịch Sàn');
+      XLSX.writeFile(wb, 'bao_cao_giao_dich_san_ticketflow.xlsx');
+
+      toast.success('Đã xuất báo cáo giao dịch (.xlsx) thành công!', 'Xuất Excel');
     } catch (err) {
-      console.error('Lỗi tải báo cáo kiểm toán:', err);
+      console.error('Lỗi xuất báo cáo Excel:', err);
+      toast.error(err.message || 'Lỗi xuất file Excel', 'Xuất Excel');
     } finally {
       setExporting(false);
     }
   };
 
   return (
-    <section className="admin-table-card stack gap-md">
-      {/* Transaction & Report Mini-Summary Banner */}
-      <div className="grid-4-cols gap-sm">
-        <div className="card p-sm border flex items-center gap-sm">
-          <div className="kpi-icon-wrap" style={{ background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6', marginBottom: 0, padding: '8px', borderRadius: '8px' }}>
-            <Icon name="receipt" size="sm" ariaHidden />
-          </div>
-          <div>
-            <span className="muted text-xs uppercase font-semibold tracking-wider">Tổng Giao Dịch</span>
-            <div className="text-lg font-bold font-mono text-main">{summaryMetrics.totalTransactions} đơn</div>
-          </div>
-        </div>
+    <div className="stack gap-md" role="tabpanel" id="admin-orders-panel">
+      {/* Transaction & Financial Summary KPI Grid */}
+      <KpiStatGrid
+        cards={[
+          {
+            icon: 'receipt',
+            bg: 'rgba(59, 130, 246, 0.1)',
+            color: '#2563eb',
+            title: 'Tổng giao dịch',
+            value: summaryMetrics.totalTransactions,
+            unit: 'đơn',
+            footLeft: 'Tỷ lệ hoàn tất',
+            footRight: `${summaryMetrics.totalTransactions ? Math.round((summaryMetrics.completedCount / summaryMetrics.totalTransactions) * 100) : 0}%`,
+            footCls: 'text-good',
+          },
+          {
+            icon: 'dollar',
+            bg: 'rgba(16, 185, 129, 0.1)',
+            color: '#10b981',
+            title: 'Thực thu hoàn tất',
+            value: money(summaryMetrics.totalCompletedAmount),
+            valueCls: 'text-good',
+            footLeft: 'Đơn hoàn tất',
+            footRight: `${summaryMetrics.completedCount} đơn`,
+            footCls: 'text-good',
+          },
+          {
+            icon: 'clock',
+            bg: 'rgba(245, 158, 11, 0.1)',
+            color: '#f59e0b',
+            title: 'Chờ thanh toán',
+            value: summaryMetrics.pendingCount,
+            unit: 'đơn',
+            valueCls: 'text-amber',
+            footLeft: 'Đơn chờ thanh toán',
+            footRight: `${summaryMetrics.totalTransactions ? Math.round((summaryMetrics.pendingCount / summaryMetrics.totalTransactions) * 100) : 0}%`,
+            footCls: 'text-amber',
+          },
+          {
+            icon: 'alert',
+            bg: 'rgba(168, 85, 247, 0.1)',
+            color: '#a855f7',
+            title: 'Đã hoàn tiền',
+            value: summaryMetrics.refundedCount,
+            unit: 'đơn',
+            valueCls: 'text-purple',
+            footLeft: 'Tỷ lệ hoàn tiền',
+            footRight: `${summaryMetrics.totalTransactions ? ((summaryMetrics.refundedCount / summaryMetrics.totalTransactions) * 100).toFixed(1) : 0}%`,
+            footCls: 'text-purple',
+          },
+        ]}
+      />
 
-        <div className="card p-sm border flex items-center gap-sm">
-          <div className="kpi-icon-wrap" style={{ background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', marginBottom: 0, padding: '8px', borderRadius: '8px' }}>
-            <Icon name="dollar" size="sm" ariaHidden />
-          </div>
-          <div>
-            <span className="muted text-xs uppercase font-semibold tracking-wider">Thực Thu Hoàn Tất</span>
-            <div className="text-lg font-bold font-mono text-good">{money(summaryMetrics.totalCompletedAmount)}</div>
-          </div>
-        </div>
+      <section className="admin-table-card">
 
-        <div className="card p-sm border flex items-center gap-sm">
-          <div className="kpi-icon-wrap" style={{ background: 'rgba(245, 158, 11, 0.1)', color: '#f59e0b', marginBottom: 0, padding: '8px', borderRadius: '8px' }}>
-            <Icon name="clock" size="sm" ariaHidden />
-          </div>
-          <div>
-            <span className="muted text-xs uppercase font-semibold tracking-wider">Chờ / Giữ Chỗ</span>
-            <div className="text-lg font-bold font-mono text-amber">{summaryMetrics.pendingCount} đơn</div>
-          </div>
-        </div>
-
-        <div className="card p-sm border flex items-center gap-sm">
-          <div className="kpi-icon-wrap" style={{ background: 'rgba(168, 85, 247, 0.1)', color: '#a855f7', marginBottom: 0, padding: '8px', borderRadius: '8px' }}>
-            <Icon name="alert" size="sm" ariaHidden />
-          </div>
-          <div>
-            <span className="muted text-xs uppercase font-semibold tracking-wider">Đã Hoàn Tiền</span>
-            <div className="text-lg font-bold font-mono text-purple">{summaryMetrics.refundedCount} đơn</div>
-          </div>
-        </div>
-      </div>
-
-      {/* Search, Filter Toolbar & Export Report Action */}
+      {/* Search, DateRangePicker & Filter Toolbar */}
       <div className="admin-toolbar flex justify-between items-center flex-wrap gap-sm">
         <div className="admin-toolbar-left flex items-center gap-sm flex-wrap flex-1">
-          <div className="admin-search-wrapper">
-            <label htmlFor="admin-orders-search" className="sr-only">Tìm theo mã đơn, email người mua, ID</label>
-            <span className="admin-search-icon" aria-hidden="true">
-              <Icon name="search" size="xs" ariaHidden />
-            </span>
-            <input
-              id="admin-orders-search"
-              type="search"
-              className="admin-search-input"
-              placeholder="Tìm theo mã đơn, email người mua, ID..."
-              aria-label="Tìm kiếm theo mã đơn, email người mua hoặc ID"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
+          <SearchInput
+            id="admin-orders-search"
+            value={search}
+            onChange={setSearch}
+            placeholder="Tìm theo mã đơn, email..."
+            ariaLabel="Tìm kiếm theo mã đơn, email người mua hoặc ID"
+          />
+
+          {/* DateRangePicker ("Cuốn lịch" lọc thời gian bắt đầu và kết thúc) */}
+          <div className="flex items-center gap-2">
+            <DateRangePicker
+              startDate={dateRange.startDate}
+              endDate={dateRange.endDate}
+              onChange={(newRange) => setDateRange(newRange)}
+              placeholder="Lọc theo ngày"
             />
-            {search && (
+            {(dateRange.startDate || dateRange.endDate) && (
               <button
                 type="button"
-                className="admin-search-clear"
-                onClick={() => setSearch('')}
-                aria-label="Xóa từ khóa tìm kiếm"
+                className="btn-clear-date-filter"
+                onClick={() => setDateRange({ startDate: null, endDate: null })}
+                title="Bỏ lọc theo ngày"
+                aria-label="Bỏ lọc theo khoảng thời gian"
               >
                 <Icon name="x" size="xs" ariaHidden />
               </button>
             )}
           </div>
 
-          <div className="filter-pills flex items-center gap-xs flex-wrap">
+          <div className="filter-pills flex items-center gap-xs flex-wrap" role="group" aria-label="Lọc theo trạng thái đơn hàng">
             <span className="muted text-xs mr-xs font-semibold">Trạng thái:</span>
             {[
               { key: 'ALL', label: 'Tất cả' },
               { key: 'COMPLETED', label: 'Hoàn tất' },
               { key: 'PENDING_PAYMENT', label: 'Chờ thanh toán' },
-              { key: 'RESERVED', label: 'Đang giữ chỗ' },
               { key: 'CANCELLED', label: 'Đã hủy' },
               { key: 'REFUNDED', label: 'Hoàn tiền' },
             ].map(({ key, label }) => (
@@ -198,17 +286,17 @@ export const AdminOrdersTab = ({ orders = [] }) => {
           </div>
         </div>
 
-        {/* Financial & Audit Export Report Button */}
-        <div className="admin-toolbar-right">
+        {/* Financial & Audit Export Report Button (Excel .xlsx only, no CSV) */}
+        <div className="admin-toolbar-right shrink-0">
           <button
             type="button"
-            className="btn btn-sm btn-primary flex items-center gap-1.5"
+            className="btn btn-sm btn-primary flex items-center gap-1.5 shadow-sm"
             onClick={handleExportAudit}
             disabled={exporting}
-            title="Xuất tệp báo cáo đối soát tài chính toàn sàn dạng CSV"
+            title="Xuất tệp báo cáo giao dịch toàn sàn sang Microsoft Excel (.xlsx)"
           >
             <Icon name="download" size="xs" ariaHidden />
-            <span>{exporting ? 'Đang xuất báo cáo...' : 'Xuất Báo Cáo (CSV)'}</span>
+            <span>{exporting ? 'Đang xuất Excel...' : 'Xuất Báo Cáo (Excel)'}</span>
           </button>
         </div>
       </div>
@@ -218,21 +306,45 @@ export const AdminOrdersTab = ({ orders = [] }) => {
         <table className="data-table admin-modern-table" style={{ width: '100%', minWidth: '850px' }}>
           <thead>
             <tr>
-              <th style={{ width: '100px' }}>Mã Đơn</th>
-              <th style={{ minWidth: '150px' }}>Người mua</th>
-              <th style={{ minWidth: '160px' }}>Sự kiện</th>
-              <th style={{ width: '110px' }}>Tổng tiền</th>
-              <th style={{ width: '80px' }}>Cổng</th>
-              <th style={{ width: '105px' }}>Trạng thái</th>
-              <th style={{ width: '95px' }}>Thời gian</th>
-              <th style={{ width: '140px' }} className="text-right">Hóa đơn & Biên lai</th>
+              <th style={{ width: '115px' }}>Mã Đơn</th>
+              <th style={{ minWidth: '190px' }}>Người mua</th>
+              <th style={{ minWidth: '180px' }}>Sự kiện</th>
+              <th style={{ width: '140px' }}>Tổng tiền</th>
+              <th style={{ width: '130px' }}>Trạng thái</th>
+              <th style={{ width: '130px' }}>Thời gian</th>
+              <th style={{ width: '110px' }} className="text-right">Hóa đơn</th>
             </tr>
           </thead>
           <tbody>
             {filteredOrders.length === 0 ? (
               <tr>
-                <td colSpan="8" className="text-center p-xl muted">
-                  Không tìm thấy đơn hàng hay lịch sử giao dịch nào phù hợp.
+                <td colSpan="7" className="text-center py-12 px-4">
+                  <div className="flex flex-col items-center justify-center text-muted">
+                    <div className="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 mb-3">
+                      <Icon name="receipt" size="lg" ariaHidden />
+                    </div>
+                    <div className="font-semibold text-sm text-slate-700 dark:text-slate-300">
+                      Không tìm thấy đơn hàng hay giao dịch nào
+                    </div>
+                    <p className="text-xs text-muted max-w-sm mt-1 mb-3">
+                      {search || statusFilter !== 'ALL' || dateRange.startDate || dateRange.endDate
+                        ? 'Không có kết quả khớp với điều kiện tìm kiếm và bộ lọc hiện tại.'
+                        : 'Hiện chưa có giao dịch nào được ghi nhận trên hệ thống.'}
+                    </p>
+                    {(search || statusFilter !== 'ALL' || dateRange.startDate || dateRange.endDate) && (
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-xs"
+                        onClick={() => {
+                          setSearch('');
+                          setStatusFilter('ALL');
+                          setDateRange({ startDate: null, endDate: null });
+                        }}
+                      >
+                        Đặt lại bộ lọc
+                      </button>
+                    )}
+                  </div>
                 </td>
               </tr>
             ) : (
@@ -244,55 +356,63 @@ export const AdminOrdersTab = ({ orders = [] }) => {
                 return (
                   <tr key={ord.id}>
                     <td>
-                      <strong className="badge badge-secondary font-mono text-xs">
+                      <span className="font-mono text-xs font-semibold text-slate-800 dark:text-slate-200">
                         {ord.orderShortId || `ORD-${ord.id}`}
-                      </strong>
+                      </span>
                     </td>
                     <td>
-                      <div className="font-semibold text-sm text-slate-900 dark:text-slate-100">{buyerName}</div>
-                      <div className="text-xs muted font-mono">{buyerEmail}</div>
+                      <div className="flex items-center gap-2.5">
+                        <span
+                          className="admin-avatar admin-avatar-attendee shrink-0"
+                          style={{ width: '32px', height: '32px', fontSize: '0.75rem', fontWeight: 600 }}
+                          aria-hidden="true"
+                        >
+                          {getInitials(buyerName, buyerEmail)}
+                        </span>
+                        <div className="min-w-0">
+                          <div className="font-semibold text-sm text-slate-900 dark:text-slate-100 truncate" title={buyerName}>
+                            {buyerName}
+                          </div>
+                          <div className="text-xs text-slate-500 dark:text-slate-400 truncate" title={buyerEmail}>
+                            {buyerEmail}
+                          </div>
+                        </div>
+                      </div>
                     </td>
                     <td>
-                      <div className="text-sm font-semibold text-slate-800 dark:text-slate-200">{ord.event_title || `Sự kiện #${ord.event_id}`}</div>
+                      <div className="flex items-center gap-1.5 min-w-0" title={ord.event_title || `Sự kiện #${ord.event_id}`}>
+                        <span className="text-slate-400 dark:text-slate-500 shrink-0">
+                          <Icon name="calendar" size="xs" ariaHidden />
+                        </span>
+                        <span className="text-sm font-medium text-slate-800 dark:text-slate-200 truncate max-w-[200px]">
+                          {ord.event_title || `Sự kiện #${ord.event_id}`}
+                        </span>
+                      </div>
                     </td>
                     <td>
-                      <strong className="text-emerald-600 dark:text-emerald-400 font-mono text-sm">
+                      <span className="font-extrabold text-sm text-slate-900 dark:text-slate-100 tabular-nums">
                         {money(total)}
-                      </strong>
-                    </td>
-                    <td>
-                      <span className="badge badge-subtle font-mono text-xs">
-                        {ord.payment_gateway || ord.payment_method || 'VNPAY'}
                       </span>
                     </td>
                     <td>
                       <StatusBadge status={ord.status || 'COMPLETED'} />
                     </td>
                     <td>
-                      <span className="muted text-xs font-mono">{formatDate(ord.created_at)}</span>
+                      <div className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">
+                        <Icon name="calendar" size="xs" className="text-slate-400 shrink-0" ariaHidden />
+                        <span className="font-mono">{formatDate(ord.created_at)}</span>
+                      </div>
                     </td>
                     <td className="text-right">
-                      <div className="table-actions justify-end flex items-center gap-1 flex-nowrap">
-                        <button
-                          type="button"
-                          className="btn btn-xs btn-primary inline-flex items-center gap-1"
-                          onClick={() => setSelectedOrder(ord)}
-                          title="Xem chi tiết hóa đơn thanh toán"
-                        >
-                          <Icon name="receipt" size="2xs" ariaHidden />
-                          <span>Hóa đơn</span>
-                        </button>
-                        <Link
-                          to={`/receipt/${ord.id}`}
-                          className="btn btn-xs btn-secondary inline-flex items-center gap-1"
-                          style={{ whiteSpace: 'nowrap' }}
-                          target="_blank"
-                          rel="noreferrer"
-                          title="Mở biên lai gốc trong tab mới"
-                        >
-                          <Icon name="external-link" size="2xs" ariaHidden />
-                        </Link>
-                      </div>
+                      <button
+                        type="button"
+                        className="btn btn-xs btn-primary inline-flex items-center gap-1.5 font-medium shadow-xs hover:shadow transition-all"
+                        onClick={() => setSelectedOrder(ord)}
+                        title="Xem chi tiết hóa đơn thanh toán"
+                      >
+                        <Icon name="receipt" size="xs" ariaHidden />
+                        <span>Hóa đơn</span>
+                      </button>
                     </td>
                   </tr>
                 );
@@ -303,50 +423,14 @@ export const AdminOrdersTab = ({ orders = [] }) => {
       </div>
 
       {/* Pagination Controls */}
-      <div className="admin-pagination-bar">
-        <div>
-          Hiển thị <strong>{filteredOrders.length === 0 ? 0 : (currentPage - 1) * pageSize + 1}</strong> – <strong>{Math.min(currentPage * pageSize, filteredOrders.length)}</strong> trên tổng số <strong>{filteredOrders.length}</strong> đơn hàng
-        </div>
-        {totalPages > 1 && (
-          <div className="admin-page-controls">
-            <button
-              type="button"
-              className="admin-page-btn"
-              disabled={currentPage === 1}
-              onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
-              aria-label="Trang trước"
-            >
-              &larr;
-            </button>
-            {Array.from({ length: totalPages }, (_, i) => i + 1)
-              .filter((page) => page === 1 || page === totalPages || Math.abs(page - currentPage) <= 1)
-              .map((page, idx, arr) => {
-                const prev = arr[idx - 1];
-                return (
-                  <React.Fragment key={page}>
-                    {prev && page - prev > 1 && <span className="muted px-1">...</span>}
-                    <button
-                      type="button"
-                      className={`admin-page-btn ${currentPage === page ? 'active' : ''}`}
-                      onClick={() => setCurrentPage(page)}
-                    >
-                      {page}
-                    </button>
-                  </React.Fragment>
-                );
-              })}
-            <button
-              type="button"
-              className="admin-page-btn"
-              disabled={currentPage === totalPages}
-              onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
-              aria-label="Trang sau"
-            >
-              &rarr;
-            </button>
-          </div>
-        )}
-      </div>
+      <PaginationBar
+        currentPage={currentPage}
+        totalPages={totalPages}
+        totalItems={filteredOrders.length}
+        pageSize={pageSize}
+        itemLabel="đơn hàng"
+        onPageChange={setCurrentPage}
+      />
 
       {/* Payment Invoice Detail Modal */}
       {selectedOrder && (
@@ -428,6 +512,7 @@ export const AdminOrdersTab = ({ orders = [] }) => {
         </Modal>
       )}
     </section>
+  </div>
   );
 };
 

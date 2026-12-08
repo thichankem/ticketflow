@@ -23,11 +23,8 @@ export const EventTiersSection = ({
       <div className="flex justify-between items-center mb-md">
         <div>
           <h2 className="card-title text-lg font-bold m-0">
-            5. Thiết lập Hạng vé ban đầu
+            4. Thiết lập Hạng vé ban đầu
           </h2>
-          <p className="text-muted text-xs m-0">
-            Người mua chọn hạng vé khi mua, xếp chỗ tự do (Open Seating).
-          </p>
         </div>
         <button
           type="button"
@@ -54,7 +51,7 @@ export const EventTiersSection = ({
               type="text"
               className="input flex-1"
               style={{ minWidth: '160px' }}
-              placeholder="Tên hạng vé (VD: VIP, Standard)"
+              placeholder="Tên hạng vé"
               value={tier.name}
               onChange={(e) => onUpdateTier(tier.id, 'name', e.target.value)}
               required

@@ -87,52 +87,7 @@ export const EmptyStateIllustration = ({
     );
   }
 
-  // 2. Empty Cart State
-  if (type === 'empty-cart') {
-    return (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 160 120"
-        width={size}
-        height={(size * 120) / 160}
-        fill="none"
-        className={`tf-empty-illustration ${className}`}
-        aria-hidden={isDecorative}
-        aria-label={ariaLabel}
-        role={isDecorative ? 'presentation' : 'img'}
-      >
-        <circle cx="80" cy="60" r="48" fill="var(--teal-500, #14b8a6)" fillOpacity="0.1" filter="blur(14px)" />
-
-        {/* Empty Shopping Cart Linework */}
-        <path
-          d="M 40 40 L 52 40 L 64 78 L 108 78 L 118 48 L 56 48"
-          stroke="var(--teal-600, #0d9488)"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="68" cy="90" r="6" stroke="var(--teal-600, #0d9488)" strokeWidth="2.5" />
-        <circle cx="104" cy="90" r="6" stroke="var(--teal-600, #0d9488)" strokeWidth="2.5" />
-
-        {/* Floating Ticket Stub hovering above cart */}
-        <g transform="translate(70, 24) rotate(-8)">
-          <rect
-            x="0"
-            y="0"
-            width="32"
-            height="18"
-            rx="4"
-            fill="var(--bg-surface, #ffffff)"
-            stroke="var(--amber-500, #f59e0b)"
-            strokeWidth="2"
-          />
-          <line x1="20" y1="2" x2="20" y2="16" stroke="var(--amber-500, #f59e0b)" strokeDasharray="2 2" />
-        </g>
-      </svg>
-    );
-  }
-
-  // 3. Empty Notifications State
+  // 2. Empty Notifications State
   if (type === 'empty-notifications' || type === 'no-notifications') {
     return (
       <svg

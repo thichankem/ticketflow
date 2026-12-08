@@ -1,4 +1,5 @@
 import React from 'react';
+import { SearchableProvinceSelect } from '../../common/SearchableProvinceSelect';
 
 /**
  * EventBasicSection Component
@@ -34,7 +35,7 @@ export const EventBasicSection = ({
             className="input"
             value={formData.title}
             onChange={onChange}
-            placeholder="VD: Tech Conference Vietnam 2026"
+            placeholder="Nhập tên sự kiện"
             required
             disabled={saving}
           />
@@ -83,32 +84,21 @@ export const EventBasicSection = ({
         </div>
 
         <div className="form-group">
-          <label htmlFor="event-province-select" className="form-label">
+          <label htmlFor="event-province-select" className="form-label required">
             Tỉnh / Thành phố tổ chức
           </label>
-          <select
+          <SearchableProvinceSelect
             id="event-province-select"
             name="province"
-            className="select"
             value={formData.province}
             onChange={onChange}
             disabled={saving}
-          >
-            {provinces.length > 0 ? (
-              provinces.map((p) => (
-                <option key={p.name || p} value={p.name || p}>
-                  {p.name || p}
-                </option>
-              ))
-            ) : (
-              <>
-                <option value="Hồ Chí Minh">TP. Hồ Chí Minh</option>
-                <option value="Hà Nội">TP. Hà Nội</option>
-                <option value="Đà Nẵng">TP. Đà Nẵng</option>
-                <option value="Cần Thơ">TP. Cần Thơ</option>
-              </>
-            )}
-          </select>
+            required={true}
+            placeholder="Chọn tỉnh / thành phố..."
+            ariaLabel="Tỉnh hoặc Thành phố tổ chức sự kiện"
+            includeIcon={true}
+            className="w-full"
+          />
         </div>
 
         <div className="form-group col-span-2">
@@ -122,7 +112,7 @@ export const EventBasicSection = ({
             className="input"
             value={formData.location}
             onChange={onChange}
-            placeholder="VD: Trung tâm Hội nghị SECC, 799 Nguyễn Văn Linh, Q.7, TP.HCM"
+            placeholder="Nhập địa điểm cụ thể"
             disabled={saving}
           />
         </div>
@@ -161,12 +151,9 @@ export const EventBasicSection = ({
       <div className="form-group mt-md">
         <label
           htmlFor="event-description-textarea"
-          className="form-label font-semibold flex items-center justify-between"
+          className="form-label font-semibold"
         >
-          <span>Mô tả ngắn tóm tắt (Hiển thị ở thẻ sự kiện & tìm kiếm)</span>
-          <span className="text-xs font-normal text-muted">
-            Phần nội dung chi tiết & lịch trình mốc thời gian thiết lập ở Mục 2 bên dưới
-          </span>
+          Mô tả ngắn tóm tắt
         </label>
         <textarea
           id="event-description-textarea"
@@ -175,7 +162,7 @@ export const EventBasicSection = ({
           rows="2"
           value={formData.description}
           onChange={onChange}
-          placeholder="Nhập 1-2 câu tóm tắt nhanh để hiển thị ở thẻ sự kiện và kết quả tìm kiếm..."
+          placeholder="Nhập mô tả ngắn..."
           disabled={saving}
         />
       </div>

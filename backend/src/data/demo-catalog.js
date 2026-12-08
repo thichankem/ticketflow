@@ -4,6 +4,19 @@
  * Additional events are inserted with higher ids so GET /events[0] remains the summit.
  */
 
+// Public asset base URL comes from the environment; nothing is hardcoded here.
+const SUPABASE_BASE = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
+const catalogEventCover = (num) =>
+  SUPABASE_BASE
+    ? `${SUPABASE_BASE}/storage/v1/object/public/event-images/catalog/events/${num}/cover.webp`
+    : `/uploads/event-images/catalog/events/${num}/cover.webp`;
+
+const daysFromNowIso = (days, hourUtc = 9) => {
+  const d = new Date(Date.now() + days * 86400000);
+  d.setUTCHours(hourUtc, 0, 0, 0);
+  return d.toISOString();
+};
+
 export const demoEvents = [
   {
     id: 1,
@@ -11,11 +24,12 @@ export const demoEvents = [
     title: 'Global Tech Summit 2026',
     description: '<p>Premier developer conference on cloud, AI and distributed systems.</p><p>Three days of keynotes, hallway tracks, and late-night architecture reviews at Moscone Center.</p>',
     status: 'LIVE',
-    starts_at: '2026-12-01T09:00:00Z',
-    ends_at: '2026-12-03T18:00:00Z',
-    location: 'Moscone Center, San Francisco',
+    starts_at: daysFromNowIso(14, 9),
+    ends_at: daysFromNowIso(16, 18),
+    location: 'TP. Hồ Chí Minh',
+    province_code: 'HCM',
     category: 'TECH',
-    cover: '/images/events/summit.svg',
+    cover: catalogEventCover('001'),
   },
   {
     id: 2,
@@ -23,11 +37,12 @@ export const demoEvents = [
     title: 'Saigon Jazz Night',
     description: '<p>A seated evening of quartet sets, vinyl interludes, and a late trumpet encore on the Saigon riverfront.</p><ul><li>Doors 19:00</li><li>Two sets, no standing pit</li></ul>',
     status: 'LIVE',
-    starts_at: '2026-11-21T12:00:00Z',
-    ends_at: '2026-11-21T16:00:00Z',
+    starts_at: daysFromNowIso(21, 12),
+    ends_at: daysFromNowIso(21, 16),
     location: 'Riverside Hall, Ho Chi Minh City',
+    province_code: 'HCM',
     category: 'MUSIC',
-    cover: '/images/events/jazz.svg',
+    cover: catalogEventCover('002'),
   },
   {
     id: 3,
@@ -35,11 +50,12 @@ export const demoEvents = [
     title: 'Dalat Highland Marathon',
     description: '<p>Pine-ridge start, mist on the switchbacks, and a finish festival in the old market square.</p><p>10K and half-marathon share the same bib pickup window.</p>',
     status: 'LIVE',
-    starts_at: '2026-12-14T23:00:00Z',
-    ends_at: '2026-12-15T08:00:00Z',
+    starts_at: daysFromNowIso(28, 6),
+    ends_at: daysFromNowIso(28, 15),
     location: 'Xuan Huong Lake, Dalat',
+    province_code: 'LD',
     category: 'SPORTS',
-    cover: '/images/events/marathon.svg',
+    cover: catalogEventCover('003'),
   },
   {
     id: 4,
@@ -47,11 +63,12 @@ export const demoEvents = [
     title: 'Indie Film Weekend',
     description: '<p>Four features, two shorts blocks, and a director conversation under a single weekend pass.</p><p>Seats are numbered. Late entry waits for the next reel.</p>',
     status: 'LIVE',
-    starts_at: '2027-01-09T01:00:00Z',
-    ends_at: '2027-01-10T15:00:00Z',
+    starts_at: daysFromNowIso(35, 8),
+    ends_at: daysFromNowIso(36, 18),
     location: 'National Cinema, Hanoi',
+    province_code: 'HN',
     category: 'FILM',
-    cover: '/images/events/film.svg',
+    cover: catalogEventCover('004'),
   },
   {
     id: 5,
@@ -59,11 +76,12 @@ export const demoEvents = [
     title: 'Riverside Community Meetup',
     description: '<p>A free Saturday meetup for neighborhood organizers, student clubs, and first-time speakers.</p><p>Bring a name tag. Supporter tickets keep the coffee table stocked.</p>',
     status: 'LIVE',
-    starts_at: '2026-11-28T02:00:00Z',
-    ends_at: '2026-11-28T06:00:00Z',
+    starts_at: daysFromNowIso(42, 2),
+    ends_at: daysFromNowIso(42, 6),
     location: 'Bach Dang Wharf, Ho Chi Minh City',
+    province_code: 'HCM',
     category: 'COMMUNITY',
-    cover: '/images/events/meetup.svg',
+    cover: catalogEventCover('005'),
   },
   {
     id: 6,
@@ -71,11 +89,12 @@ export const demoEvents = [
     title: 'Midnight EDM Flash Sale',
     description: '<p>One warehouse, three rooms, and a deliberately small floor allocation.</p><p>When the last ticket is held, the next buyer gets a sold-out response. No oversell.</p>',
     status: 'LIVE',
-    starts_at: '2026-12-31T15:00:00Z',
-    ends_at: '2027-01-01T04:00:00Z',
-    location: 'Warehouse 9, District 4',
+    starts_at: daysFromNowIso(49, 15),
+    ends_at: daysFromNowIso(50, 4),
+    location: 'Warehouse 9, District 4, Ho Chi Minh City',
+    province_code: 'HCM',
     category: 'MUSIC',
-    cover: '/images/events/edm.svg',
+    cover: catalogEventCover('006'),
   },
   {
     id: 7,
@@ -83,11 +102,12 @@ export const demoEvents = [
     title: 'Startup Pitch Night',
     description: '<p>Eight founders, five minutes each, and a room of operators who actually stay for the questions.</p><p>Audience seats are free. Founder badges include rehearsal time.</p>',
     status: 'LIVE',
-    starts_at: '2027-02-05T11:00:00Z',
-    ends_at: '2027-02-05T14:30:00Z',
+    starts_at: daysFromNowIso(60, 11),
+    ends_at: daysFromNowIso(60, 15),
     location: 'The Hive, Da Nang',
+    province_code: 'DN',
     category: 'BUSINESS',
-    cover: '/images/events/pitch.svg',
+    cover: catalogEventCover('007'),
   },
   {
     id: 8,
@@ -95,11 +115,12 @@ export const demoEvents = [
     title: 'UX Studio Workshop',
     description: '<p>A full-day critique studio: research walls, interface redlines, and a printed take-home brief.</p><p>Student pricing is a separate tier with the same seat.</p>',
     status: 'LIVE',
-    starts_at: '2027-03-12T01:30:00Z',
-    ends_at: '2027-03-12T10:00:00Z',
-    location: 'Design Hall, District 1',
+    starts_at: daysFromNowIso(75, 2),
+    ends_at: daysFromNowIso(75, 10),
+    location: 'Design Hall, District 1, Ho Chi Minh City',
+    province_code: 'HCM',
     category: 'DESIGN',
-    cover: '/images/events/ux.svg',
+    cover: catalogEventCover('008'),
   },
 ];
 
@@ -292,11 +313,14 @@ export const demoTiers = [
 ];
 
 function promo(partial) {
+  const defaultExpiry = daysFromNowIso(365, 23);
   return {
     discount_type: 'PERCENTAGE',
     max_uses: 40,
     used_count: 0,
     is_active: true,
+    expiry: defaultExpiry,
+    expiry_date: defaultExpiry,
     ...partial,
   };
 }

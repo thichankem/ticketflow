@@ -3,10 +3,10 @@ import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
-import { eventStart, formatDate, money, plainText, startingPrice, toneClass, eventCoverImage, EVENT_CATEGORIES } from '../utils/display';
-import { VIETNAM_PROVINCES } from '../utils/location';
-import SliderSection from '../components/SliderSection';
+import { money, startingPrice, eventCoverImage, EVENT_CATEGORIES, SUPABASE_DEFAULT_EVENT_COVER } from '../utils/display';
+import SliderSection, { EventSliderCard } from '../components/SliderSection';
 import CategoryScrollNav from '../components/common/CategoryScrollNav';
+import { SearchableProvinceSelect } from '../components/common/SearchableProvinceSelect';
 import { Icon } from '../components/ui/Icon';
 
 /**
@@ -74,14 +74,20 @@ export const HomePage = () => {
     setNotificationState(message);
     setTimeout(() => {
       setNotificationState(null);
-    }, 4000);
+    }, 2500);
+  };
+
+  const handleNotifyMe = (event) => {
+    showToast(`Đã đăng ký nhắc nhở mở bán cho "${event?.title || 'sự kiện'}"!`);
   };
 
   // Save selected province to localStorage
   const handleProvinceChange = (e) => {
-    const prov = e.target.value;
-    setUserProvince(prov);
-    localStorage.setItem('tf_user_province', prov);
+    const prov = typeof e === 'string' ? e : e?.target?.value;
+    if (prov) {
+      setUserProvince(prov);
+      localStorage.setItem('tf_user_province', prov);
+    }
   };
 
   useEffect(() => {
@@ -140,7 +146,7 @@ export const HomePage = () => {
         .filter((e) => {
           const et = new Date(e.end_date || e.ends_at || 0).getTime();
           if (!isNaN(et) && et > 0 && et <= now) return false;
-          return e.status === 'PUBLISHED' || !e.status;
+          return e.status === 'LIVE' || e.status === 'PUBLISHED' || !e.status;
         })
         .sort((a, b) => {
           const da = new Date(a.sale_start_date || a.created_at || a.start_date || 0).getTime();
@@ -209,22 +215,16 @@ export const HomePage = () => {
         </div>
 
         <div className="hero-location-picker">
-          <Icon name="location" size={18} className="pin-icon" ariaHidden />
           <label htmlFor="userProvinceSelect" className="sr-only">Vị trí của bạn</label>
-          <select
+          <SearchableProvinceSelect
             id="userProvinceSelect"
+            name="userProvince"
             value={userProvince}
             onChange={handleProvinceChange}
-            className="location-select"
             title="Chọn tỉnh/thành của bạn để tính khoảng cách"
-            aria-label="Chọn tỉnh thành của bạn để tính khoảng cách"
-          >
-            {VIETNAM_PROVINCES.map((prov) => (
-              <option key={prov.code} value={prov.name}>
-                {prov.name}
-              </option>
-            ))}
-          </select>
+            ariaLabel="Chọn tỉnh thành của bạn để tính khoảng cách"
+            includeIcon={true}
+          />
         </div>
       </form>
 
@@ -250,50 +250,14 @@ export const HomePage = () => {
             </Link>
           }
         >
-          {recommendations.map((event) => {
-            const from = startingPrice(event.ticket_tiers || event.tiers);
-
-            return (
-              <article key={`rec-slide-${event.id}`} className="tkb-card">
-                <div className={`tkb-card-cover ${toneClass(event.category)}`}>
-                  <img
-                    src={eventCoverImage(event)}
-                    alt={event.title}
-                    loading="lazy"
-                    onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/images/events/summit.svg'; }}
-                  />
-                  <div className="tkb-card-cover-badges">
-                    <span className="tkb-category-chip">{event.category || 'Nổi bật'}</span>
-                  </div>
-                </div>
-
-                <div className="tkb-card-body">
-                  <span className="tkb-card-price">
-                    {from === null ? 'Đang cập nhật' : from === 0 ? 'MIỄN PHÍ' : `Từ ${money(from)}`}
-                  </span>
-
-                  <h3 className="tkb-card-title">
-                    <Link to={`/events/${event.id}`}>{event.title}</Link>
-                  </h3>
-
-                  <div className="tkb-card-meta">
-                    <span className="tkb-meta-item">
-                      {formatDate(eventStart(event))}
-                    </span>
-                    <span className="tkb-meta-item">
-                      {event.location ? event.location.split(',')[0] : 'Toàn quốc'}
-                    </span>
-                  </div>
-
-                  <div className="tkb-card-action">
-                    <Link to={`/events/${event.id}`} className="tkb-btn-book">
-                      Đặt vé ngay
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+          {recommendations.map((event) => (
+            <EventSliderCard
+              key={`rec-slide-${event.id}`}
+              event={event}
+              ctaTo={user ? `/events/${event.id}` : `/login?redirect=${encodeURIComponent(`/events/${event.id}`)}`}
+              ctaLabel={user ? 'Đặt vé ngay' : 'Đăng nhập để đặt vé'}
+            />
+          ))}
         </SliderSection>
       )}
 
@@ -319,32 +283,30 @@ export const HomePage = () => {
       {/* ====================================================================
           PHẦN 2: SỰ KIỆN SẮP TỚI
           ==================================================================== */}
-      {upcomingEvents.length > 0 && (
-        <SliderSection
-          id="section-upcoming"
-          title="Sự kiện sắp diễn ra"
-          cardBasis="portrait"
-          actionButton={
-            <div className="tkb-tabs">
-              <button
-                type="button"
-                className={`tkb-tab-btn ${upcomingTab === 'coming_soon' ? 'active' : ''}`}
-                onClick={() => setUpcomingTab('coming_soon')}
-              >
-                {t('home.upcoming_heading', 'Sắp diễn ra')}
-              </button>
-              <button
-                type="button"
-                className={`tkb-tab-btn ${upcomingTab === 'newly_opened' ? 'active' : ''}`}
-                onClick={() => setUpcomingTab('newly_opened')}
-              >
-                {t('home.featured_heading', 'Mới mở bán')}
-              </button>
-            </div>
-          }
-        >
-          {upcomingEvents.map((event) => {
-            const from = startingPrice(event.ticket_tiers || event.tiers);
+      <SliderSection
+        id="section-upcoming"
+        title="Sự kiện sắp diễn ra"
+        cardBasis="portrait"
+        actionButton={
+          <div className="tkb-tabs">
+            <button
+              type="button"
+              className={`tkb-tab-btn ${upcomingTab === 'coming_soon' ? 'active' : ''}`}
+              onClick={() => setUpcomingTab('coming_soon')}
+            >
+              {t('home.upcoming_heading', 'Sắp diễn ra')}
+            </button>
+            <button
+              type="button"
+              className={`tkb-tab-btn ${upcomingTab === 'newly_opened' ? 'active' : ''}`}
+              onClick={() => setUpcomingTab('newly_opened')}
+            >
+              {t('home.featured_heading', 'Mới mở bán')}
+            </button>
+          </div>
+        }
+      >
+        {upcomingEvents.length > 0 ? upcomingEvents.map((event) => {            const from = startingPrice(event.ticket_tiers || event.tiers);
             const countdownText = computeEventCountdown(event.start_date || event.starts_at, event.end_date || event.ends_at);
 
             return (
@@ -367,14 +329,9 @@ export const HomePage = () => {
                   alt={event.title}
                   className="tkb-portrait-bg"
                   loading="lazy"
-                  onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/images/events/summit.svg'; }}
+                  onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = SUPABASE_DEFAULT_EVENT_COVER; }}
                 />
                 <div className="tkb-portrait-overlay" />
-
-                <div className="tkb-portrait-badge">
-                  <span className="tkb-pulsing-dot" />
-                  {upcomingTab === 'coming_soon' ? 'SẮP DIỄN RA' : 'ĐANG MỞ BÁN'}
-                </div>
 
                 <div className="tkb-portrait-content">
                   <div className="tkb-countdown-tag">
@@ -386,7 +343,7 @@ export const HomePage = () => {
                     </span>
                   </h3>
                   <div className="tkb-portrait-price">
-                    {from === null ? 'Đang cập nhật' : from === 0 ? 'MIỄN PHÍ' : `Từ ${money(from)}`}
+                    {from === null ? 'Đang cập nhật' : from === 0 ? 'Miễn phí' : `Từ ${money(from)}`}
                   </div>
 
                   <div className="tkb-portrait-actions">
@@ -418,9 +375,8 @@ export const HomePage = () => {
                 </div>
               </article>
             );
-          })}
+          }) : null}
         </SliderSection>
-      )}
 
       {/* ====================================================================
           PHẦN 3: NHẠC SỐNG & CONCERT
@@ -437,41 +393,9 @@ export const HomePage = () => {
             </Link>
           }
         >
-          {musicEvents.map((event) => {
-            const from = startingPrice(event.ticket_tiers || event.tiers);
-            return (
-              <article key={`music-${event.id}`} className="tkb-card">
-                <div className={`tkb-card-cover ${toneClass(event.category)}`}>
-                  <img
-                    src={eventCoverImage(event)}
-                    alt={event.title}
-                    loading="lazy"
-                    onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/images/events/summit.svg'; }}
-                  />
-                  <div className="tkb-card-cover-badges">
-                    <span className="tkb-category-chip">Nhạc sống</span>
-                  </div>
-                </div>
-                <div className="tkb-card-body">
-                  <span className="tkb-card-price">
-                    {from === null ? 'Đang cập nhật' : from === 0 ? 'MIỄN PHÍ' : `Từ ${money(from)}`}
-                  </span>
-                  <h3 className="tkb-card-title">
-                    <Link to={`/events/${event.id}`}>{event.title}</Link>
-                  </h3>
-                  <div className="tkb-card-meta">
-                    <span className="tkb-meta-item">{formatDate(eventStart(event))}</span>
-                    <span className="tkb-meta-item">{event.location ? event.location.split(',')[0] : 'Toàn quốc'}</span>
-                  </div>
-                  <div className="tkb-card-action">
-                    <Link to={`/events/${event.id}`} className="tkb-btn-book">
-                      Xem vé & Chi tiết
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+          {musicEvents.map((event) => (
+            <EventSliderCard key={`music-${event.id}`} event={event} />
+          ))}
         </SliderSection>
       )}
 
@@ -487,41 +411,9 @@ export const HomePage = () => {
             </Link>
           }
         >
-          {theaterEvents.map((event) => {
-            const from = startingPrice(event.ticket_tiers || event.tiers);
-            return (
-              <article key={`theater-${event.id}`} className="tkb-card">
-                <div className={`tkb-card-cover ${toneClass(event.category)}`}>
-                  <img
-                    src={eventCoverImage(event)}
-                    alt={event.title}
-                    loading="lazy"
-                    onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/images/events/summit.svg'; }}
-                  />
-                  <div className="tkb-card-cover-badges">
-                    <span className="tkb-category-chip">Nghệ thuật</span>
-                  </div>
-                </div>
-                <div className="tkb-card-body">
-                  <span className="tkb-card-price">
-                    {from === null ? 'Đang cập nhật' : from === 0 ? 'MIỄN PHÍ' : `Từ ${money(from)}`}
-                  </span>
-                  <h3 className="tkb-card-title">
-                    <Link to={`/events/${event.id}`}>{event.title}</Link>
-                  </h3>
-                  <div className="tkb-card-meta">
-                    <span className="tkb-meta-item">{formatDate(eventStart(event))}</span>
-                    <span className="tkb-meta-item">{event.location ? event.location.split(',')[0] : 'Toàn quốc'}</span>
-                  </div>
-                  <div className="tkb-card-action">
-                    <Link to={`/events/${event.id}`} className="tkb-btn-book">
-                      Xem vé & Chi tiết
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+          {theaterEvents.map((event) => (
+            <EventSliderCard key={`theater-${event.id}`} event={event} />
+          ))}
         </SliderSection>
       )}
 

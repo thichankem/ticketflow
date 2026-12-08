@@ -36,6 +36,7 @@ export const apiFetch = async (endpoint, options = {}) => {
     headers = {},
     timeoutMs = 15000,
     signal = null,
+    skipAuthRedirect = false,
   } = options;
 
   // AbortController for timeout & cancellation
@@ -88,6 +89,27 @@ export const apiFetch = async (endpoint, options = {}) => {
     // Explicit HTTP status validation
     if (!response.ok) {
       const errorMsg = data?.message || data?.error || `Request failed with status ${response.status}`;
+
+      // Automatically redirect to login when an authenticated request receives 401 Unauthorized
+      if (
+        response.status === 401 &&
+        !skipAuthRedirect &&
+        !url.includes('/auth/login') &&
+        !url.includes('/auth/register') &&
+        !url.includes('/auth/refresh')
+      ) {
+        setAuthToken(null);
+        if (
+          typeof window !== 'undefined' &&
+          !window.location.pathname.startsWith('/login') &&
+          !window.location.pathname.startsWith('/register')
+        ) {
+          const currentPath = window.location.pathname + window.location.search;
+          const redirectParam = encodeURIComponent(currentPath);
+          window.location.href = `/login?redirect=${redirectParam}`;
+        }
+      }
+
       throw new ApiError(errorMsg, response.status, data);
     }
 
@@ -101,29 +123,47 @@ export const apiFetch = async (endpoint, options = {}) => {
   }
 };
 
+const buildQuery = (params = {}, keys = Object.keys(params)) => {
+  const q = new URLSearchParams();
+  for (const k of keys) {
+    if (params[k]) q.append(k, params[k]);
+  }
+  const s = q.toString();
+  return s ? `?${s}` : '';
+};
+
+const orderReq = (endpoint, { method = 'GET', body, token, appendQuery = false } = {}) => {
+  const q = appendQuery && token ? `?token=${encodeURIComponent(token)}` : '';
+  const headers = token ? { 'x-order-token': token } : {};
+  const finalBody = body !== undefined && token ? { ...body, order_token: token, session_token: token } : body;
+  return apiFetch(`${endpoint}${q}`, { method, body: finalBody, headers });
+};
+
+const downloadBinary = async (url, filename, errorMsg = 'Không thể tải file') => {
+  const token = getAuthToken();
+  const headers = token ? { Authorization: `Bearer ${token}` } : {};
+  const fullUrl = (url.startsWith('http') || url.startsWith('/')) ? url : `${API_BASE}/${url}`;
+  const res = await fetch(fullUrl, { headers });
+  if (!res.ok) throw new Error(errorMsg);
+  const blob = await res.blob();
+  const downloadUrl = window.URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = downloadUrl;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  window.URL.revokeObjectURL(downloadUrl);
+};
+
 export const api = {
   get: (endpoint, options) => apiFetch(endpoint, { ...options, method: 'GET' }),
   post: (endpoint, body, options) => apiFetch(endpoint, { ...options, method: 'POST', body }),
   put: (endpoint, body, options) => apiFetch(endpoint, { ...options, method: 'PUT', body }),
   delete: (endpoint, options) => apiFetch(endpoint, { ...options, method: 'DELETE' }),
 
-  downloadCsv: async (url, filename) => {
-    const token = getAuthToken();
-    const headers = {};
-    if (token) headers['Authorization'] = `Bearer ${token}`;
-    const fullUrl = (url.startsWith('http') || url.startsWith('/')) ? url : `${API_BASE}/${url}`;
-    const res = await fetch(fullUrl, { headers });
-    if (!res.ok) throw new Error('Không thể tải file CSV');
-    const blob = await res.blob();
-    const downloadUrl = window.URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = downloadUrl;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    window.URL.revokeObjectURL(downloadUrl);
-  },
+  downloadExcel: (url, filename) => downloadBinary(url, filename, 'Không thể tải file Excel'),
+  downloadCsv: (url, filename) => downloadBinary(url, filename, 'Không thể tải file'),
 
   // Admin APIs
   admin: {
@@ -139,7 +179,7 @@ export const api = {
     updateEventStatus: (id, status) => apiFetch(`/admin/events/${id}/status`, { method: 'PUT', body: { status } }),
     deleteEvent: (id) => apiFetch(`/admin/events/${id}`, { method: 'DELETE' }),
     getOrders: () => apiFetch('/admin/orders'),
-    exportAuditReport: () => api.downloadCsv(`${API_BASE_URL}/admin/export/audit`, 'platform_financial_audit.csv'),
+    exportAuditReport: () => api.downloadExcel(`${API_BASE_URL}/admin/export/audit`, 'bao_cao_kiem_toan_don_hang.xlsx'),
     getAnnouncements: () => apiFetch('/admin/announcements'),
     createAnnouncement: (data) => apiFetch('/admin/announcements', { method: 'POST', body: data }),
     updateAnnouncement: (id, data) => apiFetch(`/admin/announcements/${id}`, { method: 'PUT', body: data }),
@@ -174,7 +214,10 @@ export const api = {
       return apiFetch(`/events${q}`);
     },
     getById: (id) => apiFetch(`/events/${id}`),
-    getRecommendations: () => apiFetch('/events/recommendations'),
+    getRecommendations: (params) => {
+      const q = params ? '?' + new URLSearchParams(params).toString() : '';
+      return apiFetch(`/events/recommendations${q}`);
+    },
     create: (data) => apiFetch('/events', { method: 'POST', body: data }),
     update: (id, data) => apiFetch(`/events/${id}`, { method: 'PUT', body: data }),
     delete: (id) => apiFetch(`/events/${id}`, { method: 'DELETE' }),
@@ -200,9 +243,9 @@ export const api = {
     // Organizer Dashboard
     getOrganizerDashboard: () => apiFetch('/events/organizer/dashboard'),
 
-    // CSV Exports (Phân hệ 2.14)
-    exportAttendees: (id) => api.downloadCsv(`${API_BASE_URL}/events/${id}/export/attendees`, `attendees_event_${id}.csv`),
-    exportSales: (id) => api.downloadCsv(`${API_BASE_URL}/events/${id}/export/sales`, `sales_report_event_${id}.csv`),
+    // Excel Exports (Phân hệ 2.14)
+    exportAttendees: (id) => api.downloadCsv(`${API_BASE_URL}/events/${id}/export/attendees`, `danh_sach_nguoi_tham_du_su_kien_${id}.xlsx`),
+    exportSales: (id) => api.downloadCsv(`${API_BASE_URL}/events/${id}/export/sales`, `bao_cao_doanh_thu_su_kien_${id}.xlsx`),
 
     // Tiers
     getTiers: (id) => apiFetch(`/events/${id}/tiers`),
@@ -218,12 +261,7 @@ export const api = {
 
     // PDF Attachments (Full CRUD)
     getAttachments: (id) => apiFetch(`/events/${id}/attachments`),
-    uploadAttachment: (id, payload) => {
-      if (typeof FormData !== 'undefined' && payload instanceof FormData) {
-        return apiFetch(`/events/${id}/attachments`, { method: 'POST', body: payload });
-      }
-      return apiFetch(`/events/${id}/attachments`, { method: 'POST', body: payload });
-    },
+    uploadAttachment: (id, payload) => apiFetch(`/events/${id}/attachments`, { method: 'POST', body: payload }),
     updateAttachment: (id, attachmentId, data) => apiFetch(`/events/${id}/attachments/${attachmentId}`, { method: 'PUT', body: data }),
     deleteAttachment: (id, attachmentId) => apiFetch(`/events/${id}/attachments/${attachmentId}`, { method: 'DELETE' }),
 
@@ -244,50 +282,59 @@ export const api = {
   // Orders & Refunds APIs
   orders: {
     getMyOrders: () => apiFetch('/orders/my'),
-    list: () => apiFetch('/orders'),
-    getById: (id, token = null) => {
-      const q = token ? `?token=${encodeURIComponent(token)}` : '';
-      const headers = token ? { 'x-order-token': token } : {};
-      return apiFetch(`/orders/${id}${q}`, { headers });
-    },
+    getById: (id, token = null) => orderReq(`/orders/${id}`, { token, appendQuery: true }),
     reserve: (eventId, data) => apiFetch(`/public/events/${eventId}/order`, { method: 'POST', body: data }),
-    checkout: (id, data, token = null) => {
-      const payload = token ? { ...data, order_token: token, session_token: token } : data;
-      const headers = token ? { 'x-order-token': token } : {};
-      return apiFetch(`/orders/${id}/checkout`, { method: 'POST', body: payload, headers });
-    },
-    refund: (id, data, token = null) => {
-      const payload = token ? { ...data, order_token: token, session_token: token } : data;
-      const headers = token ? { 'x-order-token': token } : {};
-      return apiFetch(`/orders/${id}/refund`, { method: 'POST', body: payload, headers });
-    },
-    cancel: (id, data = {}, token = null) => {
-      const payload = token ? { ...data, order_token: token, session_token: token } : data;
-      const headers = token ? { 'x-order-token': token } : {};
-      return apiFetch(`/orders/${id}/cancel`, { method: 'POST', body: payload, headers });
-    },
-    processPayment: (id, data, token = null) => {
-      const payload = token ? { ...data, order_token: token, session_token: token } : data;
-      const headers = token ? { 'x-order-token': token } : {};
-      return apiFetch(`/orders/${id}/payment`, { method: 'POST', body: payload, headers });
-    },
-    getReceipt: (id, token = null) => {
-      const q = token ? `?token=${encodeURIComponent(token)}` : '';
-      const headers = token ? { 'x-order-token': token } : {};
-      return apiFetch(`/orders/${id}/receipt${q}`, { headers });
-    },
+    checkout: (id, data, token = null) => orderReq(`/orders/${id}/checkout`, { method: 'POST', body: data, token }),
+    refund: (id, data, token = null) => orderReq(`/orders/${id}/refund`, { method: 'POST', body: data, token }),
+    cancel: (id, data = {}, token = null) => orderReq(`/orders/${id}/cancel`, { method: 'POST', body: data, token }),
+    processPayment: (id, data, token = null) => orderReq(`/orders/${id}/payment`, { method: 'POST', body: data, token }),
+    simulatePayment: (id, token = null) => orderReq(`/orders/${id}/simulate-payment`, { method: 'POST', body: {}, token }),
+    getReceipt: (id, token = null) => orderReq(`/orders/${id}/receipt`, { token, appendQuery: true }),
   },
 
-  // Reports APIs (Attendees & Organizers)
+  // Reports APIs
   reports: {
     create: (data) => apiFetch('/reports', { method: 'POST', body: data }),
     getMyReports: () => apiFetch('/reports/my'),
     reportEvent: (eventId, data) => apiFetch(`/events/${eventId}/report`, { method: 'POST', body: data }),
   },
 
+  // News & Organizer Posts APIs
+  news: {
+    list: (params = {}) => apiFetch(`/news${buildQuery(params, ['category', 'search', 'event_id', 'author_id', 'limit', 'page'])}`),
+    getMyPosts: (params = {}) => apiFetch(`/news/my${buildQuery(params, ['category', 'search', 'event_id'])}`),
+    getById: (id) => apiFetch(`/news/${id}`),
+    create: (data) => apiFetch('/news', { method: 'POST', body: data }),
+    update: (id, data) => apiFetch(`/news/${id}`, { method: 'PUT', body: data }),
+    delete: (id) => apiFetch(`/news/${id}`, { method: 'DELETE' }),
+  },
+
+  // Stars & Artists APIs
+  stars: {
+    list: (params = {}) => apiFetch(`/stars${buildQuery(params, ['search', 'genre', 'role', 'limit', 'page'])}`),
+    getMy: () => apiFetch('/stars/my'),
+    getById: (id) => apiFetch(`/stars/${id}`),
+    update: (id, data) => apiFetch(`/stars/${id}`, { method: 'PUT', body: data }),
+    toggleFollow: (id) => apiFetch(`/stars/${id}/follow`, { method: 'POST' }),
+  },
+
   // Auth & Profile APIs
   auth: {
-    getProfile: () => apiFetch('/auth/me'),
+    login: (credentials) => apiFetch('/auth/login', { method: 'POST', body: credentials }),
+    logout: () => apiFetch('/auth/logout', { method: 'POST' }),
+    getProfile: (options = {}) => apiFetch('/auth/me', options),
+    uploadAvatar: (payload) => {
+      if (typeof FormData !== 'undefined' && payload instanceof FormData) {
+        return apiFetch('/auth/upload-avatar', { method: 'POST', body: payload });
+      }
+      if (payload?.file) {
+        const formData = new FormData();
+        formData.append('file', payload.file);
+        if (payload.fileName) formData.append('fileName', payload.fileName);
+        return apiFetch('/auth/upload-avatar', { method: 'POST', body: formData });
+      }
+      return apiFetch('/auth/upload-avatar', { method: 'POST', body: payload });
+    },
     updateProfile: (data) => apiFetch('/auth/profile', { method: 'PUT', body: data }),
     changePassword: (data) => apiFetch('/auth/password', { method: 'PUT', body: data }),
   },

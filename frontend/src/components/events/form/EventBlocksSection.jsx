@@ -21,6 +21,22 @@ import { Icon } from '../../ui/Icon';
  * @param {number|string} [props.eventId] - Event ID for image upload association
  * @param {boolean} [props.saving=false] - Whether form is currently saving
  */
+const ADD_BLOCK_TYPES = [
+  ['paragraph', 'plus', 'Đoạn văn bản'],
+  ['schedule', 'clock', 'Đoạn lịch trình'],
+  ['media', 'image', 'Đoạn ảnh / Sơ đồ'],
+  ['pdf', 'file', 'Tệp PDF'],
+];
+
+const BLOCK_TYPE_META = {
+  schedule: ['clock', 'text-amber-500', 'Đoạn Lịch Trình (Mốc thời gian - Agenda)'],
+  timeline: ['clock', 'text-amber-500', 'Đoạn Lịch Trình (Mốc thời gian - Agenda)'],
+  media: ['image', 'text-blue-500', 'Đoạn Hình Ảnh / Sơ Đồ'],
+  image: ['image', 'text-blue-500', 'Đoạn Hình Ảnh / Sơ Đồ'],
+  pdf: ['file', 'text-red-500', 'Tài Liệu / Tệp Đính Kèm (PDF)'],
+  default: ['file-text', 'text-emerald-500', 'Đoạn Văn Bản'],
+};
+
 export const EventBlocksSection = ({
   blocks = [],
   onAddBlock,
@@ -32,8 +48,8 @@ export const EventBlocksSection = ({
   onRemoveScheduleItem,
   eventId = null,
   saving = false,
-}) => {
-  return (
+  title = '2. Nội dung & Lịch trình chi tiết',
+}) => (
     <div
       className="card mb-lg p-lg border-2"
       style={{ borderColor: 'var(--primary, #0f766e)' }}
@@ -42,94 +58,37 @@ export const EventBlocksSection = ({
         <div>
           <h2 className="card-title text-lg font-bold m-0 flex items-center gap-2 text-primary">
             <Icon name="layers" size="sm" ariaHidden />
-            <span>2. Tùy chỉnh Nội Dung & Lịch Trình Chi Tiết Sự Kiện</span>
+            <span>{title}</span>
           </h2>
-          <p className="text-muted text-xs m-0 mt-1">
-            Tùy ý tạo nhiều đoạn: <b>Đoạn văn bản</b> (giới thiệu),{' '}
-            <b>Đoạn lịch trình</b> (các mốc thời gian & mô tả), và{' '}
-            <b>Đoạn ảnh / Sơ đồ</b>. Toàn bộ các khối này sẽ hiển thị trực tiếp
-            cho khách mua vé xem tại trang sự kiện.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-xs flex-wrap">
-          <button
-            type="button"
-            className="btn btn-primary btn-sm flex items-center gap-1.5"
-            onClick={() => onAddBlock('paragraph')}
-            disabled={saving}
-            title="Thêm đoạn văn bản mới"
-          >
-            <Icon name="plus" size="xs" ariaHidden />
-            <span>+ Đoạn văn bản</span>
-          </button>
-          <button
-            type="button"
-            className="btn btn-primary btn-sm flex items-center gap-1.5"
-            onClick={() => onAddBlock('schedule')}
-            disabled={saving}
-            title="Thêm đoạn lịch trình sự kiện"
-          >
-            <Icon name="clock" size="xs" ariaHidden />
-            <span>+ Đoạn lịch trình</span>
-          </button>
-          <button
-            type="button"
-            className="btn btn-primary btn-sm flex items-center gap-1.5"
-            onClick={() => onAddBlock('media')}
-            disabled={saving}
-            title="Thêm đoạn hình ảnh sự kiện"
-          >
-            <Icon name="image" size="xs" ariaHidden />
-            <span>+ Đoạn ảnh / Sơ đồ</span>
-          </button>
         </div>
       </div>
 
       {/* Blocks List */}
       {!blocks || blocks.length === 0 ? (
         <div className="p-lg text-center border-dashed rounded-lg bg-slate-50 dark:bg-slate-900/50 text-muted">
-          <p className="text-sm m-0 mb-xs font-semibold">
-            Chưa có đoạn nội dung mở rộng nào.
-          </p>
-          <p className="text-xs m-0 mb-md">
-            Bạn có thể tự thêm các đoạn văn bản (giới thiệu diễn giả, nội quy),
-            lịch trình (các mốc thời gian và mô tả chi tiết), hoặc hình ảnh minh
-            họa cho sự kiện.
+          <p className="text-sm m-0 mb-md font-semibold">
+            Chưa có đoạn nội dung nào.
           </p>
           <div className="flex justify-center gap-xs flex-wrap">
-            <button
-              type="button"
-              className="btn btn-outline btn-sm flex items-center gap-1"
-              onClick={() => onAddBlock('paragraph')}
-              disabled={saving}
-            >
-              <Icon name="plus" size="xs" ariaHidden />
-              <span>+ Thêm đoạn văn bản</span>
-            </button>
-            <button
-              type="button"
-              className="btn btn-outline btn-sm flex items-center gap-1"
-              onClick={() => onAddBlock('schedule')}
-              disabled={saving}
-            >
-              <Icon name="clock" size="xs" ariaHidden />
-              <span>+ Thêm đoạn lịch trình</span>
-            </button>
-            <button
-              type="button"
-              className="btn btn-outline btn-sm flex items-center gap-1"
-              onClick={() => onAddBlock('media')}
-              disabled={saving}
-            >
-              <Icon name="image" size="xs" ariaHidden />
-              <span>+ Thêm đoạn ảnh / Sơ đồ</span>
-            </button>
+            {ADD_BLOCK_TYPES.map(([type, icon, label]) => (
+              <button
+                key={type}
+                type="button"
+                className="btn btn-outline btn-sm flex items-center gap-1"
+                onClick={() => onAddBlock(type)}
+                disabled={saving}
+              >
+                <Icon name={icon} size="xs" ariaHidden />
+                <span>+ {label === 'Tệp PDF' ? 'Thêm tệp PDF' : `Thêm ${label.charAt(0).toLowerCase()}${label.slice(1)}`}</span>
+              </button>
+            ))}
           </div>
         </div>
       ) : (
         <div className="space-y-md">
-          {blocks.map((block, bIdx) => (
+          {blocks.map((block, bIdx) => {
+            const [typeIcon, typeClass, typeLabel] = BLOCK_TYPE_META[block.type] || BLOCK_TYPE_META.default;
+            return (
             <div
               key={block.id || bIdx}
               className="card p-md border rounded-lg bg-slate-50/60 dark:bg-slate-900/40"
@@ -138,41 +97,12 @@ export const EventBlocksSection = ({
               {/* Block Header Toolbar */}
               <div className="flex justify-between items-center mb-sm pb-xs border-b flex-wrap gap-xs">
                 <div className="flex items-center gap-2">
-                  <span className="badge badge-primary font-mono text-xs">
+                  <span className="font-mono text-xs font-semibold text-slate-500">
                     #{bIdx + 1}
                   </span>
                   <span className="font-semibold text-sm flex items-center gap-1.5">
-                    {block.type === 'schedule' || block.type === 'timeline' ? (
-                      <>
-                        <Icon
-                          name="clock"
-                          size="xs"
-                          ariaHidden
-                          className="text-amber-500"
-                        />
-                        <span>Đoạn Lịch Trình (Mốc thời gian - Agenda)</span>
-                      </>
-                    ) : block.type === 'media' || block.type === 'image' ? (
-                      <>
-                        <Icon
-                          name="image"
-                          size="xs"
-                          ariaHidden
-                          className="text-blue-500"
-                        />
-                        <span>Đoạn Hình Ảnh / Sơ Đồ</span>
-                      </>
-                    ) : (
-                      <>
-                        <Icon
-                          name="file-text"
-                          size="xs"
-                          ariaHidden
-                          className="text-emerald-500"
-                        />
-                        <span>Đoạn Văn Bản</span>
-                      </>
-                    )}
+                    <Icon name={typeIcon} size="xs" ariaHidden className={typeClass} />
+                    <span>{typeLabel}</span>
                   </span>
                 </div>
 
@@ -220,7 +150,7 @@ export const EventBlocksSection = ({
                     <input
                       type="text"
                       className="input input-sm"
-                      placeholder="Ví dụ: Giới thiệu sự kiện, Điểm nhấn, Quy định tham dự..."
+                      placeholder="Tiêu đề đoạn"
                       value={block.title || ''}
                       onChange={(e) =>
                         onUpdateBlock(block.id, 'title', e.target.value)
@@ -235,7 +165,7 @@ export const EventBlocksSection = ({
                     <textarea
                       className="textarea"
                       rows={4}
-                      placeholder="Nhập nội dung chi tiết cho đoạn văn bản này..."
+                      placeholder="Nhập nội dung văn bản..."
                       value={block.content || block.text || ''}
                       onChange={(e) =>
                         onUpdateBlock(block.id, 'content', e.target.value)
@@ -251,12 +181,12 @@ export const EventBlocksSection = ({
                 <div className="space-y-md">
                   <div className="form-group">
                     <label className="form-label text-xs font-semibold">
-                      Tiêu đề khối lịch trình
+                      Tiêu đề lịch trình
                     </label>
                     <input
                       type="text"
                       className="input input-sm"
-                      placeholder="Ví dụ: Lịch trình sự kiện (Agenda)"
+                      placeholder="Tiêu đề lịch trình"
                       value={block.title || ''}
                       onChange={(e) =>
                         onUpdateBlock(block.id, 'title', e.target.value)
@@ -284,8 +214,7 @@ export const EventBlocksSection = ({
 
                     {!block.items || block.items.length === 0 ? (
                       <div className="p-sm text-center border-dashed rounded text-xs text-muted bg-white dark:bg-slate-900">
-                        Chưa có mốc thời gian nào. Bấm{' '}
-                        <b>"+ Thêm mốc thời gian"</b> để thêm mốc giờ & mô tả.
+                        Chưa có mốc thời gian nào.
                       </div>
                     ) : (
                       <div className="space-y-xs">
@@ -325,7 +254,7 @@ export const EventBlocksSection = ({
                               <input
                                 type="text"
                                 className="input input-sm w-full font-semibold"
-                                placeholder="VD: Check-in & Đón khách"
+                                placeholder="Tiêu đề hoạt động"
                                 value={it.title || ''}
                                 onChange={(e) =>
                                   onUpdateScheduleItem(
@@ -341,12 +270,12 @@ export const EventBlocksSection = ({
 
                             <div className="flex-1 w-full">
                               <label className="text-xs font-medium text-muted mb-0.5 block">
-                                Mô tả chi tiết (Description)
+                                Mô tả chi tiết
                               </label>
                               <input
                                 type="text"
                                 className="input input-sm w-full"
-                                placeholder="VD: Đón tiếp đại biểu, check-in mã vé QR và nhận tài liệu tham gia."
+                                placeholder="Mô tả chi tiết"
                                 value={it.desc || it.description || ''}
                                 onChange={(e) =>
                                   onUpdateScheduleItem(
@@ -382,13 +311,7 @@ export const EventBlocksSection = ({
                         <div className="text-xs font-semibold text-muted mb-xs flex items-center justify-between">
                           <span className="flex items-center gap-1.5 text-primary">
                             <Icon name="eye" size="xs" ariaHidden />
-                            <b>
-                              Xem trước hiển thị mốc thời gian (giao diện khách
-                              xem):
-                            </b>
-                          </span>
-                          <span className="badge badge-secondary text-xs">
-                            Live Preview
+                            <b>Xem trước lịch trình:</b>
                           </span>
                         </div>
                         <div
@@ -404,7 +327,7 @@ export const EventBlocksSection = ({
                                 {it.time || '00:00'}
                               </div>
                               <div className="timeline-body">
-                                <h4>{it.title || 'Tiêu đề mốc thời gian'}</h4>
+                                <h4>{it.title || 'Tiêu đề'}</h4>
                                 {(it.desc || it.description) && (
                                   <p>{it.desc || it.description}</p>
                                 )}
@@ -428,7 +351,7 @@ export const EventBlocksSection = ({
                     <input
                       type="text"
                       className="input input-sm"
-                      placeholder="Ví dụ: Sơ đồ chỗ ngồi, Sân khấu chính, Không gian sự kiện..."
+                      placeholder="Tiêu đề ảnh / sơ đồ"
                       value={block.title || ''}
                       onChange={(e) =>
                         onUpdateBlock(block.id, 'title', e.target.value)
@@ -454,12 +377,12 @@ export const EventBlocksSection = ({
                       />
                       <div className="space-y-xs">
                         <label className="text-xs text-muted block">
-                          Hoặc dán trực tiếp đường dẫn hình ảnh:
+                          Đường dẫn hình ảnh:
                         </label>
                         <input
                           type="url"
                           className="input input-sm"
-                          placeholder="https://example.com/photo.jpg hoặc /images/seat-map-theater.svg"
+                          placeholder="https://example.com/photo.jpg"
                           value={block.url || block.media_url || ''}
                           onChange={(e) =>
                             onUpdateBlock(block.id, 'url', e.target.value)
@@ -467,12 +390,12 @@ export const EventBlocksSection = ({
                           disabled={saving}
                         />
                         <label className="text-xs text-muted block mt-2">
-                          Chú thích / Hướng dẫn đi kèm (Caption / Lưu ý):
+                          Chú thích ảnh:
                         </label>
                         <textarea
                           className="textarea text-xs"
                           rows={3}
-                          placeholder="Ví dụ: Nguyên tắc Open Seating: Sự kiện áp dụng quy chế ngồi/đứng tự do theo khu vực hạng vé đã mua..."
+                          placeholder="Nhập chú thích..."
                           value={block.caption || ''}
                           onChange={(e) =>
                             onUpdateBlock(block.id, 'caption', e.target.value)
@@ -484,46 +407,127 @@ export const EventBlocksSection = ({
                   </div>
                 </div>
               )}
+
+              {/* BLOCK TYPE 4: PDF DOCUMENT ATTACHMENT */}
+              {block.type === 'pdf' && (
+                <div className="space-y-sm">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-sm">
+                    <div className="form-group">
+                      <label className="form-label text-xs font-semibold required">
+                        Tên tệp / Tiêu đề PDF
+                      </label>
+                      <input
+                        type="text"
+                        className="input input-sm"
+                        placeholder="Tên tệp PDF"
+                        value={block.title || block.filename || ''}
+                        onChange={(e) => {
+                          onUpdateBlock(block.id, 'title', e.target.value);
+                          onUpdateBlock(block.id, 'filename', e.target.value);
+                        }}
+                        disabled={saving}
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label className="form-label text-xs font-semibold">
+                        Dung lượng (tùy chọn)
+                      </label>
+                      <input
+                        type="text"
+                        className="input input-sm font-mono"
+                        placeholder="Dung lượng (VD: 1.5 MB)"
+                        value={block.size || ''}
+                        onChange={(e) => onUpdateBlock(block.id, 'size', e.target.value)}
+                        disabled={saving}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="form-group">
+                    <label className="form-label text-xs font-semibold required">
+                      Đường dẫn tệp PDF
+                    </label>
+                    <input
+                      type="url"
+                      className="input input-sm font-mono"
+                      placeholder="https://example.com/document.pdf"
+                      value={block.url || block.media_url || ''}
+                      onChange={(e) => {
+                        onUpdateBlock(block.id, 'url', e.target.value);
+                        onUpdateBlock(block.id, 'media_url', e.target.value);
+                      }}
+                      disabled={saving}
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label className="form-label text-xs font-semibold">
+                      Mô tả tài liệu
+                    </label>
+                    <textarea
+                      className="textarea text-xs"
+                      rows={2}
+                      placeholder="Nhập mô tả tài liệu..."
+                      value={block.caption || block.desc || block.description || ''}
+                      onChange={(e) => {
+                        onUpdateBlock(block.id, 'caption', e.target.value);
+                        onUpdateBlock(block.id, 'description', e.target.value);
+                        onUpdateBlock(block.id, 'desc', e.target.value);
+                      }}
+                      disabled={saving}
+                    />
+                  </div>
+
+                  {/* Live Preview for PDF */}
+                  {(block.url || block.title) && (
+                    <div className="mt-2 p-sm border rounded-lg bg-white dark:bg-slate-900 flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Icon name="file" size="md" className="text-red-500" ariaHidden />
+                        <div>
+                          <div className="font-semibold text-xs text-foreground">
+                            {block.title || block.filename || 'Tai-lieu.pdf'}
+                            {block.size && <span className="text-muted font-normal ml-2">({block.size})</span>}
+                          </div>
+                          {(block.caption || block.description) && (
+                            <div className="text-xs text-muted">{block.caption || block.description}</div>
+                          )}
+                        </div>
+                      </div>
+                      {block.url && (
+                        <span className="badge badge-outline text-xs text-primary flex items-center gap-1">
+                          <Icon name="external-link" size="xs" ariaHidden />
+                          <span>Đã liên kết PDF</span>
+                        </span>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
-          ))}
+            );
+          })}
 
           {/* Bottom Add Block Toolbar */}
           <div className="flex justify-center items-center gap-sm pt-md border-t flex-wrap">
             <span className="text-xs text-muted font-medium">
               Thêm đoạn nội dung khác:
             </span>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm flex items-center gap-1"
-              onClick={() => onAddBlock('paragraph')}
-              disabled={saving}
-            >
-              <Icon name="plus" size="xs" ariaHidden />
-              <span>+ Đoạn văn bản</span>
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm flex items-center gap-1"
-              onClick={() => onAddBlock('schedule')}
-              disabled={saving}
-            >
-              <Icon name="clock" size="xs" ariaHidden />
-              <span>+ Đoạn lịch trình</span>
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm flex items-center gap-1"
-              onClick={() => onAddBlock('media')}
-              disabled={saving}
-            >
-              <Icon name="image" size="xs" ariaHidden />
-              <span>+ Đoạn ảnh / Sơ đồ</span>
-            </button>
+            {ADD_BLOCK_TYPES.map(([type, icon, label]) => (
+              <button
+                key={type}
+                type="button"
+                className="btn btn-secondary btn-sm flex items-center gap-1"
+                onClick={() => onAddBlock(type)}
+                disabled={saving}
+              >
+                <Icon name={icon} size="xs" ariaHidden />
+                <span>{label}</span>
+              </button>
+            ))}
           </div>
         </div>
       )}
     </div>
-  );
-};
+);
 
 export default EventBlocksSection;

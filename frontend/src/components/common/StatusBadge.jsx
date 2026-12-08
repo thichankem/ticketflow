@@ -47,9 +47,6 @@ export const StatusBadge = ({ status, type = 'default' }) => {
       label = 'Đã hủy';
       break;
     case 'RESERVED':
-      badgeClass = 'badge-primary';
-      label = 'Đang giữ chỗ';
-      break;
     case 'PENDING_PAYMENT':
       badgeClass = 'badge-warning';
       label = 'Chờ thanh toán';

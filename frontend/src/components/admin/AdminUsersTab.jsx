@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { api } from '../../services/api';
-import { formatDate } from '../../utils/display';
-import { StatusBadge } from '../common/StatusBadge';
+import { formatDate, getInitials } from '../../utils/display';
+import { SearchInput, PaginationBar } from '../common/FormControls';
 import { Modal } from '../Modal';
 import { ConfirmModal } from '../common/ConfirmModal';
 import { Icon } from '../ui/Icon';
@@ -12,10 +12,8 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
 
   // Modals
   const [showCreateModal, setShowCreateModal] = useState(false);
-  const [editingUser, setEditingUser] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [createSubmitting, setCreateSubmitting] = useState(false);
-  const [editSubmitting, setEditSubmitting] = useState(false);
 
   const [createData, setCreateData] = useState({
     name: '',
@@ -44,14 +42,16 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
 
   const filteredUsers = useMemo(() => {
     return users.filter((u) => {
-      const q = search.toLowerCase();
+      const q = search.toLowerCase().trim();
       const matchesSearch =
         !q ||
         (u.name || '').toLowerCase().includes(q) ||
         (u.email || '').toLowerCase().includes(q) ||
+        (u.phone || '').toLowerCase().includes(q) ||
         String(u.id).includes(q);
 
       const matchesRole = roleFilter === 'ALL' || u.role === roleFilter;
+
       return matchesSearch && matchesRole;
     });
   }, [users, search, roleFilter]);
@@ -61,27 +61,6 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
     const start = (currentPage - 1) * pageSize;
     return filteredUsers.slice(start, start + pageSize);
   }, [filteredUsers, currentPage, pageSize]);
-
-  const getInitials = (name, email) => {
-    if (name && name.trim()) {
-      const parts = name.trim().split(/\s+/);
-      if (parts.length >= 2) {
-        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-      }
-      return name.slice(0, 2).toUpperCase();
-    }
-    return (email || 'US').slice(0, 2).toUpperCase();
-  };
-
-  const handleRoleChange = async (userId, newRole) => {
-    try {
-      await api.admin.updateUserRole(userId, newRole);
-      notify(`Đã cập nhật vai trò người dùng #${userId} thành ${newRole}`);
-      onReload();
-    } catch (err) {
-      notify(`Lỗi đổi vai trò: ${err.message}`, 'error');
-    }
-  };
 
   const handleToggleStatus = async (userId, isSuspended) => {
     const action = isSuspended ? 'kích hoạt lại' : 'tạm khóa';
@@ -111,22 +90,6 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
     }
   };
 
-  const handleUpdateUser = async (e) => {
-    e.preventDefault();
-    if (!editingUser || editSubmitting) return;
-    try {
-      setEditSubmitting(true);
-      await api.admin.updateUser(editingUser.id, editingUser);
-      notify(`Đã cập nhật thông tin người dùng #${editingUser.id}`);
-      setEditingUser(null);
-      onReload();
-    } catch (err) {
-      notify(`Lỗi cập nhật: ${err.message}`, 'error');
-    } finally {
-      setEditSubmitting(false);
-    }
-  };
-
   const confirmDelete = async () => {
     if (!deleteTarget) return;
     try {
@@ -142,35 +105,18 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
   return (
     <section className="admin-table-card">
       {/* Search and Filters Toolbar */}
-      <div className="admin-toolbar">
-        <div className="admin-toolbar-left">
-          <div className="admin-search-wrapper">
-            <label htmlFor="admin-users-search" className="sr-only">Tìm theo tên, email, ID</label>
-            <span className="admin-search-icon" aria-hidden="true">
-              <Icon name="search" size="xs" ariaHidden />
-            </span>
-            <input
-              id="admin-users-search"
-              type="text"
-              className="admin-search-input"
-              placeholder="Tìm theo tên, email, ID..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-            {search && (
-              <button
-                type="button"
-                className="admin-search-clear"
-                onClick={() => setSearch('')}
-                aria-label="Xóa từ khóa tìm kiếm"
-              >
-                <Icon name="x" size="xs" ariaHidden />
-              </button>
-            )}
-          </div>
+      <div className="admin-toolbar flex justify-between items-center flex-wrap gap-md mb-md">
+        <div className="flex items-center gap-sm flex-wrap flex-1">
+          <SearchInput
+            id="admin-users-search"
+            value={search}
+            onChange={setSearch}
+            placeholder="Tìm theo tên, email, ID..."
+            ariaLabel="Tìm theo tên, email, ID"
+          />
 
-          <div className="filter-pills flex items-center gap-xs flex-wrap">
-            <span className="muted text-xs mr-xs font-semibold">Vai trò:</span>
+          {/* Role Filter Pills */}
+          <div className="filter-pills" role="group" aria-label="Lọc theo vai trò">
             {[
               { key: 'ALL', label: 'Tất cả' },
               { key: 'ADMIN', label: 'Admin' },
@@ -189,7 +135,7 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
           </div>
         </div>
 
-        <div className="admin-toolbar-right">
+        <div className="admin-toolbar-right shrink-0">
           <button
             type="button"
             className="btn btn-primary btn-sm flex items-center gap-1.5"
@@ -203,22 +149,21 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
 
       {/* Users Table */}
       <div className="table-responsive admin-table-container">
-        <table className="data-table admin-modern-table" style={{ width: '100%', minWidth: '850px' }}>
+        <table className="data-table admin-modern-table" style={{ width: '100%' }}>
           <thead>
             <tr>
               <th style={{ width: '50px' }}>ID</th>
-              <th style={{ minWidth: '170px' }}>Người Dùng</th>
+              <th style={{ minWidth: '180px' }}>Người Dùng</th>
               <th style={{ minWidth: '160px' }}>Email</th>
-              <th style={{ width: '95px' }}>Vai trò</th>
-              <th style={{ width: '105px' }}>Trạng thái</th>
-              <th style={{ width: '95px' }}>Ngày tạo</th>
-              <th style={{ width: '235px' }} className="text-right">Thao tác quản trị</th>
+              <th style={{ width: '100px' }}>Vai trò</th>
+              <th style={{ width: '100px' }}>Ngày tạo</th>
+              <th style={{ width: '135px' }} className="text-right">Thao tác</th>
             </tr>
           </thead>
           <tbody>
             {filteredUsers.length === 0 ? (
               <tr>
-                <td colSpan="7" className="text-center p-xl muted">
+                <td colSpan="6" className="text-center p-xl muted">
                   Không tìm thấy người dùng phù hợp.
                 </td>
               </tr>
@@ -229,7 +174,11 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
                   u.status === 'SUSPENDED' ||
                   u.status === 'suspended';
 
-                const isRoot = u.id === 1 || u.id === currentUser?.id;
+                const isRoot = Number(u.id) === 1;
+                const isCurrentUser = Boolean(
+                  currentUser &&
+                  (Number(u.id) === Number(currentUser.id) || u.email === currentUser.email)
+                );
                 const roleKey = (u.role || 'ATTENDEE').toLowerCase();
 
                 return (
@@ -239,17 +188,33 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
                     </td>
                     <td>
                       <div className="flex items-center gap-sm">
-                        <span className={`admin-avatar admin-avatar-${roleKey}`}>
-                          {getInitials(u.name, u.email)}
-                        </span>
-                        <div>
-                          <div className="font-semibold text-sm text-slate-900 dark:text-slate-100">{u.name || 'Chưa đặt tên'}</div>
+                        <div className="relative inline-flex items-center shrink-0">
+                          <span className={`admin-avatar admin-avatar-${roleKey}`}>
+                            {getInitials(u.name, u.email)}
+                          </span>
+                        </div>
+                        <div className="min-w-0">
+                          <div className="font-semibold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+                            <span className="truncate">{u.name || 'Chưa đặt tên'}</span>
+                            {isCurrentUser && (
+                              <span className="badge badge-subtle text-2xs py-0 px-1 font-semibold">
+                                Bạn
+                              </span>
+                            )}
+                            {isSuspended && (
+                              <span className="badge badge-danger text-2xs py-0 px-1 font-semibold" title="Tài khoản đang bị tạm khóa">
+                                Đã khóa
+                              </span>
+                            )}
+                          </div>
                           {u.phone && <div className="text-xs text-slate-500 font-mono">{u.phone}</div>}
                         </div>
                       </div>
                     </td>
                     <td>
-                      <span className="font-mono text-xs text-slate-600 dark:text-slate-400">{u.email}</span>
+                      <span className="font-mono text-xs text-slate-600 dark:text-slate-400 select-all">
+                        {u.email}
+                      </span>
                     </td>
                     <td>
                       <span className={`badge badge-role-${roleKey}`}>
@@ -257,58 +222,38 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
                       </span>
                     </td>
                     <td>
-                      <span className={`badge ${isSuspended ? 'badge-status-suspended' : 'badge-status-active'} inline-flex items-center`}>
-                        <Icon name="circle" size="xs" fill="currentColor" className={`mr-1 ${isSuspended ? 'text-red-500' : 'text-emerald-500'}`} ariaHidden />
-                        <span>{isSuspended ? 'Đã khóa' : 'Hoạt động'}</span>
-                      </span>
-                    </td>
-                    <td>
                       <span className="muted text-xs font-mono">{formatDate(u.created_at)}</span>
                     </td>
                     <td>
                       <div className="table-actions justify-end flex items-center gap-1 flex-nowrap">
-                        <select
-                          className="select select-compact text-xs admin-role-select"
-                          value={u.role || 'ATTENDEE'}
-                          aria-label={`Thay đổi vai trò cho ${u.name || u.email}`}
-                          onChange={(e) => handleRoleChange(u.id, e.target.value)}
-                          disabled={isRoot || u.role === 'ADMIN'}
-                          title={u.role === 'ADMIN' ? 'Không thể thay đổi vai trò của Quản trị viên' : undefined}
-                        >
-                          <option value="ATTENDEE">Attendee</option>
-                          <option value="ORGANIZER">Organizer</option>
-                          {u.role === 'ADMIN' && <option value="ADMIN" disabled>Admin</option>}
-                        </select>
-
                         {isRoot ? (
-                          <span className="badge badge-subtle text-xs" style={{ whiteSpace: 'nowrap' }} title="Tài khoản Quản trị gốc">
-                            Root Admin
+                          <span className="badge-root-admin" title="Tài khoản Quản trị gốc (Được bảo vệ)">
+                            <Icon name="shield" size="xs" ariaHidden />
+                            <span>Root Admin</span>
                           </span>
                         ) : (
                           <>
                             <button
                               type="button"
-                              className="btn btn-xs btn-secondary btn-table-action"
-                              onClick={() => setEditingUser(u)}
-                              title="Chỉnh sửa thông tin"
-                            >
-                              Sửa
-                            </button>
-                            <button
-                              type="button"
-                              className={`btn btn-xs ${isSuspended ? 'btn-success' : 'btn-warning'} btn-table-action`}
+                              className={`btn btn-xs flex items-center gap-1 ${
+                                isSuspended
+                                  ? 'btn-outline-success'
+                                  : 'btn-outline-warning'
+                              }`}
                               onClick={() => handleToggleStatus(u.id, isSuspended)}
                               title={isSuspended ? 'Mở khóa tài khoản' : 'Tạm khóa tài khoản'}
                             >
-                              {isSuspended ? 'Mở' : 'Khóa'}
+                              <Icon name={isSuspended ? 'unlock' : 'lock'} size="xs" ariaHidden />
+                              <span>{isSuspended ? 'Mở' : 'Khóa'}</span>
                             </button>
                             <button
                               type="button"
-                              className="btn btn-xs btn-danger btn-table-action"
+                              className="btn btn-xs btn-outline-danger flex items-center gap-1"
                               onClick={() => setDeleteTarget(u)}
                               title="Xóa tài khoản vĩnh viễn"
                             >
-                              Xóa
+                              <Icon name="trash" size="xs" ariaHidden />
+                              <span>Xóa</span>
                             </button>
                           </>
                         )}
@@ -323,50 +268,14 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
       </div>
 
       {/* Pagination Controls */}
-      <div className="admin-pagination-bar">
-        <div>
-          Hiển thị <strong>{filteredUsers.length === 0 ? 0 : (currentPage - 1) * pageSize + 1}</strong> – <strong>{Math.min(currentPage * pageSize, filteredUsers.length)}</strong> trên tổng số <strong>{filteredUsers.length}</strong> người dùng
-        </div>
-        {totalPages > 1 && (
-          <div className="admin-page-controls">
-            <button
-              type="button"
-              className="admin-page-btn"
-              disabled={currentPage === 1}
-              onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
-              aria-label="Trang trước"
-            >
-              &larr;
-            </button>
-            {Array.from({ length: totalPages }, (_, i) => i + 1)
-              .filter((page) => page === 1 || page === totalPages || Math.abs(page - currentPage) <= 1)
-              .map((page, idx, arr) => {
-                const prev = arr[idx - 1];
-                return (
-                  <React.Fragment key={page}>
-                    {prev && page - prev > 1 && <span className="muted px-1">...</span>}
-                    <button
-                      type="button"
-                      className={`admin-page-btn ${currentPage === page ? 'active' : ''}`}
-                      onClick={() => setCurrentPage(page)}
-                    >
-                      {page}
-                    </button>
-                  </React.Fragment>
-                );
-              })}
-            <button
-              type="button"
-              className="admin-page-btn"
-              disabled={currentPage === totalPages}
-              onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
-              aria-label="Trang sau"
-            >
-              &rarr;
-            </button>
-          </div>
-        )}
-      </div>
+      <PaginationBar
+        currentPage={currentPage}
+        totalPages={totalPages}
+        totalItems={filteredUsers.length}
+        pageSize={pageSize}
+        itemLabel="người dùng"
+        onPageChange={setCurrentPage}
+      />
 
       {/* Create User Modal */}
       <Modal
@@ -460,7 +369,7 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
             >
               {createSubmitting ? (
                 <span className="flex items-center gap-2">
-                  <span className="spinner-sm" aria-hidden="true" style={{ display: 'inline-block', width: '0.85rem', height: '0.85rem', border: '2px solid currentColor', borderRightColor: 'transparent', borderRadius: '50%', animation: 'spin 0.75s linear infinite' }} />
+                  <span className="spinner spinner-sm" aria-hidden="true" />
                   <span>Đang tạo người dùng...</span>
                 </span>
               ) : (
@@ -469,101 +378,6 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
             </button>
           </div>
         </form>
-      </Modal>
-
-      {/* Edit User Modal */}
-      <Modal
-        isOpen={Boolean(editingUser)}
-        onClose={() => { if (!editSubmitting) setEditingUser(null); }}
-        title="Chỉnh Sửa Thông Tin Người Dùng"
-      >
-        {editingUser && (
-          <form onSubmit={handleUpdateUser} className="stack gap-sm">
-            <div className="form-group mb-0">
-              <label htmlFor="edit-user-name" className="text-sm font-semibold required">Họ và tên</label>
-              <input
-                id="edit-user-name"
-                type="text"
-                className="input"
-                required
-                placeholder="Nguyễn Văn A"
-                value={editingUser.name || ''}
-                onChange={(e) => setEditingUser({ ...editingUser, name: e.target.value })}
-                disabled={editSubmitting}
-              />
-            </div>
-
-            <div className="form-group mb-0">
-              <label htmlFor="edit-user-email" className="text-sm font-semibold required">Email</label>
-              <input
-                id="edit-user-email"
-                type="email"
-                className="input"
-                required
-                placeholder="email@example.com"
-                value={editingUser.email || ''}
-                onChange={(e) => setEditingUser({ ...editingUser, email: e.target.value })}
-                disabled={editSubmitting}
-              />
-            </div>
-
-            <div className="grid grid-2 gap-sm">
-              <div className="form-group mb-0">
-                <label htmlFor="edit-user-role" className="text-sm font-semibold">Vai trò</label>
-                <select
-                  id="edit-user-role"
-                  className="select"
-                  value={editingUser.role || 'ATTENDEE'}
-                  onChange={(e) => setEditingUser({ ...editingUser, role: e.target.value })}
-                  disabled={editSubmitting || editingUser.role === 'ADMIN'}
-                  title={editingUser.role === 'ADMIN' ? 'Không thể thay đổi vai trò của Quản trị viên' : undefined}
-                >
-                  <option value="ATTENDEE">Attendee</option>
-                  <option value="ORGANIZER">Organizer</option>
-                  {editingUser.role === 'ADMIN' && <option value="ADMIN" disabled>Admin</option>}
-                </select>
-              </div>
-
-              <div className="form-group mb-0">
-                <label htmlFor="edit-user-phone" className="text-sm font-semibold">Số điện thoại</label>
-                <input
-                  id="edit-user-phone"
-                  type="tel"
-                  className="input"
-                  placeholder="0912345678"
-                  value={editingUser.phone || ''}
-                  onChange={(e) => setEditingUser({ ...editingUser, phone: e.target.value })}
-                  disabled={editSubmitting}
-                />
-              </div>
-            </div>
-
-            <div className="flex justify-end gap-sm mt-md">
-              <button
-                type="button"
-                className="btn btn-secondary"
-                onClick={() => setEditingUser(null)}
-                disabled={editSubmitting}
-              >
-                Hủy
-              </button>
-              <button
-                type="submit"
-                className="btn btn-primary"
-                disabled={editSubmitting}
-              >
-                {editSubmitting ? (
-                  <span className="flex items-center gap-2">
-                    <span className="spinner-sm" aria-hidden="true" style={{ display: 'inline-block', width: '0.85rem', height: '0.85rem', border: '2px solid currentColor', borderRightColor: 'transparent', borderRadius: '50%', animation: 'spin 0.75s linear infinite' }} />
-                    <span>Đang lưu...</span>
-                  </span>
-                ) : (
-                  'Lưu Thay Đổi'
-                )}
-              </button>
-            </div>
-          </form>
-        )}
       </Modal>
 
       {/* Delete User Confirm Modal */}

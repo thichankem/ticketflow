@@ -1,39 +1,93 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import DOMPurify from 'dompurify';
 import { api } from '../services/api';
-import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
+import { useBooking } from '../context/BookingContext';
 import { useLanguage } from '../context/LanguageContext';
-import { formatRange, money, toneClass, eventCoverImage } from '../utils/display';
+import { useToast } from '../context/ToastContext';
+import { formatRange, money, toneClass, eventCoverImage, mergePdfAttachments, EVENT_CATEGORIES, SUPABASE_DEFAULT_EVENT_COVER } from '../utils/display';
 import { getDistanceInfo } from '../utils/location';
 import { Icon } from '../components/ui/Icon';
 import { VectorSpinner } from '../components/ui/VectorAnimation';
+import SliderSection, { EventSliderCard } from '../components/SliderSection';
+import { RichBlocksRenderer, AttachmentsSection, PdfPreviewModal } from '../components/common/RichBlocksRenderer';
 
 export const EventDetailsPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { t } = useLanguage();
-  const { cartItems, updateQuantity, applyPromoCode, reserveTickets, promoCode, discountAmount, total } = useCart();
+  const toast = useToast();
+  const { user, isAuthenticated } = useAuth();
+  const { selectedTickets, updateQuantity, applyPromoCode, reserveTickets, promoCode, discountAmount, total } = useBooking();
 
   const [event, setEvent] = useState(null);
+  const [recommendations, setRecommendations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [promoInput, setPromoInput] = useState('');
   const [promoStatus, setPromoStatus] = useState(null);
   const [reserving, setReserving] = useState(false);
 
+  const [previewDoc, setPreviewDoc] = useState(null);
   const [seatMapImgError, setSeatMapImgError] = useState(false);
 
   const userProvince = localStorage.getItem('tf_user_province') || 'Hà Nội';
 
   useEffect(() => {
     let isMounted = true;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setPromoInput('');
+    setPromoStatus(null);
+    setSeatMapImgError(false);
+    setError(null);
+
     const fetchEvent = async () => {
       try {
+        setLoading(true);
         const res = await api.get(`/events/${id}`);
         if (isMounted) {
           const ev = res.event || res;
           setEvent(ev);
+
+          // Fetch recommended events (Có thể bạn sẽ thích)
+          try {
+            const recsRes = await api.events.getRecommendations({
+              current_id: id,
+              category: ev.category,
+              province: userProvince,
+              limit: 8,
+            });
+            if (isMounted) {
+              const recsList = recsRes?.recommendations || recsRes || [];
+              if (Array.isArray(recsList) && recsList.length > 0) {
+                setRecommendations(recsList);
+              } else {
+                const allRes = await api.events.list();
+                const allList = allRes?.events || allRes || [];
+                setRecommendations(
+                  (Array.isArray(allList) ? allList : [])
+                    .filter((e) => Number(e.id) !== Number(id) && (e.status === 'LIVE' || !e.status))
+                    .slice(0, 8)
+                );
+              }
+            }
+          } catch (recErr) {
+            console.error('Failed to load event recommendations:', recErr);
+            try {
+              const allRes = await api.events.list();
+              const allList = allRes?.events || allRes || [];
+              if (isMounted) {
+                setRecommendations(
+                  (Array.isArray(allList) ? allList : [])
+                    .filter((e) => Number(e.id) !== Number(id) && (e.status === 'LIVE' || !e.status))
+                    .slice(0, 8)
+                );
+              }
+            } catch {
+              // Ignore fallback errors
+            }
+          }
         }
       } catch (err) {
         if (isMounted) setError(err.message);
@@ -43,7 +97,7 @@ export const EventDetailsPage = () => {
     };
     fetchEvent();
     return () => { isMounted = false; };
-  }, [id]);
+  }, [id, userProvince]);
 
   const handleApplyPromo = async (e) => {
     e.preventDefault();
@@ -51,23 +105,39 @@ export const EventDetailsPage = () => {
     try {
       setPromoStatus('Đang kiểm tra mã ưu đãi...');
       const res = await applyPromoCode(id, promoInput.trim().toUpperCase());
-      setPromoStatus(`Áp dụng thành công! Tiết kiệm ${money(res.discount)}`);
+      const successMsg = `Áp dụng thành công! Tiết kiệm ${money(res.discount)}`;
+      setPromoStatus(successMsg);
+      toast.success(successMsg, 'Mã ưu đãi');
     } catch (err) {
-      setPromoStatus(`Lỗi: ${err.message || 'Mã ưu đãi không hợp lệ'}`);
+      const errMsg = err.message || 'Mã ưu đãi không hợp lệ';
+      setPromoStatus(`Lỗi: ${errMsg}`);
+      toast.error(errMsg, 'Mã ưu đãi');
     }
   };
 
-  const totalTicketsSelected = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+  const totalTicketsSelected = selectedTickets.reduce((sum, item) => sum + item.quantity, 0);
 
   const handleReserve = async () => {
+    if (user?.role === 'ORGANIZER') {
+      toast.warning('Tài khoản Ban tổ chức không có quyền đặt vé như khách.', 'Không có quyền');
+      return;
+    }
+    if (!isAuthenticated) {
+      toast.info('Vui lòng đăng nhập để tiếp tục đặt vé.', 'Yêu cầu đăng nhập');
+      navigate(`/login?redirect=${encodeURIComponent(`/events/${id}`)}`);
+      return;
+    }
     if (totalTicketsSelected === 0) return;
     try {
       setReserving(true);
       setError(null);
       await reserveTickets(id);
+      toast.success('Đã giữ vé thành công! Chuyển sang thanh toán...', 'Giữ chỗ vé');
       navigate('/checkout');
     } catch (err) {
-      setError(err.message || 'Không thể giữ chỗ. Vui lòng kiểm tra số lượng vé còn lại.');
+      const errMsg = err.message || 'Không thể giữ chỗ. Vui lòng kiểm tra số lượng vé còn lại.';
+      setError(errMsg);
+      toast.error(errMsg, 'Lỗi giữ chỗ');
     } finally {
       setReserving(false);
     }
@@ -104,9 +174,21 @@ export const EventDetailsPage = () => {
   // Media / image blocks from blog content
   const blogMediaBlocks = useMemo(() => {
     return contentBlocks.filter(
-      (b) => b && (b.type === 'media' || b.type === 'image' || b.media_url || b.url) && (b.media_url || b.url)
+      (b) => b && (b.type === 'media' || b.type === 'image') && (b.media_url || b.url)
     );
   }, [contentBlocks]);
+
+  // Unified & deduplicated PDF attachments from both `pdf_attachments` and `pdf` blocks
+  const attachmentsList = useMemo(
+    () => mergePdfAttachments(event?.pdf_attachments, contentBlocks),
+    [event?.pdf_attachments, contentBlocks]
+  );
+
+  const sanitizeRichText = (html) =>
+    DOMPurify.sanitize(html || '', {
+      ALLOWED_TAGS: ['b', 'i', 'em', 'strong', 'a', 'p', 'br', 'ul', 'ol', 'li', 'h1', 'h2', 'h3', 'h4', 'span', 'blockquote', 'img'],
+      ALLOWED_ATTR: ['href', 'title', 'target', 'class', 'src', 'alt'],
+    });
 
   if (loading) {
     return (
@@ -125,10 +207,7 @@ export const EventDetailsPage = () => {
     );
   }
 
-  const sanitizedDescription = DOMPurify.sanitize(event.description || '', {
-    ALLOWED_TAGS: ['b', 'i', 'em', 'strong', 'a', 'p', 'br', 'ul', 'ol', 'li', 'h1', 'h2', 'h3', 'h4', 'span', 'blockquote', 'img'],
-    ALLOWED_ATTR: ['href', 'title', 'target', 'class', 'src', 'alt'],
-  });
+  const sanitizedDescription = sanitizeRichText(event.description || '');
 
   return (
     <article className="event-details-layout">
@@ -138,7 +217,7 @@ export const EventDetailsPage = () => {
           src={eventCoverImage(event)}
           alt={event.title}
           className="event-banner-img"
-          onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/images/events/summit.svg'; }}
+          onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = SUPABASE_DEFAULT_EVENT_COVER; }}
         />
         <div className="event-banner-copy">
           <div className="banner-badges-row">
@@ -153,12 +232,17 @@ export const EventDetailsPage = () => {
                 ? 'Đang mở bán'
                 : event.status || 'Đang mở bán'}
             </span>
-            <span className="badge badge-category">{event.category || 'Sự kiện'}</span>
           </div>
 
           <h1 className="event-details-headline">{event.title}</h1>
 
           <div className="banner-facts">
+            {event.category && (
+              <span>
+                {EVENT_CATEGORIES.find((c) => c.id.toLowerCase() === event.category.toLowerCase())?.label ||
+                  event.category.charAt(0).toUpperCase() + event.category.slice(1).toLowerCase()}
+              </span>
+            )}
             <span>{formatRange(event)}</span>
             {event.location && <span>{event.location}</span>}
           </div>
@@ -172,107 +256,43 @@ export const EventDetailsPage = () => {
         <div className="event-main-prose">
           {/* About Event - Fallback when no structured paragraph blocks are defined */}
           {sanitizedDescription && !contentBlocks.some((b) => (b.type === 'paragraph' || b.type === 'text') && (b.content || b.text)) && (
-            <section className="card blog-article-card mb-md">
-              <h2 className="section-title text-xl font-bold mb-md">{t('event.about_title', 'Giới thiệu sự kiện')}</h2>
-              <div className="prose blog-body whitespace-pre-line text-sm leading-relaxed" dangerouslySetInnerHTML={{ __html: sanitizedDescription }} />
+            <section className="card blog-article-card">
+              <h2 className="section-title">{t('event.about_title', 'Giới thiệu sự kiện')}</h2>
+              <div className="prose blog-body" dangerouslySetInnerHTML={{ __html: sanitizedDescription }} />
             </section>
           )}
 
           {/* Dynamic Content Blocks (Đoạn văn bản, Đoạn lịch trình, Đoạn ảnh) */}
           {contentBlocks.length > 0 ? (
-            contentBlocks.map((b, idx) => {
-              if (b.type === 'paragraph' || b.type === 'text') {
-                const textContent = b.content || b.text || '';
-                if (!textContent.trim()) return null;
-                return (
-                  <section key={b.id || idx} className="card blog-article-card mb-md p-lg">
-                    <h2 className="section-title text-xl font-bold mb-md">{b.title || 'Giới thiệu sự kiện'}</h2>
-                    <div className="prose blog-body whitespace-pre-line text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                      {textContent}
-                    </div>
-                  </section>
-                );
-              }
-
-              if (b.type === 'schedule' || b.type === 'timeline') {
-                const items = b.items || [];
-                if (items.length === 0) return null;
-                return (
-                  <section key={b.id || idx} className="card timeline-card mb-md p-lg">
-                    <h2 className="section-title text-xl font-bold mb-md">{b.title || t('event.agenda_title', 'Lịch trình sự kiện')}</h2>
-                    <div className="timeline-flow">
-                      {items.map((item, itemIdx) => (
-                        <div key={item.id || itemIdx} className="timeline-item">
-                          <div className="timeline-time-badge">{item.time}</div>
-                          <div className="timeline-body">
-                            <h4>{item.title}</h4>
-                            {(item.desc || item.description) && (
-                              <p>{item.desc || item.description}</p>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </section>
-                );
-              }
-
-              if (b.type === 'media' || b.type === 'image') {
-                const mediaSrc = b.url || b.media_url;
-                if (!mediaSrc && !b.caption) return null;
-                return (
-                  <section key={b.id || idx} className="card blog-media-section mb-md p-lg">
-                    <h2 className="section-title text-xl font-bold mb-md">{b.title || 'Sơ đồ & Hình ảnh sự kiện'}</h2>
-                    {mediaSrc && (
-                      <figure className="blog-media-item m-0 rounded-lg overflow-hidden border mb-3">
-                        <img
-                          src={mediaSrc}
-                          alt={b.caption || b.title || `${event.title} - ảnh ${idx + 1}`}
-                          className="w-full object-cover rounded-lg"
-                          style={{ maxHeight: '480px', width: '100%', objectFit: 'cover' }}
-                          loading="lazy"
-                          onError={(e) => {
-                            e.currentTarget.onerror = null;
-                            e.currentTarget.src = '/images/events/summit.svg';
-                          }}
-                        />
-                      </figure>
-                    )}
-                    {b.caption && (
-                      <div className="p-3 border rounded-lg bg-slate-50 dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 text-sm flex items-start gap-2">
-                        <Icon name="info" size="sm" className="text-teal-600 dark:text-teal-400 mt-0.5 flex-shrink-0" ariaHidden />
-                        <div className="flex-1 text-sm leading-relaxed">{b.caption}</div>
-                      </div>
-                    )}
-                  </section>
-                );
-              }
-
-              return null;
-            })
+            <RichBlocksRenderer
+              blocks={contentBlocks}
+              sanitizeHtml={sanitizeRichText}
+              fallbackTitle="Giới thiệu sự kiện"
+              defaultMediaAlt={event.title}
+            />
           ) : (
             <>
               {/* Fallback Blog Media Gallery */}
               {blogMediaBlocks && blogMediaBlocks.length > 0 && (
-                <section className="card blog-media-section mb-md">
+                <section className="card blog-media-section">
                   <h2 className="section-title">{t('event.gallery_title', 'Hình ảnh sự kiện')}</h2>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-sm my-2">
+                  <div className="grid grid-cols-2 gap-sm">
                     {blogMediaBlocks.map((b, idx) => {
                       const mediaSrc = b.media_url || b.url;
                       return (
-                        <figure key={idx} className="blog-media-item m-0 rounded overflow-hidden border">
+                        <figure key={idx} className="blog-media-figure">
                           <img
                             src={mediaSrc}
                             alt={b.caption || `${event.title} - ảnh ${idx + 1}`}
-                            className="w-full h-48 object-cover"
+                            className="blog-media-img"
                             loading="lazy"
                             onError={(e) => {
                               e.currentTarget.onerror = null;
-                              e.currentTarget.src = '/images/events/summit.svg';
+                              e.currentTarget.src = SUPABASE_DEFAULT_EVENT_COVER;
                             }}
                           />
                           {b.caption && (
-                            <figcaption className="p-xs text-xs text-center muted italic bg-slate-50 dark:bg-slate-900">
+                            <figcaption className="p-sm text-sm text-center text-muted">
                               {b.caption}
                             </figcaption>
                           )}
@@ -285,7 +305,7 @@ export const EventDetailsPage = () => {
 
               {/* Fallback Schedule / Timeline Blocks */}
               {scheduleTimeline && scheduleTimeline.length > 0 && (
-                <section className="card timeline-card mb-md">
+                <section className="card timeline-card">
                   <h2 className="section-title">{t('event.agenda_title', 'Lịch trình chi tiết (Agenda)')}</h2>
                   <div className="timeline-flow">
                     {scheduleTimeline.map((item, idx) => (
@@ -303,58 +323,20 @@ export const EventDetailsPage = () => {
             </>
           )}
 
-          {/* Event PDF Attachments */}
-          {Array.isArray(event.pdf_attachments) && event.pdf_attachments.length > 0 && (
-            <section className="card attachments-card mb-md">
-              <h2 className="section-title text-xl font-bold mb-sm flex items-center gap-2">
-                <Icon name="file" size="sm" className="text-primary" ariaHidden />
-                <span>{t('event.attachments_title', 'Tài liệu & Tệp đính kèm')}</span>
-              </h2>
-              <p className="text-xs muted mb-md">
-                Tài liệu chính thức do Ban tổ chức phát hành dành cho người tham dự sự kiện.
-              </p>
-              <div className="flex flex-col gap-sm">
-                {event.pdf_attachments.map((att, idx) => (
-                  <div
-                    key={att.id || idx}
-                    className="flex items-center justify-between p-sm border rounded bg-subtle"
-                  >
-                    <div className="flex items-center gap-2">
-                      <Icon name="file" size="md" className="text-primary" ariaHidden />
-                      <div>
-                        <div className="font-semibold text-sm text-foreground">
-                          {att.filename || att.name || 'Tài liệu sự kiện'}
-                        </div>
-                        {att.description && (
-                          <div className="text-xs muted">{att.description}</div>
-                        )}
-                      </div>
-                    </div>
-                    {att.url && (
-                      <a
-                        href={att.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-sm btn-outline flex items-center gap-1"
-                        download
-                      >
-                        <Icon name="external-link" size="xs" ariaHidden />
-                        <span>Tải về / Xem</span>
-                      </a>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
+          {/* Unified Event PDF Attachments */}
+          <AttachmentsSection
+            attachments={attachmentsList}
+            title={t('event.attachments_title', 'Tài liệu & Tệp đính kèm')}
+            onPreview={setPreviewDoc}
+          />
 
           {/* Open Seating & Venue Layout */}
           <section className="card seatmap-card">
             <h2 className="section-title">{t('event.seatmap_title', 'Sơ đồ phân khu & Không gian')}</h2>
-            <div className="open-seating-alert p-3 mb-3 bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 rounded-lg text-sm text-blue-900 dark:text-blue-200 flex items-start gap-2">
-              <Icon name="info" size="sm" ariaHidden className="text-primary mt-0.5" />
+            <div className="open-seating-alert">
+              <Icon name="info" size="sm" ariaHidden className="open-seating-alert-icon" />
               <div>
-                <span className="font-semibold">Nguyên tắc Open Seating:</span> Sự kiện áp dụng quy chế ngồi/đứng tự do theo khu vực hạng vé đã mua. Vui lòng có mặt sớm trước giờ mở cửa để có vị trí quan sát tốt nhất trong phân khu của bạn.
+                <strong>Nguyên tắc Open Seating:</strong> Sự kiện áp dụng quy chế ngồi/đứng tự do theo khu vực hạng vé đã mua. Vui lòng có mặt sớm trước giờ mở cửa để có vị trí quan sát tốt nhất trong phân khu của bạn.
               </div>
             </div>
             <div className="seat-map-preview-box">
@@ -362,25 +344,25 @@ export const EventDetailsPage = () => {
                 <img
                   src={event.seat_map_url}
                   alt="Sơ đồ phân khu sự kiện"
-                  className="seat-map-custom-img rounded-lg max-h-80 mx-auto object-contain"
+                  className="seat-map-custom-img"
                   onError={() => setSeatMapImgError(true)}
                 />
               ) : (
-                <div className="seat-map-stage-diagram p-4 bg-slate-50 dark:bg-slate-900 rounded-lg text-center">
-                  <div className="seat-map-stage-banner font-bold py-2 px-6 bg-slate-800 text-white rounded mb-4 inline-block">
-                    {t('event.seatmap_stage', 'SÂN KHẤU CHÍNH')}
+                <div className="seat-map-stage-diagram">
+                  <div className="seat-map-stage-banner">
+                    {t('event.seatmap_stage', 'Sân khấu chính')}
                   </div>
-                  <div className="flex flex-col gap-3 max-w-md mx-auto my-4">
-                    <div className="p-3 bg-amber-100 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700 rounded text-amber-900 dark:text-amber-200 font-medium flex items-center justify-center gap-1.5">
-                      <Icon name="crown" size="sm" ariaHidden className="text-amber-600 dark:text-amber-400" />
+                  <div className="seat-map-zone-stack">
+                    <div className="seat-map-zone-pill is-vip">
+                      <Icon name="crown" size="sm" ariaHidden />
                       <span>Khu vực Hạng Vé VIP</span>
                     </div>
-                    <div className="p-3 bg-indigo-100 dark:bg-indigo-950/50 border border-indigo-300 dark:border-indigo-700 rounded text-indigo-900 dark:text-indigo-200 font-medium flex items-center justify-center gap-1.5">
-                      <Icon name="ticket" size="sm" ariaHidden className="text-indigo-600 dark:text-indigo-400" />
+                    <div className="seat-map-zone-pill is-standard">
+                      <Icon name="ticket" size="sm" ariaHidden />
                       <span>Khu vực Hạng Vé Tiêu Chuẩn / Phổ Thông</span>
                     </div>
                   </div>
-                  <p className="seat-map-legend-text text-xs text-slate-500">
+                  <p className="seat-map-legend-text">
                     * Sơ đồ phân khu tham khảo theo quy chế Open Seating của sự kiện.
                   </p>
                 </div>
@@ -390,7 +372,7 @@ export const EventDetailsPage = () => {
 
           {/* Refund Policy Information */}
           <section className="card policy-card">
-            <h3 className="policy-title">{t('event.policy_title', 'Chính sách hoàn hủy vé')}</h3>
+            <h2 className="policy-title">{t('event.policy_title', 'Chính sách hoàn hủy vé')}</h2>
             <div className="policy-details">
               <p>
                 • {t('event.policy_self_service', 'Bạn có thể gửi yêu cầu hủy vé tại trang Vé của tôi nếu đáp ứng điều kiện hoàn vé của sự kiện.')}
@@ -402,7 +384,7 @@ export const EventDetailsPage = () => {
           </section>
         </div>
 
-        {/* Sidebar: Multi-tier Ticket Selector & Cart Summary */}
+        {/* Sidebar: Multi-tier Ticket Selector & Order Summary */}
         <aside className="event-sidebar">
           <div className="card ticket-panel sticky-panel">
             <div className="panel-header">
@@ -415,32 +397,35 @@ export const EventDetailsPage = () => {
               )}
 
               {event.ticket_tiers?.map((tier) => {
-                const selectedItem = cartItems.find((it) => it.tier.id === tier.id);
+                const selectedItem = selectedTickets.find((it) => it.tier.id === tier.id);
                 const currentQty = selectedItem ? selectedItem.quantity : 0;
                 const isSoldOut = tier.remaining_quantity <= 0;
 
                 return (
-                  <div key={tier.id} className={`tier-card ${isSoldOut ? 'tier-sold-out' : ''}`}>
+                  <div
+                    key={tier.id}
+                    className={`tier-card ${isSoldOut ? 'tier-sold-out' : ''} ${currentQty > 0 ? 'tier-selected' : ''}`}
+                  >
                     <div className="tier-header-row">
-                      <div>
+                      <div className="tier-info">
                         <div className="tier-name">{tier.name || tier.title}</div>
                         <div className="tier-stock-status">
                           {isSoldOut ? (
                             <span className="sold-tag">{t('event.sold_out', 'Đã hết vé')}</span>
                           ) : (
-                            <span className="stock-count">{tier.remaining_quantity} vé</span>
+                            <span className="stock-count">Còn {tier.remaining_quantity} vé</span>
                           )}
                         </div>
                       </div>
                       <div className="tier-price-tag">
-                        {tier.price === 0 ? t('event.free_ticket', 'MIỄN PHÍ') : money(tier.price)}
+                        {tier.price === 0 ? t('event.free_ticket', 'Miễn phí') : money(tier.price)}
                       </div>
                     </div>
 
                     {!isSoldOut && (
                       <div className="tier-qty-controls">
                         <label className="qty-label" htmlFor={`tier-select-${tier.id}`}>
-                          {t('checkout.step_attendees', 'Số lượng vé:')}
+                          Số lượng vé:
                         </label>
                         <select
                           id={`tier-select-${tier.id}`}
@@ -490,7 +475,7 @@ export const EventDetailsPage = () => {
             </form>
 
             {/* Real-time Order Summary */}
-            <div className="cart-summary-block">
+            <div className="order-summary-block">
               {discountAmount > 0 && (
                 <div className="summary-line discount-line">
                   <span>Mã giảm giá ({promoCode}):</span>
@@ -499,7 +484,9 @@ export const EventDetailsPage = () => {
               )}
               <div className="summary-line total-line">
                 <span>{t('event.total_label', 'Tổng cộng')} ({totalTicketsSelected} vé):</span>
-                <span className="grand-total">{money(total)}</span>
+                <span className={`grand-total ${totalTicketsSelected === 0 ? 'is-empty' : ''}`}>
+                  {totalTicketsSelected === 0 ? '0 ₫' : money(total)}
+                </span>
               </div>
             </div>
 
@@ -511,15 +498,60 @@ export const EventDetailsPage = () => {
             >
               {reserving ? (
                 <span>{t('event.reserve_btn_submitting', 'Đang xử lý...')}</span>
+              ) : !isAuthenticated ? (
+                <span>
+                  {totalTicketsSelected > 0
+                    ? `Đăng nhập để đặt ${totalTicketsSelected} vé`
+                    : t('event.reserve_btn_empty', 'Vui lòng chọn số lượng vé')}
+                </span>
               ) : totalTicketsSelected === 0 ? (
-                t('event.reserve_btn_empty', 'Vui lòng chọn vé')
+                t('event.reserve_btn_empty', 'Vui lòng chọn số lượng vé')
               ) : (
                 `Đặt ${totalTicketsSelected} vé`
               )}
             </button>
+            {!isAuthenticated && (
+              <div className="unauth-buy-prompt">
+                <Icon name="info" size={15} className="unauth-prompt-icon" ariaHidden />
+                <p className="unauth-prompt-text">
+                  Bạn cần{' '}
+                  <Link
+                    to={`/login?redirect=${encodeURIComponent(`/events/${id}`)}`}
+                    className="unauth-login-link"
+                  >
+                    đăng nhập
+                  </Link>{' '}
+                  để hoàn tất đặt vé &amp; thanh toán.
+                </p>
+              </div>
+            )}
           </div>
         </aside>
       </div>
+
+      {/* "Có thể bạn sẽ thích" / Recommended Events */}
+      {recommendations.length > 0 && (
+        <section className="event-recommendations-wrapper" aria-label={t('event.recommended_title', 'Có thể bạn sẽ thích')}>
+          <SliderSection
+            id="section-event-recommendations"
+            title={t('event.recommended_title', 'Có thể bạn sẽ thích')}
+            cardBasis="default"
+            actionButton={
+              <Link to="/events" className="tkb-view-all-link flex items-center gap-1">
+                <span>{t('home.view_all', 'Xem tất cả')}</span>
+                <Icon name="arrow-right" size="xs" ariaHidden />
+              </Link>
+            }
+          >
+            {recommendations.map((item) => (
+              <EventSliderCard key={`rec-detail-${item.id}`} event={item} ctaLabel="Đặt vé ngay" />
+            ))}
+          </SliderSection>
+        </section>
+      )}
+
+      {/* Event Document Viewer Modal */}
+      <PdfPreviewModal doc={previewDoc} onClose={() => setPreviewDoc(null)} defaultTitle="Tài liệu sự kiện" />
     </article>
   );
 };

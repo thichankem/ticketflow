@@ -1,19 +1,6 @@
 import React from 'react';
 import { Icon } from '../../ui/Icon';
-
-/**
- * Format currency amounts in Vietnamese Dong (VND)
- *
- * @param {number} amount
- * @returns {string} Formatted VND string
- */
-const formatVND = (amount) => {
-  return new Intl.NumberFormat('vi-VN', {
-    style: 'currency',
-    currency: 'VND',
-    maximumFractionDigits: 0,
-  }).format(amount || 0);
-};
+import { formatVND } from '../../../utils/display';
 
 /**
  * EventDailyBreakdownTable Component
@@ -49,13 +36,10 @@ export const EventDailyBreakdownTable = ({
     <section className="card">
       <div className="toolbar toolbar-row-flex mb-md">
         <div>
-          <h2 className="panel-title m-0 flex items-center gap-1.5 text-base">
-            <Icon name="table" size="sm" ariaHidden className="text-primary" />
+          <h2 className="panel-title m-0 flex items-center gap-2 text-base">
+            <Icon name="table" size="sm" ariaHidden className="text-primary shrink-0 mr-2" style={{ marginRight: '0.5rem' }} />
             <span>Bảng Thống Kê Chi Tiết Số Liệu Theo Ngày</span>
           </h2>
-          <p className="muted text-xs m-0">
-            Bảng tra cứu số lượt mua, doanh thu và số lượng từng loại vé phát hành theo từng ngày
-          </p>
         </div>
         <span className="badge badge-primary font-mono text-xs">
           {analyticsData.length} ngày tổng hợp

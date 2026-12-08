@@ -45,5 +45,6 @@ router.put('/reports/:id', reportsController.updateReport);
 // Export Financial Audit Report (Module 2.14 & SPEC.md Section 5.5)
 router.get('/export/audit', adminController.exportAuditReport);
 router.get('/reports/audit-financial/export', adminController.exportAuditReport);
+router.get('/audit-logs', adminController.getAuditLogs);
 
 export default router;

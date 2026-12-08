@@ -1,45 +1,71 @@
 import { query } from '../config/db.js';
-import { demoEvents } from '../data/demo-catalog.js';
+import { httpError, assertEventOwnership } from '../utils/http.js';
 import storageService from './storage.service.js';
+import locationService from './location.service.js';
 
-// In-memory fallback. Id 1 stays the original summit so list order matches the E2E suite.
-export const memoryEvents = new Map(demoEvents.map((event) => [event.id, { ...event }]));
-let nextEventId = Math.max(...demoEvents.map((event) => event.id));
+export const memoryEvents = new Map();
+let nextEventId = 1000;
 
 export function resolveImageUrl(pathOrUrl) {
   if (!pathOrUrl || typeof pathOrUrl !== 'string') return null;
-  if (pathOrUrl.startsWith('http://') || pathOrUrl.startsWith('https://') || pathOrUrl.startsWith('/')) {
-    return pathOrUrl;
+  const trimmed = pathOrUrl.trim();
+  if (!trimmed) return null;
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+    return trimmed;
   }
-  return storageService.getPublicUrl('event-images', pathOrUrl);
+  // Allow external URLs and local fallback /uploads/* paths; reject stale unmapped relative assets
+  if (trimmed.startsWith('/uploads/')) {
+    return trimmed;
+  }
+  if (trimmed.startsWith('/')) {
+    return null;
+  }
+  return storageService.getPublicUrl('event-images', trimmed);
 }
 
-const eventCover = (slug, category) => {
+const padCatalogId = (id, mod = 200) => {
+  const num = Number(id);
+  const idx = Number.isFinite(num) && num > 0 ? ((num - 1) % mod) + 1 : 1;
+  return String(idx).padStart(3, '0');
+};
+
+const eventCover = (slug, category, id = null) => {
+  if (id && Number(id) > 0) {
+    return storageService.getPublicUrl('event-images', `catalog/events/${padCatalogId(id)}/cover.webp`);
+  }
   const bySlug = {
-    'tech-conf-2026': '/images/events/summit.svg',
-    'tech-conference-2026': '/images/events/summit.svg',
-    'saigon-jazz-night': '/images/events/jazz.svg',
-    'dalat-marathon': '/images/events/marathon.svg',
-    'dalat-highland-marathon': '/images/events/marathon.svg',
-    'indie-film-weekend': '/images/events/film.svg',
-    'riverside-meetup': '/images/events/meetup.svg',
-    'riverside-community-meetup': '/images/events/meetup.svg',
-    'midnight-edm': '/images/events/edm.svg',
-    'midnight-edm-flash-sale': '/images/events/edm.svg',
-    'startup-pitch-night': '/images/events/pitch.svg',
-    'ux-studio-workshop': '/images/events/ux.svg',
+    'tech-conf-2026': 'catalog/events/001/cover.webp',
+    'tech-conference-2026': 'catalog/events/001/cover.webp',
+    'saigon-jazz-night': 'catalog/events/002/cover.webp',
+    'dalat-marathon': 'catalog/events/003/cover.webp',
+    'dalat-highland-marathon': 'catalog/events/003/cover.webp',
+    'indie-film-weekend': 'catalog/events/004/cover.webp',
+    'riverside-meetup': 'catalog/events/005/cover.webp',
+    'riverside-community-meetup': 'catalog/events/005/cover.webp',
+    'midnight-edm': 'catalog/events/006/cover.webp',
+    'midnight-edm-flash-sale': 'catalog/events/006/cover.webp',
+    'startup-pitch-night': 'catalog/events/007/cover.webp',
+    'ux-studio-workshop': 'catalog/events/008/cover.webp',
   };
   const byCategory = {
-    TECHNOLOGY: '/images/events/summit.svg',
-    TECH: '/images/events/summit.svg',
-    MUSIC: '/images/events/jazz.svg',
-    SPORTS: '/images/events/marathon.svg',
-    FILM: '/images/events/film.svg',
-    COMMUNITY: '/images/events/meetup.svg',
-    BUSINESS: '/images/events/pitch.svg',
-    DESIGN: '/images/events/ux.svg',
+    TECHNOLOGY: 'catalog/events/001/cover.webp',
+    TECH: 'catalog/events/001/cover.webp',
+    MUSIC: 'catalog/events/002/cover.webp',
+    SPORTS: 'catalog/events/003/cover.webp',
+    FILM: 'catalog/events/004/cover.webp',
+    COMMUNITY: 'catalog/events/005/cover.webp',
+    BUSINESS: 'catalog/events/007/cover.webp',
+    DESIGN: 'catalog/events/008/cover.webp',
   };
-  return bySlug[slug] || byCategory[category] || '/images/events/summit.svg';
+  const storagePath = bySlug[slug] || byCategory[String(category || '').toUpperCase()] || 'catalog/events/001/cover.webp';
+  return storageService.getPublicUrl('event-images', storagePath);
+};
+
+const eventBanner = (slug, category, id = null) => {
+  if (id && Number(id) > 0) {
+    return storageService.getPublicUrl('event-images', `catalog/events/${padCatalogId(id)}/banner.webp`);
+  }
+  return eventCover(slug, category, id);
 };
 
 const defaultRefundPolicy = {
@@ -62,9 +88,10 @@ function parseLocationDetails(details) {
 function formatEvent(r) {
   const locDetails = parseLocationDetails(r.location_details);
   const rawCover = r.cover || r.image_url || locDetails.cover || locDetails.image_url;
-  const coverImg = resolveImageUrl(rawCover) || eventCover(r.slug || r.short_id, r.category);
+  const coverImg = resolveImageUrl(rawCover) || eventCover(r.slug || r.short_id, r.category, r.id);
   const rawBanner = r.banner || r.banner_url || locDetails.banner || locDetails.banner_url;
-  const bannerImg = resolveImageUrl(rawBanner) || coverImg;
+  const bannerImg = resolveImageUrl(rawBanner) || eventBanner(r.slug || r.short_id, r.category, r.id) || coverImg;
+  const rawSeatMap = r.seat_map_url || locDetails.seat_map_url;
   return {
     ...r,
     id: Number(r.id),
@@ -82,9 +109,11 @@ function formatEvent(r) {
     blocks: r.blocks || r.blog_blocks || locDetails.blog_blocks || (r.description ? [
       { type: 'paragraph', text: r.description }
     ] : []),
-    pdf_attachments: [],
+    pdf_attachments: (Array.isArray(r.pdf_attachments) && r.pdf_attachments.length > 0)
+      ? r.pdf_attachments
+      : (Array.isArray(locDetails.pdf_attachments) ? locDetails.pdf_attachments : []),
     refund_policy: r.refund_policy || locDetails.refund_policy || defaultRefundPolicy,
-    seat_map_url: r.seat_map_url || locDetails.seat_map_url || '/images/seat-map-theater.svg',
+    seat_map_url: resolveImageUrl(rawSeatMap) || null,
     ticket_tiers: (r.ticket_tiers || []).map(t => ({
       ...t,
       id: Number(t.id),
@@ -99,48 +128,40 @@ function formatEvent(r) {
   };
 }
 
+const buildEventSelectSql = (whereSql, tierFilterSql) => `
+  SELECT
+    e.*,
+    e.start_date AS starts_at,
+    e.end_date AS ends_at,
+    COALESCE(
+      json_agg(
+        json_build_object(
+          'id', t.id, 'event_id', t.event_id, 'name', t.title, 'title', t.title,
+          'type', t.type, 'tier_type', t.type, 'price', t.price,
+          'total_quantity', t.initial_quantity, 'initial_quantity', t.initial_quantity,
+          'remaining_quantity', t.remaining_quantity,
+          'min_per_order', t.min_per_order, 'max_per_order', t.max_per_order,
+          'is_hidden', t.is_hidden
+        )
+      ) FILTER (WHERE t.id IS NOT NULL AND ${tierFilterSql}),
+      '[]'::json
+    ) AS ticket_tiers
+  FROM events e
+  LEFT JOIN ticket_tiers t ON e.id = t.event_id
+  WHERE ${whereSql}
+  GROUP BY e.id
+`;
+
 class EventsService {
   async listEvents() {
     try {
-      // Real database fetch eliminating N+1 query patterns using PostgreSQL JSON aggregation
-      const sql = `
-        SELECT 
-          e.*,
-          e.start_date AS starts_at,
-          e.end_date AS ends_at,
-          COALESCE(
-            json_agg(
-              json_build_object(
-                'id', t.id,
-                'event_id', t.event_id,
-                'name', t.title,
-                'title', t.title,
-                'type', t.type,
-                'tier_type', t.type,
-                'price', t.price,
-                'total_quantity', t.initial_quantity,
-                'initial_quantity', t.initial_quantity,
-                'remaining_quantity', t.remaining_quantity,
-                'min_per_order', t.min_per_order,
-                'max_per_order', t.max_per_order,
-                'is_hidden', t.is_hidden
-              )
-            ) FILTER (WHERE t.id IS NOT NULL AND t.is_hidden = false),
-            '[]'::json
-          ) AS ticket_tiers
-        FROM events e
-        LEFT JOIN ticket_tiers t ON e.id = t.event_id
-        WHERE e.deleted_at IS NULL
-        GROUP BY e.id
-        ORDER BY e.id ASC
-      `;
+      const sql = `${buildEventSelectSql('e.deleted_at IS NULL', 't.is_hidden = false')} ORDER BY e.id ASC`;
       const res = await query(sql);
-      return (res.rows || []).map(r => formatEvent(r));
+      return (res.rows || []).map(formatEvent);
     } catch (dbErr) {
       console.warn('[EventsService.listEvents] Database query error, using fallback:', dbErr.message);
     }
 
-    // Fallback in-memory. Lowest id first so events[0] remains Global Tech Summit.
     const { default: ticketsService } = await import('./tickets.service.js');
     const list = [];
     for (const ev of memoryEvents.values()) {
@@ -156,41 +177,9 @@ class EventsService {
     const numId = Number(id);
     const includeHidden = Boolean(user && (user.role === 'ADMIN' || user.role === 'ORGANIZER'));
     try {
-      // Single-query fetch eliminating N+1
-      const sql = `
-        SELECT 
-          e.*,
-          e.start_date AS starts_at,
-          e.end_date AS ends_at,
-          COALESCE(
-            json_agg(
-              json_build_object(
-                'id', t.id,
-                'event_id', t.event_id,
-                'name', t.title,
-                'title', t.title,
-                'type', t.type,
-                'tier_type', t.type,
-                'price', t.price,
-                'total_quantity', t.initial_quantity,
-                'initial_quantity', t.initial_quantity,
-                'remaining_quantity', t.remaining_quantity,
-                'min_per_order', t.min_per_order,
-                'max_per_order', t.max_per_order,
-                'is_hidden', t.is_hidden
-              )
-            ) FILTER (WHERE t.id IS NOT NULL AND (t.is_hidden = false OR $2 = true)),
-            '[]'::json
-          ) AS ticket_tiers
-        FROM events e
-        LEFT JOIN ticket_tiers t ON e.id = t.event_id
-        WHERE e.id = $1 AND e.deleted_at IS NULL
-        GROUP BY e.id
-      `;
+      const sql = buildEventSelectSql('e.id = $1 AND e.deleted_at IS NULL', '(t.is_hidden = false OR $2 = true)');
       const res = await query(sql, [numId, includeHidden]);
-      if (res.rowCount > 0) {
-        return formatEvent(res.rows[0]);
-      }
+      if (res.rowCount > 0) return formatEvent(res.rows[0]);
       if (memoryEvents.has(numId)) {
         const ev = memoryEvents.get(numId);
         if (!ev || ev.deleted_at) return null;
@@ -232,21 +221,30 @@ class EventsService {
       banner_url,
       pdf_attachments = [],
       refund_policy = defaultRefundPolicy,
-      seat_map_url = '/images/seat-map-theater.svg',
+      seat_map_url = null,
       commission_rate = 5.00,
     } = eventData;
 
-    if (!title) {
-      const err = new Error('Event title is required');
-      err.statusCode = 400;
-      throw err;
-    }
+    if (!title) throw httpError(400, 'Event title is required');
 
     const accountId = user.account_id || 1;
     const finalStartDate = start_date || starts_at || new Date().toISOString();
     const finalEndDate = end_date || ends_at || new Date(Date.now() + 86400000).toISOString();
-    const finalLocationName = location_name || location || 'TP. Hồ Chí Minh';
-    const finalProvinceCode = province_code || 'HCM';
+
+    // Validate and map location to one of the 34 standardized Vietnamese provinces
+    const requestedProvince = eventData.province;
+    const matchedProv =
+      locationService.getProvinceByCode(province_code) ||
+      locationService.matchProvince(requestedProvince) ||
+      locationService.matchProvince(location_name || location);
+
+    if (!matchedProv && (requestedProvince || (location && location !== 'TP. Hồ Chí Minh'))) {
+      throw httpError(400, 'Vị trí tổ chức bắt buộc phải là một trong 34 tỉnh thành hợp lệ của Việt Nam.');
+    }
+
+    const assignedProv = matchedProv || locationService.getProvinceByCode('HCM');
+    const finalLocationName = location_name || location || assignedProv.name;
+    const finalProvinceCode = assignedProv.code || 'HCM';
     const finalTags = tags && tags.length > 0 ? tags : ['Event', category];
     const finalRefundPolicy = refund_policy || defaultRefundPolicy;
     const finalCover = cover || image_url || null;
@@ -265,7 +263,7 @@ class EventsService {
       cover: finalCover,
       banner: finalBanner,
       refund_policy: finalRefundPolicy,
-      seat_map_url: seat_map_url || '/images/seat-map-theater.svg',
+      seat_map_url: resolveImageUrl(seat_map_url) || null,
     });
 
     try {
@@ -387,31 +385,48 @@ class EventsService {
 
   async updateEvent(user, id, updates) {
     const numId = Number(id);
-    const existing = await this.getEventById(numId);
-    if (!existing) {
-      const err = new Error('Event not found');
-      err.statusCode = 404;
-      throw err;
-    }
-
-    if (user.role !== 'ADMIN' && Number(existing.account_id) !== Number(user.account_id)) {
-      const err = new Error('Forbidden: Event does not belong to user account');
-      err.statusCode = 403;
-      throw err;
-    }
+    const existing = await this._getOwnedEvent(numId, user);
 
     const currentDetails = parseLocationDetails(existing.location_details);
     const updatedCover = updates.cover !== undefined ? updates.cover : (updates.image_url !== undefined ? updates.image_url : existing.cover);
     const updatedBanner = updates.banner !== undefined ? updates.banner : (updates.banner_url !== undefined ? updates.banner_url : (existing.banner || updatedCover));
+    const nextStartDate = updates.start_date || updates.starts_at || null;
+    const nextEndDate = updates.end_date || updates.ends_at || null;
+    const nextCategory = updates.category || null;
+    const nextTags = updates.tags || existing.tags || currentDetails.tags;
+    const nextBlocks = updates.blog_blocks || updates.blocks || existing.blog_blocks || currentDetails.blog_blocks;
+    const nextRefundPolicy = updates.refund_policy || existing.refund_policy || currentDetails.refund_policy;
+    const nextSeatMap = updates.seat_map_url !== undefined ? updates.seat_map_url : (existing.seat_map_url || currentDetails.seat_map_url);
+    const nextAttachments = Array.isArray(updates.pdf_attachments) ? updates.pdf_attachments : (existing.pdf_attachments || currentDetails.pdf_attachments);
+
+    let nextLocation = updates.location !== undefined ? updates.location : null;
+    let nextLocationName = updates.location_name !== undefined ? updates.location_name : null;
+    let nextProvinceCode = updates.province_code !== undefined ? updates.province_code : null;
+
+    if (updates.province || updates.province_code || updates.location_name || updates.location) {
+      const matchedProv =
+        locationService.getProvinceByCode(updates.province_code) ||
+        locationService.matchProvince(updates.province) ||
+        locationService.matchProvince(updates.location_name || updates.location);
+      if (matchedProv) {
+        nextProvinceCode = nextProvinceCode || matchedProv.code;
+        nextLocationName = nextLocationName || updates.location_name || updates.location || matchedProv.name;
+        nextLocation = nextLocation || updates.location || matchedProv.name;
+      }
+    }
 
     const mergedDetails = JSON.stringify({
       ...currentDetails,
+      venue: nextLocationName || nextLocation || currentDetails.venue,
+      location_name: nextLocationName || currentDetails.location_name,
+      province_code: nextProvinceCode || currentDetails.province_code,
       cover: updatedCover,
       banner: updatedBanner,
-      tags: updates.tags || existing.tags || currentDetails.tags,
-      blog_blocks: updates.blog_blocks || updates.blocks || existing.blog_blocks || currentDetails.blog_blocks,
-      refund_policy: updates.refund_policy || existing.refund_policy || currentDetails.refund_policy,
-      seat_map_url: updates.seat_map_url || existing.seat_map_url || currentDetails.seat_map_url,
+      tags: nextTags,
+      blog_blocks: nextBlocks,
+      pdf_attachments: nextAttachments,
+      refund_policy: nextRefundPolicy,
+      seat_map_url: resolveImageUrl(nextSeatMap) || nextSeatMap || null,
     });
 
     try {
@@ -420,36 +435,49 @@ class EventsService {
         SET title = COALESCE($1, title),
             description = COALESCE($2, description),
             status = COALESCE($3, status),
-            location_details = $4,
-            cover = COALESCE($5, cover),
-            banner = COALESCE($6, banner),
+            category = COALESCE($4, category),
+            start_date = COALESCE($5, start_date),
+            end_date = COALESCE($6, end_date),
+            location = COALESCE($7, location),
+            location_name = COALESCE($8, location_name),
+            province_code = COALESCE($9, province_code),
+            tags = COALESCE($10, tags),
+            refund_policy = COALESCE($11, refund_policy),
+            pdf_attachments = COALESCE($12, pdf_attachments),
+            location_details = $13,
+            cover = COALESCE($14, cover),
+            banner = COALESCE($15, banner),
             updated_at = NOW()
-        WHERE id = $7
-        RETURNING *
+        WHERE id = $16
+        RETURNING *, start_date AS starts_at, end_date AS ends_at
       `;
       const res = await query(sql, [
-        updates.title,
-        updates.description,
-        updates.status,
+        updates.title ?? null,
+        updates.description ?? null,
+        updates.status ? String(updates.status).toUpperCase().trim() : null,
+        nextCategory,
+        nextStartDate,
+        nextEndDate,
+        nextLocation,
+        nextLocationName,
+        nextProvinceCode,
+        Array.isArray(updates.tags) ? updates.tags : null,
+        updates.refund_policy ? JSON.stringify(updates.refund_policy) : null,
+        Array.isArray(updates.pdf_attachments) ? JSON.stringify(updates.pdf_attachments) : null,
         mergedDetails,
-        updatedCover,
-        updatedBanner,
+        updatedCover ?? null,
+        updatedBanner ?? null,
         numId,
       ]);
 
-      // If cover or banner was replaced, retire old storage objects safely
-      if (existing.cover && existing.cover !== updatedCover) {
-        const oldPath = storageService.extractStoragePath(existing.cover);
-        if (oldPath && oldPath.startsWith('events/')) {
-          storageService.deleteFile('event-images', oldPath).catch(() => {});
-          query('DELETE FROM event_media_assets WHERE storage_path = $1', [oldPath]).catch(() => {});
-        }
-      }
-      if (existing.banner && existing.banner !== updatedBanner) {
-        const oldPath = storageService.extractStoragePath(existing.banner);
-        if (oldPath && oldPath.startsWith('events/')) {
-          storageService.deleteFile('event-images', oldPath).catch(() => {});
-          query('DELETE FROM event_media_assets WHERE storage_path = $1', [oldPath]).catch(() => {});
+      // Retire previous cover/banner storage objects when replaced
+      for (const [prevUrl, nextUrl] of [[existing.cover, updatedCover], [existing.banner, updatedBanner]]) {
+        if (prevUrl && prevUrl !== nextUrl) {
+          const oldPath = storageService.extractStoragePath(prevUrl);
+          if (oldPath && oldPath.startsWith('events/')) {
+            storageService.deleteFile('event-images', oldPath).catch(() => {});
+            query('DELETE FROM event_media_assets WHERE storage_path = $1', [oldPath]).catch(() => {});
+          }
         }
       }
 
@@ -467,37 +495,54 @@ class EventsService {
     } catch {
       // Fallback
       if (updates.title) existing.title = updates.title;
-      if (updates.description) existing.description = updates.description;
+      if (updates.description !== undefined) existing.description = updates.description;
       if (updates.status) existing.status = updates.status;
+      if (nextCategory) existing.category = nextCategory;
+      if (nextStartDate) { existing.start_date = nextStartDate; existing.starts_at = nextStartDate; }
+      if (nextEndDate) { existing.end_date = nextEndDate; existing.ends_at = nextEndDate; }
+      if (nextLocation) existing.location = nextLocation;
+      if (nextLocationName) existing.location_name = nextLocationName;
+      if (nextProvinceCode) existing.province_code = nextProvinceCode;
       if (updates.tags) existing.tags = updates.tags;
       if (updates.blog_blocks || updates.blocks) {
         const finalBlks = updates.blocks || updates.blog_blocks;
         existing.blog_blocks = finalBlks;
         existing.blocks = finalBlks;
       }
+      if (Array.isArray(updates.pdf_attachments)) existing.pdf_attachments = updates.pdf_attachments;
       if (updates.cover !== undefined) existing.cover = updates.cover;
       if (updates.banner !== undefined) existing.banner = updates.banner;
       if (updates.refund_policy) existing.refund_policy = updates.refund_policy;
-      if (updates.seat_map_url) existing.seat_map_url = updates.seat_map_url;
+      if (updates.seat_map_url !== undefined) existing.seat_map_url = updates.seat_map_url;
       existing.location_details = mergedDetails;
       memoryEvents.set(numId, existing);
       return formatEvent(existing);
     }
   }
 
+  async _persistAttachments(numId, existing, attachments) {
+    existing.pdf_attachments = attachments;
+    const currentDetails = parseLocationDetails(existing.location_details);
+    currentDetails.pdf_attachments = attachments;
+    await query('UPDATE events SET location_details = $1, updated_at = NOW() WHERE id = $2', [JSON.stringify(currentDetails), numId]).catch(() => {});
+    const memEv = memoryEvents.get(numId);
+    if (memEv) memEv.pdf_attachments = attachments;
+  }
+
+  async _getOwnedEvent(eventId, user, allowOrganizerId = false) {
+    const existing = await this.getEventById(Number(eventId), user);
+    return assertEventOwnership(
+      existing,
+      user,
+      'Event not found',
+      'Forbidden: Event does not belong to user account',
+      allowOrganizerId
+    );
+  }
+
   async addAttachment(eventId, attachment, user = null) {
     const numId = Number(eventId);
-    const existing = await this.getEventById(numId, user);
-    if (!existing) {
-      const err = new Error('Event not found');
-      err.statusCode = 404;
-      throw err;
-    }
-    if (user && user.role !== 'ADMIN' && Number(existing.account_id) !== Number(user.account_id) && Number(existing.organizer_id) !== Number(user.id)) {
-      const err = new Error('Forbidden: Event does not belong to user account');
-      err.statusCode = 403;
-      throw err;
-    }
+    const existing = await this._getOwnedEvent(numId, user, true);
 
     const newAtt = {
       id: `att-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
@@ -507,149 +552,56 @@ class EventsService {
       uploaded_at: new Date().toISOString(),
     };
 
-    const currentAttachments = Array.isArray(existing.pdf_attachments) ? existing.pdf_attachments : [];
-    currentAttachments.push(newAtt);
-    existing.pdf_attachments = currentAttachments;
-
-    const currentDetails = parseLocationDetails(existing.location_details);
-    currentDetails.pdf_attachments = currentAttachments;
-
-    try {
-      await query(
-        'UPDATE events SET location_details = $1, updated_at = NOW() WHERE id = $2',
-        [JSON.stringify(currentDetails), numId]
-      );
-    } catch {}
-
-    const memEv = memoryEvents.get(numId);
-    if (memEv) {
-      memEv.pdf_attachments = currentAttachments;
-    }
-
+    const currentAttachments = [...(Array.isArray(existing.pdf_attachments) ? existing.pdf_attachments : []), newAtt];
+    await this._persistAttachments(numId, existing, currentAttachments);
     return newAtt;
   }
 
   async getAttachments(eventId, user = null) {
-    const numId = Number(eventId);
-    const existing = await this.getEventById(numId, user);
-    if (!existing) {
-      const err = new Error('Event not found');
-      err.statusCode = 404;
-      throw err;
-    }
+    const existing = await this.getEventById(Number(eventId), user);
+    if (!existing) throw httpError(404, 'Event not found');
     return Array.isArray(existing.pdf_attachments) ? existing.pdf_attachments : [];
   }
 
   async updateAttachment(eventId, attachmentId, data, user = null) {
     const numId = Number(eventId);
-    const existing = await this.getEventById(numId, user);
-    if (!existing) {
-      const err = new Error('Event not found');
-      err.statusCode = 404;
-      throw err;
-    }
-    if (user && user.role !== 'ADMIN' && Number(existing.account_id) !== Number(user.account_id) && Number(existing.organizer_id) !== Number(user.id)) {
-      const err = new Error('Forbidden: Event does not belong to user account');
-      err.statusCode = 403;
-      throw err;
-    }
+    const existing = await this._getOwnedEvent(numId, user, true);
 
     const currentAttachments = Array.isArray(existing.pdf_attachments) ? existing.pdf_attachments : [];
     const att = currentAttachments.find((a) => a.id === attachmentId || a.filename === attachmentId);
-    if (!att) {
-      const err = new Error('Attachment not found');
-      err.statusCode = 404;
-      throw err;
-    }
+    if (!att) throw httpError(404, 'Attachment not found');
 
     if (data.filename) att.filename = data.filename.trim();
     if (data.name) att.filename = data.name.trim();
     if (data.description !== undefined) att.description = data.description;
     att.updated_at = new Date().toISOString();
 
-    existing.pdf_attachments = currentAttachments;
-    const currentDetails = parseLocationDetails(existing.location_details);
-    currentDetails.pdf_attachments = currentAttachments;
-
-    try {
-      await query(
-        'UPDATE events SET location_details = $1, updated_at = NOW() WHERE id = $2',
-        [JSON.stringify(currentDetails), numId]
-      );
-    } catch {}
-
-    const memEv = memoryEvents.get(numId);
-    if (memEv) {
-      memEv.pdf_attachments = currentAttachments;
-    }
-
+    await this._persistAttachments(numId, existing, currentAttachments);
     return att;
   }
 
   async deleteAttachment(eventId, attachmentId, user = null) {
     const numId = Number(eventId);
-    const existing = await this.getEventById(numId, user);
-    if (!existing) {
-      const err = new Error('Event not found');
-      err.statusCode = 404;
-      throw err;
-    }
-    if (user && user.role !== 'ADMIN' && Number(existing.account_id) !== Number(user.account_id) && Number(existing.organizer_id) !== Number(user.id)) {
-      const err = new Error('Forbidden: Event does not belong to user account');
-      err.statusCode = 403;
-      throw err;
-    }
+    const existing = await this._getOwnedEvent(numId, user, true);
 
     const currentAttachments = Array.isArray(existing.pdf_attachments) ? existing.pdf_attachments : [];
     const filtered = currentAttachments.filter((a) => a.id !== attachmentId && a.filename !== attachmentId);
-
-    existing.pdf_attachments = filtered;
-    const currentDetails = parseLocationDetails(existing.location_details);
-    currentDetails.pdf_attachments = filtered;
-
-    try {
-      await query(
-        'UPDATE events SET location_details = $1, updated_at = NOW() WHERE id = $2',
-        [JSON.stringify(currentDetails), numId]
-      );
-    } catch {}
-
-    const memEv = memoryEvents.get(numId);
-    if (memEv) {
-      memEv.pdf_attachments = filtered;
-    }
-
+    await this._persistAttachments(numId, existing, filtered);
     return { success: true };
   }
 
   async deleteEvent(user, id) {
     const numId = Number(id);
-    let existing = await this.getEventById(numId, user).catch(() => null);
-    if (!existing) {
-      existing = memoryEvents.get(numId);
-    }
-    if (!existing || existing.deleted_at) {
-      const err = new Error('Event not found');
-      err.statusCode = 404;
-      throw err;
-    }
-
-    if (user.role !== 'ADMIN' && Number(existing.account_id) !== Number(user.account_id)) {
-      const err = new Error('Forbidden: Event does not belong to user account');
-      err.statusCode = 403;
-      throw err;
-    }
-
-    const { default: ordersService } = await import('./orders.service.js');
-    let notificationsService = null;
-    try {
-      const mod = await import('./notifications.service.js');
-      notificationsService = mod.default;
-    } catch {}
+    const existing = (await this.getEventById(numId, user).catch(() => null)) || memoryEvents.get(numId);
+    assertEventOwnership(
+      existing && !existing.deleted_at ? existing : null,
+      user,
+      'Event not found',
+      'Forbidden: Event does not belong to user account'
+    );
 
     let refundedOrdersCount = 0;
     let refundedAmount = 0;
-    const notifiedUserIds = new Set();
 
     // Authoritative mass refund & settlement processing via refundService (TF-P0-A, TF-V4-P1-04, TF-V4-F10)
     const { default: refundService } = await import('./refund.service.js');
@@ -682,7 +634,7 @@ class EventsService {
         success: false,
         status: 'PARTIALLY_REFUNDED',
         event_status: 'CANCELLED',
-        message: 'Event transitioned to CANCELLED status, but some orders could not be automatically refunded. Refund obligations remain pending.',
+        message: 'Sự kiện chuyển sang trạng thái CANCELLED, nhưng một số đơn hàng chưa thể hoàn tiền tự động. Nghĩa vụ hoàn tiền được bảo lưu (Refund obligations remain pending).',
         mass_refund: massRefundResult || { error: refundError?.message },
       };
     }
@@ -726,19 +678,6 @@ class EventsService {
 
     // Only remove from active in-memory events map if database deletion succeeded (V6-07)
     memoryEvents.delete(numId);
-
-    // Send notifications to buyers
-    if (notificationsService) {
-      for (const uId of notifiedUserIds) {
-        notificationsService.createNotification({
-          userId: uId,
-          eventId: numId,
-          type: 'EVENT_CANCELLED',
-          title: `Event "${existing.title}" has been cancelled`,
-          message: `Event "${existing.title}" was deleted by the organizer. Your order has been automatically refunded 100%.`,
-        }).catch(() => {});
-      }
-    }
 
     return {
       success: true,
@@ -825,12 +764,10 @@ class EventsService {
 
   async updateEventStatus(id, status) {
     const numId = Number(id);
-    const validStatuses = ['LIVE', 'DRAFT', 'CANCELLED', 'ARCHIVED'];
+    const validStatuses = ['LIVE', 'OPEN', 'PUBLISHED', 'DRAFT', 'PAUSED', 'COMPLETED', 'ENDED', 'CANCELLED', 'ARCHIVED'];
     const normalizedStatus = (status || '').toUpperCase().trim();
     if (!validStatuses.includes(normalizedStatus)) {
-      const err = new Error(`Invalid status: ${status}. Must be one of ${validStatuses.join(', ')}`);
-      err.statusCode = 400;
-      throw err;
+      throw httpError(400, `Invalid status: ${status}. Must be one of ${validStatuses.join(', ')}`);
     }
 
     try {
@@ -853,11 +790,7 @@ class EventsService {
     }
 
     const ev = memoryEvents.get(numId);
-    if (!ev) {
-      const err = new Error('Event not found');
-      err.statusCode = 404;
-      throw err;
-    }
+    if (!ev) throw httpError(404, 'Event not found');
     ev.status = normalizedStatus;
     memoryEvents.set(numId, ev);
     return ev;
@@ -893,16 +826,20 @@ class EventsService {
         ORDER BY e.id ASC
       `;
       const res = await query(sql, [isAdmin, accountId]);
-      return (res.rows || []).map(r => ({
-        ...r,
-        id: Number(r.id),
-        account_id: Number(r.account_id),
-        cover: r.cover || eventCover(r.slug || r.short_id, r.category),
-        banner: r.banner || r.cover || eventCover(r.slug || r.short_id, r.category),
-        tickets_sold: Number(r.tickets_sold),
-        gross_revenue: Number(r.gross_revenue),
-        attendee_count: Number(r.attendee_count),
-      }));
+      return (res.rows || []).map(r => {
+        const resolvedCover = resolveImageUrl(r.cover) || eventCover(r.slug || r.short_id, r.category, r.id);
+        const resolvedBanner = resolveImageUrl(r.banner) || eventBanner(r.slug || r.short_id, r.category, r.id) || resolvedCover;
+        return {
+          ...r,
+          id: Number(r.id),
+          account_id: Number(r.account_id),
+          cover: resolvedCover,
+          banner: resolvedBanner,
+          tickets_sold: Number(r.tickets_sold),
+          gross_revenue: Number(r.gross_revenue),
+          attendee_count: Number(r.attendee_count),
+        };
+      });
     } catch (dbErr) {
       console.warn('[EventsService.getOrganizerDashboard] DB error, using fallback:', dbErr.message);
     }
@@ -936,10 +873,6 @@ class EventsService {
     }
     list.sort((a, b) => a.id - b.id);
     return list;
-  }
-
-  getMemoryEvents() {
-    return Array.from(memoryEvents.values());
   }
 }
 

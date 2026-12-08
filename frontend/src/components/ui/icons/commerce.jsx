@@ -2,12 +2,10 @@ import React from 'react';
 
 /**
  * TicketFlow Original Handcrafted Vector Icons — Commerce & Ticketing Family
- * Features TicketFlow's signature ticket perforation motif on 24x24 viewBox with 2px stroke.
  */
 
 export const TicketIcon = () => (
   <>
-    {/* Ticket with precision perforation side notches */}
     <path d="M3.5 8.5a1.5 1.5 0 0 1 1.5-1.5h14a1.5 1.5 0 0 1 1.5 1.5v1.5a2 2 0 0 0 0 4v1.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5v-1.5a2 2 0 0 0 0-4V8.5z" />
     <line x1="13.5" y1="7" x2="13.5" y2="17" strokeDasharray="2 2" />
   </>
@@ -17,21 +15,6 @@ export const TicketCheckIcon = () => (
   <>
     <path d="M3.5 8.5a1.5 1.5 0 0 1 1.5-1.5h14a1.5 1.5 0 0 1 1.5 1.5v1.5a2 2 0 0 0 0 4v1.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5v-1.5a2 2 0 0 0 0-4V8.5z" />
     <polyline points="8 12 10.5 14.5 15.5 9.5" />
-  </>
-);
-
-export const TicketTransferIcon = () => (
-  <>
-    <path d="M3.5 9a1.5 1.5 0 0 1 1.5-1.5h14a1.5 1.5 0 0 1 1.5 1.5v1.5a2 2 0 0 0 0 4v1.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5v-1.5a2 2 0 0 0 0-4V9z" />
-    <path d="m8 11 3-3m0 0 3 3m-3-3v8" />
-  </>
-);
-
-export const ShoppingCartIcon = () => (
-  <>
-    <circle cx="8.5" cy="20.5" r="1.5" />
-    <circle cx="18.5" cy="20.5" r="1.5" />
-    <path d="M2.5 3.5h3.2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.8a1.5 1.5 0 0 0 1.5-1.2l1.6-7.6H6.8" />
   </>
 );
 
@@ -90,13 +73,6 @@ export const CrownIcon = () => (
   </>
 );
 
-export const SparklesIcon = () => (
-  <>
-    <path d="m12 3 2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3z" />
-    <path d="m19 16 1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2z" />
-  </>
-);
-
 export const ZapIcon = () => (
   <>
     <polygon points="13 2 4 14 11 14 9 22 20 9 13 9 13 2" />
@@ -116,5 +92,14 @@ export const FileTextIcon = () => (
     <polyline points="14 2 14 8 20 8" />
     <line x1="8" y1="13" x2="16" y2="13" />
     <line x1="8" y1="17" x2="14" y2="17" />
+  </>
+);
+
+export const NewspaperIcon = () => (
+  <>
+    <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+    <path d="M18 14h-8" />
+    <path d="M15 18h-5" />
+    <path d="M10 6h8v4h-8V6Z" />
   </>
 );

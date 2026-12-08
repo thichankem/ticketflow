@@ -18,6 +18,20 @@ export {
   verifyRefreshToken,
 };
 
+// Active user presence registry (tracks whether user is currently online on the web)
+export const activeUserSessions = new Map(); // userId -> timestamp
+
+export const recordUserActivity = (userId) => {
+  if (!userId) return;
+  activeUserSessions.set(Number(userId), Date.now());
+};
+
+export const isUserActiveOnline = (userId, timeoutMs = 5 * 60 * 1000) => {
+  const lastTime = activeUserSessions.get(Number(userId));
+  if (!lastTime) return false;
+  return Date.now() - lastTime < timeoutMs;
+};
+
 export const authenticateToken = async (req, res, next) => {
   const authHeader = req.headers['authorization'];
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
@@ -49,6 +63,9 @@ export const authenticateToken = async (req, res, next) => {
       });
     }
 
+    // Record presence activity for authenticated user
+    recordUserActivity(user.id);
+
     req.user = {
       ...user,
       role: user.role,
@@ -72,6 +89,7 @@ export const optionalAuthenticateToken = async (req, res, next) => {
       try {
         const user = await authService.getUserById(decoded.id);
         if (user && user.is_active !== false) {
+          recordUserActivity(user.id);
           req.user = { ...user, role: user.role };
         }
       } catch {

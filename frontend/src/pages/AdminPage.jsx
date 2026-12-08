@@ -1,7 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
+import { useToast } from '../context/ToastContext';
 import { AdminAnalyticsDashboard } from '../components/AdminAnalyticsDashboard';
 import { AdminUsersTab } from '../components/admin/AdminUsersTab';
 import { AdminEventsTab } from '../components/admin/AdminEventsTab';
@@ -15,7 +17,23 @@ export const AdminPage = () => {
   const { t } = useLanguage();
 
   // Active tab: 'overview' | 'users' | 'events' | 'orders' | 'announcements' | 'reports'
-  const [activeTab, setActiveTab] = useState('overview');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const tabFromUrl = searchParams.get('tab');
+  const validTabs = useMemo(() => ['overview', 'users', 'events', 'orders', 'announcements', 'reports'], []);
+  const [activeTab, setActiveTab] = useState(
+    validTabs.includes(tabFromUrl) ? tabFromUrl : 'overview'
+  );
+
+  useEffect(() => {
+    if (tabFromUrl && validTabs.includes(tabFromUrl) && tabFromUrl !== activeTab) {
+      setActiveTab(tabFromUrl);
+    }
+  }, [tabFromUrl, validTabs, activeTab]);
+
+  const handleTabChange = (tab) => {
+    setActiveTab(tab);
+    setSearchParams({ tab }, { replace: true });
+  };
 
   // Shared platform data
   const [stats, setStats] = useState(null);
@@ -29,70 +47,70 @@ export const AdminPage = () => {
 
   // Toast feedback notice
   const [notice, setNotice] = useState(null);
-  const notify = (msg, type = 'success') => {
+  const toast = useToast();
+  const notify = (msg, type = 'success', title = 'Quản trị hệ thống') => {
     setNotice({ message: msg, type });
-    setTimeout(() => setNotice(null), 4500);
+    setTimeout(() => setNotice(null), 2500);
+    if (type === 'error') {
+      toast.error(msg, title);
+    } else if (type === 'warning') {
+      toast.warning(msg, title);
+    } else {
+      toast.success(msg, title);
+    }
   };
 
   const [lastSyncTime, setLastSyncTime] = useState(new Date());
 
   // UI-15: Individual error tracking for each API endpoint
+  const resourceConfigs = {
+    overview: {
+      fetch: () => api.admin.getStats(),
+      apply: (v) => setStats(v?.stats || v),
+      errMsg: 'Không thể tải số liệu thống kê tổng quan',
+    },
+    users: {
+      fetch: () => api.admin.getUsers(),
+      apply: (v) => setUsers(Array.isArray(v) ? v : v?.users || []),
+      errMsg: 'Không thể tải danh sách người dùng',
+    },
+    events: {
+      fetch: () => api.admin.getEvents(),
+      apply: (v) => {
+        const raw = Array.isArray(v) ? v : v?.events || [];
+        // Admin does not view DRAFT events (DRAFT belongs exclusively to Organizer)
+        setEvents(raw.filter((ev) => (ev.status || '').toUpperCase() !== 'DRAFT'));
+      },
+      errMsg: 'Không thể tải danh sách sự kiện',
+    },
+    orders: {
+      fetch: () => api.admin.getOrders(),
+      apply: (v) => setOrders(Array.isArray(v) ? v : v?.orders || []),
+      errMsg: 'Không thể tải danh sách đơn hàng',
+    },
+    announcements: {
+      fetch: () => api.admin.getAnnouncements(),
+      apply: (v) => setAnnouncements(Array.isArray(v) ? v : v?.announcements || []),
+      errMsg: 'Không thể tải thông báo sàn',
+    },
+    reports: {
+      fetch: () => api.admin.getReports(),
+      apply: (v) => setReports(Array.isArray(v) ? v : v?.reports || []),
+      errMsg: 'Không thể tải báo cáo vi phạm',
+    },
+  };
+
   const loadData = async () => {
     setLoading(true);
     const newErrors = {};
+    const keys = Object.keys(resourceConfigs);
     try {
-      const [statsRes, usersRes, eventsRes, ordersRes, announcementsRes, reportsRes] = await Promise.allSettled([
-        api.admin.getStats(),
-        api.admin.getUsers(),
-        api.admin.getEvents(),
-        api.admin.getOrders(),
-        api.admin.getAnnouncements(),
-        api.admin.getReports(),
-      ]);
-
-      if (statsRes.status === 'fulfilled') {
-        setStats(statsRes.value?.stats || statsRes.value);
-      } else {
-        newErrors.overview = statsRes.reason?.message || 'Không thể tải số liệu thống kê tổng quan';
-      }
-
-      if (usersRes.status === 'fulfilled') {
-        const u = usersRes.value;
-        setUsers(Array.isArray(u) ? u : u?.users || []);
-      } else {
-        newErrors.users = usersRes.reason?.message || 'Không thể tải danh sách người dùng';
-      }
-
-      if (eventsRes.status === 'fulfilled') {
-        const e = eventsRes.value;
-        const rawEvents = Array.isArray(e) ? e : e?.events || [];
-        // Admin does not have permission to view DRAFT events (DRAFT belongs exclusively to Organizer)
-        setEvents(rawEvents.filter((ev) => (ev.status || '').toUpperCase() !== 'DRAFT'));
-      } else {
-        newErrors.events = eventsRes.reason?.message || 'Không thể tải danh sách sự kiện';
-      }
-
-      if (ordersRes.status === 'fulfilled') {
-        const o = ordersRes.value;
-        setOrders(Array.isArray(o) ? o : o?.orders || []);
-      } else {
-        newErrors.orders = ordersRes.reason?.message || 'Không thể tải danh sách đơn hàng';
-      }
-
-      if (announcementsRes.status === 'fulfilled') {
-        const a = announcementsRes.value;
-        setAnnouncements(Array.isArray(a) ? a : a?.announcements || []);
-      } else {
-        newErrors.announcements = announcementsRes.reason?.message || 'Không thể tải thông báo sàn';
-      }
-
-      if (reportsRes.status === 'fulfilled') {
-        const r = reportsRes.value;
-        setReports(Array.isArray(r) ? r : r?.reports || []);
-      } else {
-        newErrors.reports = reportsRes.reason?.message || 'Không thể tải báo cáo vi phạm';
-      }
-
+      const results = await Promise.allSettled(keys.map((k) => resourceConfigs[k].fetch()));
+      results.forEach((res, idx) => {
+        const key = keys[idx];
+        if (res.status === 'fulfilled') resourceConfigs[key].apply(res.value);
+        else newErrors[key] = res.reason?.message || resourceConfigs[key].errMsg;
+      });
       setTabErrors(newErrors);
       setLastSyncTime(new Date());
       const failedCount = Object.keys(newErrors).length;
@@ -109,57 +127,15 @@ export const AdminPage = () => {
   // Isolated tab retry to avoid reloading all 5 endpoints when one tab fails (V12-18)
   const retryTab = async (tab) => {
     const target = tab || activeTab;
+    const cfg = resourceConfigs[target];
+    if (!cfg) return;
     try {
-      if (target === 'overview') {
-        const statsRes = await api.admin.getStats();
-        setStats(statsRes?.stats || statsRes);
-        setTabErrors((prev) => {
-          const next = { ...prev };
-          delete next.overview;
-          return next;
-        });
-      } else if (target === 'users') {
-        const u = await api.admin.getUsers();
-        setUsers(Array.isArray(u) ? u : u?.users || []);
-        setTabErrors((prev) => {
-          const next = { ...prev };
-          delete next.users;
-          return next;
-        });
-      } else if (target === 'events') {
-        const e = await api.admin.getEvents();
-        const rawEvents = Array.isArray(e) ? e : e?.events || [];
-        setEvents(rawEvents.filter((ev) => (ev.status || '').toUpperCase() !== 'DRAFT'));
-        setTabErrors((prev) => {
-          const next = { ...prev };
-          delete next.events;
-          return next;
-        });
-      } else if (target === 'orders') {
-        const o = await api.admin.getOrders();
-        setOrders(Array.isArray(o) ? o : o?.orders || []);
-        setTabErrors((prev) => {
-          const next = { ...prev };
-          delete next.orders;
-          return next;
-        });
-      } else if (target === 'announcements') {
-        const a = await api.admin.getAnnouncements();
-        setAnnouncements(Array.isArray(a) ? a : a?.announcements || []);
-        setTabErrors((prev) => {
-          const next = { ...prev };
-          delete next.announcements;
-          return next;
-        });
-      } else if (target === 'reports') {
-        const r = await api.admin.getReports();
-        setReports(Array.isArray(r) ? r : r?.reports || []);
-        setTabErrors((prev) => {
-          const next = { ...prev };
-          delete next.reports;
-          return next;
-        });
-      }
+      cfg.apply(await cfg.fetch());
+      setTabErrors((prev) => {
+        const next = { ...prev };
+        delete next[target];
+        return next;
+      });
     } catch (err) {
       setTabErrors((prev) => ({
         ...prev,
@@ -209,9 +185,6 @@ export const AdminPage = () => {
             <Icon name="shield" size="lg" ariaHidden className="text-primary mr-1" />
             <span>{t('admin.title', 'Bảng Điều Hành Quản Trị Sàn')}</span>
           </h1>
-          <p className="text-xs muted m-0 mt-1">
-            {t('admin.subtitle', 'Giám sát tổng quan, quản lý người dùng, kiểm duyệt sự kiện và theo dõi dòng tiền.')}
-          </p>
         </div>
 
         <button
@@ -233,10 +206,10 @@ export const AdminPage = () => {
           role="tab"
           aria-selected={activeTab === 'overview'}
           className={`tab-btn ${activeTab === 'overview' ? 'active' : ''}`}
-          onClick={() => setActiveTab('overview')}
+          onClick={() => handleTabChange('overview')}
         >
           <Icon name="chart" size="xs" ariaHidden />
-          <span>{t('admin.tab_overview', 'Tổng quan & Báo cáo')}</span>
+          <span>{t('admin.tab_overview', 'Tổng quan')}</span>
         </button>
 
         <button
@@ -244,7 +217,7 @@ export const AdminPage = () => {
           role="tab"
           aria-selected={activeTab === 'users'}
           className={`tab-btn ${activeTab === 'users' ? 'active' : ''}`}
-          onClick={() => setActiveTab('users')}
+          onClick={() => handleTabChange('users')}
         >
           <Icon name="user" size="xs" ariaHidden />
           <span>{t('admin.tab_users', 'Người dùng')}</span>
@@ -256,7 +229,7 @@ export const AdminPage = () => {
           role="tab"
           aria-selected={activeTab === 'events'}
           className={`tab-btn ${activeTab === 'events' ? 'active' : ''}`}
-          onClick={() => setActiveTab('events')}
+          onClick={() => handleTabChange('events')}
         >
           <Icon name="calendar" size="xs" ariaHidden />
           <span>{t('admin.tab_events', 'Sự kiện')}</span>
@@ -268,7 +241,7 @@ export const AdminPage = () => {
           role="tab"
           aria-selected={activeTab === 'orders'}
           className={`tab-btn ${activeTab === 'orders' ? 'active' : ''}`}
-          onClick={() => setActiveTab('orders')}
+          onClick={() => handleTabChange('orders')}
         >
           <Icon name="receipt" size="xs" ariaHidden />
           <span>{t('admin.tab_orders', 'Lịch sử')}</span>
@@ -280,7 +253,7 @@ export const AdminPage = () => {
           role="tab"
           aria-selected={activeTab === 'announcements'}
           className={`tab-btn ${activeTab === 'announcements' ? 'active' : ''}`}
-          onClick={() => setActiveTab('announcements')}
+          onClick={() => handleTabChange('announcements')}
         >
           <Icon name="bell" size="xs" ariaHidden />
           <span>{t('admin.tab_announcements', 'Thông báo toàn sàn')}</span>
@@ -292,7 +265,7 @@ export const AdminPage = () => {
           role="tab"
           aria-selected={activeTab === 'reports'}
           className={`tab-btn ${activeTab === 'reports' ? 'active' : ''}`}
-          onClick={() => setActiveTab('reports')}
+          onClick={() => handleTabChange('reports')}
         >
           <Icon name="shield" size="xs" ariaHidden />
           <span>{t('admin.tab_reports', 'Báo cáo vi phạm')}</span>

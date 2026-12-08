@@ -4,6 +4,13 @@ import { useLanguage } from '../../context/LanguageContext';
 import { formatDate } from '../../utils/display';
 import { Modal } from '../Modal';
 import { ConfirmModal } from '../common/ConfirmModal';
+import { EventSelectorBar } from '../common/FormControls';
+
+const getDefaultExpiryDate = () => {
+  const d = new Date();
+  d.setDate(d.getDate() + 30);
+  return d.toISOString().split('T')[0];
+};
 
 export const OrganizerPromosTab = ({ selectedEventId, events = [], onSelectEvent, notify, hideEventSelector = false }) => {
   const { t } = useLanguage();
@@ -19,7 +26,7 @@ export const OrganizerPromosTab = ({ selectedEventId, events = [], onSelectEvent
     discount_type: 'PERCENTAGE',
     discount: '20',
     max_uses: '100',
-    expires_at: '',
+    expires_at: getDefaultExpiryDate(),
   });
 
   const loadPromos = async (eventId) => {
@@ -50,19 +57,22 @@ export const OrganizerPromosTab = ({ selectedEventId, events = [], onSelectEvent
       discount_type: 'PERCENTAGE',
       discount: '20',
       max_uses: '100',
-      expires_at: '',
+      expires_at: getDefaultExpiryDate(),
     });
     setShowModal(true);
   };
 
   const handleEditPromo = (promo) => {
     setPromoEditId(promo.id);
+    const existingDate = promo.expires_at || promo.expiry;
     setFormData({
       code: promo.code || '',
       discount_type: promo.discount_type || 'PERCENTAGE',
       discount: String(promo.discount ?? promo.discount_amount ?? 20),
       max_uses: promo.max_uses ? String(promo.max_uses) : '100',
-      expires_at: promo.expires_at || promo.expiry ? (typeof (promo.expires_at || promo.expiry) === 'string' ? (promo.expires_at || promo.expiry).split('T')[0] : '') : '',
+      expires_at: existingDate
+        ? (typeof existingDate === 'string' ? existingDate.split('T')[0] : new Date(existingDate).toISOString().split('T')[0])
+        : getDefaultExpiryDate(),
     });
     setShowModal(true);
   };
@@ -70,6 +80,10 @@ export const OrganizerPromosTab = ({ selectedEventId, events = [], onSelectEvent
   const handleSavePromo = async (e) => {
     e.preventDefault();
     if (!selectedEventId || submitting) return;
+    if (!formData.expires_at) {
+      notify('Vui lòng chọn ngày hết hạn cho mã giảm giá.', 'warning');
+      return;
+    }
     try {
       setSubmitting(true);
       const payload = {
@@ -78,7 +92,7 @@ export const OrganizerPromosTab = ({ selectedEventId, events = [], onSelectEvent
         discount: parseFloat(formData.discount),
         discount_amount: parseFloat(formData.discount),
         max_uses: parseInt(formData.max_uses, 10),
-        expires_at: formData.expires_at ? new Date(formData.expires_at).toISOString() : null,
+        expires_at: new Date(formData.expires_at).toISOString(),
       };
 
       if (promoEditId) {
@@ -116,45 +130,24 @@ export const OrganizerPromosTab = ({ selectedEventId, events = [], onSelectEvent
 
   return (
     <div className="stack">
-      {/* Event Selector Toolbar */}
-      {/* Event Selector / Action Toolbar */}
-      <div className="card toolbar flex items-center justify-between flex-wrap gap-sm">
-        {!hideEventSelector && events.length > 0 ? (
-          <div className="flex items-center gap-sm flex-1">
-            <label htmlFor="promoEvSelect" className="font-bold whitespace-nowrap">
-              Chọn sự kiện:
-            </label>
-            <select
-              id="promoEvSelect"
-              className="select max-w-400"
-              value={selectedEventId || ''}
-              onChange={(e) => onSelectEvent && onSelectEvent(e.target.value)}
-            >
-              {events.map((ev) => (
-                <option key={ev.id} value={ev.id}>
-                  #{ev.id} - {ev.title} ({ev.status})
-                </option>
-              ))}
-            </select>
-          </div>
-        ) : (
-          <div>
-            <h3 className="text-base font-semibold m-0">{t('organizer.tab_promos', 'Mã Giảm Giá & Voucher')}</h3>
-            <p className="muted text-xs m-0">Thiết lập các chiến dịch chiết khấu phần trăm hoặc số tiền cố định</p>
-          </div>
-        )}
-        <button type="button" className="btn btn-primary btn-sm" onClick={handleOpenCreate}>
-          + Thêm Mã Giảm Giá
-        </button>
-      </div>
+      {/* Event Selector Toolbar (when rendered standalone) */}
+      <EventSelectorBar
+        id="promoEvSelect"
+        selectedEventId={selectedEventId}
+        events={events}
+        onSelectEvent={onSelectEvent}
+        hide={hideEventSelector}
+      />
 
       {/* Promos List */}
       <section className="card">
-        <div className="flex justify-between items-center mb-md">
+        <div className="flex justify-between items-center mb-md flex-wrap gap-sm">
           <div>
-            <h2 className="panel-title mb-0">{t('organizer.tab_promos', 'Mã Giảm Giá & Voucher')}</h2>
-            <p className="muted text-xs m-0">Thiết lập các chiến dịch chiết khấu phần trăm hoặc số tiền cố định</p>
+            <h2 className="panel-title mb-0">{t('organizer.tab_promos', 'Mã Giảm Giá & Voucher')} ({promos.length})</h2>
           </div>
+          <button type="button" className="btn btn-primary btn-sm" onClick={handleOpenCreate}>
+            + Thêm Mã Giảm Giá
+          </button>
         </div>
 
         {loadingPromos ? (
@@ -186,10 +179,10 @@ export const OrganizerPromosTab = ({ selectedEventId, events = [], onSelectEvent
                   return (
                     <tr key={p.id}>
                       <td>
-                        <strong className="badge badge-primary">{p.code}</strong>
+                        <code className="font-mono font-semibold text-sm">{p.code}</code>
                       </td>
                       <td>
-                        <span className="badge badge-secondary">
+                        <span className="text-sm text-slate-600 dark:text-slate-400">
                           {p.discount_type === 'FIXED' ? 'Số tiền cố định' : 'Phần trăm (%)'}
                         </span>
                       </td>
@@ -203,8 +196,10 @@ export const OrganizerPromosTab = ({ selectedEventId, events = [], onSelectEvent
                       <td>
                         {used} / {max}
                       </td>
-                      <td className="text-sm muted">
-                        {p.expires_at || p.expiry ? formatDate(p.expires_at || p.expiry) : 'Không giới hạn'}
+                      <td className="text-sm">
+                        <span className="font-semibold text-foreground">
+                          {formatDate(p.expires_at || p.expiry || getDefaultExpiryDate())}
+                        </span>
                       </td>
                       <td>
                         <div className="table-actions justify-end">
@@ -305,16 +300,21 @@ export const OrganizerPromosTab = ({ selectedEventId, events = [], onSelectEvent
             </div>
 
             <div className="form-group">
-              <label htmlFor="promo-expires-at" className="form-label">Ngày hết hạn (tùy chọn)</label>
+              <label htmlFor="promo-expires-at" className="form-label required">Ngày hết hạn</label>
               <input
                 id="promo-expires-at"
                 type="date"
                 className="input"
                 placeholder="YYYY-MM-DD"
                 value={formData.expires_at}
+                min={new Date().toISOString().split('T')[0]}
                 onChange={(e) => setFormData((p) => ({ ...p, expires_at: e.target.value }))}
+                required
                 disabled={submitting}
               />
+              <span className="text-xs text-muted mt-1 block">
+                Mã giảm giá bắt buộc phải có ngày hết hạn để đảm bảo kiểm soát chiến dịch.
+              </span>
             </div>
           </div>
 
@@ -334,7 +334,7 @@ export const OrganizerPromosTab = ({ selectedEventId, events = [], onSelectEvent
             >
               {submitting ? (
                 <span className="flex items-center gap-2">
-                  <span className="spinner-sm" aria-hidden="true" style={{ display: 'inline-block', width: '0.85rem', height: '0.85rem', border: '2px solid currentColor', borderRightColor: 'transparent', borderRadius: '50%', animation: 'spin 0.75s linear infinite' }} />
+                  <span className="spinner spinner-sm" aria-hidden="true" />
                   <span>Đang lưu...</span>
                 </span>
               ) : promoEditId ? (

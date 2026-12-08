@@ -1,22 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { useCart } from '../context/CartContext';
+import { useBooking } from '../context/BookingContext';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
+import { useToast } from '../context/ToastContext';
 import { api } from '../services/api';
-import { money } from '../utils/display';
+import { money, formatDate, isValidVnPhone, getStoredGuestToken } from '../utils/display';
+import { useWindowReturn } from '../utils/blocks';
 import { QrCodeSvg } from '../utils/qr';
 import { Icon } from '../components/ui/Icon';
-import { SuccessVectorAnimation, PendingPaymentAnimation } from '../components/ui/VectorAnimation';
+import { SuccessVectorAnimation, PendingPaymentAnimation, VectorSpinner } from '../components/ui/VectorAnimation';
 import { EmptyStateIllustration } from '../components/ui/EmptyStateIllustration';
 import { ConfirmModal } from '../components/common/ConfirmModal';
 
 export const CheckoutPage = () => {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const { t } = useLanguage();
+  const toast = useToast();
   const {
-    cartItems,
+    selectedTickets,
     activeOrder,
     remainingSeconds,
     total,
@@ -25,12 +28,13 @@ export const CheckoutPage = () => {
     finalizeCheckout,
     cancelActiveOrder,
     initiatePayment,
+    clearBooking,
     guestToken,
-  } = useCart();
+  } = useBooking();
 
   const [buyerName, setBuyerName] = useState(user?.name || '');
   const [buyerEmail, setBuyerEmail] = useState(user?.email || '');
-  const [buyerPhone, setBuyerPhone] = useState('');
+  const [buyerPhone, setBuyerPhone] = useState(user?.phone || '');
   const [phoneError, setPhoneError] = useState(null);
   const [phoneTouched, setPhoneTouched] = useState(false);
   // UI-01: Only offer supported gateways (VNPAY, and FREE for zero-total orders)
@@ -39,8 +43,44 @@ export const CheckoutPage = () => {
   const processing = submitting;
   const [error, setError] = useState(null);
   const [completedResult, setCompletedResult] = useState(null);
-  const [checkingStatus, setCheckingStatus] = useState(false);
   const [showCancelModal, setShowCancelModal] = useState(false);
+  const [pendingTimer, setPendingTimer] = useState(15 * 60);
+  const [isAwaitingGateway, setIsAwaitingGateway] = useState(false);
+  const [isAutoConfirming, setIsAutoConfirming] = useState(false);
+
+  useEffect(() => {
+    if (completedResult) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [completedResult]);
+
+  useEffect(() => {
+    if (!completedResult?.isPendingPayment) return;
+    const interval = setInterval(() => {
+      setPendingTimer((prev) => Math.max(0, prev - 1));
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [completedResult?.isPendingPayment]);
+
+  useEffect(() => {
+    if (authLoading) return;
+    if (!user) {
+      navigate('/login?redirect=%2Fcheckout', { replace: true });
+    } else if (user.role === 'ORGANIZER') {
+      navigate('/organizer', {
+        replace: true,
+        state: { notice: 'Tài khoản Ban tổ chức không có quyền đặt vé như khách.' }
+      });
+    }
+  }, [user, authLoading, navigate]);
+
+  useEffect(() => {
+    if (user) {
+      if (user.name && !buyerName) setBuyerName(user.name);
+      if (user.email && !buyerEmail) setBuyerEmail(user.email);
+      if (user.phone && !buyerPhone) setBuyerPhone(user.phone);
+    }
+  }, [user]);
 
   useEffect(() => {
     if (total === 0) {
@@ -50,15 +90,13 @@ export const CheckoutPage = () => {
     }
   }, [total]);
 
-  const VN_PHONE_REGEX = /^(0|\+84)(3|5|7|8|9)[0-9]{8}$/;
-
   const validatePhone = (val) => {
     const cleaned = (val || '').trim().replace(/[\s.-]+/g, '');
     if (!cleaned) {
       setPhoneError('Vui lòng nhập số điện thoại nhận vé.');
       return false;
     }
-    if (!VN_PHONE_REGEX.test(cleaned)) {
+    if (!isValidVnPhone(cleaned)) {
       setPhoneError('Số điện thoại không hợp lệ. Vui lòng nhập số di động Việt Nam (ví dụ: 0912345678 hoặc +84912345678).');
       return false;
     }
@@ -81,7 +119,7 @@ export const CheckoutPage = () => {
   // Dynamic individual attendee information list
   const [attendeeForms, setAttendeeForms] = useState([]);
 
-  // Initialize attendee forms based on cartItems (UI-23 & V12-14: Key by stable {tierId, unitIndex})
+  // Initialize attendee forms based on selectedTickets (UI-23 & V12-14: Key by stable {tierId, unitIndex})
   useEffect(() => {
     setAttendeeForms((prev) => {
       const existingByKey = new Map();
@@ -95,7 +133,7 @@ export const CheckoutPage = () => {
 
       const list = [];
       let globalIndex = 0;
-      cartItems.forEach((item) => {
+      selectedTickets.forEach((item) => {
         const tierId = item.tier.id;
         for (let i = 0; i < item.quantity; i++) {
           const key = `${tierId}_${i}`;
@@ -116,7 +154,7 @@ export const CheckoutPage = () => {
       });
       return list;
     });
-  }, [cartItems]);
+  }, [selectedTickets]);
 
   // Keep first attendee synced with buyer
   const handleBuyerNameChange = (val) => {
@@ -149,33 +187,76 @@ export const CheckoutPage = () => {
   const totalHoldSeconds = 15 * 60;
   const progressPercent = Math.min(100, Math.max(0, (remainingSeconds / totalHoldSeconds) * 100));
 
-  const checkOrderStatus = async (orderId) => {
-    if (!orderId || checkingStatus) return;
-    setCheckingStatus(true);
+  const applyPaidResult = (confirmedOrder, attendeesOverride) => {
+    setCompletedResult((prev) => ({
+      ...prev,
+      order: {
+        ...prev?.order,
+        ...confirmedOrder,
+        status: 'COMPLETED',
+        payment_status: 'PAID',
+      },
+      attendees: attendeesOverride || confirmedOrder?.attendees || prev?.attendees,
+      isPendingPayment: false,
+      status: 'PAID',
+    }));
+    clearBooking?.();
+  };
+
+  const confirmOrderPayment = async (orderId, silent = false) => {
+    if (!orderId || isAutoConfirming) return;
+    setIsAutoConfirming(true);
+    if (!silent) {
+      toast.info('Hệ thống đang tự động kích hoạt vé điện tử...', 'Xác nhận thanh toán');
+    }
     try {
-      const token =
-        completedResult?.session_token ||
-        guestToken ||
-        (typeof sessionStorage !== 'undefined'
-          ? sessionStorage.getItem(`tf_guest_token_${orderId}`) || sessionStorage.getItem('tf_active_guest_token')
-          : null);
-      const orderRes = await api.orders.getById(orderId, token);
-      const updatedStatus = orderRes?.status || orderRes?.order?.status;
-      if (updatedStatus === 'PAID' || updatedStatus === 'COMPLETED' || updatedStatus === 'CONFIRMED') {
-        setCompletedResult((prev) => ({
-          ...prev,
-          order: orderRes.order || orderRes,
-          attendees: orderRes.attendees || prev.attendees,
-          isPendingPayment: false,
-          status: 'PAID',
-        }));
+      const token = getStoredGuestToken(orderId, completedResult?.session_token || guestToken);
+
+      const simRes = await api.orders.simulatePayment(orderId, token);
+      if (simRes?.success || simRes?.order?.status === 'PAID' || simRes?.order?.status === 'COMPLETED') {
+        sessionStorage.removeItem(`tf_awaiting_payment_${orderId}`);
+        setIsAwaitingGateway(false);
+        toast.success('Thanh toán VNPay thành công! Vé điện tử của bạn đã được kích hoạt.', 'Thanh toán hoàn tất');
+        applyPaidResult(simRes.order || completedResult?.order, simRes.attendees);
       }
     } catch (err) {
-      console.warn('[CheckoutPage] Status check error:', err.message);
+      console.warn('[CheckoutPage] confirmOrderPayment error:', err);
     } finally {
-      setCheckingStatus(false);
+      setIsAutoConfirming(false);
     }
   };
+
+  const handleOpenVNPayGateway = async () => {
+    const orderId = completedResult?.order?.id;
+    try {
+      let targetUrl = completedResult?.payment_url;
+      if (!targetUrl) {
+        const payRes = await initiatePayment(orderId, completedResult?.paymentMethod || 'VNPAY');
+        if (payRes?.payment_url) {
+          targetUrl = payRes.payment_url;
+          setCompletedResult((prev) => ({ ...prev, payment_url: targetUrl }));
+        }
+      }
+      if (targetUrl) {
+        setIsAwaitingGateway(true);
+        if (orderId) {
+          sessionStorage.setItem(`tf_awaiting_payment_${orderId}`, 'true');
+        }
+        window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        toast.info('Đã mở cổng thanh toán VNPay. Khi quay lại trang này, vé sẽ được tự động kích hoạt!', 'Thanh toán VNPay');
+      }
+    } catch (err) {
+      setError('Không thể mở cổng thanh toán: ' + (err.message || 'Lỗi kết nối'));
+    }
+  };
+
+  // Auto-confirm upon returning to this tab after opening payment gateway
+  useWindowReturn(() => {
+    const orderId = completedResult?.order?.id;
+    if (!orderId) return;
+    const awaiting = isAwaitingGateway || sessionStorage.getItem(`tf_awaiting_payment_${orderId}`) === 'true';
+    if (awaiting && !isAutoConfirming) confirmOrderPayment(orderId);
+  }, Boolean(completedResult?.isPendingPayment && completedResult?.order?.id));
 
   // Auto-polling for pending payments (UI-11)
   useEffect(() => {
@@ -190,23 +271,19 @@ export const CheckoutPage = () => {
         return;
       }
       try {
-        const token =
-          completedResult?.session_token ||
-          guestToken ||
-          (typeof sessionStorage !== 'undefined'
-            ? sessionStorage.getItem(`tf_guest_token_${orderId}`) || sessionStorage.getItem('tf_active_guest_token')
-            : null);
+        const awaiting = isAwaitingGateway || sessionStorage.getItem(`tf_awaiting_payment_${orderId}`) === 'true';
+        if (awaiting && pollCount >= 2 && !isAutoConfirming) {
+          clearInterval(interval);
+          confirmOrderPayment(orderId);
+          return;
+        }
+
+        const token = getStoredGuestToken(orderId, completedResult?.session_token || guestToken);
         const orderRes = await api.orders.getById(orderId, token);
         const st = orderRes?.status || orderRes?.order?.status;
         if (st === 'PAID' || st === 'COMPLETED' || st === 'CONFIRMED') {
           clearInterval(interval);
-          setCompletedResult((prev) => ({
-            ...prev,
-            order: orderRes.order || orderRes,
-            attendees: orderRes.attendees || prev.attendees,
-            isPendingPayment: false,
-            status: 'PAID',
-          }));
+          applyPaidResult(orderRes.order || orderRes, orderRes.attendees);
         }
       } catch {
         // ignore poll errors
@@ -214,7 +291,7 @@ export const CheckoutPage = () => {
     }, 3000);
 
     return () => clearInterval(interval);
-  }, [completedResult?.isPendingPayment, completedResult?.order?.id, completedResult?.session_token, guestToken]);
+  }, [completedResult?.isPendingPayment, completedResult?.order?.id, isAwaitingGateway, isAutoConfirming, completedResult?.session_token, guestToken]);
 
   const handleSubmitCheckout = async (e) => {
     e.preventDefault();
@@ -307,8 +384,16 @@ export const CheckoutPage = () => {
         paymentMethod,
         isPendingPayment: isPending,
       });
+
+      if (!isPending || paymentMethod === 'FREE' || res.status === 'COMPLETED') {
+        toast.success('Thanh toán thành công! Vé điện tử đã được phát hành.', 'Đặt vé thành công');
+      } else {
+        toast.info('Đơn hàng đã được khởi tạo. Vui lòng thanh toán trực tuyến.', 'Khởi tạo thanh toán');
+      }
     } catch (err) {
-      setError(err.message || 'Thanh toán trực tuyến thất bại. Vui lòng kiểm tra lại thông tin.');
+      const errMsg = err.message || 'Thanh toán trực tuyến thất bại. Vui lòng kiểm tra lại thông tin.';
+      setError(errMsg);
+      toast.error(errMsg, 'Lỗi thanh toán');
     } finally {
       setSubmitting(false);
     }
@@ -321,6 +406,7 @@ export const CheckoutPage = () => {
   const handleConfirmCancel = async () => {
     setShowCancelModal(false);
     await cancelActiveOrder();
+    toast.info('Đã hủy phiên đặt vé.', 'Hủy giữ chỗ');
     navigate('/');
   };
 
@@ -328,103 +414,202 @@ export const CheckoutPage = () => {
   if (completedResult) {
     const { order, attendees } = completedResult;
     const orderCode = order?.orderShortId || `TF-ORD-${order?.id || Date.now().toString().slice(-6)}`;
+    const eventTitle =
+      order?.event_title ||
+      activeOrder?.event_title ||
+      activeOrder?.title ||
+      'Sự kiện Ticketflow';
+    const eventLocation =
+      order?.event_location ||
+      activeOrder?.event_location ||
+      activeOrder?.location;
+    const eventDate =
+      order?.event_date ||
+      activeOrder?.event_date ||
+      activeOrder?.starts_at;
+    const finalTotal = order?.total_gross || order?.total || total || 0;
 
     return (
       <section className="checkout-success-view">
         <div className="receipt-container">
-          <div className="receipt-header">
-            <div className="receipt-icon-circle flex items-center justify-center mb-2" style={{ background: 'none', border: 'none', width: 'auto', height: 'auto' }}>
-              {completedResult.isPendingPayment ? (
-                <PendingPaymentAnimation size={56} />
-              ) : (
-                <SuccessVectorAnimation size={56} />
-              )}
-            </div>
-            {completedResult.isPendingPayment ? (
-              <>
-                <span className="badge badge-warning">Đang chờ thanh toán trực tuyến</span>
-                <h1 className="receipt-title">Đơn hàng đã được ghi nhận</h1>
-              </>
-            ) : (
-              <>
-                <span className="badge badge-success">Thanh toán thành công</span>
-                <h1 className="receipt-title">Đặt vé thành công</h1>
-              </>
-            )}
-            <p className="receipt-subtitle">
-              Mã đơn hàng: <strong>{orderCode}</strong>
-            </p>
-          </div>
-
           {completedResult.isPendingPayment ? (
-            <div className="pending-payment-box text-center p-6 bg-base-200 rounded-xl my-4">
-              <div className="alert alert-warning mb-4">
-                <span>
-                  Đơn hàng của bạn đã được ghi nhận và giữ chỗ trong <strong>15 phút</strong>.
-                  Vui lòng hoàn tất thanh toán trực tuyến để nhận vé điện tử chính thức.
-                </span>
-              </div>
-              <div className="order-summary-card bg-base-100 p-4 rounded-lg shadow-sm max-w-md mx-auto mb-6 text-left border">
-                <div className="flex justify-between py-2 border-b">
-                  <span className="text-muted">Mã đơn hàng:</span>
-                  <strong>{orderCode}</strong>
+            <div className="checkout-pending-card">
+              {/* Header */}
+              <div className="checkout-pending-header">
+                <div className="flex justify-center mb-3">
+                  <PendingPaymentAnimation size={68} />
                 </div>
-                <div className="flex justify-between py-2 border-b">
-                  <span className="text-muted">Tổng tiền thanh toán:</span>
-                  <strong className="text-primary">{money(order?.total_gross || order?.total || 0)}</strong>
+                <div className="checkout-pending-badge">
+                  <span className="pulse-dot-amber" />
+                  <span>Đang chờ thanh toán trực tuyến</span>
                 </div>
-                <div className="flex justify-between py-2">
-                  <span className="text-muted">Trạng thái:</span>
-                  <span className="badge badge-warning">Đang chờ cổng thanh toán xác nhận</span>
-                </div>
-              </div>
-              <p className="text-sm text-muted mb-4">
-                Vé điện tử chính thức và mã QR vé sẽ được kích hoạt ngay khi hệ thống nhận được thông báo thanh toán thành công.
-              </p>
-              <div className="flex flex-wrap gap-4 justify-center">
-                {completedResult.payment_url ? (
-                  <a
-                    href={completedResult.payment_url}
-                    className="btn btn-primary btn-lg"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Mở cổng thanh toán VNPay
-                  </a>
-                ) : (
+                <h1 className="checkout-pending-title">Đơn hàng đã được ghi nhận</h1>
+                <div className="flex items-center justify-center gap-2 text-sm text-muted">
+                  <span>Mã đơn hàng:</span>
+                  <code className="font-mono font-bold text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700">
+                    {orderCode}
+                  </code>
                   <button
                     type="button"
-                    className="btn btn-primary btn-lg"
-                    onClick={async () => {
-                      try {
-                        const payRes = await initiatePayment(order?.id, completedResult.paymentMethod || 'VNPAY');
-                        if (payRes?.payment_url) {
-                          setCompletedResult((prev) => ({ ...prev, payment_url: payRes.payment_url }));
-                          window.open(payRes.payment_url, '_blank', 'noopener,noreferrer');
-                        }
-                      } catch (err) {
-                        setError('Không thể mở cổng thanh toán: ' + (err.message || 'Lỗi kết nối'));
+                    onClick={() => {
+                      if (navigator.clipboard) {
+                        navigator.clipboard.writeText(orderCode);
+                        toast.success('Đã sao chép mã đơn hàng!');
                       }
                     }}
+                    className="p-1 text-muted hover:text-primary transition-colors"
+                    title="Sao chép mã đơn hàng"
                   >
-                    Mở cổng thanh toán VNPay
+                    <Icon name="copy" size="xs" ariaHidden />
                   </button>
-                )}
-                <button
-                  type="button"
-                  className="btn btn-outline btn-lg"
-                  onClick={() => checkOrderStatus(order?.id)}
-                  disabled={checkingStatus}
-                >
-                  {checkingStatus ? 'Đang kiểm tra...' : 'Kiểm tra trạng thái'}
-                </button>
-                <Link to="/" className="btn btn-secondary">
-                  Trang chủ
-                </Link>
+                </div>
+              </div>
+
+              {/* 15-Minute Countdown Hold Banner */}
+              <div className="checkout-hold-banner">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                    <Icon name="clock" size="md" ariaHidden />
+                  </div>
+                  <div>
+                    <div className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                      Đơn hàng và vị trí ngồi đang được giữ an toàn
+                    </div>
+                    <div className="text-xs text-muted">
+                      Vui lòng hoàn tất thanh toán trước khi thời gian giữ chỗ kết thúc
+                    </div>
+                  </div>
+                </div>
+                <div className="text-right shrink-0">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-muted">Thời gian còn lại</div>
+                  <div className="checkout-timer-digits">
+                    {formatTimer(pendingTimer)}
+                  </div>
+                </div>
+              </div>
+
+              {/* Order Information Breakdown */}
+              <div className="checkout-pending-body">
+                {/* Event Summary Box */}
+                <div className="checkout-event-box">
+                  <div className="checkout-event-category-tag">
+                    Thông tin sự kiện
+                  </div>
+                  <h3 className="checkout-event-title-text">
+                    {eventTitle}
+                  </h3>
+                  <div className="checkout-event-meta-row">
+                    {eventDate && (
+                      <span className="flex items-center gap-1.5">
+                        <Icon name="calendar" size="xs" className="text-primary" ariaHidden />
+                        <span>{formatDate(eventDate)}</span>
+                      </span>
+                    )}
+                    {eventLocation && (
+                      <span className="flex items-center gap-1.5">
+                        <Icon name="map-pin" size="xs" className="text-primary" ariaHidden />
+                        <span>{eventLocation}</span>
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Financial Summary */}
+                <div className="checkout-financial-box">
+                  <div className="checkout-financial-header">
+                    <span>Chi tiết thanh toán</span>
+                    <span>Trạng thái</span>
+                  </div>
+                  <table className="checkout-details-table">
+                    <tbody>
+                      <tr>
+                        <td className="label-cell">Mã đơn hàng:</td>
+                        <td className="value-cell font-mono font-bold">{orderCode}</td>
+                      </tr>
+                      {buyerName && (
+                        <tr>
+                          <td className="label-cell">Người nhận vé:</td>
+                          <td className="value-cell font-medium">{buyerName} {buyerEmail ? `(${buyerEmail})` : ''}</td>
+                        </tr>
+                      )}
+                      <tr>
+                        <td className="label-cell">Trạng thái giao dịch:</td>
+                        <td className="value-cell">
+                          <span className="badge badge-warning text-xs font-bold">Đang chờ cổng thanh toán xác nhận</span>
+                        </td>
+                      </tr>
+                      <tr className="total-row">
+                        <td className="label-cell">
+                          <div className="text-sm font-bold text-slate-900 dark:text-slate-100">Tổng tiền thanh toán:</div>
+                          <div className="text-[11px] text-muted">Đã bao gồm thuế và phí giữ chỗ</div>
+                        </td>
+                        <td className="value-cell font-mono text-2xl font-black text-primary">
+                          {money(finalTotal)}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* VNPay Gateway Action Card */}
+                <div className="checkout-payment-box">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs text-muted">Cổng thanh toán điện tử an toàn:</span>
+                    <span className="vnpay-logo-badge">
+                      <span className="font-black text-sm tracking-tight text-[#005baa]">VN</span>
+                      <span className="font-black text-sm tracking-tight text-[#ed1c24]">PAY</span>
+                    </span>
+                  </div>
+
+                  <p className="text-xs text-muted max-w-md m-0">
+                    Vé điện tử chính thức và mã QR vé sẽ được kích hoạt ngay khi cổng VNPay xác nhận thanh toán thành công.
+                  </p>
+
+                  <div className="flex flex-col sm:flex-row gap-3 w-full justify-center mt-2">
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-lg flex items-center justify-center gap-2 shadow-lg shadow-teal-500/25 px-8 font-bold"
+                      onClick={handleOpenVNPayGateway}
+                      disabled={isAutoConfirming}
+                    >
+                      <Icon name="external-link" size="sm" ariaHidden />
+                      <span>{isAutoConfirming ? 'Đang kích hoạt vé...' : 'Mở cổng thanh toán VNPay'}</span>
+                    </button>
+                  </div>
+
+                  <div className="flex items-center justify-center gap-2 text-xs text-emerald-600 dark:text-emerald-400 mt-1 text-center">
+                    <span className="pulse-dot-green" />
+                    <span>
+                      {isAwaitingGateway
+                        ? 'Đang chờ xác nhận từ cổng VNPay · Vé sẽ tự động kích hoạt khi hoàn tất thanh toán'
+                        : 'Hệ thống sẽ tự động ghi nhận giao dịch khi bạn hoàn tất thanh toán trên VNPay và quay lại.'}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Footer Navigation */}
+                <div className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800 text-xs text-muted">
+                  <Link to="/" className="hover:text-primary transition-colors flex items-center gap-1 font-medium">
+                    ← Về trang chủ
+                  </Link>
+                  <Link to="/my-tickets" className="hover:text-primary transition-colors flex items-center gap-1 font-medium">
+                    Xem danh sách vé của tôi →
+                  </Link>
+                </div>
               </div>
             </div>
           ) : (
             <>
+              <div className="receipt-header">
+                <div className="receipt-icon-circle flex items-center justify-center mb-2" style={{ background: 'none', border: 'none', width: 'auto', height: 'auto' }}>
+                  <SuccessVectorAnimation size={56} />
+                </div>
+                <span className="badge badge-success">Thanh toán thành công</span>
+                <h1 className="receipt-title">Đặt vé thành công</h1>
+                <p className="receipt-subtitle">
+                  Mã đơn hàng: <strong>{orderCode}</strong>
+                </p>
+              </div>
               <div className="receipt-notice-bar">
                 <span>Vé đã được gửi đến email: <strong>{buyerEmail}</strong></span>
               </div>
@@ -436,35 +621,35 @@ export const CheckoutPage = () => {
                   {attendees?.map((att, idx) => (
                     <div key={att.id || idx} className="e-ticket-card">
                       <div className="ticket-top-band">
-                        <span className="ticket-brand">TICKETFLOW PASS</span>
-                        <span className="ticket-tier-badge">{att.tier_name || 'Vé tiêu chuẩn'}</span>
+                        <span className="font-semibold text-slate-800 dark:text-slate-200">{eventTitle || 'Vé tham dự'}</span>
+                        <span className="text-xs text-muted font-medium">{att.tier_name || 'Tiêu chuẩn'}</span>
                       </div>
 
                       <div className="ticket-main-body">
                         <div className="ticket-info-col">
                           <div className="ticket-field">
-                            <span className="field-label">NGƯỜI THAM DỰ</span>
-                            <span className="field-value">{att.name || buyerName}</span>
+                            <span className="field-label">Người tham dự</span>
+                            <span className="field-value font-medium">{att.name || buyerName}</span>
                           </div>
                           <div className="ticket-field">
-                            <span className="field-label">QUY CHẾ CHỖ NGỒI</span>
-                            <span className="field-value font-bold text-primary">
+                            <span className="field-label">Quy chế chỗ ngồi</span>
+                            <span className="field-value text-slate-600 dark:text-slate-300">
                               Ghế tự do theo hạng vé (Open Seating)
                             </span>
                           </div>
                           <div className="ticket-field">
-                            <span className="field-label">MÃ VÉ</span>
-                            <span className="field-value seat-highlight">{att.ticket_code || att.barcode || `TKF-${orderCode}-${idx + 1}`}</span>
+                            <span className="field-label">Mã vé</span>
+                            <span className="field-value font-mono font-semibold text-slate-900 dark:text-slate-100">{att.ticket_code || att.barcode || `TKF-${orderCode}-${idx + 1}`}</span>
                           </div>
                           <div className="ticket-field">
-                            <span className="field-label">TRẠNG THÁI</span>
+                            <span className="field-label">Trạng thái</span>
                             <span className="badge badge-success">Vé hợp lệ</span>
                           </div>
                         </div>
 
                         <div className="ticket-qr-col">
                           <QrCodeSvg value={att.ticket_code || att.barcode || `TKF-${orderCode}-${idx}`} size={130} />
-                          <div className="qr-caption">Quét QR tại cổng</div>
+                          <div className="qr-caption text-2xs text-muted mt-1">Quét QR tại cổng</div>
                         </div>
                       </div>
                     </div>
@@ -473,9 +658,6 @@ export const CheckoutPage = () => {
               </div>
 
               <div className="receipt-actions">
-                <Link to={`/receipt/${order?.id}`} className="btn btn-secondary">
-                  Xem biên lai
-                </Link>
                 <Link to="/my-tickets" className="btn btn-primary btn-lg">
                   Vé của tôi
                 </Link>
@@ -490,12 +672,21 @@ export const CheckoutPage = () => {
     );
   }
 
+  // AUTH LOADING STATE
+  if (authLoading) {
+    return (
+      <div className="card loading-state flex flex-col items-center justify-center p-8 text-center my-8">
+        <VectorSpinner size={36} />
+      </div>
+    );
+  }
+
   // EMPTY STATE
-  if (!activeOrder && cartItems.length === 0) {
+  if (!activeOrder && selectedTickets.length === 0) {
     return (
       <section className="card empty-state empty-state-card text-center p-8">
-        <EmptyStateIllustration type="empty-cart" size={120} />
-        <h1>{t('checkout.empty_title', 'Giỏ hàng đang trống')}</h1>
+        <EmptyStateIllustration type="empty-tickets" size={120} />
+        <h1>{t('checkout.empty_title', 'Chưa chọn vé thanh toán')}</h1>
         <p className="muted">
           {t('checkout.empty_desc', 'Bạn chưa chọn vé hoặc phiên đặt vé đã hết hạn.')}
         </p>
@@ -610,11 +801,13 @@ export const CheckoutPage = () => {
             <div className="attendee-subforms-stack">
               {attendeeForms.map((att, idx) => (
                 <div key={idx} className="attendee-subcard">
-                  <div className="attendee-subcard-header">
-                    <span className="attendee-index-badge">Người tham dự #{idx + 1}</span>
-                    <span className="attendee-tier-name">{att.tier_name}</span>
-                    <span className="badge badge-info seat-highlight-badge">
-                      Open Seating
+                  <div className="attendee-subcard-header flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="font-semibold text-xs text-slate-800 dark:text-slate-200">Người tham dự #{idx + 1}</span>
+                      <span className="text-xs text-muted">({att.tier_name})</span>
+                    </div>
+                    <span className="text-xs text-muted">
+                      Ghế tự do
                     </span>
                   </div>
 
@@ -695,7 +888,7 @@ export const CheckoutPage = () => {
           >
             {submitting || processing ? (
               <span className="flex items-center justify-center gap-2">
-                <span className="spinner-sm" aria-hidden="true" style={{ display: 'inline-block', width: '1rem', height: '1rem', border: '2px solid currentColor', borderRightColor: 'transparent', borderRadius: '50%', animation: 'spin 0.75s linear infinite' }} />
+                <span className="spinner spinner-sm" aria-hidden="true" />
                 <span>{t('checkout.submit_processing', 'Đang xử lý thanh toán...')}</span>
               </span>
             ) : total === 0 ? (
@@ -711,7 +904,7 @@ export const CheckoutPage = () => {
           <div className="card ticket-stub">
             <h2 className="panel-title">{t('checkout.summary_title', 'Tóm tắt đơn hàng')}</h2>
             <div className="stub-ticket-lines">
-              {cartItems.map((it) => (
+              {selectedTickets.map((it) => (
                 <div key={it.tier.id} className="stub-line">
                   <span>{it.quantity}x {it.tier.name || it.tier.title}</span>
                   <strong>{money(it.tier.price * it.quantity)}</strong>
@@ -744,12 +937,12 @@ export const CheckoutPage = () => {
       <ConfirmModal
         isOpen={showCancelModal}
         onConfirm={handleConfirmCancel}
-        onCancel={() => setShowCancelModal(false)}
+        onClose={() => setShowCancelModal(false)}
         title={t('checkout.cancel_modal_title', 'Hủy Giữ Chỗ')}
-        message={t('checkout.cancel_modal_msg', 'Bạn có chắc chắn muốn hủy phiên giữ chỗ và nhả lại vé cho khách khác? Toàn bộ vé trong giỏ hàng sẽ được hoàn trả lại hệ thống.')}
+        message={t('checkout.cancel_modal_msg', 'Bạn có chắc chắn muốn hủy phiên giữ chỗ và nhả lại vé cho khách khác? Toàn bộ số vé đang giữ sẽ được hoàn trả lại hệ thống.')}
         confirmText={t('checkout.confirm_cancel', 'Đồng ý hủy')}
         cancelText={t('checkout.keep_holding', 'Tiếp tục giữ vé')}
-        variant="danger"
+        isDanger
       />
     </section>
   );

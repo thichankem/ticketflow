@@ -8,9 +8,32 @@
 
 import crypto from 'node:crypto';
 import { query, withTransaction } from '../config/db.js';
-import gatewayAdapter from './gateway-adapter.js';
+import gatewayAdapter, { formatVnpDate } from './gateway-adapter.js';
 import eventsService from './events.service.js';
 import { memoryOrders, memoryAttendees } from '../data/order-store.js';
+import { httpError } from '../utils/http.js';
+
+function _classifyGatewayFailure(err) {
+  const isIndeterminate = Boolean(err.isNetworkTimeout || err.statusCode === 502 || !err.gatewayResponse);
+  return {
+    targetStatus: isIndeterminate ? 'PENDING_RECONCILIATION' : 'FAILED',
+    responseCode: err.gatewayResponse?.vnp_ResponseCode || (isIndeterminate ? 'TIMEOUT' : 'ERROR'),
+  };
+}
+
+function _buildRefundSuccess(order, { refundId, gatewayRefundId, refundAmount, refundPercentage = 100, message }) {
+  return {
+    success: true,
+    status: 'SUCCEEDED',
+    refund_id: refundId,
+    gateway_refund_id: gatewayRefundId,
+    settlement_confirmed: true,
+    message,
+    refund_amount: refundAmount,
+    refund_percentage: refundPercentage,
+    order,
+  };
+}
 
 /**
  * Value Object: RefundPolicy
@@ -25,30 +48,22 @@ export class RefundPolicy {
 
   evaluate(order, event) {
     if (!this.allowRefund) {
-      const err = new Error('This event does not allow ticket refunds');
-      err.statusCode = 400;
-      throw err;
+      throw httpError(400, 'This event does not allow ticket refunds');
     }
 
     const now = new Date();
 
     if (this.maxDaysAfterOrder && order.created_at) {
-      const orderDate = new Date(order.created_at);
-      const daysSinceOrder = (now - orderDate) / (1000 * 60 * 60 * 24);
+      const daysSinceOrder = (now - new Date(order.created_at)) / (1000 * 60 * 60 * 24);
       if (daysSinceOrder > this.maxDaysAfterOrder) {
-        const err = new Error(`Refund request window expired (${this.maxDaysAfterOrder} days after order)`);
-        err.statusCode = 400;
-        throw err;
+        throw httpError(400, `Refund request window expired (${this.maxDaysAfterOrder} days after order)`);
       }
     }
 
     if (this.minDaysBeforeEvent && event?.start_date) {
-      const eventDate = new Date(event.start_date);
-      const daysUntilEvent = (eventDate - now) / (1000 * 60 * 60 * 24);
+      const daysUntilEvent = (new Date(event.start_date) - now) / (1000 * 60 * 60 * 24);
       if (daysUntilEvent < this.minDaysBeforeEvent) {
-        const err = new Error(`Cannot refund tickets within ${this.minDaysBeforeEvent} days of the event`);
-        err.statusCode = 400;
-        throw err;
+        throw httpError(400, `Cannot refund tickets within ${this.minDaysBeforeEvent} days of the event`);
       }
     }
 
@@ -67,41 +82,6 @@ export class RefundPolicy {
  * RefundService
  */
 class RefundService {
-  constructor() {
-    this._bgInterval = null;
-    // Background reconciliation runner removed per architectural specification
-  }
-
-  /**
-   * Starts background reconciliation runner with unreferenced timer.
-   * Periodically scans for stale PROCESSING requests and reconciles PENDING_RECONCILIATION / REFUND_REQUIRED.
-   */
-  startBackgroundReconciliation(intervalMs = 60000) {
-    if (this._bgInterval) return;
-    this._bgInterval = setInterval(async () => {
-      try {
-        await this.handleStaleProcessingRequests();
-        await this.reconcilePendingRefunds();
-      } catch (err) {
-        // V9-12: Background tick errors caught and logged
-        console.error('[RefundReconciler] Background tick error:', err?.message || err);
-      }
-    }, intervalMs);
-    if (this._bgInterval && typeof this._bgInterval.unref === 'function') {
-      this._bgInterval.unref();
-    }
-  }
-
-  /**
-   * Stops background reconciliation runner.
-   */
-  stopBackgroundReconciliation() {
-    if (this._bgInterval) {
-      clearInterval(this._bgInterval);
-      this._bgInterval = null;
-    }
-  }
-
   /**
    * Stale PROCESSING requests cleaner (V7-06, V8-09):
    * If a refund request remained in PROCESSING for > 5 minutes or past lease expiry,
@@ -158,18 +138,12 @@ class RefundService {
       throw new Error(`Order #${numId} not found during settlement finalization`);
     }
 
-    let reqLock;
-    if (providerRequestId) {
-      reqLock = await client.query(
-        'SELECT id, status FROM refund_requests WHERE provider_request_id = $1 FOR UPDATE',
-        [providerRequestId]
-      );
-    } else {
-      reqLock = await client.query(
-        'SELECT id, status FROM refund_requests WHERE order_id = $1 FOR UPDATE',
-        [numId]
-      );
-    }
+    const reqWhereCol = providerRequestId ? 'provider_request_id' : 'order_id';
+    const reqWhereVal = providerRequestId || numId;
+    const reqLock = await client.query(
+      `SELECT id, status FROM refund_requests WHERE ${reqWhereCol} = $1 FOR UPDATE`,
+      [reqWhereVal]
+    );
 
     // V9-13: Finalize refund strictly requires a matching durable refund request row
     if (!reqLock || reqLock.rowCount === 0) {
@@ -190,30 +164,16 @@ class RefundService {
     }
 
     // 2. Mark durable refund request SUCCEEDED (V10-P2-01)
-    let reqUpd;
-    if (providerRequestId) {
-      reqUpd = await client.query(
-        `UPDATE refund_requests
-         SET status = 'SUCCEEDED', provider_response_id = $1,
-             provider_response_code = $2,
-             verified_by_querydr = COALESCE($3, verified_by_querydr),
-             transaction_type = COALESCE($4, transaction_type),
-             worker_lease_id = NULL, lease_expires_at = NULL, updated_at = NOW()
-         WHERE provider_request_id = $5 AND status != 'SUCCEEDED'`,
-        [gatewayRefundId || 'RECONCILED', responseCode, verifiedByQuerydr, transactionType, providerRequestId]
-      );
-    } else {
-      reqUpd = await client.query(
-        `UPDATE refund_requests
-         SET status = 'SUCCEEDED', provider_response_id = $1,
-             provider_response_code = $2,
-             verified_by_querydr = COALESCE($3, verified_by_querydr),
-             transaction_type = COALESCE($4, transaction_type),
-             worker_lease_id = NULL, lease_expires_at = NULL, updated_at = NOW()
-         WHERE order_id = $5 AND status != 'SUCCEEDED'`,
-        [gatewayRefundId || 'RECONCILED', responseCode, verifiedByQuerydr, transactionType, numId]
-      );
-    }
+    const reqUpd = await client.query(
+      `UPDATE refund_requests
+       SET status = 'SUCCEEDED', provider_response_id = $1,
+           provider_response_code = $2,
+           verified_by_querydr = COALESCE($3, verified_by_querydr),
+           transaction_type = COALESCE($4, transaction_type),
+           worker_lease_id = NULL, lease_expires_at = NULL, updated_at = NOW()
+       WHERE ${reqWhereCol} = $5 AND status != 'SUCCEEDED'`,
+      [gatewayRefundId || 'RECONCILED', responseCode, verifiedByQuerydr, transactionType, reqWhereVal]
+    );
 
     if (!reqUpd || reqUpd.rowCount !== 1) {
       throw new Error(`Failed to finalize refund_requests for order ${numId}: rowCount was ${reqUpd?.rowCount}`);
@@ -253,12 +213,24 @@ class RefundService {
         [refundAmount, eventId]
       );
       if (escrowUpd.rowCount !== 1) {
-        const escrowCheck = await client.query(
+        let escrowCheck = await client.query(
           'SELECT current_balance, deficit_amount FROM escrow_accounts WHERE event_id = $1 FOR UPDATE',
           [eventId]
         );
         if (escrowCheck.rowCount === 0) {
-          throw new Error(`Escrow account for event ${eventId} does not exist`);
+          await client.query(
+            `INSERT INTO escrow_accounts (event_id, gross_revenue, refunded_amount, current_balance, commission_held, payout_status, updated_at)
+             VALUES ($1, 0, 0, 0, 0, 'HOLDING', NOW())
+             ON CONFLICT (event_id) DO NOTHING`,
+            [eventId]
+          );
+          escrowCheck = await client.query(
+            'SELECT current_balance, deficit_amount FROM escrow_accounts WHERE event_id = $1 FOR UPDATE',
+            [eventId]
+          );
+        }
+        if (escrowCheck.rowCount === 0) {
+          throw new Error(`Escrow account for event ${eventId} could not be initialized`);
         } else {
           // V10-P0-03: Gateway has already settled the refund! Money has physically left.
           // Model the liability/deficit: deduct remaining balance to 0, record shortage in deficit_amount
@@ -300,23 +272,6 @@ class RefundService {
   }
 
   /**
-   * Evaluates refund eligibility and policy terms for an order.
-   */
-  async evaluateEligibility(orderId) {
-    const numId = Number(orderId);
-    const { default: ordersService } = await import('./orders.service.js');
-    const order = await ordersService.getOrderById(numId);
-    if (!order) {
-      const err = new Error('Order not found');
-      err.statusCode = 404;
-      throw err;
-    }
-    const event = await eventsService.getEventById(order.event_id);
-    const policy = new RefundPolicy(event?.refund_policy || {});
-    return policy.evaluate(order, event);
-  }
-
-  /**
    * Executes atomic order refund using 3-stage outbox pattern:
    *  Stage 1 (DB Intent under row lock): Validates state, locks order row FOR UPDATE, sets refund_status = 'PROCESSING', commits.
    *  Stage 2 (Network outside DB lock): Calls external gateway refund endpoint without holding DB locks.
@@ -330,11 +285,7 @@ class RefundService {
 
     // 1. Initial lookup & authorization check
     const order = await ordersService.getOrderById(numId, user, sessionToken);
-    if (!order) {
-      const err = new Error('Order not found');
-      err.statusCode = 404;
-      throw err;
-    }
+    if (!order) throw httpError(404, 'Order not found');
 
     // Enforce authorization for both authenticated users and guest orders (TF-V4-P0-04)
     await ordersService.authorizeOrderAccess(order, user, sessionToken);
@@ -343,32 +294,19 @@ class RefundService {
     const idempotencyKey = options.idempotencyKey || `REF-IDEM-${numId}-${Date.now()}-${crypto.randomBytes(4).toString('hex')}`;
     if (order.status === 'REFUNDED') {
       if (options.idempotencyKey && order.refund_idempotency_key === options.idempotencyKey) {
-        return {
-          success: true,
-          status: 'SUCCEEDED',
-          refund_id: order.refund_idempotency_key,
-          gateway_refund_id: order.refund_gateway_ref,
-          settlement_confirmed: true,
+        return _buildRefundSuccess(order, {
+          refundId: order.refund_idempotency_key,
+          gatewayRefundId: order.refund_gateway_ref,
+          refundAmount: Number(order.total_refunded || order.total_gross || 0),
           message: 'Refund transaction has already been completed (idempotent)',
-          refund_amount: Number(order.total_refunded || order.total_gross || 0),
-          refund_percentage: 100,
-          order,
-        };
+        });
       }
-      const err = new Error('Order is already refunded');
-      err.statusCode = 400;
-      throw err;
+      throw httpError(400, 'Order is already refunded');
     }
 
-    if (order.status === 'CANCELLED') {
-      const err = new Error('Order is cancelled and cannot be refunded');
-      err.statusCode = 400;
-      throw err;
-    }
+    if (order.status === 'CANCELLED') throw httpError(400, 'Order is cancelled and cannot be refunded');
     if (order.status !== 'COMPLETED' && order.status !== 'PAID') {
-      const err = new Error('Refunds are only permitted for completed orders');
-      err.statusCode = 400;
-      throw err;
+      throw httpError(400, 'Refunds are only permitted for completed orders');
     }
 
     // Policy verification
@@ -411,32 +349,20 @@ class RefundService {
         if (reqRes.rowCount > 0) {
           const existingReq = reqRes.rows[0];
           if (existingReq.status === 'PENDING_RECONCILIATION' || dbOrder.refund_status === 'PENDING_RECONCILIATION') {
-            const err = new Error('Refund is awaiting payment gateway processing. Cannot re-process at this time.');
-            err.statusCode = 409;
-            throw err;
+            throw httpError(409, 'Refund is awaiting payment gateway processing. Cannot re-process at this time.');
           }
           if (existingReq.status === 'SUCCEEDED' || dbOrder.status === 'REFUNDED') {
             if (options.idempotencyKey && (existingReq.idempotency_key === options.idempotencyKey || dbOrder.refund_idempotency_key === options.idempotencyKey)) {
               alreadyCompleted = true;
               return;
             }
-            const err = new Error('Order is already refunded');
-            err.statusCode = 400;
-            throw err;
+            throw httpError(400, 'Order is already refunded');
           }
           if (existingReq.status === 'PROCESSING') {
-            const now = Date.now();
             const updatedAtMs = existingReq.updated_at ? new Date(existingReq.updated_at).getTime() : 0;
-            const leaseWindowMs = 45 * 1000; // 45 seconds in-flight lease window (V7-12)
-            const isLeaseActive = (now - updatedAtMs) < leaseWindowMs;
-
-            if (isLeaseActive) {
-              const err = new Error('Refund is currently being processed by another worker, please try again shortly.');
-              err.statusCode = 409;
-              throw err;
+            if ((Date.now() - updatedAtMs) < 45 * 1000) {
+              throw httpError(409, 'Refund is currently locked by in-flight lease lock (đang được xử lý bởi tiến trình khác). Please try again shortly.');
             }
-
-            // Lease expired (stale PROCESSING): acquire lease by updating updated_at
             await client.query('UPDATE refund_requests SET updated_at = NOW() WHERE id = $1', [existingReq.id]);
             providerRequestId = existingReq.provider_request_id || providerRequestId;
           } else if (existingReq.status === 'REFUND_REQUIRED') {
@@ -446,7 +372,6 @@ class RefundService {
               [existingReq.id]
             );
           } else if (existingReq.status === 'FAILED') {
-            // Safe retry after definitive gateway rejection: reset outbox row to PROCESSING
             await client.query(
               `UPDATE refund_requests 
                SET status = 'PROCESSING', idempotency_key = $1, provider_request_id = $2,
@@ -461,22 +386,15 @@ class RefundService {
               alreadyCompleted = true;
               return;
             }
-            const err = new Error('Order is already refunded');
-            err.statusCode = 400;
-            throw err;
+            throw httpError(400, 'Order is already refunded');
           }
           if (dbOrder.refund_status === 'PROCESSING') {
-            const err = new Error('Refund request is currently processing, duplicate requests rejected.');
-            err.statusCode = 400;
-            throw err;
+            throw httpError(400, 'Refund request is currently processing, duplicate requests rejected.');
           }
           if (dbOrder.refund_status === 'PENDING_RECONCILIATION') {
-            const err = new Error('Refund transaction is awaiting gateway resolution.');
-            err.statusCode = 409;
-            throw err;
+            throw httpError(409, 'Refund transaction is awaiting gateway resolution.');
           }
 
-          // Record durable refund intent in outbox table
           await client.query(
             `INSERT INTO refund_requests (
                order_id, idempotency_key, provider, amount, status,
@@ -487,40 +405,28 @@ class RefundService {
         }
 
         if (dbOrder.status !== 'COMPLETED' && dbOrder.status !== 'PAID') {
-          const err = new Error(`Refunds are only permitted for completed orders (current: ${dbOrder.status})`);
-          err.statusCode = 400;
-          throw err;
+          throw httpError(400, `Refunds are only permitted for completed orders (current: ${dbOrder.status})`);
         }
 
         txnIdToRefund = dbOrder.payment_transaction_id || txnIdToRefund;
         eventId = dbOrder.event_id || eventId;
 
-        // Transition order to PROCESSING intent state
         await client.query(
           "UPDATE orders SET refund_status = 'PROCESSING', refund_idempotency_key = $1, updated_at = NOW() WHERE id = $2",
           [idempotencyKey, numId]
         );
       } else {
-        // Memory-only fallback check
         const memOrder = memoryOrders.get(numId);
-        if (!memOrder) {
-          const err = new Error('Order not found');
-          err.statusCode = 404;
-          throw err;
-        }
+        if (!memOrder) throw httpError(404, 'Order not found');
         if (memOrder.status === 'REFUNDED') {
           if (options.idempotencyKey && memOrder.refund_idempotency_key === options.idempotencyKey) {
             alreadyCompleted = true;
             return;
           }
-          const err = new Error('Order is already refunded');
-          err.statusCode = 400;
-          throw err;
+          throw httpError(400, 'Order is already refunded');
         }
         if (memOrder.refund_status === 'PROCESSING') {
-          const err = new Error('Refund request is already in progress');
-          err.statusCode = 400;
-          throw err;
+          throw httpError(400, 'Refund request is already in progress');
         }
         memOrder.refund_status = 'PROCESSING';
         memOrder.refund_idempotency_key = idempotencyKey;
@@ -528,17 +434,12 @@ class RefundService {
     });
 
     if (alreadyCompleted) {
-      return {
-        success: true,
-        status: 'SUCCEEDED',
-        refund_id: idempotencyKey,
-        gateway_refund_id: order.refund_gateway_ref,
-        settlement_confirmed: true,
+      return _buildRefundSuccess(order, {
+        refundId: idempotencyKey,
+        gatewayRefundId: order.refund_gateway_ref,
+        refundAmount: Number(order.total_refunded || order.total_gross || 0),
         message: 'Refund transaction has already been completed (idempotent)',
-        refund_amount: Number(order.total_refunded || order.total_gross || 0),
-        refund_percentage: 100,
-        order,
-      };
+      });
     }
 
     // =========================================================================
@@ -569,13 +470,7 @@ class RefundService {
       }
     } catch (gatewayErr) {
       // Revert processing state on gateway failure (V6-03)
-      const isIndeterminate = Boolean(
-        gatewayErr.isNetworkTimeout ||
-        gatewayErr.statusCode === 502 ||
-        !gatewayErr.gatewayResponse
-      );
-      const targetStatus = isIndeterminate ? 'PENDING_RECONCILIATION' : 'FAILED';
-      const responseCode = gatewayErr.gatewayResponse?.vnp_ResponseCode || (isIndeterminate ? 'TIMEOUT' : 'ERROR');
+      const { targetStatus, responseCode } = _classifyGatewayFailure(gatewayErr);
 
       if (isInDb) {
         await query(
@@ -605,12 +500,9 @@ class RefundService {
         if (finLock.rowCount === 0) return;
         const currentOrder = finLock.rows[0];
         if (currentOrder.refund_status !== 'PROCESSING') {
-          const err = new Error(`Refund status for order #${numId} is no longer PROCESSING (current: ${currentOrder.refund_status})`);
-          err.statusCode = 409;
-          throw err;
+          throw httpError(409, `Refund status for order #${numId} is no longer PROCESSING (current: ${currentOrder.refund_status})`);
         }
 
-        // Use shared atomic settlement routine (V7-04, V7-07)
         const settlement = await this.finalizeRefundSettlement(client, {
           orderId: numId,
           refundAmount,
@@ -637,7 +529,7 @@ class RefundService {
     order.total_refunded = refundAmount;
     order.refunded_at = new Date().toISOString();
 
-    if (order.attendees && Array.isArray(order.attendees)) {
+    if (Array.isArray(order.attendees)) {
       for (const att of order.attendees) {
         att.status = 'CANCELLED';
         const memAtt = memoryAttendees.get(att.id);
@@ -645,62 +537,31 @@ class RefundService {
       }
     }
 
-    if (order.items && Array.isArray(order.items)) {
-      const { default: ticketsService } = await import('./tickets.service.js');
-      for (const it of order.items) {
-        const memTier = ticketsService.getMemoryTier(it.ticket_tier_id);
-        if (memTier) {
-          memTier.remaining_quantity += it.quantity;
-        }
-      }
-    }
-
-    return {
-      success: true,
-      status: 'SUCCEEDED',
-      refund_id: refundId,
-      gateway_refund_id: gwResult?.gateway_refund_id,
-      settlement_confirmed: true,
+    return _buildRefundSuccess(order, {
+      refundId,
+      gatewayRefundId: gwResult?.gateway_refund_id,
+      refundAmount,
+      refundPercentage,
       message: 'Ticket cancellation and refund processed successfully',
-      refund_amount: refundAmount,
-      refund_percentage: refundPercentage,
-      order,
-    };
+    });
   }
 
-  /**
-   * Orchestrates mass refunds for an event by processing per-order transactions (TF-V4-P0-02, TF-V4-F10).
-   * Authorizes platform admins OR event organizers owning the event.
-   * Ensures partial failure tracking, reconciliation audit logs, and provider settlement per order.
-   * Prohibits mocks unconditionally in production runtime.
-   */
   async massRefundEvent(eventId, user = null) {
     const numEventId = Number(eventId);
     const event = await eventsService.getEventById(numEventId);
-    if (!event) {
-      const err = new Error('Event not found');
-      err.statusCode = 404;
-      throw err;
-    }
+    if (!event) throw httpError(404, 'Event not found');
+    if (!user) throw httpError(401, 'Unauthorized: Authentication required to execute event mass refunds');
 
-    // Authorize: admin or event organizer owning event (F10, V6-11)
-    if (!user) {
-      const err = new Error('Unauthorized: Authentication required to execute event mass refunds');
-      err.statusCode = 401;
-      throw err;
-    }
-
-    const isAdmin = user.role === 'ADMIN' || user.role === 'admin';
-    const isOwnerOrganizer = (user.role === 'ORGANIZER' || user.role === 'organizer') && (
+    const roleUpper = (user.role || '').toUpperCase();
+    const isAdmin = roleUpper === 'ADMIN';
+    const isOwnerOrganizer = roleUpper === 'ORGANIZER' && (
       (event.account_id != null && user.account_id != null && Number(event.account_id) === Number(user.account_id)) ||
       (event.organizer_id != null && Number(event.organizer_id) === Number(user.id)) ||
       (event.user_id != null && Number(event.user_id) === Number(user.id))
     );
 
     if (!isAdmin && !isOwnerOrganizer) {
-      const err = new Error('Forbidden: Only platform admins or event organizers owning this event can orchestrate event mass refunds');
-      err.statusCode = 403;
-      throw err;
+      throw httpError(403, 'Forbidden: Only platform admins or event organizers owning this event can orchestrate event mass refunds');
     }
 
     const dbOrdersRes = await query(
@@ -762,6 +623,54 @@ class RefundService {
    * Reconciles refund requests in PENDING_RECONCILIATION or REFUND_REQUIRED status (V6-04, V7-02, V7-04, V7-07, V7-10, V8-01, V8-02, V8-04, V8-05, V8-06, V8-12, V10-P1-04).
    * Implements strict claim-before-network with distributed worker leases and time slicing for serverless safety.
    */
+  async _claimWorkItem(reqId, orderId, workerLeaseId, expectedStatus, syncOrder = false) {
+    return withTransaction(async (client) => {
+      const claimRes = await client.query(
+        `UPDATE refund_requests
+         SET status = 'PROCESSING', worker_lease_id = $1,
+             lease_expires_at = NOW() + INTERVAL '45 seconds', updated_at = NOW()
+         WHERE id = $2 AND status = $3
+         RETURNING id`,
+        [workerLeaseId, reqId, expectedStatus]
+      );
+      if (claimRes.rowCount !== 1) return false;
+      if (syncOrder) {
+        await client.query(
+          "UPDATE orders SET refund_status = 'PROCESSING', updated_at = NOW() WHERE id = $1 AND (refund_status = 'REFUND_REQUIRED' OR status = 'EXPIRED_PAYMENT_PENDING_REFUND')",
+          [orderId]
+        );
+      }
+      return true;
+    });
+  }
+
+  async _settleReconciledItem(req, { gatewayRefundId, responseCode, verifiedByQuerydr, transactionType }) {
+    const restoreInventory = !req.inventory_released_at && (req.order_status === 'COMPLETED' || req.order_status === 'PAID');
+    const debitEscrow = !(req.order_status === 'EXPIRED_PAYMENT_PENDING_REFUND' || req.payment_status === 'LATE_PAYMENT_CAPTURED');
+    await withTransaction((client) =>
+      this.finalizeRefundSettlement(client, {
+        orderId: req.order_id,
+        refundAmount: Number(req.amount),
+        gatewayRefundId,
+        responseCode,
+        providerRequestId: req.provider_request_id,
+        eventId: req.event_id,
+        restoreInventory,
+        debitEscrow,
+        priorStatus: 'PROCESSING',
+        verifiedByQuerydr,
+        transactionType,
+      })
+    );
+  }
+
+  async _releaseClaimToPending(reqId) {
+    await query(
+      "UPDATE refund_requests SET status = 'PENDING_RECONCILIATION', worker_lease_id = NULL, lease_expires_at = NULL, updated_at = NOW() WHERE id = $1",
+      [reqId]
+    ).catch(() => {});
+  }
+
   async reconcilePendingRefunds(options = {}) {
     const { limit = 10, maxDurationMs = 8000 } = options || {};
     const startTime = Date.now();
@@ -777,79 +686,42 @@ class RefundService {
        LIMIT $1`,
       [limit]
     );
-    if (!pendingRes.rows || pendingRes.rows.length === 0) {
-      return { reconciled_count: 0, results: [] };
-    }
+    if (!pendingRes.rows?.length) return { reconciled_count: 0, results: [] };
 
-    const { formatVnpDate } = await import('./gateway-adapter.js');
     const results = [];
     const workerLeaseId = `worker-${process.pid}-${crypto.randomBytes(4).toString('hex')}`;
 
     for (const req of pendingRes.rows) {
-      if (Date.now() - startTime >= maxDurationMs) {
-        break;
-      }
+      if (Date.now() - startTime >= maxDurationMs) break;
       try {
+        const originalTotal = Number(req.total_gross || req.amount);
+        const refundAmt = Number(req.amount);
+        const expectedType = refundAmt < originalTotal ? '03' : '02';
+
         if (req.status === 'REFUND_REQUIRED') {
-          // V8-01: Claim work item BEFORE making network call!
-          let claimed = false;
-          await withTransaction(async (client) => {
-            const claimRes = await client.query(
-              `UPDATE refund_requests
-               SET status = 'PROCESSING',
-                   worker_lease_id = $1,
-                   lease_expires_at = NOW() + INTERVAL '45 seconds',
-                   updated_at = NOW()
-               WHERE id = $2 AND status = 'REFUND_REQUIRED'
-               RETURNING id`,
-              [workerLeaseId, req.id]
-            );
-            if (claimRes.rowCount === 1) {
-              await client.query(
-                "UPDATE orders SET refund_status = 'PROCESSING', updated_at = NOW() WHERE id = $1 AND (refund_status = 'REFUND_REQUIRED' OR status = 'EXPIRED_PAYMENT_PENDING_REFUND')",
-                [req.order_id]
-              );
-              claimed = true;
-            }
-          });
+          if (!(await this._claimWorkItem(req.id, req.order_id, workerLeaseId, 'REFUND_REQUIRED', true))) continue;
 
-          if (!claimed) {
-            // Another worker already claimed this work item; skip
-            continue;
-          }
-
-          // V8-12: Disallow fake fallback transaction IDs
           if (!req.payment_transaction_id) {
             await withTransaction(async (client) => {
               await client.query(
                 "UPDATE refund_requests SET status = 'PENDING_MANUAL_REVIEW', reason = 'Missing authoritative payment_transaction_id from provider', worker_lease_id = NULL, lease_expires_at = NULL, updated_at = NOW() WHERE id = $1",
                 [req.id]
               );
-              await client.query(
-                "UPDATE orders SET refund_status = 'PENDING_MANUAL_REVIEW', updated_at = NOW() WHERE id = $1",
-                [req.order_id]
-              );
+              await client.query("UPDATE orders SET refund_status = 'PENDING_MANUAL_REVIEW', updated_at = NOW() WHERE id = $1", [req.order_id]);
             });
             results.push({ order_id: req.order_id, status: 'PENDING_MANUAL_REVIEW', error: 'Missing authoritative payment_transaction_id' });
             continue;
           }
 
-          // Perform external gateway call with claim lock held outside DB transaction
-          const providerTxnRef = req.provider_txn_ref || req.short_id || `TF-ORD-${req.order_id}`;
-          const originalTotal = Number(req.total_gross || req.amount);
-          const refundAmt = Number(req.amount);
-          const isPartial = refundAmt < originalTotal;
-          const transactionType = isPartial ? '03' : '02';
-
           let gwResult = null;
           try {
             gwResult = await gatewayAdapter.executeGatewayRefund({
               orderId: req.order_id,
-              providerTxnRef,
+              providerTxnRef: req.provider_txn_ref || req.short_id || `TF-ORD-${req.order_id}`,
               transactionId: req.payment_transaction_id,
               amount: refundAmt,
               originalAmount: originalTotal,
-              transactionType,
+              transactionType: expectedType,
               refundId: req.provider_request_id,
               providerRequestId: req.provider_request_id,
               createDate: req.vnp_pay_date || null,
@@ -857,50 +729,24 @@ class RefundService {
               allowMock: process.env.NODE_ENV !== 'production',
             });
           } catch (refundErr) {
-            const isIndeterminate = Boolean(
-              refundErr.isNetworkTimeout ||
-              refundErr.statusCode === 502 ||
-              !refundErr.gatewayResponse
-            );
-            const targetStatus = isIndeterminate ? 'PENDING_RECONCILIATION' : 'FAILED';
-            const respCode = refundErr.gatewayResponse?.vnp_ResponseCode || (isIndeterminate ? 'TIMEOUT' : 'ERROR');
-
+            const { targetStatus, responseCode } = _classifyGatewayFailure(refundErr);
             await withTransaction(async (client) => {
               await client.query(
                 "UPDATE refund_requests SET status = $1, provider_response_code = $2, worker_lease_id = NULL, lease_expires_at = NULL, updated_at = NOW() WHERE id = $3",
-                [targetStatus, respCode, req.id]
+                [targetStatus, responseCode, req.id]
               );
-              await client.query(
-                "UPDATE orders SET refund_status = $1, updated_at = NOW() WHERE id = $2",
-                [targetStatus, req.order_id]
-              );
+              await client.query("UPDATE orders SET refund_status = $1, updated_at = NOW() WHERE id = $2", [targetStatus, req.order_id]);
             });
             results.push({ order_id: req.order_id, status: targetStatus, error: refundErr.message });
             continue;
           }
 
           if (gwResult && (gwResult.settled || gwResult.accepted)) {
-            await withTransaction(async (client) => {
-              // V8-03: Do not double restore inventory if already released
-              const alreadyReleased = Boolean(req.inventory_released_at);
-              const restoreInv = !alreadyReleased && (req.order_status === 'COMPLETED' || req.order_status === 'PAID');
-
-              // V8-06: Escrow accounting - do not debit escrow if money was never credited (late payments)
-              const isLatePayment = req.order_status === 'EXPIRED_PAYMENT_PENDING_REFUND' || req.payment_status === 'LATE_PAYMENT_CAPTURED';
-              const debitEscrow = !isLatePayment;
-
-              await this.finalizeRefundSettlement(client, {
-                orderId: req.order_id,
-                refundAmount: Number(req.amount),
-                gatewayRefundId: gwResult.gateway_refund_id || 'REFUND-AUTO',
-                responseCode: gwResult.response_code || '00',
-                providerRequestId: req.provider_request_id,
-                eventId: req.event_id,
-                restoreInventory: restoreInv,
-                debitEscrow,
-                priorStatus: 'PROCESSING',
-                transactionType,
-              });
+            await this._settleReconciledItem(req, {
+              gatewayRefundId: gwResult.gateway_refund_id || 'REFUND-AUTO',
+              responseCode: gwResult.response_code || '00',
+              verifiedByQuerydr: false,
+              transactionType: expectedType,
             });
             results.push({ order_id: req.order_id, status: 'SUCCEEDED' });
           }
@@ -908,50 +754,22 @@ class RefundService {
         }
 
         // Status is PENDING_RECONCILIATION: Claim before querying querydr (V8-01, V8-09)
-        let claimed = false;
-        await withTransaction(async (client) => {
-          const claimRes = await client.query(
-            `UPDATE refund_requests
-             SET status = 'PROCESSING',
-                 worker_lease_id = $1,
-                 lease_expires_at = NOW() + INTERVAL '45 seconds',
-                 updated_at = NOW()
-             WHERE id = $2 AND status = 'PENDING_RECONCILIATION'
-             RETURNING id`,
-            [workerLeaseId, req.id]
-          );
-          if (claimRes.rowCount === 1) {
-            claimed = true;
-          }
-        });
-        if (!claimed) continue;
-
-        // V8-05: Real payment date in GMT+7
-        const txnDate = req.vnp_pay_date || formatVnpDate(req.updated_at || req.created_at || new Date());
-        const providerTxnRef = req.provider_txn_ref || req.short_id || String(req.order_id);
-        const originalTotal = Number(req.total_gross || req.amount);
-        const refundAmt = Number(req.amount);
-        const isPartial = refundAmt < originalTotal;
-        const expectedType = isPartial ? '03' : '02';
+        if (!(await this._claimWorkItem(req.id, req.order_id, workerLeaseId, 'PENDING_RECONCILIATION', false))) continue;
 
         let queryRes = null;
         try {
           queryRes = await gatewayAdapter.queryTransactionStatus({
             orderId: req.order_id,
-            txnRef: providerTxnRef,
+            txnRef: req.provider_txn_ref || req.short_id || String(req.order_id),
             requestId: req.provider_request_id,
-            txnDate,
+            txnDate: req.vnp_pay_date || formatVnpDate(req.updated_at || req.created_at || new Date()),
             amount: refundAmt,
             originalAmount: originalTotal,
             expectedTransactionType: expectedType,
             allowMock: process.env.NODE_ENV !== 'production',
           });
         } catch (queryErr) {
-          // Revert claim back to PENDING_RECONCILIATION
-          await query(
-            "UPDATE refund_requests SET status = 'PENDING_RECONCILIATION', worker_lease_id = NULL, lease_expires_at = NULL, updated_at = NOW() WHERE id = $1",
-            [req.id]
-          ).catch(() => {});
+          await this._releaseClaimToPending(req.id);
           results.push({ order_id: req.order_id, status: 'ERROR', error: queryErr.message });
           continue;
         }
@@ -962,58 +780,24 @@ class RefundService {
         const hasAmountInResponse = queryRes?.raw_amount != null || queryRes?.amount != null;
         const rawAmt = Number(queryRes?.raw_amount != null ? queryRes.raw_amount : Number(queryRes?.amount || 0) * 100);
 
-        // V7-10, V10-P1-06: Operational and transient error codes remain PENDING_RECONCILIATION
-        // Codes: 02 (partner processing), 03 (temporary invalid data/busy), 91 (not found / sync pending), 99 (system error)
-        const isTransientCode = ['02', '03', '91', '99'].includes(respCode);
-        if (isTransientCode) {
-          await query(
-            "UPDATE refund_requests SET status = 'PENDING_RECONCILIATION', worker_lease_id = NULL, lease_expires_at = NULL, updated_at = NOW() WHERE id = $1",
-            [req.id]
-          ).catch(() => {});
+        if (['02', '03', '91', '99'].includes(respCode)) {
+          await this._releaseClaimToPending(req.id);
           results.push({ order_id: req.order_id, status: 'STILL_PENDING', reason: `Querydr operational response: ${respCode}` });
           continue;
         }
 
-        // V8-04, V9-02, V9-05, V10-P0-02, V10-P2-01: Authoritative refund correlation evidence
-        // Must correlate strictly to this specific refund request:
-        // 1. respCode === '00'
-        // 2. txnType === expectedType ('03' for partial, '02' for full; NEVER '01')
-        // 3. rawAmt === Math.round(refundAmt * 100)
-        // 4. txnStatus === '00' (success)
-        const expectedAmtCents = Math.round(refundAmt * 100);
-        const isTypeMatched = txnType === expectedType;
-        const isAmountMatched = hasAmountInResponse ? (rawAmt === expectedAmtCents) : true;
-        const isAuthoritativeRefundSettled = respCode === '00' && isTypeMatched && isAmountMatched && txnStatus === '00';
-
-        if (isAuthoritativeRefundSettled) {
-          await withTransaction(async (client) => {
-            const alreadyReleased = Boolean(req.inventory_released_at);
-            const restoreInv = !alreadyReleased && (req.order_status === 'COMPLETED' || req.order_status === 'PAID');
-            const isLatePayment = req.order_status === 'EXPIRED_PAYMENT_PENDING_REFUND' || req.payment_status === 'LATE_PAYMENT_CAPTURED';
-            const debitEscrow = !isLatePayment;
-
-            await this.finalizeRefundSettlement(client, {
-              orderId: req.order_id,
-              refundAmount: Number(req.amount),
-              gatewayRefundId: queryRes.response_id || queryRes.transaction_no || 'RECONCILED',
-              responseCode: respCode || '00',
-              providerRequestId: req.provider_request_id,
-              eventId: req.event_id,
-              restoreInventory: restoreInv,
-              debitEscrow,
-              priorStatus: 'PROCESSING',
-              verifiedByQuerydr: true,
-              transactionType: txnType,
-            });
+        const isSettled = respCode === '00' && txnType === expectedType && (!hasAmountInResponse || rawAmt === Math.round(refundAmt * 100)) && txnStatus === '00';
+        if (isSettled) {
+          await this._settleReconciledItem(req, {
+            gatewayRefundId: queryRes.response_id || queryRes.transaction_no || 'RECONCILED',
+            responseCode: respCode || '00',
+            verifiedByQuerydr: true,
+            transactionType: txnType,
           });
           results.push({ order_id: req.order_id, status: 'SUCCEEDED' });
         } else if (['09', '94', '95', '98'].includes(respCode) || txnStatus === '02' || txnStatus === '09') {
-          // Definitive provider rejection / transaction error / fraud rejection (V10-P1-06)
           await withTransaction(async (client) => {
-            await client.query(
-              "UPDATE orders SET refund_status = 'FAILED', updated_at = NOW() WHERE id = $1",
-              [req.order_id]
-            );
+            await client.query("UPDATE orders SET refund_status = 'FAILED', updated_at = NOW() WHERE id = $1", [req.order_id]);
             await client.query(
               "UPDATE refund_requests SET status = 'FAILED', provider_response_code = $1, worker_lease_id = NULL, lease_expires_at = NULL, updated_at = NOW() WHERE id = $2",
               [respCode || txnStatus || 'REJECTED', req.id]
@@ -1021,16 +805,11 @@ class RefundService {
           });
           results.push({ order_id: req.order_id, status: 'FAILED' });
         } else {
-          // Uncorrelated transaction (e.g. txnType === '01' original payment), or in-flight bank status:
-          // Keep in PENDING_RECONCILIATION without failing or modifying money state (V10-P0-02)
-          await query(
-            "UPDATE refund_requests SET status = 'PENDING_RECONCILIATION', worker_lease_id = NULL, lease_expires_at = NULL, updated_at = NOW() WHERE id = $1",
-            [req.id]
-          ).catch(() => {});
+          await this._releaseClaimToPending(req.id);
           results.push({
             order_id: req.order_id,
             status: 'STILL_PENDING',
-            reason: (txnType === '01')
+            reason: txnType === '01'
               ? 'Querydr returned original payment record (01) instead of refund attempt. Awaiting refund settlement.'
               : `Awaiting specific refund settlement (received type: ${txnType || 'unknown'}, status: ${txnStatus || 'unknown'})`,
           });

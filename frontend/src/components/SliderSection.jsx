@@ -1,5 +1,51 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { Icon } from './ui/Icon';
+import {
+  eventStart,
+  formatDate,
+  money,
+  startingPrice,
+  toneClass,
+  eventCoverImage,
+  SUPABASE_DEFAULT_EVENT_COVER,
+} from '../utils/display';
+
+export const EventSliderCard = ({ event, ctaTo, ctaLabel = 'Xem vé & Chi tiết' }) => {
+  const from = startingPrice(event.ticket_tiers || event.tiers);
+  return (
+    <article className="tkb-card">
+      <div className={`tkb-card-cover ${toneClass(event.category)}`}>
+        <img
+          src={eventCoverImage(event)}
+          alt={event.title}
+          loading="lazy"
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = SUPABASE_DEFAULT_EVENT_COVER;
+          }}
+        />
+      </div>
+      <div className="tkb-card-body">
+        <span className="tkb-card-price">
+          {from === null ? 'Đang cập nhật' : from === 0 ? 'Miễn phí' : `Từ ${money(from)}`}
+        </span>
+        <h3 className="tkb-card-title">
+          <Link to={`/events/${event.id}`}>{event.title}</Link>
+        </h3>
+        <div className="tkb-card-meta">
+          <span className="tkb-meta-item">{formatDate(eventStart(event))}</span>
+          <span className="tkb-meta-item">{event.location ? event.location.split(',')[0] : 'Toàn quốc'}</span>
+        </div>
+        <div className="tkb-card-action">
+          <Link to={ctaTo || `/events/${event.id}`} className="tkb-btn-book">
+            {ctaLabel}
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
+};
 
 /**
  * Modern Accessible Slider / Carousel Section
@@ -102,7 +148,6 @@ export const SliderSection = ({
       {/* Header Row */}
       <div className="tkb-slider-header">
         <div className="tkb-slider-title-col">
-          {badge && <div className="tkb-section-badge">{badge}</div>}
           <div className="tkb-title-row">
             <h2 className="tkb-section-title">{title}</h2>
           </div>
@@ -137,22 +182,8 @@ export const SliderSection = ({
         </div>
       </div>
 
-      {/* Slider Viewport with Edge Floating Buttons */}
+      {/* Slider Viewport */}
       <div className="tkb-slider-viewport">
-        {/* Floating Start Arrow */}
-        <div className="tkb-floating-controls tkb-control-start">
-          <button
-            type="button"
-            className="tkb-floating-arrow-btn flex items-center justify-center"
-            onClick={() => scroll('prev')}
-            disabled={!canScrollLeft}
-            aria-label="Cuộn danh sách sang trái"
-            title="Xem các mục trước"
-          >
-            <Icon name="chevron-left" size={20} ariaHidden />
-          </button>
-        </div>
-
         {/* Scrolling Track */}
         <div
           ref={trackRef}
@@ -174,20 +205,6 @@ export const SliderSection = ({
               </div>
             );
           })}
-        </div>
-
-        {/* Floating End Arrow */}
-        <div className="tkb-floating-controls tkb-control-end">
-          <button
-            type="button"
-            className="tkb-floating-arrow-btn flex items-center justify-center"
-            onClick={() => scroll('next')}
-            disabled={!canScrollRight}
-            aria-label="Cuộn danh sách sang phải"
-            title="Xem các mục tiếp theo"
-          >
-            <Icon name="chevron-right" size={20} ariaHidden />
-          </button>
         </div>
       </div>
     </section>

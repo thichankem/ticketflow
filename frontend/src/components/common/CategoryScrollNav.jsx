@@ -85,11 +85,10 @@ export const CategoryScrollNav = ({
             <button
               key={cat.id}
               type="button"
-              className={`category-pill flex items-center gap-1.5 ${isActive ? 'active' : ''}`}
+              className={`category-pill ${isActive ? 'active' : ''}`}
               onClick={() => onSelectCategory && onSelectCategory(cat.id)}
               aria-pressed={isActive}
             >
-              <Icon name={cat.icon} size="sm" ariaHidden />
               <span>{cat.label}</span>
             </button>
           );

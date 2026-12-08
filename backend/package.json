@@ -9,6 +9,10 @@
     "dev": "nodemon src/server.js",
     "migrate": "node database/migrations/run-migrations.js",
     "seed": "node database/seeders/seed.js",
+    "db:local:start": "node database/scripts/local-db.js start",
+    "db:local:stop": "node database/scripts/local-db.js stop",
+    "db:local:status": "node database/scripts/local-db.js status",
+    "db:local:setup": "node database/scripts/local-db.js setup",
     "test": "node --test --test-concurrency=1 tests/**/*.test.js",
     "test:m1": "node tests/m1-database.test.js",
     "test:concurrency": "node tests/concurrency.test.js"
@@ -21,10 +25,12 @@
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
     "express-rate-limit": "^7.2.0",
+    "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.2",
     "multer": "^2.5.0",
     "pg": "^8.11.5",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.5",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "nodemon": "^3.1.0",

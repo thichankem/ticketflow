@@ -2,33 +2,50 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
+import { useToast } from '../context/ToastContext';
 import { api } from '../services/api';
-import { supabase } from '../services/supabase';
+import { subscribeUserNotifications } from '../services/supabase';
+import { formatRelativeTime } from '../utils/display';
 import { Icon } from './ui/Icon';
 import { EmptyStateIllustration } from './ui/EmptyStateIllustration';
 
-// Helper to format timestamps gracefully
-const formatRelativeTime = (timestamp) => {
-  if (!timestamp) return '';
-  const now = new Date();
-  const date = new Date(timestamp);
-  const diffMs = now - date;
-  const diffSec = Math.floor(diffMs / 1000);
-  const diffMin = Math.floor(diffSec / 60);
-  const diffHour = Math.floor(diffMin / 60);
-  const diffDay = Math.floor(diffHour / 24);
+// Helper for type-based visual styles & icons
+const getNotifMeta = (type) => {
+  const t = (type || '').toUpperCase();
+  if (t === 'RESTOCK' || t === 'TICKET') {
+    return {
+      icon: 'ticket',
+      cls: 'notif-type-ticket',
+    };
+  }
+  if (t === 'REFUND') {
+    return {
+      icon: 'refund',
+      cls: 'notif-type-refund',
+    };
+  }
+  if (t === 'ANNOUNCEMENT' || t === 'BROADCAST') {
+    return {
+      icon: 'radio',
+      cls: 'notif-type-announcement',
+    };
+  }
+  return {
+    icon: 'bell',
+    cls: 'notif-type-default',
+  };
+};
 
-  if (diffSec < 60) return 'Vừa xong';
-  if (diffMin < 60) return `${diffMin} phút trước`;
-  if (diffHour < 24) return `${diffHour} giờ trước`;
-  if (diffDay === 1) return 'Hôm qua';
-  if (diffDay < 7) return `${diffDay} ngày trước`;
-  return date.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+// Clean title from emojis if present for neat aesthetic
+const cleanNotifTitle = (title) => {
+  if (!title) return 'Thông báo mới';
+  return title.replace(/^[\p{Emoji}\p{Extended_Pictographic}\s]+/u, '').trim() || title;
 };
 
 export const NotificationBell = ({ className = '' }) => {
   const { user, isAuthenticated } = useAuth();
   const { t } = useLanguage();
+  const toast = useToast();
   const navigate = useNavigate();
 
   const [notifications, setNotifications] = useState([]);
@@ -58,40 +75,19 @@ export const NotificationBell = ({ className = '' }) => {
   };
 
   useEffect(() => {
-    if (isAuthenticated) {
-      loadNotifications();
-      const interval = setInterval(loadNotifications, 30000);
-
-      let channel;
-      if (user?.id && supabase) {
-        channel = supabase
-          .channel(`bell-notifications-${user.id}`)
-          .on(
-            'postgres_changes',
-            {
-              event: 'INSERT',
-              schema: 'public',
-              table: 'notifications',
-              filter: `user_id=eq.${user.id}`,
-            },
-            (payload) => {
-              if (payload.new) {
-                setNotifications((prev) => [payload.new, ...prev]);
-              }
-            }
-          )
-          .subscribe();
-      }
-
-      return () => {
-        clearInterval(interval);
-        if (channel && supabase) {
-          supabase.removeChannel(channel);
-        }
-      };
-    } else {
+    if (!isAuthenticated) {
       setNotifications([]);
+      return;
     }
+    loadNotifications();
+    const interval = setInterval(loadNotifications, 30000);
+    const unsub = subscribeUserNotifications(user?.id, 'bell-notifications', (item) => {
+      setNotifications((prev) => [item, ...prev]);
+    });
+    return () => {
+      clearInterval(interval);
+      unsub();
+    };
   }, [isAuthenticated, user?.id]);
 
   // Click outside to close dropdown & Escape key handler
@@ -132,6 +128,7 @@ export const NotificationBell = ({ className = '' }) => {
     try {
       await api.notifications.markAllRead();
       setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
+      toast.success('Đã đánh dấu tất cả thông báo là đã đọc', 'Hộp thư');
     } catch {}
   };
 
@@ -140,6 +137,7 @@ export const NotificationBell = ({ className = '' }) => {
     try {
       await api.notifications.delete(notifId);
       setNotifications((prev) => prev.filter((n) => n.id !== notifId));
+      toast.info('Đã xóa thông báo', 'Hộp thư');
     } catch {}
   };
 
@@ -147,13 +145,14 @@ export const NotificationBell = ({ className = '' }) => {
     try {
       await api.notifications.clearAll();
       setNotifications([]);
+      toast.info('Đã xóa toàn bộ thông báo trong hộp thư', 'Hộp thư');
     } catch {}
   };
 
   const unreadCount = notifications.filter((n) => !n.is_read).length;
 
-  // STRICT REQUIREMENT: Only show the 3 most recent notifications in the popup
-  const previewNotifications = notifications.slice(0, 3);
+  // Show the 5 most recent notifications in the popup dropdown
+  const previewNotifications = notifications.slice(0, 5);
 
   if (!isAuthenticated) return null;
 
@@ -179,39 +178,13 @@ export const NotificationBell = ({ className = '' }) => {
           {/* Header */}
           <div className="notif-dropdown-header">
             <div className="notif-dropdown-title-group">
-              <strong className="notif-dropdown-title">
-                <Icon name="bell" size="sm" ariaHidden className="mr-1 inline-block" />
-                {t('nav.notifications', 'Thông Báo Hộp Thư')}
-              </strong>
+              <span className="notif-dropdown-title">
+                {t('notifications.title', 'Thông báo')}
+              </span>
               <span className="notif-dropdown-count-badge">
-                {notifications.length > 3 ? `3 / ${notifications.length} tin` : `${notifications.length} tin`}
+                {unreadCount > 0 ? `${unreadCount} mới` : `${notifications.length} tin`}
               </span>
             </div>
-
-            {notifications.length > 0 && (
-              <div className="notif-dropdown-quick-actions">
-                {unreadCount > 0 && (
-                  <button
-                    type="button"
-                    className="notif-action-btn read-all-btn flex items-center gap-1"
-                    onClick={handleMarkAllRead}
-                    title="Đánh dấu tất cả đã đọc"
-                  >
-                    <Icon name="check" size="xs" ariaHidden />
-                    <span>Đọc hết</span>
-                  </button>
-                )}
-                <button
-                  type="button"
-                  className="notif-action-btn clear-all-btn flex items-center gap-1"
-                  onClick={handleClearAll}
-                  title="Xóa tất cả thông báo"
-                >
-                  <Icon name="trash" size="xs" ariaHidden />
-                  <span>Xóa hết</span>
-                </button>
-              </div>
-            )}
           </div>
 
           {/* Body: Strictly 3 Most Recent Items */}
@@ -230,43 +203,52 @@ export const NotificationBell = ({ className = '' }) => {
             </div>
           ) : (
             <div className="notif-preview-list">
-              {previewNotifications.map((n) => (
-                <div
-                  key={n.id}
-                  className={`notif-dropdown-item ${!n.is_read ? 'is-unread' : 'is-read'}`}
-                  onClick={() => handleMarkRead(n.id)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      handleMarkRead(n.id);
-                    }
-                  }}
-                >
-                  <div className="notif-item-dot-wrap">
-                    <span className={`notif-status-dot ${!n.is_read ? 'unread' : 'read'}`} aria-hidden="true" />
-                  </div>
-
-                  <div className="notif-item-body">
-                    <div className="notif-item-top">
-                      <span className="notif-item-title">{n.title || 'Thông báo mới'}</span>
-                      <span className="notif-item-time">{formatRelativeTime(n.created_at)}</span>
-                    </div>
-                    <p className="notif-item-message">{n.message}</p>
-                  </div>
-
-                  <button
-                    type="button"
-                    className="notif-item-del-btn"
-                    title="Xóa thông báo này"
-                    aria-label="Xóa thông báo này"
-                    onClick={(e) => handleDeleteNotification(e, n.id)}
+              {previewNotifications.map((n) => {
+                const meta = getNotifMeta(n.type);
+                const displayTitle = cleanNotifTitle(n.title);
+                return (
+                  <div
+                    key={n.id}
+                    className={`notif-dropdown-item ${!n.is_read ? 'is-unread' : 'is-read'}`}
+                    onClick={() => handleMarkRead(n.id)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleMarkRead(n.id);
+                      }
+                    }}
                   >
-                    <Icon name="x" size="xs" ariaHidden />
-                  </button>
-                </div>
-              ))}
+                    <div className={`notif-item-icon-box ${meta.cls}`}>
+                      <Icon name={meta.icon} size={16} ariaHidden />
+                    </div>
+
+                    <div className="notif-item-body">
+                      <div className="notif-item-top">
+                        <span className="notif-item-title" title={displayTitle}>
+                          {displayTitle}
+                        </span>
+                        <div className="notif-item-meta">
+                          <span className="notif-item-time">{formatRelativeTime(n.created_at, true)}</span>
+                          {!n.is_read && <span className="notif-unread-dot" aria-hidden="true" />}
+                        </div>
+                      </div>
+                      <p className="notif-item-message">{n.message}</p>
+                    </div>
+
+                    <button
+                      type="button"
+                      className="notif-item-del-btn"
+                      title="Xóa thông báo này"
+                      aria-label="Xóa thông báo này"
+                      onClick={(e) => handleDeleteNotification(e, n.id)}
+                    >
+                      <Icon name="x" size={13} ariaHidden />
+                    </button>
+                  </div>
+                );
+              })}
             </div>
           )}
 
@@ -274,11 +256,14 @@ export const NotificationBell = ({ className = '' }) => {
           <div className="notif-dropdown-footer">
             <Link
               to="/notifications"
-              className="notif-view-all-link flex items-center justify-between"
+              className="notif-footer-btn"
               onClick={() => setShowDropdown(false)}
             >
-              <span>Xem toàn bộ thông báo ({notifications.length})</span>
-              <Icon name="arrow-right" size="sm" ariaHidden />
+              <span>Xem tất cả thông báo</span>
+              {notifications.length > 0 && (
+                <span className="notif-footer-badge">{notifications.length}</span>
+              )}
+              <Icon name="arrow-right" size={14} ariaHidden />
             </Link>
           </div>
         </div>

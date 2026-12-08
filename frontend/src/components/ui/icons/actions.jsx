@@ -2,7 +2,6 @@ import React from 'react';
 
 /**
  * TicketFlow Original Handcrafted Vector Icons — Action Family
- * Geometry constructed on 24x24 viewBox with 2px default stroke.
  */
 
 export const SearchIcon = () => (
@@ -15,15 +14,6 @@ export const SearchIcon = () => (
 export const FilterIcon = () => (
   <>
     <polygon points="3.5 4 20.5 4 14 12.5 14 19 10 21 10 12.5 3.5 4" />
-  </>
-);
-
-export const SortIcon = () => (
-  <>
-    <line x1="4" y1="7" x2="14" y2="7" />
-    <line x1="4" y1="12" x2="11" y2="12" />
-    <line x1="4" y1="17" x2="8" y2="17" />
-    <polyline points="17 9 20 12 17 15" />
   </>
 );
 
@@ -48,14 +38,6 @@ export const TrashIcon = () => (
     <path d="M5.5 6l1.2 13.5a2 2 0 0 0 2 1.5h6.6a2 2 0 0 0 2-1.5L18.5 6" />
     <line x1="10" y1="10.5" x2="10" y2="16.5" />
     <line x1="14" y1="10.5" x2="14" y2="16.5" />
-  </>
-);
-
-export const SaveIcon = () => (
-  <>
-    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
-    <polyline points="17 21 17 13 7 13 7 21" />
-    <polyline points="7 3 7 8 15 8" />
   </>
 );
 
@@ -102,13 +84,6 @@ export const ShareIcon = () => (
   </>
 );
 
-export const SendIcon = () => (
-  <>
-    <line x1="21.5" y1="2.5" x2="11" y2="13" />
-    <polygon points="21.5 2.5 14.5 21.5 11 13 2.5 9.5 21.5 2.5" />
-  </>
-);
-
 export const EyeIcon = () => (
   <>
     <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
@@ -131,15 +106,6 @@ export const HeartIcon = () => (
   </>
 );
 
-export const PrinterIcon = () => (
-  <>
-    <polyline points="6 9 6 3 18 3 18 9" />
-    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-    <rect x="6" y="14" width="12" height="7" rx="1" />
-    <circle cx="18" cy="12" r="0.75" fill="currentColor" />
-  </>
-);
-
 export const ExternalLinkIcon = () => (
   <>
     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
@@ -155,17 +121,8 @@ export const CopyIcon = () => (
   </>
 );
 
-export const MoreOptionsIcon = () => (
+export const StarIcon = () => (
   <>
-    <circle cx="12" cy="12" r="1.5" fill="currentColor" />
-    <circle cx="19" cy="12" r="1.5" fill="currentColor" />
-    <circle cx="5" cy="12" r="1.5" fill="currentColor" />
-  </>
-);
-
-export const CameraIcon = () => (
-  <>
-    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-    <circle cx="12" cy="13" r="4" />
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
   </>
 );

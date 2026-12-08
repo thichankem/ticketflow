@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
-import { withTransaction, reserveTickets, releaseTickets, query, InventoryExhaustedError } from '../config/db.js';
+import { withTransaction, releaseTickets, query, InventoryExhaustedError } from '../config/db.js';
 import { memoryOrders, memoryAttendees, getNextOrderId, getNextAttendeeId } from '../data/order-store.js';
-import ticketsService from './tickets.service.js';
+import { requireEventOwner, httpError } from '../utils/http.js';
 import promosService from './promos.service.js';
 import eventsService from './events.service.js';
 import notificationsService from './notifications.service.js';
@@ -11,6 +11,95 @@ import paymentService from './payment.service.js';
 import attendeeService from './attendee.service.js';
 
 export { InventoryExhaustedError };
+
+const mapOrderItemRow = (r) => ({
+  ticket_tier_id: Number(r.ticket_tier_id),
+  name: r.item_name,
+  quantity: Number(r.quantity),
+  unit_price: Number(r.price),
+  total_price: Number(r.total_gross || r.total_before_additions),
+});
+
+const mapOrderAttendeeRow = (a, tierFallback = undefined) => ({
+  id: Number(a.id),
+  short_id: a.short_id,
+  ...(a.order_id != null && { order_id: Number(a.order_id) }),
+  ...(a.event_id != null && { event_id: Number(a.event_id) }),
+  name: a.first_name || '',
+  email: a.email,
+  ...(a.ticket_tier_id != null && { ticket_tier_id: Number(a.ticket_tier_id) }),
+  ...(tierFallback !== undefined && { tier_name: a.tier_name || tierFallback }),
+  ticket_code: a.barcode,
+  qr_hash: a.barcode,
+  barcode: a.barcode,
+  status: a.status,
+  checked_in_at: a.checked_in_at,
+});
+
+const buildCheckoutAttendee = ({ id, orderId, eventId, name, email, ticketTierId, barcode, seat, status }) => ({
+  id,
+  order_id: orderId,
+  event_id: eventId,
+  name,
+  email,
+  ticket_tier_id: ticketTierId,
+  ticket_code: barcode,
+  qr_hash: barcode,
+  barcode,
+  seat,
+  status,
+});
+
+const resolveCheckoutPayment = ({ status, expiresAt, total, subtotal, discount, paymentMethod, paymentIntentId, orderId }) => {
+  if (status !== 'RESERVED') throw httpError(400, `Cannot checkout order in ${status} state`);
+  if (expiresAt && new Date(expiresAt).getTime() < Date.now()) {
+    throw httpError(400, 'Reservation hold has expired. Please reserve your tickets again.');
+  }
+  const isFreeOrder = Number(total) === 0 || Number(subtotal) - Number(discount) <= 0;
+  const isGateway = paymentMethod === 'VNPAY' || paymentMethod === 'GATEWAY_REDIRECT';
+  if (!isFreeOrder && !isGateway) {
+    throw httpError(400, 'Invalid payment method. Please use the online payment gateway.');
+  }
+  if (isFreeOrder) {
+    return {
+      isFreeOrder: true,
+      resolvedOrderStatus: 'COMPLETED',
+      resolvedPaymentStatus: 'NO_PAYMENT_REQUIRED',
+      resolvedPaymentGateway: 'FREE',
+      resolvedPaymentTxnId: paymentIntentId || null,
+    };
+  }
+  return {
+    isFreeOrder: false,
+    resolvedOrderStatus: 'PENDING_PAYMENT',
+    resolvedPaymentStatus: 'PENDING',
+    resolvedPaymentGateway: paymentMethod || 'VNPAY',
+    resolvedPaymentTxnId: paymentIntentId || `PI-${orderId}-${Date.now()}`,
+  };
+};
+
+const maskEmail = (em) => {
+  if (!em || typeof em !== 'string') return '';
+  const [local, domain] = em.split('@');
+  if (!domain) return '***';
+  return local.length <= 2 ? `${local[0]}***@${domain}` : `${local[0]}***${local[local.length - 1]}@${domain}`;
+};
+
+const maskName = (nm) =>
+  !nm || typeof nm !== 'string'
+    ? ''
+    : nm.trim().split(/\s+/).map((p) => (p.length <= 1 ? p : `${p[0]}***`)).join(' ');
+
+const isEventOrganizerOwner = async (eventId, user) => {
+  if (!user || user.role !== 'ORGANIZER') return false;
+  const ev = await eventsService.getEventById(eventId);
+  return Boolean(
+    ev &&
+      (Number(ev.account_id) === Number(user.account_id) ||
+        Number(ev.organizer_id) === Number(user.id) ||
+        Number(ev.user_id) === Number(user.id))
+  );
+};
 
 /**
  * OrderDomainModel / OrdersService
@@ -85,14 +174,6 @@ class OrdersService {
           if (memOrder.attendees && Array.isArray(memOrder.attendees)) {
             for (const a of memOrder.attendees) a.status = 'CANCELLED';
           }
-          if (memOrder.items && Array.isArray(memOrder.items)) {
-            for (const item of memOrder.items) {
-              const memTier = ticketsService.getMemoryTier(item.ticket_tier_id);
-              if (memTier) {
-                memTier.remaining_quantity += item.quantity;
-              }
-            }
-          }
           if (memOrder.promo_code) {
             promosService.decrementUsage(memOrder.event_id, memOrder.promo_code);
           }
@@ -107,38 +188,26 @@ class OrdersService {
 
     const numEventId = Number(eventId);
     const event = await eventsService.getEventById(numEventId);
-    if (!event) {
-      const err = new Error('Event not found');
-      err.statusCode = 404;
-      throw err;
-    }
+    if (!event) throw httpError(404, 'Event not found');
 
     // Event Lifecycle & Sales Window Verification (TF-P1-07)
     const eventStatus = (event.status || '').toUpperCase();
     if (eventStatus !== 'PUBLISHED' && eventStatus !== 'LIVE') {
-      const err = new Error(`Event is not currently open for ticket sales (status: ${eventStatus || 'DRAFT'})`);
-      err.statusCode = 400;
-      throw err;
+      throw httpError(400, `Sự kiện hiện không mở bán vé (Event is not currently open for ticket sales, status: ${eventStatus || 'DRAFT'})`);
     }
     if (event.end_date && new Date(event.end_date).getTime() < Date.now()) {
-      const err = new Error('Event has already ended, cannot reserve tickets');
-      err.statusCode = 400;
-      throw err;
+      throw httpError(400, 'Event has already ended, cannot reserve tickets');
     }
 
     if (!items || items.length === 0) {
-      const err = new Error('No ticket items specified for reservation');
-      err.statusCode = 400;
-      throw err;
+      throw httpError(400, 'No ticket items specified for reservation');
     }
 
-    // Consolidate duplicate cart items by ticket_tier_id before validating order limits (TF-V4-F08)
+    // Consolidate duplicate ticket items by ticket_tier_id before validating order limits (TF-V4-F08)
     const consolidatedMap = new Map();
     for (const it of items) {
       if (!it.ticket_tier_id || !it.quantity || it.quantity <= 0) {
-        const err = new Error('Invalid item: ticket_tier_id and positive quantity required');
-        err.statusCode = 400;
-        throw err;
+        throw httpError(400, 'Invalid item: ticket_tier_id and positive quantity required');
       }
       const tierId = Number(it.ticket_tier_id);
       const qty = Number(it.quantity);
@@ -149,30 +218,6 @@ class OrdersService {
       }
     }
     const consolidatedItems = Array.from(consolidatedMap.values());
-
-    for (const it of consolidatedItems) {
-      const tier = await ticketsService.getTierById(it.ticket_tier_id);
-      if (!tier) {
-        const err = new Error(`Ticket tier #${it.ticket_tier_id} not found`);
-        err.statusCode = 404;
-        throw err;
-      }
-      if (Number(tier.event_id) !== numEventId) {
-        const err = new Error(`Ticket tier #${it.ticket_tier_id} does not belong to event #${eventId}`);
-        err.statusCode = 400;
-        throw err;
-      }
-      if (it.quantity > tier.max_per_order) {
-        const err = new Error(`Quantity ${it.quantity} exceeds maximum allowed of ${tier.max_per_order}`);
-        err.statusCode = 400;
-        throw err;
-      }
-      if (it.quantity < tier.min_per_order) {
-        const err = new Error(`Quantity ${it.quantity} below minimum required of ${tier.min_per_order}`);
-        err.statusCode = 400;
-        throw err;
-      }
-    }
 
     let reservedItems = [];
     let subtotal = 0;
@@ -199,37 +244,22 @@ class OrdersService {
             'SELECT id, event_id, title, price, remaining_quantity, min_per_order, max_per_order FROM ticket_tiers WHERE id = $1 FOR UPDATE',
             [it.ticket_tier_id]
           );
-
-          if (tierRes.rowCount === 0) {
-            const err = new Error(`Ticket tier #${it.ticket_tier_id} not found`);
-            err.statusCode = 404;
-            throw err;
-          }
+          if (tierRes.rowCount === 0) throw httpError(404, `Ticket tier #${it.ticket_tier_id} not found`);
 
           const tier = tierRes.rows[0];
           if (Number(tier.event_id) !== numEventId) {
-            const err = new Error(`Ticket tier #${it.ticket_tier_id} does not belong to event #${eventId}`);
-            err.statusCode = 400;
-            throw err;
+            throw httpError(400, `Ticket tier #${it.ticket_tier_id} does not belong to event #${eventId}`);
           }
-
           if (it.quantity > tier.max_per_order) {
-            const err = new Error(`Quantity ${it.quantity} exceeds maximum allowed of ${tier.max_per_order}`);
-            err.statusCode = 400;
-            throw err;
+            throw httpError(400, `Quantity ${it.quantity} exceeds maximum allowed of ${tier.max_per_order}`);
           }
-
           if (it.quantity < tier.min_per_order) {
-            const err = new Error(`Quantity ${it.quantity} below minimum required of ${tier.min_per_order}`);
-            err.statusCode = 400;
-            throw err;
+            throw httpError(400, `Quantity ${it.quantity} below minimum required of ${tier.min_per_order}`);
           }
-
           if (Number(tier.remaining_quantity) < it.quantity) {
             throw new InventoryExhaustedError(tier.id, it.quantity, tier.remaining_quantity);
           }
 
-          // Atomically decrement remaining quantity under tier row lock
           await client.query(
             'UPDATE ticket_tiers SET remaining_quantity = remaining_quantity - $1, updated_at = NOW() WHERE id = $2',
             [it.quantity, tier.id]
@@ -258,59 +288,32 @@ class OrdersService {
           );
 
           if (promoLock.rowCount === 0) {
-            const promoErr = new Error('Promo code not found or invalid');
-            promoErr.statusCode = 400;
-            throw promoErr;
+            throw httpError(400, 'Mã giảm giá không tồn tại hoặc không hợp lệ (Promo code not found or invalid)');
           }
 
           const pRow = promoLock.rows[0];
-          if (pRow.deleted_at != null) {
-            const promoErr = new Error('Promo code is inactive or disabled');
-            promoErr.statusCode = 400;
-            throw promoErr;
-          }
-
-          const now = new Date();
-          if (pRow.expiry_date && new Date(pRow.expiry_date) < now) {
-            const promoErr = new Error('Promo code has expired');
-            promoErr.statusCode = 400;
-            throw promoErr;
-          }
+          if (pRow.deleted_at != null) throw httpError(400, 'Promo code is inactive or disabled');
+          if (pRow.expiry_date && new Date(pRow.expiry_date) < new Date()) throw httpError(400, 'Promo code has expired');
 
           if (pRow.max_allowed_usages != null && Number(pRow.order_usage_count || 0) >= Number(pRow.max_allowed_usages)) {
-            // Promo code limit reached: do not apply discount, proceed with order (REQ-COMB-3.5)
             discount = 0;
             appliedPromo = null;
           } else {
-            // Tier targeting & applicable_ticket_ids filtering (V6-10, V7-14)
             let applicableTierIds = null;
             if (pRow.applicable_ticket_ids != null) {
               try {
-                if (Array.isArray(pRow.applicable_ticket_ids)) {
-                  applicableTierIds = pRow.applicable_ticket_ids.map(Number);
-                } else if (typeof pRow.applicable_ticket_ids === 'string') {
-                  const parsed = JSON.parse(pRow.applicable_ticket_ids);
-                  if (!Array.isArray(parsed)) {
-                    const err = new Error('Invalid promo code configuration (applicable_ticket_ids must be an array)');
-                    err.statusCode = 400;
-                    throw err;
-                  }
-                  applicableTierIds = parsed.map(Number);
-                } else {
-                  const err = new Error('Invalid promo code configuration (applicable_ticket_ids format error)');
-                  err.statusCode = 400;
-                  throw err;
-                }
-              } catch (parseErr) {
-                const err = new Error('Invalid promo code configuration (applicable_ticket_ids format error)');
-                err.statusCode = 400;
-                throw err;
+                const parsed = Array.isArray(pRow.applicable_ticket_ids)
+                  ? pRow.applicable_ticket_ids
+                  : typeof pRow.applicable_ticket_ids === 'string'
+                    ? JSON.parse(pRow.applicable_ticket_ids)
+                    : null;
+                if (!Array.isArray(parsed)) throw new Error('bad format');
+                applicableTierIds = parsed.map(Number);
+              } catch {
+                throw httpError(400, 'Invalid promo code configuration (applicable_ticket_ids format error)');
               }
-
               if (applicableTierIds.length === 0) {
-                const promoErr = new Error('Promo code is not assigned to any ticket tiers');
-                promoErr.statusCode = 400;
-                throw promoErr;
+                throw httpError(400, 'Mã giảm giá chưa được gán cho bất kỳ hạng vé nào (Promo code is not assigned to any ticket tiers)');
               }
             }
 
@@ -318,26 +321,20 @@ class OrdersService {
             if (applicableTierIds && applicableTierIds.length > 0) {
               eligibleItems = reservedItems.filter((it) => applicableTierIds.includes(Number(it.ticket_tier_id)));
               if (eligibleItems.length === 0) {
-                const promoErr = new Error('Promo code does not apply to selected ticket tiers');
-                promoErr.statusCode = 400;
-                throw promoErr;
+                throw httpError(400, 'Mã giảm giá không áp dụng cho loại vé đã chọn (Promo code does not apply to selected ticket tiers)');
               }
             }
 
             const eligibleSubtotal = eligibleItems.reduce((acc, it) => acc + it.total_price, 0);
-
-            let disc = 0;
             const discountType = (pRow.discount_type || 'PERCENTAGE').toUpperCase();
             const discountVal = Number(pRow.discount || 0);
             const appliesTo = (pRow.discount_applies_to || 'ORDER').toUpperCase();
 
-            if (discountType === 'PERCENT' || discountType === 'PERCENTAGE') {
-              disc = Math.round((eligibleSubtotal * discountVal) / 100);
-            } else if (appliesTo === 'EACH_PRODUCT') {
-              disc = eligibleItems.reduce((acc, it) => acc + (discountVal * it.quantity), 0);
-            } else {
-              disc = discountVal;
-            }
+            const disc = (discountType === 'PERCENT' || discountType === 'PERCENTAGE')
+              ? Math.round((eligibleSubtotal * discountVal) / 100)
+              : appliesTo === 'EACH_PRODUCT'
+                ? eligibleItems.reduce((acc, it) => acc + (discountVal * it.quantity), 0)
+                : discountVal;
 
             discount = Math.min(disc, eligibleSubtotal);
             appliedPromo = pRow;
@@ -471,36 +468,13 @@ class OrdersService {
           let items = [];
           try {
             const itemsRes = await query('SELECT * FROM order_items WHERE order_id = $1', [numId]);
-            if (itemsRes.rows && itemsRes.rows.length > 0) {
-              items = itemsRes.rows.map((r) => ({
-                ticket_tier_id: Number(r.ticket_tier_id),
-                name: r.item_name,
-                quantity: Number(r.quantity),
-                unit_price: Number(r.price),
-                total_price: Number(r.total_gross || r.total_before_additions),
-              }));
-            }
+            items = (itemsRes.rows || []).map(mapOrderItemRow);
           } catch {}
 
           let attendees = [];
           try {
             const attRes = await query('SELECT * FROM attendees WHERE order_id = $1', [numId]);
-            if (attRes.rows && attRes.rows.length > 0) {
-              attendees = attRes.rows.map((a) => ({
-                id: Number(a.id),
-                short_id: a.short_id,
-                order_id: Number(a.order_id),
-                event_id: Number(a.event_id),
-                name: a.first_name || '',
-                email: a.email,
-                ticket_tier_id: Number(a.ticket_tier_id),
-                ticket_code: a.barcode,
-                qr_hash: a.barcode,
-                barcode: a.barcode,
-                status: a.status,
-                checked_in_at: a.checked_in_at,
-              }));
-            }
+            attendees = (attRes.rows || []).map((a) => mapOrderAttendeeRow(a));
           } catch {}
 
           order = {
@@ -535,26 +509,13 @@ class OrdersService {
     } else if (order && (!order.items || order.items.length === 0)) {
       try {
         const itemsRes = await query('SELECT * FROM order_items WHERE order_id = $1', [numId]);
-        if (itemsRes.rows && itemsRes.rows.length > 0) {
-          order.items = itemsRes.rows.map((r) => ({
-            ticket_tier_id: Number(r.ticket_tier_id),
-            name: r.item_name,
-            quantity: Number(r.quantity),
-            unit_price: Number(r.price),
-            total_price: Number(r.total_gross || r.total_before_additions),
-          }));
-        }
+        if (itemsRes.rows?.length) order.items = itemsRes.rows.map(mapOrderItemRow);
       } catch {}
     }
 
-    if (!order) {
-      const err = new Error('Order not found');
-      err.statusCode = 404;
-      throw err;
-    }
+    if (!order) throw httpError(404, 'Order not found');
 
     await this.authorizeOrderAccess(order, user, sessionSecret);
-
     return order;
   }
 
@@ -562,46 +523,21 @@ class OrdersService {
    * Unified authorization function for all order read/modify/cancel endpoints (TF-V3-P0-03).
    */
   async authorizeOrderAccess(order, user = null, sessionSecret = null) {
-    if (!order) {
-      const err = new Error('Order not found');
-      err.statusCode = 404;
-      throw err;
-    }
+    if (!order) throw httpError(404, 'Order not found');
     const currentUser = user && user.user ? user.user : user;
     const currentSecret = user && user.sessionSecret ? user.sessionSecret : sessionSecret;
 
-    if (currentUser && currentUser.role === 'ADMIN') {
-      return true;
-    }
+    if (currentUser && currentUser.role === 'ADMIN') return true;
 
     if (order.user_id) {
-      if (currentUser && Number(currentUser.id) === Number(order.user_id)) {
-        return true;
-      }
-      if (currentUser && currentUser.role === 'ORGANIZER') {
-        const ev = await eventsService.getEventById(order.event_id);
-        if (ev && (Number(ev.account_id) === Number(currentUser.account_id) || Number(ev.organizer_id) === Number(currentUser.id) || Number(ev.user_id) === Number(currentUser.id))) {
-          return true;
-        }
-      }
-      const err = new Error('Forbidden: You do not own this order');
-      err.statusCode = 403;
-      throw err;
+      if (currentUser && Number(currentUser.id) === Number(order.user_id)) return true;
+      if (await isEventOrganizerOwner(order.event_id, currentUser)) return true;
+      throw httpError(403, 'Forbidden: You do not own this order');
     }
 
-    // Guest order: order.user_id is null
-    if (currentUser && currentUser.role === 'ORGANIZER') {
-      const ev = await eventsService.getEventById(order.event_id);
-      if (ev && (Number(ev.account_id) === Number(currentUser.account_id) || Number(ev.organizer_id) === Number(currentUser.id) || Number(ev.user_id) === Number(currentUser.id))) {
-        return true;
-      }
-    }
-
-    const hasValidSecret = this._verifyGuestSecret(currentSecret, order);
-    if (!hasValidSecret) {
-      const err = new Error('Forbidden: Accessing or modifying guest orders requires valid cryptographic order session token');
-      err.statusCode = 403;
-      throw err;
+    if (await isEventOrganizerOwner(order.event_id, currentUser)) return true;
+    if (!this._verifyGuestSecret(currentSecret, order)) {
+      throw httpError(403, 'Forbidden: Accessing or modifying guest orders requires valid cryptographic order session token');
     }
     return true;
   }
@@ -615,29 +551,14 @@ class OrdersService {
     if (!order) {
       order = await this.getOrderById(numId, user, sessionToken).catch(() => null);
     }
-    if (!order) {
-      const err = new Error('Order not found');
-      err.statusCode = 404;
-      throw err;
-    }
+    if (!order) throw httpError(404, 'Order not found');
 
-    // Unified authorization check (TF-V3-P0-03)
     await this.authorizeOrderAccess(order, user, sessionToken);
-
-    if (order.status !== 'RESERVED') {
-      const err = new Error(`Cannot checkout order in ${order.status} state`);
-      err.statusCode = 400;
-      throw err;
-    }
-
-    if (!buyer.name || !buyer.email) {
-      const err = new Error('Buyer name and email are required');
-      err.statusCode = 400;
-      throw err;
-    }
+    if (order.status !== 'RESERVED') throw httpError(400, `Cannot checkout order in ${order.status} state`);
+    if (!buyer.name || !buyer.email) throw httpError(400, 'Buyer name and email are required');
 
     const createdAttendees = [];
-    const attendeeSource = attendees && attendees.length > 0 ? attendees : [{ name: buyer.name, email: buyer.email }];
+    const attendeeSource = attendees?.length > 0 ? attendees : [{ name: buyer.name, email: buyer.email }];
     let resolvedOrderStatus = 'PENDING_PAYMENT';
     let resolvedPaymentStatus = 'PENDING';
     let resolvedPaymentGateway = payment_method || 'VNPAY';
@@ -651,119 +572,36 @@ class OrdersService {
         [numId]
       );
       const isInDb = checkRes.rowCount > 0;
+      if (!isInDb && process.env.NODE_ENV === 'production') throw httpError(404, 'Order not found');
 
-      if (!isInDb) {
-        if (process.env.NODE_ENV === 'production') {
-          const err = new Error('Order not found');
-          err.statusCode = 404;
-          throw err;
-        }
-        if (order.status !== 'RESERVED') {
-          const err = new Error(`Cannot checkout order in ${order.status} state`);
-          err.statusCode = 400;
-          throw err;
-        }
-        if (order.expires_at && new Date(order.expires_at).getTime() < Date.now()) {
-          const err = new Error('Reservation hold has expired. Please reserve your tickets again.');
-          err.statusCode = 400;
-          throw err;
-        }
-        isFreeOrder = order.total === 0 || order.subtotal - (order.discount || 0) <= 0;
-        const isConfirmedPayment =
-          isFreeOrder ||
-          payment_method === 'OFFLINE' ||
-          payment_method === 'CARD' ||
-          Boolean(payment_intent_id) ||
-          (process.env.NODE_ENV !== 'production' && payment_method !== 'GATEWAY_REDIRECT');
+      const dbRow = isInDb ? checkRes.rows[0] : null;
+      const paymentPlan = resolveCheckoutPayment({
+        status: isInDb ? dbRow.status : order.status,
+        expiresAt: isInDb ? dbRow.reserved_until : order.expires_at,
+        total: isInDb ? dbRow.total_gross : order.total,
+        subtotal: isInDb ? dbRow.subtotal : order.subtotal,
+        discount: isInDb ? dbRow.discount_amount : (order.discount || 0),
+        paymentMethod: payment_method,
+        paymentIntentId: payment_intent_id,
+        orderId: order.id,
+      });
 
-        if (isConfirmedPayment) {
-          resolvedPaymentStatus = isFreeOrder ? 'NO_PAYMENT_REQUIRED' : 'PAID';
-          resolvedPaymentGateway = isFreeOrder ? 'FREE' : (payment_method || 'OFFLINE');
-          resolvedPaymentTxnId = payment_intent_id || (isFreeOrder ? null : `TXN-${order.id}-${Date.now()}`);
-          resolvedOrderStatus = 'COMPLETED';
-        } else {
-          resolvedPaymentStatus = 'PENDING';
-          resolvedPaymentGateway = payment_method || 'VNPAY';
-          resolvedPaymentTxnId = payment_intent_id || `PI-${order.id}-${Date.now()}`;
-          resolvedOrderStatus = 'PENDING_PAYMENT';
-        }
+      ({ isFreeOrder, resolvedOrderStatus, resolvedPaymentStatus, resolvedPaymentGateway, resolvedPaymentTxnId } = paymentPlan);
 
-        const isOrderActive = resolvedOrderStatus === 'COMPLETED';
-        const initialAttendeeStatus = isOrderActive ? 'ACTIVE' : 'PENDING';
-
-        for (let i = 0; i < attendeeSource.length; i++) {
-          const att = attendeeSource[i];
-          const attId = getNextAttendeeId();
-          const barcode = isOrderActive
-            ? `TKT-${order.id}-${attId}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`
-            : null;
-          const seat = order.seats && order.seats[i] ? order.seats[i] : null;
-
-          createdAttendees.push({
-            id: attId,
-            order_id: order.id,
-            event_id: order.event_id || 1,
-            name: att.name || buyer.name,
-            email: (att.email || buyer.email).toLowerCase().trim(),
-            ticket_tier_id: att.ticket_tier_id || (order.items && order.items[0] ? order.items[0].ticket_tier_id : 1),
-            ticket_code: barcode,
-            qr_hash: barcode,
-            barcode,
-            seat,
-            status: initialAttendeeStatus,
-          });
-        }
-        return;
-      }
-
-      const dbRow = checkRes.rows[0];
-      if (dbRow.status !== 'RESERVED') {
-        const err = new Error(`Cannot checkout order in ${dbRow.status} state`);
-        err.statusCode = 400;
-        throw err;
-      }
-      if (dbRow.reserved_until && new Date(dbRow.reserved_until).getTime() < Date.now()) {
-        const err = new Error('Reservation hold has expired. Please reserve your tickets again.');
-        err.statusCode = 400;
-        throw err;
-      }
-
-      const sub = Number(dbRow.subtotal || 0);
-      const disc = Number(dbRow.discount_amount || 0);
-      const tot = Number(dbRow.total_gross || 0);
-      isFreeOrder = tot === 0 || sub - disc <= 0;
-
-      const isConfirmedPayment =
-        isFreeOrder ||
-        payment_method === 'OFFLINE' ||
-        payment_method === 'CARD' ||
-        Boolean(payment_intent_id) ||
-        (process.env.NODE_ENV !== 'production' && payment_method !== 'GATEWAY_REDIRECT');
-
-      if (isConfirmedPayment) {
-        resolvedPaymentStatus = isFreeOrder ? 'NO_PAYMENT_REQUIRED' : 'PAID';
-        resolvedPaymentGateway = isFreeOrder ? 'FREE' : (payment_method || 'OFFLINE');
-        resolvedPaymentTxnId = payment_intent_id || (isFreeOrder ? null : `TXN-${order.id}-${Date.now()}`);
-        resolvedOrderStatus = 'COMPLETED';
-      } else {
-        resolvedPaymentStatus = 'PENDING';
-        resolvedPaymentGateway = payment_method || 'VNPAY';
-        resolvedPaymentTxnId = payment_intent_id || `PI-${order.id}-${Date.now()}`;
-        resolvedOrderStatus = 'PENDING_PAYMENT';
-      }
-
-      // Order is in DB: execute atomic update and attendee inserts
-      await client.query(
-        `UPDATE orders
-         SET status = $1, first_name = $2, email = $3, payment_status = $4,
-             payment_gateway = $5, payment_transaction_id = $6, updated_at = NOW()
-         WHERE id = $7`,
-        [resolvedOrderStatus, buyer.name, buyer.email, resolvedPaymentStatus, resolvedPaymentGateway, resolvedPaymentTxnId, numId]
-      );
-
-      const resolvedEventId = checkRes.rows[0].event_id || order.event_id || 1;
+      const resolvedEventId = dbRow?.event_id || order.event_id || 1;
       const isOrderActive = resolvedOrderStatus === 'COMPLETED';
       const initialAttendeeStatus = isOrderActive ? 'ACTIVE' : 'PENDING';
+      const defaultTierId = order.items?.[0]?.ticket_tier_id || 1;
+
+      if (isInDb) {
+        await client.query(
+          `UPDATE orders
+           SET status = $1, first_name = $2, email = $3, payment_status = $4,
+               payment_gateway = $5, payment_transaction_id = $6, updated_at = NOW()
+           WHERE id = $7`,
+          [resolvedOrderStatus, buyer.name, buyer.email, resolvedPaymentStatus, resolvedPaymentGateway, resolvedPaymentTxnId, numId]
+        );
+      }
 
       for (let i = 0; i < attendeeSource.length; i++) {
         const att = attendeeSource[i];
@@ -771,45 +609,29 @@ class OrdersService {
         const barcode = isOrderActive
           ? `TKT-${order.id}-${attId}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`
           : null;
-        const seat = order.seats && order.seats[i] ? order.seats[i] : null;
+        const seat = order.seats?.[i] || null;
+        const attName = att.name || buyer.name;
+        const attEmail = (att.email || buyer.email).toLowerCase().trim();
+        const attTierId = att.ticket_tier_id || defaultTierId;
 
-        const publicId = `att_pub_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`;
-        const shortId = `att_${Date.now().toString().slice(-6)}`;
-        const attRes = await client.query(
-          `INSERT INTO attendees (
-             short_id, public_id, order_id, ticket_tier_id, event_id,
-             first_name, last_name, email, status, barcode, created_at, updated_at
-           ) VALUES ($1, $2, $3, $4, $5, $6, '', $7, $8, $9, NOW(), NOW())
-           RETURNING id, short_id, public_id, barcode`,
-          [
-            shortId,
-            publicId,
-            order.id,
-            att.ticket_tier_id || (order.items && order.items[0] && order.items[0].ticket_tier_id) || 1,
-            resolvedEventId,
-            att.name || buyer.name,
-            (att.email || buyer.email).toLowerCase().trim(),
-            initialAttendeeStatus,
-            barcode,
-          ]
-        );
-        if (attRes.rowCount > 0) {
-          attId = Number(attRes.rows[0].id);
+        if (isInDb) {
+          const publicId = `att_pub_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`;
+          const shortId = `att_${Date.now().toString().slice(-6)}`;
+          const attRes = await client.query(
+            `INSERT INTO attendees (
+               short_id, public_id, order_id, ticket_tier_id, event_id,
+               first_name, last_name, email, status, barcode, created_at, updated_at
+             ) VALUES ($1, $2, $3, $4, $5, $6, '', $7, $8, $9, NOW(), NOW())
+             RETURNING id, short_id, public_id, barcode`,
+            [shortId, publicId, order.id, attTierId, resolvedEventId, attName, attEmail, initialAttendeeStatus, barcode]
+          );
+          if (attRes.rowCount > 0) attId = Number(attRes.rows[0].id);
         }
 
-        createdAttendees.push({
-          id: attId,
-          order_id: order.id,
-          event_id: resolvedEventId,
-          name: att.name || buyer.name,
-          email: (att.email || buyer.email).toLowerCase().trim(),
-          ticket_tier_id: att.ticket_tier_id || (order.items && order.items[0] ? order.items[0].ticket_tier_id : 1),
-          ticket_code: barcode,
-          qr_hash: barcode,
-          barcode,
-          seat,
-          status: initialAttendeeStatus,
-        });
+        createdAttendees.push(buildCheckoutAttendee({
+          id: attId, orderId: order.id, eventId: resolvedEventId, name: attName,
+          email: attEmail, ticketTierId: attTierId, barcode, seat, status: initialAttendeeStatus,
+        }));
       }
     });
 
@@ -865,13 +687,6 @@ class OrdersService {
       console.warn('[OrdersService._restoreInventoryAndHolds] DB ticket release notice:', relErr.message);
     }
 
-    for (const item of order.items || []) {
-      const memTier = ticketsService.getMemoryTier(item.ticket_tier_id);
-      if (memTier) {
-        memTier.remaining_quantity += Number(item.quantity);
-      }
-    }
-
     if (order.promo_code && order.event_id) {
       await promosService.decrementUsage(order.event_id, order.promo_code);
     }
@@ -890,37 +705,17 @@ class OrdersService {
     if (!order) {
       order = await this.getOrderById(numId, currentUser, currentSecret).catch(() => null);
     }
-    if (!order) {
-      const err = new Error('Order not found');
-      err.statusCode = 404;
-      throw err;
-    }
+    if (!order) throw httpError(404, 'Order not found');
 
-    // Strictly enforce authorization on every cancel request, including memory hits (TF-V3-P0-03)
     await this.authorizeOrderAccess(order, currentUser, currentSecret);
 
     if (order.status === 'COMPLETED' || order.status === 'PAID') {
-      const err = new Error('Order is already paid/completed, cannot cancel directly. Please use the refund process.');
-      err.statusCode = 400;
-      throw err;
+      throw httpError(400, 'Order is already paid/completed, cannot cancel directly. Vui lòng sử dụng quy trình/chính sách hoàn tiền (Please use the refund process).');
     }
-
-    if (order.status === 'REFUNDED') {
-      const err = new Error('Order is already refunded, cannot cancel.');
-      err.statusCode = 400;
-      throw err;
-    }
-
-    if (order.status === 'CANCELLED') {
-      const err = new Error('Order is already cancelled');
-      err.statusCode = 400;
-      throw err;
-    }
-
+    if (order.status === 'REFUNDED') throw httpError(400, 'Order is already refunded, cannot cancel.');
+    if (order.status === 'CANCELLED') throw httpError(400, 'Order is already cancelled');
     if (order.status !== 'RESERVED' && order.status !== 'PENDING_PAYMENT') {
-      const err = new Error(`Cannot cancel order in ${order.status} state`);
-      err.statusCode = 400;
-      throw err;
+      throw httpError(400, `Cannot cancel order in ${order.status} state`);
     }
 
     await this._restoreInventoryAndHolds(order);
@@ -948,12 +743,15 @@ class OrdersService {
     let isAuthorized = false;
     const isNumeric = /^\d+$/.test(String(orderIdentifier).trim());
 
+    const hasReceiptAccess = (ord) =>
+      (user && (user.role === 'ADMIN' || (ord.user_id && Number(ord.user_id) === Number(user.id)) ||
+        (ord.buyer?.email && user.email && ord.buyer.email.toLowerCase() === user.email.toLowerCase()))) ||
+      Boolean(sessionSecret && this._verifyGuestSecret(sessionSecret, ord));
+
     if (isNumeric) {
       const numId = Number(orderIdentifier);
       if (!user && !sessionSecret) {
-        const err = new Error('Unauthorized: Please log in to view receipt for this order');
-        err.statusCode = 401;
-        throw err;
+        throw httpError(401, 'Unauthorized: Please log in to view receipt for this order');
       }
       order = memoryOrders.get(numId);
       if (!order) {
@@ -965,17 +763,10 @@ class OrdersService {
         } catch {}
       }
       if (order) {
-        const isOwner =
-          (user && order.user_id && Number(order.user_id) === Number(user.id)) ||
-          (user && order.buyer?.email && user.email && order.buyer.email.toLowerCase() === user.email.toLowerCase()) ||
-          (sessionSecret && this._verifyGuestSecret(sessionSecret, order));
-        if ((user && user.role === 'ADMIN') || isOwner) {
-          isAuthorized = true;
-        } else {
-          const err = new Error('Forbidden: You do not have permission to view this receipt');
-          err.statusCode = 403;
-          throw err;
+        if (!hasReceiptAccess(order)) {
+          throw httpError(403, 'Forbidden: You do not have permission to view this receipt');
         }
+        isAuthorized = true;
       }
     } else {
       const tokenStr = String(orderIdentifier).trim();
@@ -988,47 +779,19 @@ class OrdersService {
 
       if (!order) {
         for (const ord of memoryOrders.values()) {
-          if (ord.public_id === tokenStr || ord.orderShortId === tokenStr || ord.short_id === tokenStr) {
+          if ([ord.public_id, ord.orderShortId, ord.short_id].includes(tokenStr)) {
             order = ord;
             break;
           }
         }
       }
 
-      if (order && user) {
-        const isOwner =
-          (order.user_id && Number(order.user_id) === Number(user.id)) ||
-          (order.buyer?.email && user.email && order.buyer.email.toLowerCase() === user.email.toLowerCase());
-        if (user.role === 'ADMIN' || isOwner) {
-          isAuthorized = true;
-        }
-      }
-      if (order && sessionSecret && this._verifyGuestSecret(sessionSecret, order)) {
-        isAuthorized = true;
-      }
+      if (order && hasReceiptAccess(order)) isAuthorized = true;
     }
 
-    if (!order) {
-      const err = new Error('Receipt not found for the given order identifier');
-      err.statusCode = 404;
-      throw err;
-    }
+    if (!order) throw httpError(404, 'Receipt not found for the given order identifier');
 
     const event = await eventsService.getEventById(order.event_id);
-
-    // PII masking for unauthorized public receipt viewing (TF-P1-02)
-    const maskEmail = (em) => {
-      if (!em || typeof em !== 'string') return '';
-      const [local, domain] = em.split('@');
-      if (!domain) return '***';
-      if (local.length <= 2) return `${local[0]}***@${domain}`;
-      return `${local[0]}***${local[local.length - 1]}@${domain}`;
-    };
-    const maskName = (nm) => {
-      if (!nm || typeof nm !== 'string') return '';
-      const parts = nm.trim().split(/\s+/);
-      return parts.map((p) => (p.length <= 1 ? p : `${p[0]}***`)).join(' ');
-    };
 
     const buyerData = isAuthorized
       ? (order.buyer || {})
@@ -1165,17 +928,7 @@ class OrdersService {
 
   async getOrdersByEvent(eventId, user) {
     const numEventId = Number(eventId);
-    const ev = await eventsService.getEventById(numEventId);
-    if (!ev) {
-      const err = new Error('Event not found');
-      err.statusCode = 404;
-      throw err;
-    }
-    if (user.role !== 'ADMIN' && Number(ev.account_id) !== Number(user.account_id)) {
-      const err = new Error('Forbidden: Event does not belong to user account');
-      err.statusCode = 403;
-      throw err;
-    }
+    await requireEventOwner(numEventId, user);
 
     try {
       const sql = `
@@ -1237,11 +990,7 @@ class OrdersService {
   }
 
   async getUserOrders(user) {
-    if (!user) {
-      const err = new Error('Unauthorized: Please log in to view orders');
-      err.statusCode = 401;
-      throw err;
-    }
+    if (!user) throw httpError(401, 'Unauthorized: Please log in to view orders');
 
     const userId = Number(user.id);
     const userEmail = (user.email || '').toLowerCase().trim();
@@ -1284,18 +1033,7 @@ class OrdersService {
           status: row.status,
           payment_status: row.payment_status,
           created_at: row.created_at,
-          attendees: attRes.rows.map((a) => ({
-            id: Number(a.id),
-            short_id: a.short_id,
-            name: a.first_name || '',
-            email: a.email,
-            tier_name: a.tier_name || 'Standard Ticket',
-            ticket_code: a.barcode,
-            qr_hash: a.barcode,
-            barcode: a.barcode,
-            status: a.status,
-            checked_in_at: a.checked_in_at,
-          })),
+          attendees: attRes.rows.map((a) => mapOrderAttendeeRow(a, 'Standard Ticket')),
         });
       }
       return resultOrders;

@@ -4,6 +4,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { money } from '../../utils/display';
 import { Modal } from '../Modal';
 import { ConfirmModal } from '../common/ConfirmModal';
+import { EventSelectorBar } from '../common/FormControls';
 
 export const OrganizerTiersTab = ({ selectedEventId, events = [], onSelectEvent, notify, hideEventSelector = false }) => {
   const { t } = useLanguage();
@@ -117,44 +118,24 @@ export const OrganizerTiersTab = ({ selectedEventId, events = [], onSelectEvent,
 
   return (
     <div className="stack">
-      {/* Event Selector / Action Toolbar */}
-      <div className="card toolbar flex items-center justify-between flex-wrap gap-sm">
-        {!hideEventSelector && events.length > 0 ? (
-          <div className="flex items-center gap-sm flex-1">
-            <label htmlFor="tierEvSelect" className="font-bold whitespace-nowrap">
-              Chọn sự kiện:
-            </label>
-            <select
-              id="tierEvSelect"
-              className="select max-w-400"
-              value={selectedEventId || ''}
-              onChange={(e) => onSelectEvent && onSelectEvent(e.target.value)}
-            >
-              {events.map((ev) => (
-                <option key={ev.id} value={ev.id}>
-                  #{ev.id} - {ev.title} ({ev.status})
-                </option>
-              ))}
-            </select>
-          </div>
-        ) : (
-          <div>
-            <h3 className="text-base font-semibold m-0">Quản lý hạng vé</h3>
-            <p className="muted text-xs m-0">Thiết lập các loại vé, mức giá và số lượng mở bán</p>
-          </div>
-        )}
-        <button type="button" className="btn btn-primary btn-sm" onClick={handleOpenCreate}>
-          + Thêm Hạng Vé Mới
-        </button>
-      </div>
+      {/* Event Selector Toolbar (when rendered standalone) */}
+      <EventSelectorBar
+        id="tierEvSelect"
+        selectedEventId={selectedEventId}
+        events={events}
+        onSelectEvent={onSelectEvent}
+        hide={hideEventSelector}
+      />
 
       {/* Tiers List */}
       <section className="card">
-        <div className="flex justify-between items-center mb-md">
+        <div className="flex justify-between items-center mb-md flex-wrap gap-sm">
           <div>
-            <h2 className="panel-title mb-0">{t('organizer.tab_tiers', 'Cấu Hình Hạng Vé')}</h2>
-            <p className="muted text-xs m-0">Quản lý các loại vé, mức giá và số lượng mở bán cho sự kiện</p>
+            <h2 className="panel-title mb-0">{t('organizer.tab_tiers', 'Cấu Hình Hạng Vé')} ({tiers.length})</h2>
           </div>
+          <button type="button" className="btn btn-primary btn-sm" onClick={handleOpenCreate}>
+            + Thêm Hạng Vé Mới
+          </button>
         </div>
 
         {loadingTiers ? (
@@ -175,7 +156,6 @@ export const OrganizerTiersTab = ({ selectedEventId, events = [], onSelectEvent,
                   <th>Phân loại</th>
                   <th>Giá vé</th>
                   <th>Số lượng</th>
-                  <th>Hiển thị</th>
                   <th className="text-right">Thao tác</th>
                 </tr>
               </thead>
@@ -189,17 +169,12 @@ export const OrganizerTiersTab = ({ selectedEventId, events = [], onSelectEvent,
                         <strong>{t.name || t.title}</strong>
                       </td>
                       <td>
-                        <span className="badge badge-info">{t.type || (tierPrice === 0 ? 'FREE' : 'PAID')}</span>
+                        <span className="text-sm text-slate-600 dark:text-slate-400">{tierPrice === 0 ? 'Miễn phí' : 'Trả phí'}</span>
                       </td>
                       <td>
                         <strong>{money(tierPrice)}</strong>
                       </td>
                       <td>{capacity} vé</td>
-                      <td>
-                        <span className={`badge ${t.is_hidden ? 'badge-warning' : 'badge-success'}`}>
-                          {t.is_hidden ? 'Ẩn' : 'Công khai'}
-                        </span>
-                      </td>
                       <td>
                         <div className="table-actions justify-end">
                           <button
@@ -334,7 +309,7 @@ export const OrganizerTiersTab = ({ selectedEventId, events = [], onSelectEvent,
             >
               {submitting ? (
                 <span className="flex items-center gap-2">
-                  <span className="spinner-sm" aria-hidden="true" style={{ display: 'inline-block', width: '0.85rem', height: '0.85rem', border: '2px solid currentColor', borderRightColor: 'transparent', borderRadius: '50%', animation: 'spin 0.75s linear infinite' }} />
+                  <span className="spinner spinner-sm" aria-hidden="true" />
                   <span>Đang lưu...</span>
                 </span>
               ) : tierEditId ? (

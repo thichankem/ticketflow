@@ -1,6 +1,9 @@
 import React, { useState, useMemo } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { Icon } from './ui/Icon';
+import { DateRangePicker } from './common/DateRangePicker';
+import { getFloatingTooltipStyle } from './common/PageHeader';
+import { getDateBounds } from '../utils/display';
 import { EventAnalyticsKpiCards } from './events/analytics/EventAnalyticsKpiCards';
 import { EventOrdersLineChart } from './events/analytics/EventOrdersLineChart';
 import { EventDailyBreakdownTable } from './events/analytics/EventDailyBreakdownTable';
@@ -43,8 +46,9 @@ export const EventAnalyticsDashboard = ({
 }) => {
   const { t } = useLanguage();
 
-  // Time window filter: '7' | '14' | '30' | 'all'
+  // Time window filter: '7' | '14' | '30' | 'all' | 'custom'
   const [timeRange, setTimeRange] = useState('7');
+  const [customRange, setCustomRange] = useState(null);
   const [activeLinePoint, setActiveLinePoint] = useState(null);
 
   // Distinct ticket tiers mapping
@@ -75,64 +79,54 @@ export const EventAnalyticsDashboard = ({
 
   // Aggregate daily statistics
   const analyticsData = useMemo(() => {
-    const daysCount = timeRange === 'all' ? 30 : parseInt(timeRange, 10);
+    let daysCount = timeRange === 'all' ? 30 : parseInt(timeRange, 10);
     const dayMap = new Map();
     const now = new Date();
 
-    // 1. Generate base calendar days ending today
-    for (let i = daysCount - 1; i >= 0; i--) {
-      const d = new Date(now);
-      d.setDate(d.getDate() - i);
-      const key = d.toISOString().split('T')[0];
-      const dayLabel = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
-      dayMap.set(key, {
-        dateKey: key,
-        displayDate: dayLabel,
-        fullDate: d.toLocaleDateString('vi-VN', {
-          day: '2-digit',
-          month: '2-digit',
-          year: 'numeric',
-        }),
+    const makeDayBucket = (d) => {
+      const dateKey = d.toISOString().split('T')[0];
+      const bucket = {
+        dateKey,
+        displayDate: `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`,
+        fullDate: d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }),
         ordersCount: 0,
         completedOrders: 0,
         revenue: 0,
         tierCounts: {},
         totalTickets: 0,
-      });
-    }
+      };
+      tierList.forEach((tr) => { bucket.tierCounts[tr.name] = 0; });
+      return bucket;
+    };
 
-    // Initialize all tier counts to 0 for each day
-    dayMap.forEach((val) => {
-      tierList.forEach((tr) => {
-        val.tierCounts[tr.name] = 0;
-      });
-    });
+    if (timeRange === 'custom' && customRange?.startDate && customRange?.endDate) {
+      const { start, end } = getDateBounds(customRange);
+      const diffDays = Math.max(1, Math.ceil(Math.abs(end - start) / 86400000));
+      daysCount = Math.min(60, diffDays);
+
+      for (let i = 0; i < daysCount; i++) {
+        const d = new Date(start);
+        d.setDate(d.getDate() + i);
+        const b = makeDayBucket(d);
+        dayMap.set(b.dateKey, b);
+      }
+    } else {
+      for (let i = daysCount - 1; i >= 0; i--) {
+        const d = new Date(now);
+        d.setDate(d.getDate() - i);
+        const b = makeDayBucket(d);
+        dayMap.set(b.dateKey, b);
+      }
+    }
 
     // 2. Aggregate orders by date
     orders.forEach((ord) => {
       if (!ord.created_at) return;
-      const key = new Date(ord.created_at).toISOString().split('T')[0];
+      const d = new Date(ord.created_at);
+      const key = d.toISOString().split('T')[0];
       let entry = dayMap.get(key);
       if (!entry && timeRange === 'all') {
-        const d = new Date(ord.created_at);
-        const dayLabel = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
-        entry = {
-          dateKey: key,
-          displayDate: dayLabel,
-          fullDate: d.toLocaleDateString('vi-VN', {
-            day: '2-digit',
-            month: '2-digit',
-            year: 'numeric',
-          }),
-          ordersCount: 0,
-          completedOrders: 0,
-          revenue: 0,
-          tierCounts: {},
-          totalTickets: 0,
-        };
-        tierList.forEach((tr) => {
-          entry.tierCounts[tr.name] = 0;
-        });
+        entry = makeDayBucket(d);
         dayMap.set(key, entry);
       }
 
@@ -184,10 +178,8 @@ export const EventAnalyticsDashboard = ({
     }
 
     // Sort chronologically
-    return Array.from(dayMap.values()).sort((a, b) =>
-      a.dateKey.localeCompare(b.dateKey)
-    );
-  }, [orders, attendees, tierList, timeRange]);
+    return Array.from(dayMap.values()).sort((a, b) => a.dateKey.localeCompare(b.dateKey));
+  }, [orders, attendees, tierList, timeRange, customRange]);
 
   // Overall KPI metrics
   const totalRevenue = useMemo(() => {
@@ -289,32 +281,15 @@ export const EventAnalyticsDashboard = ({
     return [...analyticsData].sort((a, b) => b.ordersCount - a.ordersCount)[0];
   }, [analyticsData]);
 
-  // Dynamic tooltip positioning
-  const getTooltipStyle = (pt) => {
-    if (!pt) return {};
-    const ratioX = pt.x / svgWidth;
-    const ratioY = pt.y / svgHeight;
+  const getTooltipStyle = (pt) =>
+    pt ? getFloatingTooltipStyle((pt.x / svgWidth) * 100, (pt.y / svgHeight) * 100, 22) : {};
 
-    let transformX = '-50%';
-    if (ratioX > 0.68) {
-      transformX = '-95%';
-    } else if (ratioX < 0.22) {
-      transformX = '-5%';
-    }
-
-    let transformY = '-100%';
-    let offsetY = '-12px';
-    if (ratioY < 0.28) {
-      transformY = '0%';
-      offsetY = '14px';
-    }
-
-    return {
-      left: `${(pt.x / svgWidth) * 100}%`,
-      top: `${(pt.y / svgHeight) * 100}%`,
-      transform: `translate(${transformX}, ${transformY}) translateY(${offsetY})`,
-    };
-  };
+  const RANGE_PILLS = [
+    ['7', '7 ngày'],
+    ['14', '14 ngày'],
+    ['30', '30 ngày'],
+    ['all', 'Toàn thời gian'],
+  ];
 
   return (
     <div className="event-analytics-dashboard stack gap-md">
@@ -330,47 +305,42 @@ export const EventAnalyticsDashboard = ({
         tierList={tierList}
       />
 
-      {/* Control Toolbar: Time Filter & Refresh */}
-      <div className="card analytics-control-bar flex justify-between items-center flex-wrap gap-sm p-sm">
-        <div className="flex items-center gap-xs">
-          <span className="font-bold text-sm mr-xs flex items-center gap-1">
-            <Icon name="clock" size="xs" ariaHidden />
-            <span>Khoảng thời gian:</span>
-          </span>
-          <button
-            type="button"
-            className={`btn btn-xs ${timeRange === '7' ? 'btn-primary' : 'btn-secondary'}`}
-            onClick={() => setTimeRange('7')}
-          >
-            7 ngày gần nhất
-          </button>
-          <button
-            type="button"
-            className={`btn btn-xs ${timeRange === '14' ? 'btn-primary' : 'btn-secondary'}`}
-            onClick={() => setTimeRange('14')}
-          >
-            14 ngày
-          </button>
-          <button
-            type="button"
-            className={`btn btn-xs ${timeRange === '30' ? 'btn-primary' : 'btn-secondary'}`}
-            onClick={() => setTimeRange('30')}
-          >
-            30 ngày
-          </button>
-          <button
-            type="button"
-            className={`btn btn-xs ${timeRange === 'all' ? 'btn-primary' : 'btn-secondary'}`}
-            onClick={() => setTimeRange('all')}
-          >
-            Toàn thời gian
-          </button>
+      {/* Control Toolbar: Unified DateRangePicker ("Cuốn lịch") & Refresh */}
+      <div className="flex justify-between items-center flex-wrap gap-sm p-xs mb-xs">
+        <div className="flex items-center gap-sm flex-wrap">
+          <div className="filter-pills" role="group" aria-label="Phạm vi thời gian">
+            {RANGE_PILLS.map(([val, label]) => (
+              <button
+                key={val}
+                type="button"
+                className={`filter-pill ${timeRange === val ? 'active' : ''}`}
+                onClick={() => {
+                  setTimeRange(val);
+                  setCustomRange(null);
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <DateRangePicker
+            startDate={customRange?.startDate || null}
+            endDate={customRange?.endDate || null}
+            onChange={(newRange) => {
+              setCustomRange(newRange);
+              setTimeRange('custom');
+            }}
+            placeholder="Lọc theo ngày"
+            align="left"
+            className="organizer-calendar-picker"
+          />
         </div>
 
         {onRefresh && (
           <button
             type="button"
-            className="btn btn-ghost btn-xs text-muted hover:text-primary flex items-center gap-xs"
+            className="btn btn-secondary btn-sm flex items-center gap-1.5"
             onClick={onRefresh}
             title="Làm mới dữ liệu thống kê"
           >

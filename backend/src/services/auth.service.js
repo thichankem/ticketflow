@@ -1,11 +1,12 @@
 import bcrypt from 'bcryptjs';
 import { query } from '../config/db.js';
 import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from '../utils/token.js';
-import adminService, { memoryUsers } from './admin.service.js';
+import { httpError } from '../utils/http.js';
+import starsService from './stars.service.js';
 
-let nextUserId = 100;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PASSWORD_COMPLEXITY = /(?=.*[a-zA-Z])(?=.*[0-9])/;
 
-// Dynamic environment evaluation (TF-P0-01 / TF-P1-01)
 export function isProduction() {
   return process.env.NODE_ENV === 'production';
 }
@@ -15,101 +16,48 @@ export function isDemoUsersAllowed() {
   return process.env.ENABLE_DEMO_USERS === 'true' || process.env.NODE_ENV === 'test';
 }
 
-const initSeedUsers = async () => {
-  if (!isDemoUsersAllowed()) return;
-  const hash = await bcrypt.hash('password123', 10);
-  memoryUsers.set(1, { id: 1, name: 'Super Admin', email: 'admin@ticketflow.local', phone: '0901234567', password_hash: hash, role: 'ADMIN', account_id: 1, is_active: true, created_at: '2026-05-10T08:00:00Z' });
-  memoryUsers.set(2, { id: 2, name: 'Demo Organizer', email: 'organizer@ticketflow.local', phone: '0902345678', password_hash: hash, role: 'ORGANIZER', account_id: 2, is_active: true, created_at: '2026-06-12T09:30:00Z' });
-  memoryUsers.set(3, { id: 3, name: 'John Doe', email: 'attendee@ticketflow.local', phone: '0903456789', password_hash: hash, role: 'ATTENDEE', account_id: 3, is_active: true, created_at: '2026-07-04T14:15:00Z' });
-  memoryUsers.set(4, { id: 4, name: 'Lê Hoàng Nam', email: 'nam.le@eventpro.vn', phone: '0912345678', password_hash: hash, role: 'ORGANIZER', account_id: 4, is_active: true, created_at: '2026-08-15T11:20:00Z' });
-  memoryUsers.set(5, { id: 5, name: 'Trần Minh Anh', email: 'minhanh.tran@techfest.io', phone: '0923456789', password_hash: hash, role: 'ATTENDEE', account_id: 5, is_active: true, created_at: '2026-08-28T16:45:00Z' });
-  memoryUsers.set(6, { id: 6, name: 'Phạm Đức Trí', email: 'tri.pham@saigonmusic.com', phone: '0934567890', password_hash: hash, role: 'ORGANIZER', account_id: 6, is_active: true, created_at: '2026-09-05T10:00:00Z' });
-  memoryUsers.set(7, { id: 7, name: 'Nguyễn Bích Ngọc', email: 'ngoc.nguyen@vietrunners.org', phone: '0945678901', password_hash: hash, role: 'ATTENDEE', account_id: 7, is_active: true, created_at: '2026-09-18T13:10:00Z' });
-  memoryUsers.set(8, { id: 8, name: 'Vũ Quốc Huy', email: 'huy.vu@indiefilms.vn', phone: '0956789012', password_hash: hash, role: 'ORGANIZER', account_id: 8, is_active: true, created_at: '2026-10-02T08:30:00Z' });
-  memoryUsers.set(9, { id: 9, name: 'Đặng Mai Phương', email: 'phuong.dang@gmail.com', phone: '0967890123', password_hash: hash, role: 'ATTENDEE', account_id: 9, is_active: true, created_at: '2026-10-15T15:20:00Z' });
-  memoryUsers.set(10, { id: 10, name: 'Hoàng Tuấn Kiệt', email: 'kiet.hoang@live.com', phone: '0978901234', password_hash: hash, role: 'ATTENDEE', account_id: 10, is_active: true, created_at: '2026-10-25T19:00:00Z' });
-  memoryUsers.set(11, { id: 11, name: 'Bùi Thảo Linh', email: 'linh.bui@youthhub.vn', phone: '0989012345', password_hash: hash, role: 'ATTENDEE', account_id: 11, is_active: true, created_at: '2026-11-03T11:40:00Z' });
-  memoryUsers.set(12, { id: 12, name: 'Đỗ Hải Đăng', email: 'dang.do@vngcloud.vn', phone: '0990123456', password_hash: hash, role: 'ORGANIZER', account_id: 12, is_active: true, created_at: '2026-11-12T14:10:00Z' });
+const buildAuthResult = (user) => {
+  const tokenPayload = { id: user.id, email: user.email, role: user.role, account_id: user.account_id, type: 'access' };
+  return {
+    user,
+    token: generateAccessToken(tokenPayload),
+    refreshToken: generateRefreshToken({ id: user.id, type: 'refresh' }),
+  };
 };
-if (isDemoUsersAllowed()) {
-  initSeedUsers();
-}
 
-/**
- * Cohesive AuthService
- * Manages user registration (strictly ATTENDEE self-registration), login,
- * dual-token generation, user profile updates, and password changes.
- */
 class AuthService {
-  async register({ name, email, password, phone, role = 'ATTENDEE' }) {
-    if (!email || typeof email !== 'string') {
-      const error = new Error('Valid email address is required');
-      error.statusCode = 400;
-      error.code = 'VALIDATION_FAILED';
-      throw error;
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  async register({ name, email, password, phone }) {
+    if (!email || typeof email !== 'string') throw httpError(400, 'Valid email address is required', 'VALIDATION_FAILED');
     const normalizedEmail = email.toLowerCase().trim();
-    if (!emailRegex.test(normalizedEmail)) {
-      const error = new Error('Invalid email format');
-      error.statusCode = 400;
-      error.code = 'VALIDATION_FAILED';
-      throw error;
+    if (!EMAIL_REGEX.test(normalizedEmail)) throw httpError(400, 'Invalid email format', 'VALIDATION_FAILED');
+
+    const existing = await query('SELECT id FROM users WHERE LOWER(email) = $1 LIMIT 1', [normalizedEmail]);
+    if (existing.rowCount > 0) throw httpError(409, 'Email already registered');
+
+    if (!password || typeof password !== 'string' || password.length < 8 || !PASSWORD_COMPLEXITY.test(password)) {
+      throw httpError(400, 'Password must be at least 8 characters long and contain both letters and numbers', 'VALIDATION_FAILED');
     }
 
-    try {
-      const checkSql = 'SELECT id FROM users WHERE LOWER(email) = $1 LIMIT 1';
-      const existing = await query(checkSql, [normalizedEmail]);
-      if (existing.rowCount > 0) {
-        const error = new Error('Email already registered');
-        error.statusCode = 409;
-        throw error;
-      }
-    } catch (checkErr) {
-      if (checkErr.statusCode === 409) throw checkErr;
-    }
-
-    if (memoryUsers.has(normalizedEmail)) {
-      const error = new Error('Email already registered');
-      error.statusCode = 409;
-      throw error;
-    }
-
-    if (!password || typeof password !== 'string' || password.length < 8 || !/(?=.*[a-zA-Z])(?=.*[0-9])/.test(password)) {
-      const error = new Error('Password must be at least 8 characters long and contain both letters and numbers');
-      error.statusCode = 400;
-      error.code = 'VALIDATION_FAILED';
-      throw error;
-    }
-
-    // Strict Attendee-Only Public Self-Registration (Principle 6 & REQ-SEC-02)
-    const normalizedRole = 'ATTENDEE';
+    const passwordHash = await bcrypt.hash(password, 10);
     const sanitizedPhone = phone ? String(phone).trim() : '';
 
     try {
-      const checkSql = 'SELECT id FROM users WHERE LOWER(email) = $1 LIMIT 1';
-      const existing = await query(checkSql, [normalizedEmail]);
-      if (existing.rowCount > 0) {
-        const error = new Error('Email already registered');
-        error.statusCode = 409;
-        throw error;
-      }
-
-      const passwordHash = await bcrypt.hash(password, 10);
-      const insertSql = `
-        INSERT INTO users (first_name, last_name, email, password, role, phone, created_at, updated_at)
-        VALUES ($1, '', $2, $3, $4, $5, NOW(), NOW())
-        RETURNING id, first_name, last_name, email, role, account_id, phone
-      `;
-      const res = await query(insertSql, [name || normalizedEmail, normalizedEmail, passwordHash, normalizedRole, sanitizedPhone]);
+      const res = await query(
+        `INSERT INTO users (first_name, last_name, email, password, role, phone, created_at, updated_at)
+         VALUES ($1, '', $2, $3, 'ATTENDEE', $4, NOW(), NOW())
+         RETURNING id, first_name, last_name, email, role, account_id, phone`,
+        [name || normalizedEmail, normalizedEmail, passwordHash, sanitizedPhone]
+      );
       const user = res.rows[0];
       user.name = user.first_name || user.email;
       user.phone = user.phone || '';
+
       if (!user.account_id) {
         try {
-          const accSql = `INSERT INTO accounts (name, email, short_id, currency_code, timezone, created_at, updated_at) VALUES ($1, $2, $3, 'VND', 'UTC', NOW(), NOW()) RETURNING id`;
-          const accRes = await query(accSql, [name || normalizedEmail, normalizedEmail, `acc_${Date.now()}`]);
+          const accRes = await query(
+            `INSERT INTO accounts (name, email, short_id, currency_code, timezone, created_at, updated_at) VALUES ($1, $2, $3, 'VND', 'UTC', NOW(), NOW()) RETURNING id`,
+            [name || normalizedEmail, normalizedEmail, `acc_${Date.now()}`]
+          );
           if (accRes.rowCount > 0) {
             user.account_id = Number(accRes.rows[0].id);
             await query('UPDATE users SET account_id = $1 WHERE id = $2', [user.account_id, user.id]);
@@ -121,410 +69,188 @@ class AuthService {
         }
       }
 
-      const tokenPayload = { id: user.id, email: user.email, role: user.role, account_id: user.account_id, type: 'access' };
-      const token = generateAccessToken(tokenPayload);
-      const refreshToken = generateRefreshToken({ id: user.id, type: 'refresh' });
-
-      return { user, token, refreshToken };
+      return buildAuthResult(user);
     } catch (err) {
-      if (err.statusCode === 409) throw err;
-      if (isProduction() || !isDemoUsersAllowed()) {
-        const error = new Error('Database connection error. Unable to complete registration.');
-        error.statusCode = 500;
-        throw error;
-      }
-      for (const u of memoryUsers.values()) {
-        if (u.email?.toLowerCase() === normalizedEmail) {
-          const error = new Error('Email already registered');
-          error.statusCode = 409;
-          throw error;
-        }
-      }
-
-      const passwordHash = await bcrypt.hash(password, 10);
-      const id = ++nextUserId;
-      const user = {
-        id,
-        name,
-        email: normalizedEmail,
-        phone: sanitizedPhone,
-        password_hash: passwordHash,
-        role: normalizedRole,
-        account_id: id * 10,
-        is_active: true,
-      };
-      memoryUsers.set(id, user);
-
-      const tokenPayload = { id: user.id, email: user.email, role: user.role, account_id: user.account_id, type: 'access' };
-      const token = generateAccessToken(tokenPayload);
-      const refreshToken = generateRefreshToken({ id: user.id, type: 'refresh' });
-
-      return {
-        user: { id: user.id, name: user.name, email: user.email, phone: user.phone || '', role: user.role, account_id: user.account_id },
-        token,
-        refreshToken,
-      };
+      if (err.statusCode) throw err;
+      throw httpError(500, 'Database connection error. Unable to complete registration.');
     }
   }
 
   async login({ email, password }) {
-    const normalizedEmail = email.toLowerCase().trim();
-
+    const normalizedEmail = String(email || '').toLowerCase().trim();
+    let res;
     try {
-      const sql = `
-        SELECT id, first_name, last_name, email, password, role, account_id, phone,
-               COALESCE(is_suspended, false) AS is_suspended,
-               deleted_at,
-               (deleted_at IS NULL AND COALESCE(is_suspended, false) = false) AS is_active,
-               COALESCE(NULLIF(TRIM(CONCAT(first_name, ' ', last_name)), ''), email) AS name
-        FROM users 
-        WHERE LOWER(email) = $1 
-        LIMIT 1
-      `;
-      const res = await query(sql, [normalizedEmail]);
-      if (res.rowCount > 0) {
-        const user = res.rows[0];
-
-        if (user.is_suspended || user.is_active === false || user.deleted_at) {
-          const error = new Error('Account is suspended or locked');
-          error.statusCode = 401;
-          error.code = 'AUTH_TOKEN_INVALID';
-          throw error;
-        }
-
-        const valid = await bcrypt.compare(password, user.password);
-        if (!valid) {
-          const error = new Error('Invalid password');
-          error.statusCode = 401;
-          error.code = 'AUTH_TOKEN_INVALID';
-          throw error;
-        }
-
-        const tokenPayload = { id: user.id, email: user.email, role: user.role, account_id: user.account_id, type: 'access' };
-        const token = generateAccessToken(tokenPayload);
-        const refreshToken = generateRefreshToken({ id: user.id, type: 'refresh' });
-
-        return {
-          user: { id: user.id, name: user.name, email: user.email, phone: user.phone || '', role: user.role, account_id: user.account_id },
-          token,
-          refreshToken,
-        };
-      }
-
-      if (isProduction() || !isDemoUsersAllowed()) {
-        const error = new Error('Account does not exist');
-        error.statusCode = 401;
-        error.code = 'AUTH_TOKEN_INVALID';
-        throw error;
-      }
-    } catch (err) {
-      if (err.statusCode === 401) throw err;
-      if (isProduction() || !isDemoUsersAllowed()) {
-        const error = new Error('Database connection error. Please try again later.');
-        error.statusCode = 500;
-        throw error;
-      }
+      res = await query(
+        `SELECT id, first_name, last_name, email, password, role, account_id, phone,
+                COALESCE(avatar_url, '') AS avatar_url,
+                COALESCE(description, '') AS description,
+                COALESCE(is_suspended, false) AS is_suspended,
+                deleted_at,
+                (deleted_at IS NULL AND COALESCE(is_suspended, false) = false) AS is_active,
+                COALESCE(NULLIF(TRIM(CONCAT(first_name, ' ', last_name)), ''), email) AS name
+         FROM users WHERE LOWER(email) = $1 LIMIT 1`,
+        [normalizedEmail]
+      );
+    } catch {
+      throw httpError(500, 'Database connection error. Please try again later.');
     }
 
-    if (allowDemoUsers) {
-      for (const u of memoryUsers.values()) {
-        if (u.email.toLowerCase() === normalizedEmail) {
-          if (u.is_suspended || u.is_active === false || u.status === 'SUSPENDED') {
-            const error = new Error('Account is suspended or locked');
-            error.statusCode = 401;
-            error.code = 'AUTH_TOKEN_INVALID';
-            throw error;
-          }
+    if (res.rowCount === 0) throw httpError(401, 'Account does not exist', 'AUTH_TOKEN_INVALID');
 
-          const valid = await bcrypt.compare(password, u.password_hash || u.password);
-          if (!valid) {
-            const error = new Error('Invalid password');
-            error.statusCode = 401;
-            error.code = 'AUTH_TOKEN_INVALID';
-            throw error;
-          }
-
-          const tokenPayload = { id: u.id, email: u.email, role: u.role, account_id: u.account_id, type: 'access' };
-          const token = generateAccessToken(tokenPayload);
-          const refreshToken = generateRefreshToken({ id: u.id, type: 'refresh' });
-
-          return {
-            user: { id: u.id, name: u.name, email: u.email, phone: u.phone || '', role: u.role, account_id: u.account_id },
-            token,
-            refreshToken,
-          };
-        }
-      }
+    const user = res.rows[0];
+    if (user.is_suspended || user.is_active === false || user.deleted_at) {
+      throw httpError(401, 'Account is suspended or locked', 'AUTH_TOKEN_INVALID');
     }
 
-    const error = new Error('Account does not exist');
-    error.statusCode = 401;
-    error.code = 'AUTH_TOKEN_INVALID';
-    throw error;
+    const valid = await bcrypt.compare(password, user.password);
+    if (!valid) throw httpError(401, 'Invalid password', 'AUTH_TOKEN_INVALID');
+
+    return buildAuthResult({
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      phone: user.phone || '',
+      role: user.role,
+      account_id: user.account_id,
+      avatar_url: user.avatar_url || '',
+      description: user.description || '',
+    });
   }
 
   async refreshToken(token) {
-    if (!token) {
-      const error = new Error('Refresh token is required');
-      error.statusCode = 401;
-      error.code = 'AUTH_TOKEN_INVALID';
-      throw error;
-    }
-
+    if (!token) throw httpError(401, 'Refresh token is required', 'AUTH_TOKEN_INVALID');
     try {
       const decoded = verifyRefreshToken(token);
       const user = await this.getUserById(decoded.id);
-
       if (user.is_suspended || user.is_active === false) {
-        const error = new Error('Account is suspended');
-        error.statusCode = 401;
-        error.code = 'AUTH_TOKEN_INVALID';
-        throw error;
+        throw httpError(401, 'Account is suspended', 'AUTH_TOKEN_INVALID');
       }
-
-      const tokenPayload = { id: user.id, email: user.email, role: user.role, account_id: user.account_id, type: 'access' };
-      const newAccessToken = generateAccessToken(tokenPayload);
-      const newRefreshToken = generateRefreshToken({ id: user.id, type: 'refresh' });
-
-      return {
-        token: newAccessToken,
-        refreshToken: newRefreshToken,
-        user,
-      };
+      return buildAuthResult(user);
     } catch {
-      const error = new Error('Invalid or expired refresh token');
-      error.statusCode = 401;
-      error.code = 'AUTH_TOKEN_INVALID';
-      throw error;
+      throw httpError(401, 'Invalid or expired refresh token', 'AUTH_TOKEN_INVALID');
     }
   }
 
   async getUserById(id) {
-    const numId = Number(id);
-
+    let res;
     try {
-      const sql = `
-        SELECT id, first_name, last_name, email, role, account_id, phone,
-               COALESCE(is_suspended, false) AS is_suspended,
-               (deleted_at IS NULL AND COALESCE(is_suspended, false) = false) AS is_active,
-               COALESCE(NULLIF(TRIM(CONCAT(first_name, ' ', last_name)), ''), email) AS name
-        FROM users 
-        WHERE id = $1 
-        LIMIT 1
-      `;
-      const res = await query(sql, [numId]);
-      if (res.rowCount > 0) {
-        const u = res.rows[0];
-        return {
-          id: Number(u.id),
-          name: u.name,
-          email: u.email,
-          phone: u.phone || '',
-          role: u.role,
-          account_id: u.account_id ? Number(u.account_id) : null,
-          is_suspended: Boolean(u.is_suspended),
-          is_active: Boolean(u.is_active),
-        };
-      }
-    } catch (err) {
-      if (isProduction() || !isDemoUsersAllowed()) {
-        const error = new Error('Database connection error');
-        error.statusCode = 500;
-        throw error;
-      }
+      res = await query(
+        `SELECT id, first_name, last_name, email, role, account_id, phone,
+                COALESCE(avatar_url, '') AS avatar_url,
+                COALESCE(description, '') AS description,
+                COALESCE(is_suspended, false) AS is_suspended,
+                (deleted_at IS NULL AND COALESCE(is_suspended, false) = false) AS is_active,
+                COALESCE(NULLIF(TRIM(CONCAT(first_name, ' ', last_name)), ''), email) AS name
+         FROM users WHERE id = $1 LIMIT 1`,
+        [Number(id)]
+      );
+    } catch {
+      throw httpError(500, 'Database connection error');
     }
 
-    if (allowDemoUsers) {
-      const memUser = memoryUsers.get(numId);
-      if (memUser) {
-        return {
-          id: memUser.id,
-          name: memUser.name,
-          email: memUser.email,
-          phone: memUser.phone || '',
-          role: memUser.role,
-          account_id: memUser.account_id,
-          is_suspended: Boolean(memUser.is_suspended),
-          is_active: memUser.is_active !== false,
-        };
-      }
-    }
-
-    const error = new Error('User not found');
-    error.statusCode = 404;
-    throw error;
+    if (res.rowCount === 0) throw httpError(404, 'User not found');
+    const u = res.rows[0];
+    return {
+      id: Number(u.id),
+      name: u.name,
+      email: u.email,
+      phone: u.phone || '',
+      role: u.role,
+      account_id: u.account_id ? Number(u.account_id) : null,
+      avatar_url: u.avatar_url || '',
+      description: u.description || '',
+      is_suspended: Boolean(u.is_suspended),
+      is_active: Boolean(u.is_active),
+    };
   }
 
-  async updateProfile(userId, { name, email, phone }) {
+  async updateProfile(userId, { name, email, phone, avatar_url, description, cover_url, genre, location, quote, website, office } = {}) {
     const numId = Number(userId);
-    if (!name && !email && phone === undefined) {
-      const err = new Error('At least one field (name, email, phone) is required to update profile');
-      err.statusCode = 400;
-      throw err;
+    if (!name && !email && phone === undefined && avatar_url === undefined && description === undefined && !cover_url && !genre && !location && !quote && !website && !office) {
+      throw httpError(400, 'At least one field is required to update profile');
     }
 
-    let normalizedEmail = undefined;
+    let normalizedEmail;
     if (email) {
       normalizedEmail = email.toLowerCase().trim();
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(normalizedEmail)) {
-        const err = new Error('Invalid email format');
-        err.statusCode = 400;
-        throw err;
-      }
-      try {
-        const checkSql = 'SELECT id FROM users WHERE LOWER(email) = $1 AND id != $2 LIMIT 1';
-        const existing = await query(checkSql, [normalizedEmail, numId]);
-        if (existing.rowCount > 0) {
-          const err = new Error('Email is already in use by another account');
-          err.statusCode = 409;
-          throw err;
-        }
-      } catch (checkErr) {
-        if (checkErr.statusCode === 409) throw checkErr;
-      }
+      if (!EMAIL_REGEX.test(normalizedEmail)) throw httpError(400, 'Invalid email format');
+      const existing = await query('SELECT id FROM users WHERE LOWER(email) = $1 AND id != $2 LIMIT 1', [normalizedEmail, numId]);
+      if (existing.rowCount > 0) throw httpError(409, 'Email is already in use by another account');
     }
 
-    const sanitizedPhone = phone !== undefined ? String(phone).trim() : undefined;
+    const sanitizedPhone = phone !== undefined ? String(phone).trim() : null;
+    const sanitizedAvatar = avatar_url !== undefined ? String(avatar_url).trim() : null;
+    const sanitizedDesc = description !== undefined ? String(description).trim() : null;
 
-    try {
-      const sql = `
-        UPDATE users
-        SET first_name = COALESCE($1, first_name),
-            email = COALESCE($2, email),
-            phone = COALESCE($3, phone),
-            updated_at = NOW()
-        WHERE id = $4
-        RETURNING id, first_name, last_name, email, role, account_id, phone, is_suspended
-      `;
-      const res = await query(sql, [name || null, normalizedEmail || null, sanitizedPhone !== undefined ? sanitizedPhone : null, numId]);
-      if (res.rowCount > 0) {
-        const u = res.rows[0];
-        return {
-          id: Number(u.id),
-          name: u.first_name || u.email,
+    const res = await query(
+      `UPDATE users
+       SET first_name = COALESCE($1, first_name),
+           last_name = CASE WHEN $1::text IS NOT NULL THEN '' ELSE last_name END,
+           email = COALESCE($2, email),
+           phone = COALESCE($3, phone), avatar_url = COALESCE($4, avatar_url),
+           description = COALESCE($5, description), updated_at = NOW()
+       WHERE id = $6
+       RETURNING id, first_name, last_name, email, role, account_id, phone, avatar_url, description, is_suspended`,
+      [name ? String(name).trim() : null, normalizedEmail || null, sanitizedPhone, sanitizedAvatar, sanitizedDesc, numId]
+    );
+    if (res.rowCount === 0) throw httpError(404, 'User not found');
+
+    const u = res.rows[0];
+    if (u.role === 'ORGANIZER' && u.account_id) {
+      await query(
+        `UPDATE organizers SET name = COALESCE($1, name), email = COALESCE($2, email), phone = COALESCE($3, phone),
+         description = COALESCE($4, description), avatar_url = COALESCE($5, avatar_url), updated_at = NOW() WHERE account_id = $6`,
+        [name ? String(name).trim() : null, normalizedEmail || null, sanitizedPhone, sanitizedDesc, sanitizedAvatar, u.account_id]
+      ).catch(() => {});
+
+      await starsService
+        .updateStarByOrganizerAccount(u.account_id, {
+          name: u.first_name || name,
           email: u.email,
-          phone: u.phone || '',
-          role: u.role,
-          account_id: u.account_id ? Number(u.account_id) : null,
-          is_suspended: Boolean(u.is_suspended),
-        };
-      }
-    } catch (err) {
-      if (err.statusCode === 409) throw err;
+          phone: sanitizedPhone ?? undefined,
+          avatar_url: sanitizedAvatar ?? undefined,
+          cover_url,
+          description: sanitizedDesc ?? undefined,
+          genre,
+          location,
+          quote,
+          website,
+          office,
+        })
+        .catch(() => {});
     }
 
-    const memUser = memoryUsers.get(numId);
-    if (memUser) {
-      if (name) memUser.name = name;
-      if (normalizedEmail) memUser.email = normalizedEmail;
-      if (sanitizedPhone !== undefined) memUser.phone = sanitizedPhone;
-      memUser.updated_at = new Date().toISOString();
-      return {
-        id: memUser.id,
-        name: memUser.name,
-        email: memUser.email,
-        phone: memUser.phone || '',
-        role: memUser.role,
-        account_id: memUser.account_id,
-        is_suspended: Boolean(memUser.is_suspended),
-      };
-    }
-
-    const error = new Error('User not found');
-    error.statusCode = 404;
-    throw error;
+    return {
+      id: Number(u.id),
+      name: u.first_name || u.email,
+      email: u.email,
+      phone: u.phone || '',
+      role: u.role,
+      account_id: u.account_id ? Number(u.account_id) : null,
+      avatar_url: u.avatar_url || '',
+      description: u.description || '',
+      is_suspended: Boolean(u.is_suspended),
+    };
   }
 
   async changePassword(userId, payload = {}) {
     const numId = Number(userId);
     const current_password = payload.current_password || payload.currentPassword;
     const new_password = payload.new_password || payload.newPassword;
-    if (!current_password || !new_password) {
-      const err = new Error('Current password and new password are required');
-      err.statusCode = 400;
-      throw err;
+    if (!current_password || !new_password) throw httpError(400, 'Current password and new password are required');
+    if (typeof new_password !== 'string' || new_password.length < 8 || !PASSWORD_COMPLEXITY.test(new_password)) {
+      throw httpError(400, 'New password must be at least 8 characters long and contain both letters and numbers');
     }
 
-    if (typeof new_password !== 'string' || new_password.length < 8 || !/(?=.*[a-zA-Z])(?=.*[0-9])/.test(new_password)) {
-      const err = new Error('New password must be at least 8 characters long and contain both letters and numbers');
-      err.statusCode = 400;
-      throw err;
-    }
+    const res = await query('SELECT password FROM users WHERE id = $1 LIMIT 1', [numId]);
+    if (res.rowCount === 0) throw httpError(404, 'User not found');
 
-    try {
-      const res = await query('SELECT password FROM users WHERE id = $1 LIMIT 1', [numId]);
-      if (res.rowCount > 0) {
-        const currentHash = res.rows[0].password;
-        const valid = await bcrypt.compare(current_password, currentHash);
-        if (!valid) {
-          const err = new Error('Current password is incorrect');
-          err.statusCode = 400;
-          throw err;
-        }
+    const valid = await bcrypt.compare(current_password, res.rows[0].password);
+    if (!valid) throw httpError(400, 'Current password is incorrect');
 
-        const newHash = await bcrypt.hash(new_password, 10);
-        await query('UPDATE users SET password = $1, updated_at = NOW() WHERE id = $2', [newHash, numId]);
-        return { success: true, message: 'Password changed successfully' };
-      }
-    } catch (err) {
-      if (err.statusCode === 400) throw err;
-    }
-
-    const memUser = memoryUsers.get(numId);
-    if (memUser) {
-      const valid = await bcrypt.compare(current_password, memUser.password_hash || memUser.password);
-      if (!valid) {
-        const err = new Error('Current password is incorrect');
-        err.statusCode = 400;
-        throw err;
-      }
-      memUser.password_hash = await bcrypt.hash(new_password, 10);
-      memUser.password = memUser.password_hash;
-      memUser.updated_at = new Date().toISOString();
-      return { success: true, message: 'Password changed successfully' };
-    }
-
-    const error = new Error('User not found');
-    error.statusCode = 404;
-    throw error;
-  }
-
-  // Delegations to cohesive AdminService (Composition)
-  async getAllUsers() {
-    return adminService.getAllUsers();
-  }
-
-  async adminCreateUser(userData) {
-    return adminService.adminCreateUser(userData);
-  }
-
-  async adminUpdateUser(userId, userData) {
-    return adminService.adminUpdateUser(userId, userData);
-  }
-
-  async updateUserRole(userId, newRole) {
-    return adminService.updateUserRole(userId, newRole);
-  }
-
-  async toggleUserStatus(userId) {
-    return adminService.toggleUserStatus(userId);
-  }
-
-  async suspendUser(userId) {
-    return adminService.suspendUser(userId);
-  }
-
-  async deleteUser(userId) {
-    return adminService.deleteUser(userId);
-  }
-
-  async getStats() {
-    return adminService.getStats();
-  }
-
-  getMemoryUsers() {
-    return Array.from(memoryUsers.values());
+    const newHash = await bcrypt.hash(new_password, 10);
+    await query('UPDATE users SET password = $1, updated_at = NOW() WHERE id = $2', [newHash, numId]);
+    return { success: true, message: 'Password changed successfully' };
   }
 }
 

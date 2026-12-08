@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { Routes, Route, Link, Navigate } from 'react-router-dom';
+import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 
 import AttendeeLayout from './components/AttendeeLayout';
@@ -13,18 +13,61 @@ const CheckoutPage = lazy(() => import('./pages/CheckoutPage'));
 const MyTicketsPage = lazy(() => import('./pages/MyTicketsPage'));
 const ReceiptPage = lazy(() => import('./pages/ReceiptPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
+const AdminEventDetailPage = lazy(() => import('./pages/AdminEventDetailPage'));
 const OrganizerPage = lazy(() => import('./pages/OrganizerPage'));
 const CreateEventPage = lazy(() => import('./pages/CreateEventPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 const RegisterPage = lazy(() => import('./pages/RegisterPage'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage'));
 const NotificationsPage = lazy(() => import('./pages/NotificationsPage'));
+const NewsPage = lazy(() => import('./pages/NewsPage'));
+const NewsDetailPage = lazy(() => import('./pages/NewsDetailPage'));
+const StarsPage = lazy(() => import('./pages/StarsPage'));
+const StarDetailPage = lazy(() => import('./pages/StarDetailPage'));
+
+/**
+ * Route guard requiring authenticated session
+ */
+const RequireAuth = ({ children }) => {
+  const { user, loading } = useAuth();
+  const location = useLocation();
+
+  if (loading) {
+    return (
+      <div className="page-suspense-fallback" style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div className="spinner" />
+      </div>
+    );
+  }
+
+  if (!user) {
+    const redirectUrl = encodeURIComponent(location.pathname + location.search);
+    return <Navigate to={`/login?redirect=${redirectUrl}`} replace />;
+  }
+
+  return children;
+};
 
 /**
  * Access gate guard for RBAC isolation
  */
 const RoleGate = ({ allowedRoles, title, children }) => {
-  const { user, switchDemoRole } = useAuth();
+  const { user, loading } = useAuth();
+  const location = useLocation();
+
+  if (loading) {
+    return (
+      <div className="page-suspense-fallback" style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div className="spinner" />
+      </div>
+    );
+  }
+
+  if (!user) {
+    const redirectUrl = encodeURIComponent(location.pathname + location.search);
+    return <Navigate to={`/login?redirect=${redirectUrl}`} replace />;
+  }
+
   const currentRole = user?.role || 'GUEST';
 
   const isAllowed = allowedRoles.includes(currentRole);
@@ -32,8 +75,6 @@ const RoleGate = ({ allowedRoles, title, children }) => {
   if (isAllowed) {
     return children;
   }
-
-  const targetDemoRole = allowedRoles[0];
 
   return (
     <div className="role-denied-shell">
@@ -59,14 +100,6 @@ const RoleGate = ({ allowedRoles, title, children }) => {
             <Link to="/admin" className="btn btn-primary">
               Quay Về Bảng Quản Trị Sàn
             </Link>
-          ) : import.meta.env.DEV ? (
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={() => switchDemoRole(targetDemoRole)}
-            >
-              Chuyển Sang Không Gian {targetDemoRole} (Demo)
-            </button>
           ) : (
             <Link to="/login" className="btn btn-primary">
               Đăng Nhập Bằng Tài Khoản Khác
@@ -114,19 +147,55 @@ export function App() {
           }
         />
         <Route
-          path="/checkout"
+          path="/stars"
           element={
             <AttendeeLayout>
-              <CheckoutPage />
+              <StarsPage />
             </AttendeeLayout>
+          }
+        />
+        <Route
+          path="/stars/:id"
+          element={
+            <AttendeeLayout>
+              <StarDetailPage />
+            </AttendeeLayout>
+          }
+        />
+        <Route
+          path="/news"
+          element={
+            <AttendeeLayout>
+              <NewsPage />
+            </AttendeeLayout>
+          }
+        />
+        <Route
+          path="/news/:id"
+          element={
+            <AttendeeLayout>
+              <NewsDetailPage />
+            </AttendeeLayout>
+          }
+        />
+        <Route
+          path="/checkout"
+          element={
+            <RequireAuth>
+              <AttendeeLayout>
+                <CheckoutPage />
+              </AttendeeLayout>
+            </RequireAuth>
           }
         />
         <Route
           path="/my-tickets"
           element={
-            <AttendeeLayout>
-              <MyTicketsPage />
-            </AttendeeLayout>
+            <RequireAuth>
+              <AttendeeLayout>
+                <MyTicketsPage />
+              </AttendeeLayout>
+            </RequireAuth>
           }
         />
         <Route
@@ -167,7 +236,11 @@ export function App() {
         />
         <Route
           path="/profile"
-          element={<ProfilePage />}
+          element={
+            <RequireAuth>
+              <ProfilePage />
+            </RequireAuth>
+          }
         />
         <Route
           path="/notifications"
@@ -225,6 +298,16 @@ export function App() {
             <AdminLayout>
               <RoleGate allowedRoles={['ADMIN']} title="Quản Trị Viên Sàn">
                 <AdminPage />
+              </RoleGate>
+            </AdminLayout>
+          }
+        />
+        <Route
+          path="/admin/events/:id"
+          element={
+            <AdminLayout>
+              <RoleGate allowedRoles={['ADMIN']} title="Chi Tiết Giám Sát Sự Kiện">
+                <AdminEventDetailPage />
               </RoleGate>
             </AdminLayout>
           }

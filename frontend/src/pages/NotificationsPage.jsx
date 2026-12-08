@@ -2,8 +2,10 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
+import { useToast } from '../context/ToastContext';
 import { api } from '../services/api';
-import { supabase } from '../services/supabase';
+import { subscribeUserNotifications } from '../services/supabase';
+import { formatDateTime, formatRelativeTime } from '../utils/display';
 import AttendeeLayout from '../components/AttendeeLayout';
 import OrganizerLayout from '../components/OrganizerLayout';
 import AdminLayout from '../components/AdminLayout';
@@ -12,40 +14,18 @@ import { Icon } from '../components/ui/Icon';
 import { VectorSpinner } from '../components/ui/VectorAnimation';
 import { EmptyStateIllustration } from '../components/ui/EmptyStateIllustration';
 
-// Timestamp formatter
-const formatFullDateTime = (timestamp) => {
-  if (!timestamp) return '';
-  const date = new Date(timestamp);
-  return date.toLocaleString('vi-VN', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
+const NOTIF_TYPE_META = {
+  RESTOCK: { icon: 'ticket', label: 'Restock Vé' },
+  BROADCAST: { icon: 'bell', label: 'Thông Báo Chung' },
+  REFUND: { icon: 'refresh', label: 'Hoàn Tiền' },
 };
 
-const formatRelativeTime = (timestamp) => {
-  if (!timestamp) return '';
-  const now = new Date();
-  const date = new Date(timestamp);
-  const diffMs = now - date;
-  const diffSec = Math.floor(diffMs / 1000);
-  const diffMin = Math.floor(diffSec / 60);
-  const diffHour = Math.floor(diffMin / 60);
-  const diffDay = Math.floor(diffHour / 24);
-
-  if (diffSec < 60) return 'Vừa xong';
-  if (diffMin < 60) return `${diffMin} phút trước`;
-  if (diffHour < 24) return `${diffHour} giờ trước`;
-  if (diffDay === 1) return 'Hôm qua';
-  if (diffDay < 7) return `${diffDay} ngày trước`;
-  return formatFullDateTime(timestamp);
-};
+const formatFullDateTime = (timestamp) => formatDateTime(timestamp) || '';
 
 export const NotificationsPage = () => {
   const { user, isAuthenticated, loading: authLoading } = useAuth();
   const { t } = useLanguage();
+  const toast = useToast();
   const navigate = useNavigate();
 
   const [notifications, setNotifications] = useState([]);
@@ -84,37 +64,20 @@ export const NotificationsPage = () => {
   };
 
   useEffect(() => {
-    if (isAuthenticated) {
-      loadNotifications();
-
-      let channel;
-      if (user?.id && supabase) {
-        channel = supabase
-          .channel(`page-notifications-${user.id}`)
-          .on(
-            'postgres_changes',
-            {
-              event: 'INSERT',
-              schema: 'public',
-              table: 'notifications',
-              filter: `user_id=eq.${user.id}`,
-            },
-            (payload) => {
-              if (payload.new) {
-                setNotifications((prev) => [payload.new, ...prev]);
-              }
-            }
-          )
-          .subscribe();
-      }
-
-      return () => {
-        if (channel && supabase) {
-          supabase.removeChannel(channel);
-        }
-      };
-    }
+    if (!isAuthenticated) return;
+    loadNotifications();
+    return subscribeUserNotifications(user?.id, 'page-notifications', (item) => {
+      setNotifications((prev) => [item, ...prev]);
+    });
   }, [isAuthenticated, user?.id]);
+
+  const flashAction = (msg, variant = 'success') => {
+    setActionMessage(msg);
+    if (variant === 'error') toast.error(msg, 'Hộp thư');
+    else if (variant === 'info') toast.info(msg, 'Hộp thư thông báo');
+    else toast.success(msg, 'Hộp thư thông báo');
+    setTimeout(() => setActionMessage(null), variant === 'error' ? 3000 : 2500);
+  };
 
   // Actions with error handling and user feedback
   const handleToggleRead = async (notif) => {
@@ -126,8 +89,7 @@ export const NotificationsPage = () => {
         );
       }
     } catch (err) {
-      setActionMessage(`Lỗi đánh dấu đã đọc: ${err.message}`);
-      setTimeout(() => setActionMessage(null), 3500);
+      flashAction(`Lỗi đánh dấu đã đọc: ${err.message}`, 'error');
     }
   };
 
@@ -135,11 +97,9 @@ export const NotificationsPage = () => {
     try {
       await api.notifications.markAllRead();
       setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
-      setActionMessage('Đã đánh dấu tất cả thông báo là đã đọc.');
-      setTimeout(() => setActionMessage(null), 3000);
+      flashAction('Đã đánh dấu tất cả thông báo là đã đọc.');
     } catch (err) {
-      setActionMessage(`Lỗi cập nhật thông báo: ${err.message}`);
-      setTimeout(() => setActionMessage(null), 3500);
+      flashAction(`Lỗi cập nhật thông báo: ${err.message}`, 'error');
     }
   };
 
@@ -147,11 +107,9 @@ export const NotificationsPage = () => {
     try {
       await api.notifications.delete(notifId);
       setNotifications((prev) => prev.filter((n) => n.id !== notifId));
-      setActionMessage('Đã xóa thông báo.');
-      setTimeout(() => setActionMessage(null), 3000);
+      flashAction('Đã xóa thông báo.', 'info');
     } catch (err) {
-      setActionMessage(`Lỗi xóa thông báo: ${err.message}`);
-      setTimeout(() => setActionMessage(null), 3500);
+      flashAction(`Lỗi xóa thông báo: ${err.message}`, 'error');
     }
   };
 
@@ -160,11 +118,9 @@ export const NotificationsPage = () => {
       await api.notifications.clearAll();
       setNotifications([]);
       setClearModalOpen(false);
-      setActionMessage('Đã dọn sạch toàn bộ thông báo hộp thư.');
-      setTimeout(() => setActionMessage(null), 3000);
+      flashAction('Đã dọn sạch toàn bộ thông báo hộp thư.', 'info');
     } catch (err) {
-      setActionMessage(`Lỗi dọn sạch thông báo: ${err.message}`);
-      setTimeout(() => setActionMessage(null), 3500);
+      flashAction(`Lỗi dọn sạch thông báo: ${err.message}`, 'error');
     }
   };
 
@@ -231,9 +187,6 @@ export const NotificationsPage = () => {
             </div>
             <div>
               <h1 className="notif-page-title">Hộp Thư & Trung Tâm Thông Báo</h1>
-              <p className="notif-page-subtitle">
-                Xem lại toàn bộ thông báo hệ thống, cập nhật restock vé, vé của bạn và thông báo sàn từ ban quản trị.
-              </p>
             </div>
           </div>
 
@@ -298,27 +251,20 @@ export const NotificationsPage = () => {
         {/* Filter & Search Bar */}
         <div className="notif-controls-panel">
           <div className="notif-filter-tabs">
-            <button
-              type="button"
-              className={`notif-tab-btn ${activeFilter === 'all' ? 'active' : ''}`}
-              onClick={() => setActiveFilter('all')}
-            >
-              Tất Cả ({totalCount})
-            </button>
-            <button
-              type="button"
-              className={`notif-tab-btn ${activeFilter === 'unread' ? 'active' : ''}`}
-              onClick={() => setActiveFilter('unread')}
-            >
-              Chưa Đọc ({unreadCount})
-            </button>
-            <button
-              type="button"
-              className={`notif-tab-btn ${activeFilter === 'read' ? 'active' : ''}`}
-              onClick={() => setActiveFilter('read')}
-            >
-              Đã Đọc ({readCount})
-            </button>
+            {[
+              ['all', `Tất Cả (${totalCount})`],
+              ['unread', `Chưa Đọc (${unreadCount})`],
+              ['read', `Đã Đọc (${readCount})`],
+            ].map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                className={`notif-tab-btn ${activeFilter === key ? 'active' : ''}`}
+                onClick={() => setActiveFilter(key)}
+              >
+                {label}
+              </button>
+            ))}
           </div>
 
           <div className="notif-search-box flex items-center">
@@ -400,31 +346,15 @@ export const NotificationsPage = () => {
                       <span className={`badge ${!n.is_read ? 'badge-primary' : 'badge-neutral'}`}>
                         {!n.is_read ? 'Mới • Chưa đọc' : 'Đã đọc'}
                       </span>
-                      {n.type && (
-                        <span className="notif-card-type-tag flex items-center gap-1">
-                          {n.type === 'RESTOCK' ? (
-                            <>
-                              <Icon name="ticket" size="xs" ariaHidden />
-                              <span>Restock Vé</span>
-                            </>
-                          ) : n.type === 'BROADCAST' ? (
-                            <>
-                              <Icon name="bell" size="xs" ariaHidden />
-                              <span>Thông Báo Chung</span>
-                            </>
-                          ) : n.type === 'REFUND' ? (
-                            <>
-                              <Icon name="refresh" size="xs" ariaHidden />
-                              <span>Hoàn Tiền</span>
-                            </>
-                          ) : (
-                            <>
-                              <Icon name="bell" size="xs" ariaHidden />
-                              <span>Thông Báo</span>
-                            </>
-                          )}
-                        </span>
-                      )}
+                      {n.type && (() => {
+                        const meta = NOTIF_TYPE_META[n.type] || { icon: 'bell', label: 'Thông Báo' };
+                        return (
+                          <span className="notif-card-type-tag flex items-center gap-1">
+                            <Icon name={meta.icon} size="xs" ariaHidden />
+                            <span>{meta.label}</span>
+                          </span>
+                        );
+                      })()}
                       <span className="notif-card-timestamp flex items-center gap-1" title={formatFullDateTime(n.created_at)}>
                         <Icon name="clock" size="xs" ariaHidden />
                         <span>{formatRelativeTime(n.created_at)}</span>

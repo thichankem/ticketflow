@@ -1,7 +1,9 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { formatDate } from '../../utils/display';
+import { formatDate, SUPABASE_DEFAULT_EVENT_COVER } from '../../utils/display';
+import { matchesSearchTokens } from '../../utils/location';
 import { StatusBadge } from '../common/StatusBadge';
+import { SearchInput } from '../common/FormControls';
 import { Icon } from '../ui/Icon';
 
 export const OrganizerEventsTab = ({
@@ -14,16 +16,19 @@ export const OrganizerEventsTab = ({
   const [page, setPage] = useState(1);
   const itemsPerPage = 9;
 
-  const filtered = useMemo(() => {
-    const q = search.toLowerCase();
-    if (!q) return events;
-    return events.filter(
-      (ev) =>
-        (ev.title || '').toLowerCase().includes(q) ||
-        (ev.category || '').toLowerCase().includes(q) ||
-        (ev.location || '').toLowerCase().includes(q)
-    );
-  }, [events, search]);
+  const filtered = useMemo(
+    () =>
+      events.filter((ev) =>
+        matchesSearchTokens(search, [
+          ev.title || ev.name,
+          ev.category || ev.genre,
+          ev.location || ev.venue || ev.address || ev.city,
+          ev.description || ev.short_description,
+          ev.status,
+        ])
+      ),
+    [events, search]
+  );
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / itemsPerPage));
   const paginated = filtered.slice((page - 1) * itemsPerPage, page * itemsPerPage);
@@ -31,24 +36,28 @@ export const OrganizerEventsTab = ({
   return (
     <div className="stack">
       {/* Search and Action Toolbar */}
-      <div className="toolbar toolbar-row-flex flex items-center justify-between flex-wrap gap-sm">
+      <div className="toolbar toolbar-row-flex flex items-center justify-between flex-wrap gap-md mb-lg">
         <div className="flex items-center gap-sm">
           <h2 className="panel-title m-0">Sự Kiện Của Tôi</h2>
-          <span className="badge badge-primary">{filtered.length} sự kiện</span>
+          <span className="badge badge-primary">
+            {search ? `${filtered.length}/${events.length} sự kiện` : `${events.length} sự kiện`}
+          </span>
         </div>
 
         <div className="flex items-center gap-sm flex-wrap">
-          <input
-            type="search"
-            className="input input-sm"
-            style={{ width: '280px' }}
-            placeholder="Tìm theo tên, thể loại, địa điểm..."
-            aria-label="Tìm kiếm sự kiện theo tên, thể loại hoặc địa điểm"
+          <SearchInput
+            id="organizer-events-search"
             value={search}
-            onChange={(e) => {
-              setSearch(e.target.value);
+            onChange={(val) => {
+              setSearch(val);
               setPage(1);
             }}
+            placeholder="Tìm theo tên, thể loại, địa điểm..."
+            wrapperClassName="search-box-wrap"
+            inputClassName="input input-sm"
+            clearClassName="search-clear"
+            iconClassName="search-icon"
+            ariaLabel="Tìm kiếm sự kiện theo tên, thể loại hoặc địa điểm"
           />
         </div>
       </div>
@@ -61,14 +70,31 @@ export const OrganizerEventsTab = ({
       ) : filtered.length === 0 ? (
         <div className="card empty-state p-xl text-center">
           <h3>Không tìm thấy sự kiện nào</h3>
-          <p className="muted mb-md">Hãy thử từ khóa khác hoặc tạo một sự kiện mới ngay.</p>
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => navigate('/organizer/events/new')}
-          >
-            Tạo Sự Kiện Mới
-          </button>
+          <p className="muted mb-md">
+            {search
+              ? `Không có sự kiện nào khớp với từ khóa "${search}". Hãy thử từ khóa khác.`
+              : 'Hãy thử từ khóa khác hoặc tạo một sự kiện mới ngay.'}
+          </p>
+          {search ? (
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => {
+                setSearch('');
+                setPage(1);
+              }}
+            >
+              Xóa tìm kiếm
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => navigate('/organizer/events/new')}
+            >
+              Tạo Sự Kiện Mới
+            </button>
+          )}
         </div>
       ) : (
         <>
@@ -92,14 +118,13 @@ export const OrganizerEventsTab = ({
                         alt={ev.title}
                         onError={(e) => {
                           e.currentTarget.onerror = null;
-                          e.currentTarget.src = '/images/events/summit.svg';
+                          e.currentTarget.src = SUPABASE_DEFAULT_EVENT_COVER;
                         }}
                       />
                     ) : (
                       <div className="event-thumb-placeholder">{ev.category || 'Event'}</div>
                     )}
                     <div className="cover-meta">
-                      <span className="status-pill">{ev.category || 'Tech'}</span>
                       <StatusBadge status={ev.status || 'DRAFT'} />
                     </div>
                   </div>

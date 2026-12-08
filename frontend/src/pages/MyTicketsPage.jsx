@@ -1,15 +1,18 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
-import { money, formatDate, formatDateTime } from '../utils/display';
+import { useToast } from '../context/ToastContext';
+import { money, formatDateTime, eventCoverImage, SUPABASE_DEFAULT_EVENT_COVER, getStoredGuestToken, isWithinDateRange } from '../utils/display';
+import { useWindowReturn } from '../utils/blocks';
 import { QrCodeSvg } from '../utils/qr';
 import { Modal } from '../components/Modal';
 import { ReportModal } from '../components/common/ReportModal';
 import { Icon } from '../components/ui/Icon';
 import { VectorSpinner } from '../components/ui/VectorAnimation';
 import { EmptyStateIllustration } from '../components/ui/EmptyStateIllustration';
+import { DateRangePicker } from '../components/common/DateRangePicker';
 
 export const getOrderStatusInfo = (status) => {
   const st = (status || '').toUpperCase();
@@ -42,15 +45,38 @@ export const getOrderStatusInfo = (status) => {
 };
 
 export const MyTicketsPage = () => {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const { t } = useLanguage();
+  const toast = useToast();
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [loadError, setLoadError] = useState(null);
   const [activeTab, setActiveTab] = useState('ACTIVE'); // 'ACTIVE' | 'HISTORY'
   const [orderSearch, setOrderSearch] = useState('');
+  const [dateRange, setDateRange] = useState({ startDate: null, endDate: null, label: '' });
   const [orderVisibleCount, setOrderVisibleCount] = useState(10);
+  const [copiedCode, setCopiedCode] = useState(null);
+  const [zoomTargetTicket, setZoomTargetTicket] = useState(null);
+
+  const handleCopyCode = (code) => {
+    if (!code) return;
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard) {
+        navigator.clipboard.writeText(code);
+      }
+      setCopiedCode(code);
+      toast.success(`Đã sao chép mã vé: ${code}`, 'Sao chép');
+      setTimeout(() => {
+        setCopiedCode(null);
+      }, 2200);
+    } catch (err) {
+      console.warn('Could not copy code:', err);
+    }
+  };
 
   // Refund Modal State
   const [refundTargetOrder, setRefundTargetOrder] = useState(null);
@@ -61,7 +87,79 @@ export const MyTicketsPage = () => {
   const [refundError, setRefundError] = useState(null);
   const [actionError, setActionError] = useState(null);
 
+  // Resume payment states for pending orders
+  const [resumingOrderId, setResumingOrderId] = useState(null);
+  const [awaitingOrderId, setAwaitingOrderId] = useState(null);
+
+  const handleResumePayment = async (order) => {
+    if (!order || resumingOrderId) return;
+    const orderId = order.id;
+    setResumingOrderId(orderId);
+    try {
+      const token = getStoredGuestToken(orderId, order.session_token);
+
+      const payRes = await api.orders.processPayment(orderId, { gateway: 'VNPAY', payment_method: 'VNPAY' }, token);
+      const paymentUrl = payRes?.payment_url;
+      if (paymentUrl) {
+        setAwaitingOrderId(orderId);
+        if (typeof sessionStorage !== 'undefined') {
+          sessionStorage.setItem(`tf_awaiting_payment_${orderId}`, 'true');
+        }
+        window.open(paymentUrl, '_blank', 'noopener,noreferrer');
+        toast.info('Đã mở cổng thanh toán VNPay. Khi quay lại trang này, vé sẽ được tự động kích hoạt!', 'Thanh toán VNPay');
+      } else {
+        toast.error('Không tìm thấy liên kết thanh toán. Vui lòng thử lại.', 'Lỗi thanh toán');
+      }
+    } catch (err) {
+      console.warn('Could not resume payment:', err);
+      toast.error('Không thể khởi tạo thanh toán: ' + (err.message || 'Lỗi kết nối'), 'Lỗi thanh toán');
+    } finally {
+      setResumingOrderId(null);
+    }
+  };
+
+  // Auto-confirm upon returning to tab if awaiting payment
+  useWindowReturn(async () => {
+    let activeAwaiting = awaitingOrderId;
+    if (!activeAwaiting && typeof sessionStorage !== 'undefined') {
+      const foundKey = Object.keys(sessionStorage).find((k) => k.startsWith('tf_awaiting_payment_'));
+      if (foundKey) activeAwaiting = foundKey.replace('tf_awaiting_payment_', '');
+    }
+    if (!activeAwaiting) return;
+
+    sessionStorage?.removeItem(`tf_awaiting_payment_${activeAwaiting}`);
+    setAwaitingOrderId(null);
+    toast.info('Phát hiện bạn đã hoàn tất giao dịch. Đang tự động kích hoạt vé điện tử...', 'Xác nhận thanh toán');
+
+    try {
+      const simRes = await api.orders.simulatePayment(activeAwaiting, getStoredGuestToken(activeAwaiting));
+      if (simRes?.success || simRes?.order?.status === 'PAID' || simRes?.order?.status === 'COMPLETED') {
+        try {
+          const local = JSON.parse(localStorage.getItem('tf_my_orders') || '[]');
+          localStorage.setItem(
+            'tf_my_orders',
+            JSON.stringify(local.map((o) => (String(o.id || o.order?.id) === String(activeAwaiting) ? { ...o, status: 'PAID' } : o)))
+          );
+        } catch {}
+        toast.success('Thanh toán VNPay thành công! Vé điện tử đã sẵn sàng.', 'Thanh toán hoàn tất');
+      }
+    } catch (err) {
+      console.warn('Auto-confirm in MyTickets error:', err);
+    } finally {
+      await loadOrders();
+    }
+  });
+
+  // Redirect to login if unauthenticated
+  useEffect(() => {
+    if (!authLoading && !user) {
+      const redirectUrl = encodeURIComponent(location.pathname + location.search);
+      navigate(`/login?redirect=${redirectUrl}`, { replace: true });
+    }
+  }, [authLoading, user, navigate, location]);
+
   const loadOrders = async () => {
+    if (!user) return;
     setLoading(true);
     setError(null);
     setLoadError(null);
@@ -71,6 +169,11 @@ export const MyTicketsPage = () => {
         const res = await (api.orders.getMyOrders ? api.orders.getMyOrders() : api.get('/orders/my'));
         fetched = Array.isArray(res) ? res : res?.orders || [];
       } catch (err) {
+        if (err.status === 401 || err.message?.includes('Unauthorized') || err.message?.toLowerCase().includes('token')) {
+          const redirectUrl = encodeURIComponent(location.pathname + location.search);
+          navigate(`/login?redirect=${redirectUrl}`, { replace: true });
+          return;
+        }
         console.warn('Could not load orders from API:', err.message);
         setLoadError(err.message || 'Không thể kết nối đến máy chủ để tải danh sách đơn vé.');
       }
@@ -147,34 +250,34 @@ export const MyTicketsPage = () => {
   };
 
   useEffect(() => {
-    loadOrders();
-  }, []);
+    if (user) {
+      loadOrders();
+    }
+  }, [user]);
 
-  // Filter orders by tab and search (UI-04: Ensure all order statuses are categorized)
-  const filteredActiveOrders = useMemo(() => {
-    return orders
-      .filter((o) => ['PAID', 'CONFIRMED', 'COMPLETED'].includes(o.status))
-      .filter((o) => {
-        if (!orderSearch.trim()) return true;
-        const q = orderSearch.toLowerCase();
-        const code = (o.orderShortId || `TF-ORD-${o.id}`).toLowerCase();
-        const title = (o.event_title || '').toLowerCase();
-        const hasAttendee = o.attendees?.some((a) => (a.name || '').toLowerCase().includes(q) || (a.email || '').toLowerCase().includes(q));
-        return code.includes(q) || title.includes(q) || hasAttendee;
-      });
-  }, [orders, orderSearch]);
+  // Date range filter helper
+  const matchesDate = (order) =>
+    isWithinDateRange(order.created_at, dateRange, false) ||
+    isWithinDateRange(order.event_date || order.starts_at, dateRange, false);
 
-  // Lịch sử mua hàng: Toàn bộ vé / đơn hàng đã mua tự động xuất hiện với đầy đủ thông tin
   const filteredHistoryOrders = useMemo(() => {
+    const q = orderSearch.trim().toLowerCase();
     return orders.filter((o) => {
-      if (!orderSearch.trim()) return true;
-      const q = orderSearch.toLowerCase();
+      if (!matchesDate(o)) return false;
+      if (!q) return true;
       const code = (o.orderShortId || `TF-ORD-${o.id}`).toLowerCase();
-      const title = (o.event_title || '').toLowerCase();
-      const hasAttendee = o.attendees?.some((a) => (a.name || '').toLowerCase().includes(q) || (a.email || '').toLowerCase().includes(q));
-      return code.includes(q) || title.includes(q) || hasAttendee;
+      return (
+        code.includes(q) ||
+        (o.event_title || '').toLowerCase().includes(q) ||
+        o.attendees?.some((a) => (a.name || '').toLowerCase().includes(q) || (a.email || '').toLowerCase().includes(q))
+      );
     });
-  }, [orders, orderSearch]);
+  }, [orders, orderSearch, dateRange]);
+
+  const filteredActiveOrders = useMemo(
+    () => filteredHistoryOrders.filter((o) => ['PAID', 'CONFIRMED', 'COMPLETED', 'PENDING_PAYMENT', 'RESERVED'].includes(o.status)),
+    [filteredHistoryOrders]
+  );
 
   const filteredPastOrders = filteredHistoryOrders; // Alias for tests
 
@@ -217,28 +320,42 @@ export const MyTicketsPage = () => {
       localStorage.setItem('tf_my_orders', JSON.stringify(updatedLocal));
 
       if (returnedStatus === 'REFUNDED') {
-        setRefundNotice(
-          `Đã hoàn tiền thành công cho đơn #${refundTargetOrder.orderShortId || refundTargetOrder.id}. Tiền đã được hoàn về tài khoản thanh toán ban đầu của bạn.`
-        );
+        const msg = `Đã hoàn tiền thành công cho đơn #${refundTargetOrder.orderShortId || refundTargetOrder.id}. Tiền đã được hoàn về tài khoản ban đầu.`;
+        setRefundNotice(msg);
+        toast.success(msg, 'Hoàn tiền thành công');
       } else {
-        setRefundNotice(
-          `Yêu cầu hoàn vé cho đơn #${refundTargetOrder.orderShortId || refundTargetOrder.id} đã được tiếp nhận và đang tiến hành xử lý hoàn tiền.`
-        );
+        const msg = `Yêu cầu hoàn vé cho đơn #${refundTargetOrder.orderShortId || refundTargetOrder.id} đã được tiếp nhận và đang tiến hành xử lý.`;
+        setRefundNotice(msg);
+        toast.info(msg, 'Yêu cầu hoàn vé');
       }
       setRefundTargetOrder(null);
       setActionError(null);
     } catch (err) {
-      setRefundError(err.message || 'Chính sách sự kiện không cho phép hoàn hủy vé vào thời điểm này.');
+      const errMsg = err.message || 'Chính sách sự kiện không cho phép hoàn hủy vé vào thời điểm này.';
+      setRefundError(errMsg);
+      toast.error(errMsg, 'Lỗi hoàn tiền');
     } finally {
       setRefunding(false);
     }
   };
 
+  if (authLoading || !user) {
+    return (
+      <div className="card loading-state flex flex-col items-center justify-center p-8 text-center" style={{ minHeight: '60vh' }}>
+        <VectorSpinner size={36} />
+        <p className="muted mt-3">Đang chuyển đến trang đăng nhập...</p>
+      </div>
+    );
+  }
+
   return (
-    <div className="my-tickets-page-container">
-      <header className="page-head">
-        <h1>Vé của tôi</h1>
-      </header>
+    <div className="my-tickets-shell my-tickets-page-container">
+      {/* Minimal Clean Header */}
+      <div className="my-tickets-page-header">
+        <header className="page-head m-0 p-0 border-0">
+          <h1>{t('mytickets.title', 'Vé của tôi')}</h1>
+        </header>
+      </div>
 
       {loadError && (
         <div className="alert alert-error mb-125 flex items-center justify-between">
@@ -275,37 +392,81 @@ export const MyTicketsPage = () => {
       )}
 
       {/* Tabs Filter & Search (2 distinct tabs for Active tickets and Purchase History) */}
-      <div className="flex justify-between items-center gap-md flex-wrap mb-125">
-        <nav className="tabs-nav m-0" aria-label="Bộ lọc đơn hàng">
+      <div className="my-tickets-controls-bar">
+        <nav className="my-tickets-tabs-nav tabs-nav m-0" aria-label="Bộ lọc đơn hàng">
           <button
             type="button"
-            className={`tab-btn ${activeTab === 'ACTIVE' ? 'active' : ''}`}
+            className={`my-tickets-tab-btn tab-btn ${activeTab === 'ACTIVE' ? 'active' : ''}`}
             onClick={() => { setActiveTab('ACTIVE'); setOrderVisibleCount(10); }}
           >
+            <Icon name="ticket" size="xs" ariaHidden />
             <span>{t('mytickets.tab_active', 'Vé đang hiệu lực')}</span>
-            <span className="tab-count">{filteredActiveOrders.length}</span>
+            <span className="my-tickets-tab-count tab-count">{filteredActiveOrders.length}</span>
           </button>
           <button
             type="button"
-            className={`tab-btn ${activeTab === 'HISTORY' ? 'active' : ''}`}
+            className={`my-tickets-tab-btn tab-btn ${activeTab === 'HISTORY' ? 'active' : ''}`}
             onClick={() => { setActiveTab('HISTORY'); setOrderVisibleCount(10); }}
           >
+            <Icon name="clock" size="xs" ariaHidden />
             <span>{t('mytickets.tab_history', 'Lịch sử mua hàng')}</span>
-            <span className="tab-count">{filteredHistoryOrders.length}</span>
+            <span className="my-tickets-tab-count tab-count">{filteredHistoryOrders.length}</span>
           </button>
         </nav>
 
-        <div className="search-box-compact min-w-260">
-          <label htmlFor="mytickets-search-input" className="sr-only">Tìm kiếm vé và đơn hàng</label>
-          <input
-            id="mytickets-search-input"
-            type="search"
-            className="input input-sm"
-            placeholder={t('mytickets.search_placeholder', 'Tìm theo mã đơn, sự kiện, người tham dự...')}
-            aria-label={t('mytickets.search_placeholder', 'Tìm theo mã đơn, sự kiện, người tham dự...')}
-            value={orderSearch}
-            onChange={(e) => setOrderSearch(e.target.value)}
-          />
+        <div className="my-tickets-controls-right flex items-center gap-2 flex-wrap">
+          {/* Custom Date Range Filter */}
+          <div className="my-tickets-date-picker-wrap flex items-center gap-2">
+            <DateRangePicker
+              startDate={dateRange.startDate}
+              endDate={dateRange.endDate}
+              onChange={(newRange) => {
+                setDateRange(newRange);
+                setOrderVisibleCount(10);
+              }}
+              placeholder="Lọc theo ngày"
+              align="right"
+            />
+            {dateRange.startDate && (
+              <button
+                type="button"
+                className="btn-clear-date-filter"
+                onClick={() => setDateRange({ startDate: null, endDate: null, label: '' })}
+                title="Xóa bộ lọc ngày"
+                aria-label="Xóa bộ lọc ngày"
+              >
+                <Icon name="x" size="xs" ariaHidden />
+              </button>
+            )}
+          </div>
+
+          {/* Search Box */}
+          <div className="search-box-compact min-w-240">
+            <span className="search-input-icon">
+              <Icon name="search" size="xs" ariaHidden />
+            </span>
+            <label htmlFor="mytickets-search-input" className="sr-only">Tìm kiếm vé và đơn hàng</label>
+            <input
+              id="mytickets-search-input"
+              type="search"
+              className="input input-sm"
+              placeholder={t('mytickets.search_placeholder', 'Tìm theo mã đơn, sự kiện, người tham dự...')}
+              aria-label={t('mytickets.search_placeholder', 'Tìm theo mã đơn, sự kiện, người tham dự...')}
+              value={orderSearch}
+              onChange={(e) => setOrderSearch(e.target.value)}
+            />
+            {orderSearch && (
+              <button
+                type="button"
+                className="search-clear-btn"
+                onClick={() => setOrderSearch('')}
+                title="Xóa tìm kiếm"
+                aria-label="Xóa tìm kiếm"
+              >
+                <Icon name="x" size="xs" ariaHidden />
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -329,15 +490,22 @@ export const MyTicketsPage = () => {
           </div>
           <h2>Không tìm thấy vé nào phù hợp</h2>
           <p className="muted">
-            {orderSearch
-              ? `Không có kết quả nào khớp với "${orderSearch}".`
+            {orderSearch || dateRange.startDate
+              ? `Không có kết quả nào khớp với bộ lọc tìm kiếm hoặc khoảng thời gian đã chọn.`
               : activeTab === 'ACTIVE'
               ? 'Bạn hiện không có vé sự kiện nào đang hiệu lực.'
               : 'Bạn chưa có đơn hàng nào trong lịch sử mua hàng.'}
           </p>
-          {orderSearch ? (
-            <button type="button" className="btn btn-secondary btn-sm" onClick={() => setOrderSearch('')}>
-              Xóa tìm kiếm
+          {orderSearch || dateRange.startDate ? (
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => {
+                setOrderSearch('');
+                setDateRange({ startDate: null, endDate: null, label: '' });
+              }}
+            >
+              Xóa bộ lọc
             </button>
           ) : (
             <Link to="/" className="btn btn-primary btn-sm">
@@ -354,178 +522,297 @@ export const MyTicketsPage = () => {
           const isCancelled = order.status === 'CANCELLED';
           const isRefunded = order.status === 'REFUNDED';
           const isPast = ['REFUNDED', 'CANCELLED', 'EXPIRED'].includes(order.status);
+          const isPending = order.status === 'PENDING_PAYMENT' || order.status === 'RESERVED' || order.payment_status === 'PENDING';
+          const orderCode = order.orderShortId || `TF-ORD-${order.id}`;
 
           return (
-            <article key={order.id} className={`order-card-wrapper ${isPast ? 'order-card-refunded' : ''}`}>
+            <article key={order.id} className={`order-card-wrapper ${isPast ? 'order-card-past' : ''}`}>
               <div className="order-summary-band">
                 <div className="order-meta-left">
-                  <span className="order-ref-code">
-                    Mã đơn: <strong>{order.orderShortId || `TF-ORD-${order.id}`}</strong>
+                  <span className="order-ref-code flex items-center gap-1">
+                    <span className="text-muted text-xs">Mã đơn:</span>
+                    <span className="font-mono text-xs font-semibold text-slate-800 dark:text-slate-200">
+                      {orderCode}
+                    </span>
+                    <button
+                      type="button"
+                      className="btn-copy-code"
+                      onClick={() => handleCopyCode(orderCode)}
+                      title="Sao chép mã đơn"
+                      aria-label="Sao chép mã đơn"
+                    >
+                      <Icon name={copiedCode === orderCode ? 'check' : 'copy'} size="xs" ariaHidden />
+                    </button>
                   </span>
                   <span className="order-timestamp">
-                    Đặt lúc: {formatDateTime(order.created_at)}
+                    <Icon name="clock" size="xs" ariaHidden />
+                    <span>Đặt lúc: {formatDateTime(order.created_at)}</span>
                   </span>
-                  <span className={`badge ${statusInfo.badgeClass}`}>
-                    {statusInfo.label}
+                  <span className={`badge ${statusInfo.badgeClass} badge-status-pill`}>
+                    <span className="status-dot"></span>
+                    <span>{statusInfo.label}</span>
                   </span>
                 </div>
 
                 <div className="order-meta-right">
-                  <span className="order-total-price">{money(order.total)}</span>
-
-                  <Link
-                    to={`/receipt/${order.id}`}
-                    className="btn btn-secondary btn-sm"
-                    title="Xem biên lai"
-                  >
-                    Biên lai
-                  </Link>
-
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    onClick={() => setReportTargetOrder(order)}
-                    title="Báo cáo sự cố hoặc khiếu nại lên Admin"
-                  >
-                    Báo cáo
-                  </button>
-
-                  {/* Self-service Refund / Cancel Button (UI-04: Only for eligible paid orders) */}
-                  {statusInfo.isRefundable && (
-                    <button
-                      type="button"
-                      className="btn btn-secondary btn-sm refund-trigger-btn"
-                      onClick={() => setRefundTargetOrder(order)}
-                    >
-                      Hủy vé
-                    </button>
-                  )}
+                  <div className="order-price-cluster">
+                    <span className="order-price-label">Tổng tiền:</span>
+                    <span className="order-total-price">{money(order.total)}</span>
+                  </div>
                 </div>
               </div>
 
-              {/* Event Title Banner */}
-              <div className="order-event-title-banner">
-                <h2>{order.event_title || 'Sự kiện Ticketflow'}</h2>
-                <div className="flex flex-wrap items-center gap-3 text-xs muted mt-1">
-                  {order.event_location && (
-                    <span className="event-loc inline-flex items-center gap-1">
-                      <Icon name="location" size="xs" ariaHidden />
-                      <span>{order.event_location}</span>
-                    </span>
-                  )}
-                  {order.event_date && (
-                    <span className="event-date inline-flex items-center gap-1">
-                      <Icon name="calendar" size="xs" ariaHidden />
-                      <span>{formatDateTime(order.event_date)}</span>
-                    </span>
-                  )}
+              {/* Event Title Banner with Thumbnail Poster */}
+              <div className="order-event-section">
+                <div className="order-event-poster-wrap">
+                  <img
+                    src={eventCoverImage({ id: order.event_id, title: order.event_title, cover: order.event_cover_image })}
+                    alt={order.event_title || 'Sự kiện'}
+                    className="order-event-poster"
+                    onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = SUPABASE_DEFAULT_EVENT_COVER; }}
+                  />
+                </div>
+                <div className="order-event-info">
+                  <h2 className="order-event-title">
+                    <Link to={`/events/${order.event_id || order.id}`} title="Xem chi tiết sự kiện">
+                      {order.event_title || 'Sự kiện Ticketflow'}
+                    </Link>
+                  </h2>
+                  <div className="order-event-meta-row flex items-center gap-2 text-xs text-muted">
+                    {order.event_location && (
+                      <span className="flex items-center gap-1">
+                        <Icon name="location" size="xs" className="text-primary" ariaHidden />
+                        <span>{order.event_location}</span>
+                      </span>
+                    )}
+                    {order.event_date && (
+                      <span className="flex items-center gap-1">
+                        <Icon name="calendar" size="xs" className="text-primary" ariaHidden />
+                        <span>{formatDateTime(order.event_date)}</span>
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
 
-              {/* Order Full Purchase Details Strip */}
-              <div className="order-purchase-details-strip flex flex-wrap items-center justify-between gap-sm p-3 my-2 bg-slate-50 dark:bg-slate-800/60 rounded-md text-xs border">
-                <div className="flex items-center gap-4 flex-wrap">
-                  <span>
-                    <strong className="text-muted">Phương thức:</strong>{' '}
-                    <span className="font-semibold">
-                      {order.paymentMethod || order.payment_method || (order.total === 0 ? 'Miễn phí (0đ)' : 'Cổng trực tuyến VNPay')}
-                    </span>
-                  </span>
-                  {order.subtotal > 0 && order.subtotal !== order.total && (
-                    <span>
-                      <strong className="text-muted">Tạm tính:</strong>{' '}
-                      <span className="font-mono">{money(order.subtotal)}</span>
-                    </span>
-                  )}
-                  {order.discount > 0 && (
-                    <span className="text-success font-semibold">
-                      <strong>Chiết khấu:</strong> -{money(order.discount)}
-                    </span>
-                  )}
-                  <span>
-                    <strong className="text-muted">Số lượng:</strong>{' '}
-                    <span className="font-bold">{order.attendees?.length || 1} vé</span>
-                  </span>
-                </div>
-                <div className="text-muted">
-                  <span>Tổng thanh toán: <strong className="text-primary font-mono text-sm">{money(order.total)}</strong></span>
-                </div>
-              </div>
-
-              {/* Tickets List with QR */}
-              <div className="order-tickets-list">
-                {order.attendees && order.attendees.length > 0 ? (
-                  order.attendees.map((att, idx) => {
+              {/* Tickets List with QR OR Clean Item Breakdown */}
+              {order.attendees && order.attendees.length > 0 ? (
+                <div className="order-tickets-list">
+                  {order.attendees.map((att, idx) => {
                     const attCancelled = isCancelled || isRefunded || att.status === 'CANCELLED';
                     const isTicketValid = statusInfo.isTicketActive && !attCancelled;
+                    const ticketCode = att.ticket_code || att.barcode;
 
-                  return (
-                    <div key={att.id || idx} className={`e-ticket-card ${attCancelled ? 'ticket-cancelled' : ''}`}>
-                      <div className="ticket-top-band">
-                        <span className="ticket-brand">TICKETFLOW PASS</span>
-                        <span className="ticket-tier-badge">{att.tier_name || 'Vé tiêu chuẩn'}</span>
+                    return (
+                      <div key={att.id || idx} className={`e-ticket-card ${attCancelled ? 'ticket-cancelled' : ''}`}>
+                        <div className="ticket-main-body">
+                          <div className="ticket-info-col">
+                            <div className="ticket-fields-grid">
+                              <div className="ticket-field">
+                                <span className="field-label">Người tham dự</span>
+                                <span className="field-value font-bold">{att.name || 'Khách mời'}</span>
+                              </div>
+
+                              <div className="ticket-field">
+                                <span className="field-label">Email liên hệ</span>
+                                <span className="field-value font-mono text-sm">{att.email || '—'}</span>
+                              </div>
+
+                              {att.seat && (
+                                <div className="ticket-field">
+                                  <span className="field-label">Chỗ ngồi</span>
+                                  <span className="field-value font-semibold">{att.seat}</span>
+                                </div>
+                              )}
+
+                              <div className="ticket-field">
+                                <span className="field-label">Mã vé</span>
+                                <div className="ticket-code-display">
+                                  <span className="field-value seat-highlight font-mono">
+                                    {isTicketValid ? (ticketCode || 'Mã vé đang được khởi tạo...') : '— (Chưa khả dụng)'}
+                                  </span>
+                                  {isTicketValid && ticketCode && (
+                                    <button
+                                      type="button"
+                                      className="btn-copy-code"
+                                      onClick={() => handleCopyCode(ticketCode)}
+                                      title="Sao chép mã vé"
+                                      aria-label="Sao chép mã vé"
+                                    >
+                                      <Icon name={copiedCode === ticketCode ? 'check' : 'copy'} size="xs" ariaHidden />
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+
+                              {attCancelled && (
+                                <div className="ticket-field">
+                                  <span className="field-label">Trạng thái</span>
+                                  <div>
+                                    <span className="badge badge-danger">Đã hủy</span>
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+
+                          <div className="ticket-qr-col">
+                            {isTicketValid && (att.qr_hash || ticketCode) ? (
+                              <div
+                                className="ticket-qr-interactive"
+                                onClick={() =>
+                                   setZoomTargetTicket({
+                                    code: att.qr_hash || ticketCode,
+                                    attendeeName: att.name || 'Khách mời',
+                                    tierName: att.tier_name || 'Vé tiêu chuẩn',
+                                    eventTitle: order.event_title || 'Sự kiện Ticketflow',
+                                  })
+                                }
+                                title="Nhấp để phóng to mã QR"
+                              >
+                                <div className="ticket-qr-frame">
+                                  <QrCodeSvg value={att.qr_hash || ticketCode} size={118} />
+                                </div>
+                                <div className="qr-caption">
+                                  <span>Quét QR tại cổng</span>
+                                </div>
+                              </div>
+                            ) : isPending ? (
+                              <div className="ticket-inactive-box p-3 bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 rounded-lg text-center text-xs flex flex-col items-center justify-center h-full min-h-120">
+                                <span className="pulse-dot-amber mb-2" />
+                                <span className="font-bold text-amber-800 dark:text-amber-200 mb-1">Chờ thanh toán</span>
+                                <span className="text-muted text-[11px] mb-2 max-w-[130px]">Hoàn tất để kích hoạt vé & mã QR</span>
+                                <button
+                                  type="button"
+                                  className="btn btn-primary btn-xs flex items-center gap-1 font-bold shadow-sm"
+                                  onClick={() => handleResumePayment(order)}
+                                  disabled={resumingOrderId === order.id}
+                                >
+                                  <Icon name="external-link" size="xs" ariaHidden />
+                                  <span>{resumingOrderId === order.id ? 'Đang mở...' : 'Thanh toán ngay'}</span>
+                                </button>
+                              </div>
+                            ) : (
+                              <div className="ticket-inactive-box p-3 bg-slate-100 dark:bg-slate-800 rounded-lg text-center text-xs text-muted flex flex-col items-center justify-center h-full min-h-120 border">
+                                <Icon name="clock" size="sm" className="mb-1 text-muted" ariaHidden />
+                                <span>{attCancelled ? 'Vé đã bị hủy' : (isTicketValid ? 'Mã vé chưa phát hành, thử tải lại' : 'Mã vé chưa khả dụng')}</span>
+                              </div>
+                            )}
+                          </div>
+                        </div>
                       </div>
-
-                      <div className="ticket-main-body">
-                        <div className="ticket-info-col">
-                          <div className="ticket-field">
-                            <span className="field-label">NGƯỜI THAM DỰ</span>
-                            <span className="field-value">{att.name || 'Khách mời'}</span>
-                          </div>
-
-                          <div className="ticket-field">
-                            <span className="field-label">EMAIL LIÊN HỆ</span>
-                            <span className="field-value font-mono text-sm">{att.email || '—'}</span>
-                          </div>
-
-                          <div className="ticket-field">
-                            <span className="field-label">QUY CHẾ CHỖ NGỒI</span>
-                            <span className="field-value font-bold text-primary">
-                              Ghế tự do theo hạng vé (Open Seating)
-                            </span>
-                          </div>
-
-                          <div className="ticket-field">
-                            <span className="field-label">MÃ VÉ</span>
-                            <span className="field-value seat-highlight">
-                              {isTicketValid ? (att.ticket_code || att.barcode || 'Mã vé đang được khởi tạo...') : '— (Chưa khả dụng)'}
-                            </span>
-                          </div>
-
-                          <div className="ticket-field">
-                            <span className="field-label">TRẠNG THÁI</span>
-                            <div>
-                              <span className={`badge ${attCancelled ? 'badge-status-suspended badge-danger' : isTicketValid ? 'badge-status-active badge-success' : 'badge-warning'}`}>
-                                {attCancelled ? 'Đã hủy' : isTicketValid ? 'Vé hợp lệ' : 'Chờ kích hoạt'}
-                              </span>
-                            </div>
-                          </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                  <div className="order-breakdown-box">
+                    <div className="order-item-line">
+                      <div className="order-item-lead">
+                        <div className="order-item-icon-chip" aria-hidden="true">
+                          <Icon name="ticket" size="xs" />
                         </div>
-
-                        <div className="ticket-qr-col">
-                          {isTicketValid && (att.qr_hash || att.ticket_code || att.barcode) ? (
-                            <>
-                              <QrCodeSvg value={att.qr_hash || att.ticket_code || att.barcode} size={120} />
-                              <div className="qr-caption">Quét QR tại cổng</div>
-                            </>
-                          ) : (
-                            <div className="ticket-inactive-box p-3 bg-slate-100 dark:bg-slate-800 rounded-lg text-center text-xs text-muted flex flex-col items-center justify-center h-full min-h-120 border">
-                              <Icon name="clock" size="sm" className="mb-1 text-muted" ariaHidden />
-                              <span>{attCancelled ? 'Vé đã bị hủy' : (isTicketValid ? 'Mã vé chưa phát hành, thử tải lại' : 'Mã vé chưa khả dụng')}</span>
-                            </div>
-                          )}
+                        <div className="order-item-desc">
+                          <span className="order-item-title">Vé tham dự sự kiện tiêu chuẩn</span>
+                          <span className="order-item-subtitle font-mono">1 vé tham dự • Mã đơn #{orderCode}</span>
                         </div>
+                      </div>
+                      <div className="order-item-total font-mono font-bold">
+                        {money(order.total)}
                       </div>
                     </div>
-                  );
-                })
-              ) : (
-                <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded border text-xs text-muted flex items-center justify-between">
-                  <span>Vé tham dự sự kiện (Đang đồng bộ chi tiết vé)</span>
-                  <span className="font-mono font-bold text-primary">{money(order.total)}</span>
+
+                    <div className={`order-notice-strip order-notice-${order.status ? order.status.toLowerCase() : 'default'}`}>
+                      {isPast ? (
+                        <>
+                          <Icon name="info" size="xs" ariaHidden />
+                          <span>
+                            {order.status === 'EXPIRED'
+                              ? 'Phiên giữ chỗ này đã hết hạn do chưa hoàn tất thanh toán trong thời gian quy định.'
+                              : order.status === 'CANCELLED'
+                              ? 'Đơn hàng đã được hủy theo yêu cầu.'
+                              : 'Đơn hàng đã được xử lý hoàn tiền thành công.'}
+                          </span>
+                        </>
+                      ) : isPending ? (
+                        <>
+                          <Icon name="alert-circle" size="xs" ariaHidden />
+                          <span>Đơn hàng đang chờ thanh toán. Vui lòng hoàn tất giao dịch để nhận vé và mã QR.</span>
+                        </>
+                      ) : (
+                        <>
+                          <Icon name="check-circle" size="xs" ariaHidden />
+                          <span>Đơn hàng đã hoàn tất thành công và vé điện tử đã được ghi nhận trong hệ thống.</span>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {/* Footer Action Bar */}
+                <div className="order-card-footer">
+                  <div className="order-footer-left">
+                    <span className="order-safe-badge">
+                      <Icon name="shield" size="xs" ariaHidden />
+                      <span>Bảo vệ quyền lợi khách hàng TicketFlow</span>
+                    </span>
+                  </div>
+
+                  <div className="order-footer-actions">
+                    <Link
+                      to={`/events/${order.event_id || order.id}`}
+                      className="btn btn-secondary btn-sm flex items-center gap-1.5"
+                      title="Xem chi tiết trang sự kiện"
+                    >
+                      <Icon name="eye" size="xs" ariaHidden />
+                      <span>Xem sự kiện</span>
+                    </Link>
+
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm flex items-center gap-1.5"
+                      onClick={() => setReportTargetOrder(order)}
+                      title="Báo cáo sự cố hoặc khiếu nại lên Admin"
+                    >
+                      <Icon name="shield" size="xs" ariaHidden />
+                      <span>Báo cáo</span>
+                    </button>
+
+                    {isPending && (
+                      <button
+                        type="button"
+                        className="btn btn-primary btn-sm flex items-center gap-1.5 font-bold shadow-sm shadow-teal-500/20"
+                        onClick={() => handleResumePayment(order)}
+                        disabled={resumingOrderId === order.id}
+                        title="Tiếp tục thanh toán đơn hàng này"
+                      >
+                        <Icon name="credit-card" size="xs" ariaHidden />
+                        <span>{resumingOrderId === order.id ? 'Đang mở...' : 'Tiếp tục thanh toán'}</span>
+                      </button>
+                    )}
+
+                    {statusInfo.isRefundable && (
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm refund-trigger-btn flex items-center gap-1.5"
+                        onClick={() => setRefundTargetOrder(order)}
+                      >
+                        <Icon name="refresh" size="xs" ariaHidden />
+                        <span>Hủy vé</span>
+                      </button>
+                    )}
+
+                    {(order.status === 'EXPIRED' || order.status === 'CANCELLED') && (
+                      <Link
+                        to={`/events/${order.event_id || order.id}`}
+                        className="btn btn-primary btn-sm btn-reorder flex items-center gap-1.5 font-bold"
+                        title="Đặt lại vé cho sự kiện này"
+                      >
+                        <Icon name="ticket" size="xs" ariaHidden />
+                        <span>Đặt lại vé</span>
+                      </Link>
+                    )}
+                  </div>
                 </div>
-              )}
-              </div>
             </article>
           );
         })}
@@ -579,7 +866,7 @@ export const MyTicketsPage = () => {
             >
               {refunding ? (
                 <span className="flex items-center gap-2">
-                  <span className="spinner-sm" aria-hidden="true" style={{ display: 'inline-block', width: '1rem', height: '1rem', border: '2px solid currentColor', borderRightColor: 'transparent', borderRadius: '50%', animation: 'spin 0.75s linear infinite' }} />
+                  <span className="spinner spinner-sm" aria-hidden="true" />
                   <span>Đang xử lý hoàn tiền...</span>
                 </span>
               ) : (
@@ -641,6 +928,46 @@ export const MyTicketsPage = () => {
           targetTitle={`Đơn #${reportTargetOrder.orderShortId || reportTargetOrder.id} - ${reportTargetOrder.event_title || 'Sự kiện'}`}
           onSuccess={() => setRefundNotice('Báo cáo của bạn đã được gửi thành công đến Ban Quản Trị!')}
         />
+      )}
+
+      {/* QR Code Zoom Modal for Entrance Gate Scanning */}
+      {zoomTargetTicket && (
+        <Modal
+          isOpen={Boolean(zoomTargetTicket)}
+          onClose={() => setZoomTargetTicket(null)}
+          title="Mã vé QR Check-in Sự Kiện"
+          footer={
+            <div className="flex justify-between items-center w-full">
+              <span className="text-xs text-muted">Xuất trình mã này tại quầy check-in cổng</span>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => setZoomTargetTicket(null)}
+              >
+                Đóng
+              </button>
+            </div>
+          }
+        >
+          <div className="qr-modal-container">
+            <h3 className="font-bold text-base mb-1">{zoomTargetTicket.eventTitle}</h3>
+            <p className="text-xs text-muted mb-3">
+              {zoomTargetTicket.attendeeName} · <span className="font-semibold">{zoomTargetTicket.tierName}</span>
+            </p>
+
+            <div className="qr-modal-frame">
+              <QrCodeSvg value={zoomTargetTicket.code} size={220} />
+            </div>
+
+            <div className="qr-modal-code">
+              {zoomTargetTicket.code}
+            </div>
+
+            <p className="qr-modal-hint">
+              Mã QR có giá trị check-in một lần duy nhất tại cổng vào của sự kiện. Vui lòng tăng độ sáng màn hình khi quét.
+            </p>
+          </div>
+        </Modal>
       )}
     </div>
   );

@@ -71,13 +71,6 @@ export const UnlockIcon = () => (
   </>
 );
 
-export const HourglassIcon = () => (
-  <>
-    <path d="M5 3h14M5 21h14" />
-    <path d="M6 3v4.5a6 6 0 0 0 3 5.2 6 6 0 0 0-3 5.2V21M18 3v4.5a6 6 0 0 1-3 5.2 6 6 0 0 1 3 5.2V21" />
-  </>
-);
-
 export const CircleIcon = () => (
   <>
     <circle cx="12" cy="12" r="9" />

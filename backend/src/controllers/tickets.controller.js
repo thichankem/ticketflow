@@ -1,51 +1,25 @@
 import ticketsService from '../services/tickets.service.js';
+import { asyncHandler } from '../utils/http.js';
 
-class TicketsController {
-  async list(req, res, next) {
-    try {
-      const { id } = req.params;
-      const includeHidden = req.user?.role === 'ORGANIZER' || req.user?.role === 'ADMIN';
-      const tiers = await ticketsService.listByEventId(id, includeHidden);
-      return res.status(200).json({ tiers });
-    } catch (err) {
-      next(err);
-    }
-  }
+export default {
+  list: asyncHandler(async (req, res) => {
+    const includeHidden = req.user?.role === 'ORGANIZER' || req.user?.role === 'ADMIN';
+    const tiers = await ticketsService.listByEventId(req.params.id, includeHidden);
+    return res.status(200).json({ tiers });
+  }),
 
-  async create(req, res, next) {
-    try {
-      const { id } = req.params;
-      const tier = await ticketsService.createTier(id, req.body, req.user);
-      return res.status(201).json({ tier });
-    } catch (err) {
-      next(err);
-    }
-  }
+  create: asyncHandler(async (req, res) => {
+    const tier = await ticketsService.createTier(req.params.id, req.body, req.user);
+    return res.status(201).json({ tier });
+  }),
 
-  async update(req, res, next) {
-    try {
-      const { id, tierId } = req.params;
-      const tier = await ticketsService.updateTier(id, tierId, req.body, req.user);
-      return res.status(200).json({
-        message: 'Ticket tier updated successfully',
-        tier,
-      });
-    } catch (err) {
-      next(err);
-    }
-  }
+  update: asyncHandler(async (req, res) => {
+    const tier = await ticketsService.updateTier(req.params.id, req.params.tierId, req.body, req.user);
+    return res.status(200).json({ message: 'Ticket tier updated successfully', tier });
+  }),
 
-  async delete(req, res, next) {
-    try {
-      const { id, tierId } = req.params;
-      await ticketsService.deleteTier(id, tierId, req.user);
-      return res.status(200).json({
-        message: 'Ticket tier deleted successfully',
-      });
-    } catch (err) {
-      next(err);
-    }
-  }
-}
-
-export default new TicketsController();
+  delete: asyncHandler(async (req, res) => {
+    await ticketsService.deleteTier(req.params.id, req.params.tierId, req.user);
+    return res.status(200).json({ message: 'Ticket tier deleted successfully' });
+  }),
+};

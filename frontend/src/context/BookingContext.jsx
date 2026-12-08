@@ -1,10 +1,10 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { api } from '../services/api';
 
-const CartContext = createContext(null);
+const BookingContext = createContext(null);
 
-export const CartProvider = ({ children }) => {
-  const [cartItems, setCartItems] = useState([]); // [{ tier, quantity }]
+export const BookingProvider = ({ children }) => {
+  const [selectedTickets, setSelectedTickets] = useState([]); // [{ tier, quantity }]
   const [promoCode, setPromoCode] = useState('');
   const [appliedPromo, setAppliedPromo] = useState(null);
   const [discountAmount, setDiscountAmount] = useState(0);
@@ -22,7 +22,7 @@ export const CartProvider = ({ children }) => {
   const [remainingSeconds, setRemainingSeconds] = useState(0);
 
   // Compute subtotal in minor units (cents)
-  const subtotal = cartItems.reduce((sum, item) => sum + (item.tier.price * item.quantity), 0);
+  const subtotal = selectedTickets.reduce((sum, item) => sum + (item.tier.price * item.quantity), 0);
   const total = Math.max(0, subtotal - discountAmount);
 
   // Countdown timer for 15m order hold
@@ -39,7 +39,16 @@ export const CartProvider = ({ children }) => {
         clearInterval(interval);
         // Automatically release backend inventory when timer expires
         if (activeOrder?.id) {
-          api.post(`/orders/${activeOrder.id}/cancel`, {}).catch(() => {});
+          let tokenToSend = activeOrder.token || activeOrder.session_token || guestToken || null;
+          if (!tokenToSend) {
+            try {
+              tokenToSend = sessionStorage.getItem('tf_active_guest_token') || null;
+            } catch {}
+          }
+          api.orders.cancel(activeOrder.id, {}, tokenToSend).catch(() => {});
+          try {
+            sessionStorage.removeItem('tf_active_guest_token');
+          } catch {}
         }
         setActiveOrder(null);
         setExpiresAt(null);
@@ -47,11 +56,11 @@ export const CartProvider = ({ children }) => {
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [expiresAt, activeOrder]);
+  }, [expiresAt, activeOrder, guestToken]);
 
   const updateQuantity = (tier, quantity) => {
     const qty = parseInt(quantity, 10);
-    setCartItems(prev => {
+    setSelectedTickets(prev => {
       const filtered = prev.filter(item => item.tier.id !== tier.id);
       let updated = filtered;
       if (qty > 0) {
@@ -71,8 +80,8 @@ export const CartProvider = ({ children }) => {
     });
   };
 
-  const clearCart = () => {
-    setCartItems([]);
+  const clearBooking = () => {
+    setSelectedTickets([]);
     setPromoCode('');
     setAppliedPromo(null);
     setDiscountAmount(0);
@@ -95,11 +104,11 @@ export const CartProvider = ({ children }) => {
   };
 
   const reserveTickets = async (eventId) => {
-    if (cartItems.length === 0) {
+    if (selectedTickets.length === 0) {
       throw new Error('Please select at least one ticket');
     }
 
-    const items = cartItems.map(item => ({
+    const items = selectedTickets.map(item => ({
       ticket_tier_id: item.tier.id,
       quantity: item.quantity,
     }));
@@ -165,7 +174,7 @@ export const CartProvider = ({ children }) => {
       ? api.orders.cancel(targetId, {}, token)
       : api.post(`/orders/${targetId}/cancel`, { order_token: token }));
 
-    clearCart();
+    clearBooking();
     return res;
   };
 
@@ -185,12 +194,14 @@ export const CartProvider = ({ children }) => {
   };
 
   return (
-    <CartContext.Provider
+    <BookingContext.Provider
       value={{
-        cartItems,
+        selectedTickets,
+        cartItems: selectedTickets,
         guestToken,
         updateQuantity,
-        clearCart,
+        clearBooking,
+        clearCart: clearBooking,
         subtotal,
         discountAmount,
         total,
@@ -207,16 +218,16 @@ export const CartProvider = ({ children }) => {
       }}
     >
       {children}
-    </CartContext.Provider>
+    </BookingContext.Provider>
   );
 };
 
-export const useCart = () => {
-  const context = useContext(CartContext);
+export const useBooking = () => {
+  const context = useContext(BookingContext);
   if (!context) {
-    throw new Error('useCart must be used within a CartProvider');
+    throw new Error('useBooking must be used within a BookingProvider');
   }
   return context;
 };
 
-export default CartContext;
+export default BookingContext;

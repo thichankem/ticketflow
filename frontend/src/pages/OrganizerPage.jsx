@@ -3,20 +3,21 @@ import { useNavigate, useLocation, useParams } from 'react-router-dom';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
+import { useToast } from '../context/ToastContext';
 import { EventAnalyticsDashboard } from '../components/EventAnalyticsDashboard';
 import { EventForm } from '../components/events/EventForm';
 import { OrganizerEventsTab } from '../components/organizer/OrganizerEventsTab';
 import { OrganizerTiersTab } from '../components/organizer/OrganizerTiersTab';
 import { OrganizerPromosTab } from '../components/organizer/OrganizerPromosTab';
 import { OrganizerAttendeesTab } from '../components/organizer/OrganizerAttendeesTab';
-import { OrganizerAttachmentsTab } from '../components/organizer/OrganizerAttachmentsTab';
+import { OrganizerPostsTab } from '../components/organizer/OrganizerPostsTab';
 import { StatusBadge } from '../components/common/StatusBadge';
 import { ConfirmModal } from '../components/common/ConfirmModal';
-import { formatDate } from '../utils/display';
+import { formatDate, eventCoverImage, SUPABASE_DEFAULT_EVENT_COVER } from '../utils/display';
 import { Icon } from '../components/ui/Icon';
 
 export const OrganizerPage = () => {
-  const { isOrganizer } = useAuth();
+  const { user, isOrganizer } = useAuth();
   const { t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
@@ -24,6 +25,9 @@ export const OrganizerPage = () => {
 
   // If routeEventId exists, we are in the Event Details view
   const isDetailView = Boolean(routeEventId);
+
+  // Main Studio Tab (outside detail view): 'events' | 'news'
+  const [mainStudioTab, setMainStudioTab] = useState('events');
 
   // SubTab for Event Details view: 'overview' | 'tiers' | 'promos' | 'attendees'
   const [eventSubTab, setEventSubTab] = useState('overview');
@@ -36,9 +40,17 @@ export const OrganizerPage = () => {
 
   // Global notice toast
   const [notice, setNotice] = useState(null);
-  const notify = (msg, type = 'success') => {
+  const toast = useToast();
+  const notify = (msg, type = 'success', title = 'Ban Tổ Chức') => {
     setNotice({ message: msg, type });
-    setTimeout(() => setNotice(null), 4500);
+    setTimeout(() => setNotice(null), 2500);
+    if (type === 'error') {
+      toast.error(msg, title);
+    } else if (type === 'warning') {
+      toast.warning(msg, title);
+    } else {
+      toast.success(msg, title);
+    }
   };
 
   // Check flash messages from navigation
@@ -291,7 +303,7 @@ export const OrganizerPage = () => {
                 <div className="flex items-center gap-md">
                   {selectedEvent.cover || selectedEvent.banner ? (
                     <img
-                      src={selectedEvent.cover || selectedEvent.banner}
+                      src={eventCoverImage(selectedEvent)}
                       alt={selectedEvent.title}
                       style={{
                         width: '72px',
@@ -301,7 +313,7 @@ export const OrganizerPage = () => {
                       }}
                       onError={(e) => {
                         e.currentTarget.onerror = null;
-                        e.currentTarget.src = '/images/events/summit.svg';
+                        e.currentTarget.src = SUPABASE_DEFAULT_EVENT_COVER;
                       }}
                     />
                   ) : (
@@ -364,11 +376,11 @@ export const OrganizerPage = () => {
                     <span>Xóa sự kiện</span>
                   </button>
                   <a
-                    href={`/events/${selectedEvent.id}`}
+                    href={`/events/${selectedEvent.slug || selectedEvent.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-outline btn-sm flex items-center gap-1.5"
-                    title="Mở trang bán vé công khai của sự kiện"
+                    title="Xem trang công khai của sự kiện trên sàn (giao diện khách tham dự)"
                   >
                     <Icon name="external-link" size="xs" ariaHidden />
                     <span>Xem trang công khai</span>
@@ -410,13 +422,6 @@ export const OrganizerPage = () => {
               >
                 Người tham dự
               </button>
-              <button
-                type="button"
-                className={`tab-btn ${eventSubTab === 'attachments' ? 'active' : ''}`}
-                onClick={() => setEventSubTab('attachments')}
-              >
-                Tài liệu đính kèm
-              </button>
             </div>
 
             {/* Sub-Tab Contents */}
@@ -456,18 +461,10 @@ export const OrganizerPage = () => {
                 notify={notify}
               />
             )}
-
-            {eventSubTab === 'attachments' && (
-              <OrganizerAttachmentsTab
-                selectedEventId={String(selectedEvent.id)}
-                hideEventSelector={true}
-                notify={notify}
-              />
-            )}
           </div>
         )
       ) : (
-        /* VIEW 3: MAIN ORGANIZER STUDIO (Danh sách sự kiện - KHÔNG CÒN CÁC THANH TAB Ở ĐÂY) */
+        /* VIEW 3: MAIN ORGANIZER STUDIO (Danh sách sự kiện & Quản lý bài đăng) */
         <div className="stack">
           {/* Organizer Studio Header */}
           <div className="flex justify-between items-center mb-md flex-wrap gap-sm">
@@ -478,24 +475,53 @@ export const OrganizerPage = () => {
               </h1>
             </div>
 
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                className="btn btn-primary flex items-center gap-1.5"
-                onClick={() => navigate('/organizer/events/new')}
-              >
-                <Icon name="plus" size="sm" ariaHidden />
-                <span>Tạo Sự Kiện Mới</span>
-              </button>
-            </div>
+            {mainStudioTab === 'events' && (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  className="btn btn-primary flex items-center gap-1.5"
+                  onClick={() => navigate('/organizer/events/new')}
+                >
+                  <Icon name="plus" size="sm" ariaHidden />
+                  <span>Tạo sự kiện mới</span>
+                </button>
+              </div>
+            )}
           </div>
 
-          {/* Events List */}
-          <OrganizerEventsTab
-            events={events}
-            loading={loadingEvents}
-            onSelectEvent={handleSelectEvent}
-          />
+          {/* Main Studio Navigation Tabs */}
+          <div
+            className="tabs-nav mb-lg border-b overflow-x-auto whitespace-nowrap"
+            style={{ scrollbarWidth: 'thin' }}
+          >
+            <button
+              type="button"
+              className={`tab-btn ${mainStudioTab === 'events' ? 'active' : ''}`}
+              onClick={() => setMainStudioTab('events')}
+            >
+              <Icon name="calendar" size="xs" ariaHidden className="mr-1.5" />
+              <span>Sự kiện của tôi ({events.length})</span>
+            </button>
+            <button
+              type="button"
+              className={`tab-btn ${mainStudioTab === 'news' ? 'active' : ''}`}
+              onClick={() => setMainStudioTab('news')}
+            >
+              <Icon name="newspaper" size="xs" ariaHidden className="mr-1.5" />
+              <span>Tin tức</span>
+            </button>
+          </div>
+
+          {/* Tab Contents */}
+          {mainStudioTab === 'events' ? (
+            <OrganizerEventsTab
+              events={events}
+              loading={loadingEvents}
+              onSelectEvent={handleSelectEvent}
+            />
+          ) : (
+            <OrganizerPostsTab notify={notify} />
+          )}
         </div>
       )}
 

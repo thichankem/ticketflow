@@ -1,8 +1,21 @@
 import crypto from 'node:crypto';
 import { query, withTransaction } from '../config/db.js';
-import { memoryOrders, memoryAttendees, getNextAttendeeId } from '../data/order-store.js';
-import eventsService from './events.service.js';
+import { memoryAttendees, getNextAttendeeId } from '../data/order-store.js';
+import { requireEventOwner, httpError } from '../utils/http.js';
 import ticketsService from './tickets.service.js';
+
+function splitFullName(name, first_name, last_name, fallbackFirst, fallbackLast) {
+  const fullName = name ? name.trim() : first_name || last_name ? `${first_name || ''} ${last_name || ''}`.trim() : undefined;
+  const parts = fullName ? fullName.split(' ') : [];
+  const firstName = first_name || parts[0] || fallbackFirst;
+  const lastName = last_name || (parts.length > 1 ? parts.slice(1).join(' ') : fallbackLast);
+  return { fullName, firstName, lastName };
+}
+
+function assertCheckInAllowed(att) {
+  if (att.status === 'CHECKED_IN') throw httpError(400, 'Ticket is already checked in');
+  if (att.status === 'CANCELLED') throw httpError(400, 'Ticket is cancelled');
+}
 
 /**
  * Cohesive Attendee Domain Service
@@ -11,17 +24,7 @@ import ticketsService from './tickets.service.js';
 export class AttendeeService {
   async getAttendeesByEvent(eventId, user) {
     const numEventId = Number(eventId);
-    const ev = await eventsService.getEventById(numEventId);
-    if (!ev) {
-      const err = new Error('Event not found');
-      err.statusCode = 404;
-      throw err;
-    }
-    if (user.role !== 'ADMIN' && Number(ev.account_id) !== Number(user.account_id)) {
-      const err = new Error('Forbidden: Event does not belong to user account');
-      err.statusCode = 403;
-      throw err;
-    }
+    await requireEventOwner(numEventId, user);
 
     try {
       const sql = `
@@ -89,29 +92,15 @@ export class AttendeeService {
 
   async createGuestAttendee(eventId, data, user) {
     const numEventId = Number(eventId);
-    const ev = await eventsService.getEventById(numEventId);
-    if (!ev) {
-      const err = new Error('Event not found');
-      err.statusCode = 404;
-      throw err;
-    }
-    if (user && user.role !== 'ADMIN' && Number(ev.account_id) !== Number(user.account_id)) {
-      const err = new Error('Forbidden: Event does not belong to user account');
-      err.statusCode = 403;
-      throw err;
-    }
+    await requireEventOwner(numEventId, user);
 
     const { first_name, last_name, name, email, ticket_tier_id } = data;
     if (!email || (!name && !first_name)) {
-      const err = new Error('Guest full name and email are required');
-      err.statusCode = 400;
-      throw err;
+      throw httpError(400, 'Guest full name and email are required');
     }
 
     const cleanEmail = String(email).trim().toLowerCase();
-    const fullName = name ? name.trim() : `${first_name || ''} ${last_name || ''}`.trim();
-    const firstName = first_name || fullName.split(' ')[0] || 'Guest';
-    const lastName = last_name || (fullName.split(' ').length > 1 ? fullName.split(' ').slice(1).join(' ') : 'VIP');
+    const { fullName, firstName, lastName } = splitFullName(name, first_name, last_name, 'Guest', 'VIP');
 
     const tiers = await ticketsService.listByEventId(numEventId, true);
     let tierId = ticket_tier_id ? Number(ticket_tier_id) : tiers[0]?.id || null;
@@ -135,7 +124,7 @@ export class AttendeeService {
           total_refunded, created_at, updated_at
         ) VALUES (
           $1, $2, $3, $4, $5, $6, $7,
-          'COMPLETED', 'NO_PAYMENT_REQUIRED', 'COMPLIMENTARY', 'USD', 0,
+          'COMPLETED', 'NO_PAYMENT_REQUIRED', 'COMPLIMENTARY', 'VND', 0,
           0, 0, 0, 0, 0,
           0, NOW(), NOW()
         ) RETURNING id
@@ -221,23 +210,11 @@ export class AttendeeService {
     const numEventId = Number(eventId);
     const numAttendeeId = Number(attendeeId);
 
-    const ev = await eventsService.getEventById(numEventId);
-    if (!ev) {
-      const err = new Error('Event not found');
-      err.statusCode = 404;
-      throw err;
-    }
-    if (user && user.role !== 'ADMIN' && Number(ev.account_id) !== Number(user.account_id)) {
-      const err = new Error('Forbidden: Event does not belong to user account');
-      err.statusCode = 403;
-      throw err;
-    }
+    await requireEventOwner(numEventId, user);
 
     const { first_name, last_name, name, email, ticket_tier_id, status } = data;
     const cleanEmail = email ? String(email).trim().toLowerCase() : undefined;
-    const fullName = name ? name.trim() : first_name || last_name ? `${first_name || ''} ${last_name || ''}`.trim() : undefined;
-    const firstName = first_name || (fullName ? fullName.split(' ')[0] : undefined);
-    const lastName = last_name || (fullName && fullName.split(' ').length > 1 ? fullName.split(' ').slice(1).join(' ') : undefined);
+    const { firstName, lastName } = splitFullName(name, first_name, last_name);
 
     let updated = null;
 
@@ -290,11 +267,7 @@ export class AttendeeService {
       if (!updated) updated = memAtt;
     }
 
-    if (!updated) {
-      const err = new Error('Attendee not found');
-      err.statusCode = 404;
-      throw err;
-    }
+    if (!updated) throw httpError(404, 'Attendee not found');
 
     return updated;
   }
@@ -303,17 +276,7 @@ export class AttendeeService {
     const numEventId = Number(eventId);
     const numAttendeeId = Number(attendeeId);
 
-    const ev = await eventsService.getEventById(numEventId);
-    if (!ev) {
-      const err = new Error('Event not found');
-      err.statusCode = 404;
-      throw err;
-    }
-    if (user && user.role !== 'ADMIN' && Number(ev.account_id) !== Number(user.account_id)) {
-      const err = new Error('Forbidden: Event does not belong to user account');
-      err.statusCode = 403;
-      throw err;
-    }
+    await requireEventOwner(numEventId, user);
 
     let found = false;
 
@@ -338,11 +301,7 @@ export class AttendeeService {
       found = true;
     }
 
-    if (!found) {
-      const err = new Error('Attendee not found');
-      err.statusCode = 404;
-      throw err;
-    }
+    if (!found) throw httpError(404, 'Attendee not found');
 
     return {
       success: true,
@@ -356,24 +315,10 @@ export class AttendeeService {
    */
   async checkInAttendee(eventId, { barcode, ticket_code } = {}, user = null) {
     const numEventId = Number(eventId);
-    const ev = await eventsService.getEventById(numEventId);
-    if (!ev) {
-      const err = new Error('Event not found');
-      err.statusCode = 404;
-      throw err;
-    }
-    if (user && user.role !== 'ADMIN' && Number(ev.account_id) !== Number(user.account_id)) {
-      const err = new Error('Forbidden: Event does not belong to user account');
-      err.statusCode = 403;
-      throw err;
-    }
+    await requireEventOwner(numEventId, user);
 
     const code = barcode || ticket_code;
-    if (!code) {
-      const err = new Error('Barcode is required for check-in');
-      err.statusCode = 400;
-      throw err;
-    }
+    if (!code) throw httpError(400, 'Barcode is required for check-in');
 
     let checkedInAttendee = null;
 
@@ -385,16 +330,7 @@ export class AttendeeService {
 
       if (checkRes.rowCount > 0) {
         const row = checkRes.rows[0];
-        if (row.status === 'CHECKED_IN') {
-          const err = new Error('Ticket is already checked in');
-          err.statusCode = 400;
-          throw err;
-        }
-        if (row.status === 'CANCELLED') {
-          const err = new Error('Ticket is cancelled');
-          err.statusCode = 400;
-          throw err;
-        }
+        assertCheckInAllowed(row);
 
         const updateRes = await query(
           `UPDATE attendees SET status = 'CHECKED_IN', checked_in_at = NOW(), updated_at = NOW() WHERE id = $1 RETURNING *`,
@@ -425,16 +361,7 @@ export class AttendeeService {
     if (!checkedInAttendee) {
       for (const att of memoryAttendees.values()) {
         if (Number(att.event_id) === numEventId && (att.barcode === code || att.ticket_code === code || att.short_id === code)) {
-          if (att.status === 'CHECKED_IN') {
-            const err = new Error('Ticket is already checked in');
-            err.statusCode = 400;
-            throw err;
-          }
-          if (att.status === 'CANCELLED') {
-            const err = new Error('Ticket is cancelled');
-            err.statusCode = 400;
-            throw err;
-          }
+          assertCheckInAllowed(att);
           att.status = 'CHECKED_IN';
           att.checked_in_at = new Date().toISOString();
           checkedInAttendee = att;
@@ -443,16 +370,59 @@ export class AttendeeService {
       }
     }
 
-    if (!checkedInAttendee) {
-      const err = new Error('Ticket not found');
-      err.statusCode = 404;
-      throw err;
-    }
+    if (!checkedInAttendee) throw httpError(404, 'Ticket not found');
 
     return {
       success: true,
       attendee: checkedInAttendee,
     };
+  }
+
+  async transferTicket(attendeeId, { new_email, new_name, user } = {}) {
+    const numId = Number(attendeeId);
+    if (!new_email || typeof new_email !== 'string' || !new_email.includes('@')) {
+      throw httpError(400, 'Valid new_email is required for ticket transfer');
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const normalizedNewEmail = new_email.toLowerCase().trim();
+    if (!emailRegex.test(normalizedNewEmail)) {
+      throw httpError(400, 'Invalid email format for ticket transfer');
+    }
+
+    return await withTransaction(async (client) => {
+      const attRes = await client.query('SELECT * FROM attendees WHERE id = $1 FOR UPDATE', [numId]);
+      const att = attRes.rows[0] || memoryAttendees.get(numId);
+      if (!att) throw httpError(404, 'Attendee ticket not found');
+      if (att.status !== 'ACTIVE') throw httpError(400, `Cannot transfer ticket in ${att.status} status`);
+      if (user && user.role !== 'ADMIN' && att.email.toLowerCase() !== user.email.toLowerCase()) {
+        throw httpError(403, 'Forbidden: You do not own this ticket');
+      }
+
+      const newBarcode = `TKT-${att.order_id || 'X'}-${att.id}-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+      if (attRes.rowCount > 0) {
+        await client.query(
+          'UPDATE attendees SET email = $1, first_name = COALESCE($2, first_name), barcode = $3, updated_at = NOW() WHERE id = $4',
+          [normalizedNewEmail, new_name || null, newBarcode, numId]
+        );
+      }
+
+      const memAtt = memoryAttendees.get(numId);
+      if (memAtt) {
+        memAtt.email = normalizedNewEmail;
+        if (new_name) memAtt.name = new_name;
+        memAtt.barcode = newBarcode;
+        memAtt.ticket_code = newBarcode;
+        memAtt.updated_at = new Date().toISOString();
+      }
+
+      return {
+        success: true,
+        message: 'Ticket transferred successfully',
+        barcode: newBarcode,
+        new_email: normalizedNewEmail,
+      };
+    });
   }
 }
 

@@ -4,7 +4,7 @@
 --   Adds persistent provider transaction reference, real payment date/bank code,
 --   and inventory disposition tracking to orders (V8-02, V8-03, V8-05).
 --   Adds distributed worker lease columns to refund_requests for claim-before-network (V8-01, V8-09).
---   Ensures transparent currency audit logs and reversible financial records (V8-10).
+-- NOTE: currency_normalization_audit INSERT removed (was logging already-VND rows — no-op audit noise).
 -- ============================================================================
 
 -- 1. Orders table extensions for payment reference consistency and inventory disposition
@@ -33,11 +33,6 @@ SET inventory_released_at = COALESCE(inventory_released_at, updated_at, created_
 WHERE status IN ('CANCELLED', 'EXPIRED', 'REFUNDED')
   AND inventory_released_at IS NULL;
 
--- 5. Currency normalization audit verification (V8-10)
--- Document any remaining legacy rows in the audit log for complete financial transparency
-INSERT INTO currency_normalization_audit (order_id, old_currency, new_currency, total_gross, reason)
-SELECT id, currency, 'VND', total_gross, 'Migration 015 verified: canonical VND currency assertion'
-FROM orders
-WHERE currency = 'VND'
-  AND id NOT IN (SELECT order_id FROM currency_normalization_audit WHERE new_currency = 'VND')
-ON CONFLICT DO NOTHING;
+-- NOTE: Step 5 (currency_normalization_audit INSERT) removed.
+-- Logging already-normalized VND rows into the audit table is meaningless noise.
+-- The audit table should only record actual currency changes (see migration 014).

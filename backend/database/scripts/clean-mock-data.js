@@ -7,7 +7,6 @@ async function cleanMockData() {
 
   // Deletion order respecting foreign key constraints
   const tables = [
-    'refund_outbox',
     'refund_requests',
     'currency_normalization_audit',
     'support_messages',
@@ -110,7 +109,6 @@ async function cleanMockData() {
     'notifications',
     'announcements',
     'refund_requests',
-    'refund_outbox',
     'payouts',
     'event_favorites',
     'seat_reservations'

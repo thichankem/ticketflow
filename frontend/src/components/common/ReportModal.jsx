@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { api } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
+import { useToast } from '../../context/ToastContext';
 import { Modal } from '../Modal';
 import { Icon } from '../ui/Icon';
 
@@ -13,6 +14,7 @@ export const ReportModal = ({
   onSuccess,
 }) => {
   const { user } = useAuth();
+  const toast = useToast();
   const [reason, setReason] = useState('');
   const [description, setDescription] = useState('');
   const [anonymousEmail, setAnonymousEmail] = useState('');
@@ -46,7 +48,9 @@ export const ReportModal = ({
       };
 
       const res = await api.reports.create(payload);
-      setSuccessMsg(res?.message || 'Báo cáo đã được gửi thành công.');
+      const msg = res?.message || 'Báo cáo vi phạm của bạn đã được gửi thành công.';
+      setSuccessMsg(msg);
+      toast.success(msg, 'Báo cáo vi phạm');
       setTimeout(() => {
         setSuccessMsg(null);
         setReason('');
@@ -56,7 +60,9 @@ export const ReportModal = ({
         onClose();
       }, 1500);
     } catch (err) {
-      setError(err.message || 'Không thể gửi báo cáo. Vui lòng thử lại sau.');
+      const errMsg = err.message || 'Không thể gửi báo cáo. Vui lòng thử lại sau.';
+      setError(errMsg);
+      toast.error(errMsg, 'Lỗi gửi báo cáo');
     } finally {
       setSubmitting(false);
     }
@@ -94,14 +100,25 @@ export const ReportModal = ({
             <input
               id="report-reason-input"
               type="text"
+              list="report-reason-suggestions"
               className="input w-full"
-              placeholder="Nhập lý do báo cáo..."
+              placeholder="Nhập hoặc chọn lý do báo cáo..."
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               disabled={submitting}
               required
               autoFocus
             />
+            <datalist id="report-reason-suggestions">
+              <option value="FRAUD">Lừa đảo / Giả mạo</option>
+              <option value="MISLEADING">Thông tin sai lệch</option>
+              <option value="INAPPROPRIATE">Nội dung phản cảm</option>
+              <option value="COPYRIGHT">Vi phạm bản quyền</option>
+              <option value="POLICY_VIOLATION">Vi phạm chính sách</option>
+              <option value="TECHNICAL">Sự cố kỹ thuật</option>
+              <option value="PAYMENT">Khiếu nại thanh toán</option>
+              <option value="OTHER">Lý do khác</option>
+            </datalist>
           </div>
 
           <div className="form-group">

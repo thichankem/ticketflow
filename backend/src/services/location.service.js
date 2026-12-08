@@ -32,6 +32,16 @@ export const VIETNAM_PROVINCES = [
   { id: 'TG', code: 'TG', name: 'Tiền Giang (Mỹ Tho)', aliases: ['tien giang', 'tiengiang', 'my tho'], lat: 10.3592, lng: 106.3639, region: 'Nam' },
   { id: 'BT', code: 'BT', name: 'Bến Tre', aliases: ['ben tre', 'bentre'], lat: 10.2415, lng: 106.3759, region: 'Nam' },
   { id: 'AG', code: 'AG', name: 'An Giang (Long Xuyên)', aliases: ['an giang', 'angiang', 'long xuyen'], lat: 10.5216, lng: 105.1259, region: 'Nam' },
+  { id: 'HD', code: 'HD', name: 'Hải Dương', aliases: ['hai duong', 'haiduong'], lat: 20.9373, lng: 106.3150, region: 'Bắc' },
+  { id: 'ND', code: 'ND', name: 'Nam Định', aliases: ['nam dinh', 'namdinh'], lat: 20.4344, lng: 106.1773, region: 'Bắc' },
+  { id: 'TNG', code: 'TNG', name: 'Thái Nguyên', aliases: ['thai nguyen', 'thainguyen'], lat: 21.5942, lng: 105.8482, region: 'Bắc' },
+  { id: 'BTH', code: 'BTH', name: 'Bình Thuận (Phan Thiết)', aliases: ['binh thuan', 'phan thiet'], lat: 10.9333, lng: 108.1000, region: 'Trung' },
+  { id: 'GL', code: 'GL', name: 'Gia Lai (Pleiku)', aliases: ['gia lai', 'pleiku'], lat: 13.9833, lng: 108.0000, region: 'Tây Nguyên' },
+  { id: 'QB', code: 'QB', name: 'Quảng Bình (Đồng Hới)', aliases: ['quang binh', 'dong hoi'], lat: 17.4687, lng: 106.6236, region: 'Bắc Trung Bộ' },
+  { id: 'VP', code: 'VP', name: 'Vĩnh Phúc', aliases: ['vinh phuc', 'vinh yen'], lat: 21.3089, lng: 105.6049, region: 'Bắc' },
+  { id: 'TB', code: 'TB', name: 'Thái Bình', aliases: ['thai binh', 'thaibinh'], lat: 20.4464, lng: 106.3366, region: 'Bắc' },
+  { id: 'HY', code: 'HY', name: 'Hưng Yên', aliases: ['hung yen', 'hungyen'], lat: 20.6464, lng: 106.0511, region: 'Bắc' },
+  { id: 'CM', code: 'CM', name: 'Cà Mau', aliases: ['ca mau', 'camau'], lat: 9.1769, lng: 105.1524, region: 'Nam' },
 ];
 
 function removeVietnameseTones(str) {
@@ -118,6 +128,17 @@ class LocationService {
     return null;
   }
 
+  matchProvince(query) {
+    return this.findProvince(query);
+  }
+
+  getProvinceByCode(code) {
+    if (!code) return null;
+    return VIETNAM_PROVINCES.find(
+      (p) => p.code.toLowerCase() === String(code).toLowerCase() || p.id.toLowerCase() === String(code).toLowerCase()
+    ) || null;
+  }
+
   /**
    * Calculate distance between two provinces or locations
    */
@@ -164,24 +185,6 @@ class LocationService {
       distance_km: distanceKm,
       formatted: `Cách bạn ~${distanceKm} km`,
       is_same_province: false,
-    };
-  }
-
-  /**
-   * Helper to enrich event with user distance info
-   */
-  enrichEventDistance(event, userProvinceStr) {
-    if (!userProvinceStr || !event.location) {
-      return {
-        ...event,
-        distance_info: null,
-      };
-    }
-
-    const dist = this.calculateDistance(userProvinceStr, event.location);
-    return {
-      ...event,
-      distance_info: dist,
     };
   }
 }

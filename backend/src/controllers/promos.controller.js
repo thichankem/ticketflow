@@ -1,58 +1,29 @@
 import promosService from '../services/promos.service.js';
+import { asyncHandler } from '../utils/http.js';
 
-class PromosController {
-  async create(req, res, next) {
-    try {
-      const { id } = req.params;
-      const promo = await promosService.createPromo(id, req.body, req.user);
-      return res.status(201).json({ promo });
-    } catch (err) {
-      next(err);
-    }
-  }
+export default {
+  create: asyncHandler(async (req, res) => {
+    const promo = await promosService.createPromo(req.params.id, req.body, req.user);
+    return res.status(201).json({ promo });
+  }),
 
-  async validate(req, res, next) {
-    try {
-      const { id } = req.params;
-      const { code, subtotal } = req.body;
-      const result = await promosService.validatePromo(id, code, subtotal);
-      return res.status(200).json(result);
-    } catch (err) {
-      next(err);
-    }
-  }
+  validate: asyncHandler(async (req, res) => {
+    const result = await promosService.validatePromo(req.params.id, req.body.code, req.body.subtotal);
+    return res.status(200).json(result);
+  }),
 
-  async list(req, res, next) {
-    try {
-      const { id } = req.params;
-      const promos = await promosService.listPromos(id, req.user);
-      return res.status(200).json({ promos });
-    } catch (err) {
-      next(err);
-    }
-  }
+  list: asyncHandler(async (req, res) => {
+    const promos = await promosService.listPromos(req.params.id, req.user);
+    return res.status(200).json({ promos });
+  }),
 
-  async update(req, res, next) {
-    try {
-      const { id, promoId } = req.params;
-      const promo = await promosService.updatePromo(id, promoId, req.body, req.user);
-      return res.status(200).json({ promo });
-    } catch (err) {
-      next(err);
-    }
-  }
+  update: asyncHandler(async (req, res) => {
+    const promo = await promosService.updatePromo(req.params.id, req.params.promoId, req.body, req.user);
+    return res.status(200).json({ promo });
+  }),
 
-  async delete(req, res, next) {
-    try {
-      const { id, promoId } = req.params;
-      await promosService.deletePromo(id, promoId, req.user);
-      return res.status(200).json({
-        message: 'Promo code deleted successfully',
-      });
-    } catch (err) {
-      next(err);
-    }
-  }
-}
-
-export default new PromosController();
+  delete: asyncHandler(async (req, res) => {
+    await promosService.deletePromo(req.params.id, req.params.promoId, req.user);
+    return res.status(200).json({ message: 'Promo code deleted successfully' });
+  }),
+};

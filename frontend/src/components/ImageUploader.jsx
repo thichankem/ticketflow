@@ -1,7 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { api } from '../services/api';
 import { formatFileSize, validateImageFile } from '../utils/imageOptimizer';
+import { useToast } from '../context/ToastContext';
 import { Icon } from './ui/Icon';
+import { SUPABASE_DEFAULT_EVENT_COVER } from '../utils/display';
 import { VectorSpinner } from './ui/VectorAnimation';
 
 export const ImageUploader = ({
@@ -26,6 +28,7 @@ export const ImageUploader = ({
   const [errorMessage, setErrorMessage] = useState(null);
   const [compressionStats, setCompressionStats] = useState(null);
   const [localPreview, setLocalPreview] = useState(null);
+  const toast = useToast();
   const fileInputRef = useRef(null);
 
   // Clean up object URL when component unmounts
@@ -90,8 +93,10 @@ export const ImageUploader = ({
 
       // 5. Notify parent with the permanent Supabase Storage public URL
       triggerChange(res.url, res.metadata);
+      toast.success('Tải ảnh và tối ưu hóa thành công!', 'Tải ảnh');
     } catch (err) {
       setErrorMessage(err.message || 'Không thể xử lý và tải lên hình ảnh');
+      toast.error(err.message || 'Không thể xử lý và tải lên hình ảnh', 'Tải ảnh');
       // If upload failed, clear temporary preview
       if (tempPreviewUrl) {
         URL.revokeObjectURL(tempPreviewUrl);
@@ -232,7 +237,7 @@ export const ImageUploader = ({
             loading="lazy"
             onError={(e) => {
               e.currentTarget.onerror = null;
-              e.currentTarget.src = '/images/events/summit.svg';
+              e.currentTarget.src = SUPABASE_DEFAULT_EVENT_COVER;
             }}
           />
 

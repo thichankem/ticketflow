@@ -11,6 +11,9 @@
   "scripts": {
     "build": "npm run build --workspace=frontend",
     "start": "node backend/src/server.js",
+    "db:local:start": "npm run db:local:start --workspace=backend",
+    "db:local:stop": "npm run db:local:stop --workspace=backend",
+    "db:local:setup": "npm run db:local:setup --workspace=backend",
     "test": "node tests/run-e2e.js",
     "test:uiux": "node tests/e2e-ui-ux.test.js"
   },

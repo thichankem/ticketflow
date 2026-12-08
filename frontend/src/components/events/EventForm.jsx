@@ -1,13 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import { api } from '../../services/api';
-import { ImageUploader } from '../ImageUploader';
-import { StatusBadge } from '../common/StatusBadge';
-import { Icon } from '../ui/Icon';
 import { EventBasicSection } from './form/EventBasicSection';
 import { EventBlocksSection } from './form/EventBlocksSection';
 import { EventMediaSection } from './form/EventMediaSection';
-import { EventRefundSection } from './form/EventRefundSection';
 import { EventTiersSection } from './form/EventTiersSection';
+import { useToast } from '../../context/ToastContext';
+import { matchProvince } from '../../utils/location';
+import { DEFAULT_EVENT_BLOCKS, useContentBlocks } from '../../utils/blocks';
+
+function toLocalDateTimeInput(value) {
+  if (!value) return '';
+  const d = new Date(value);
+  if (isNaN(d.getTime())) return '';
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
 
 /**
  * Validates that an event date range has valid chronologically ordered start and end timestamps.
@@ -35,55 +41,6 @@ export function validateEventDateRange(startDate, endDate) {
 }
 
 /**
- * Default initial block content for newly created events
- */
-const DEFAULT_INITIAL_BLOCKS = [
-  {
-    id: 'init_block_text_1',
-    type: 'paragraph',
-    title: 'Giới thiệu sự kiện',
-    content:
-      'Premier developer conference on cloud, AI and distributed systems. Three days of keynotes, hallway tracks, and late-night architecture reviews at Moscone Center.',
-    text:
-      'Premier developer conference on cloud, AI and distributed systems. Three days of keynotes, hallway tracks, and late-night architecture reviews at Moscone Center.',
-  },
-  {
-    id: 'init_block_schedule_1',
-    type: 'schedule',
-    title: 'Lịch trình sự kiện',
-    items: [
-      {
-        id: 'init_item_1',
-        time: '08:30',
-        title: 'Check-in & Đón khách',
-        desc: 'Đón tiếp đại biểu, check-in mã vé QR và nhận tài liệu tham gia.',
-      },
-      {
-        id: 'init_item_2',
-        time: '09:30',
-        title: 'Phiên thảo luận chính',
-        desc: 'Khai mạc chương trình và phần trình bày từ các chuyên gia khách mời.',
-      },
-      {
-        id: 'init_item_3',
-        time: '16:30',
-        title: 'Bế mạc & Giao lưu',
-        desc: 'Tổng kết sự kiện, bế mạc và phiên giao lưu tự do.',
-      },
-    ],
-  },
-  {
-    id: 'init_block_media_1',
-    type: 'media',
-    title: 'Sơ đồ chỗ ngồi',
-    url: '/images/seat-map-theater.svg',
-    media_url: '/images/seat-map-theater.svg',
-    caption:
-      'Nguyên tắc Open Seating: Sự kiện áp dụng quy chế ngồi/đứng tự do theo khu vực hạng vé đã mua. Vui lòng có mặt sớm trước giờ mở cửa để có vị trí quan sát tốt nhất trong phân khu của bạn.',
-  },
-];
-
-/**
  * EventForm Component
  * Orchestrates event creation and modification workflows across modular sections:
  * Basic Info, Dynamic Blocks, Media Covers, Refund Policies, and Ticket Tiers.
@@ -103,13 +60,14 @@ export const EventForm = ({
   includeTiers = false,
 }) => {
   const isEditing = Boolean(eventId || initialData?.id);
+  const toast = useToast();
 
   const [formData, setFormData] = useState({
     title: '',
     category: 'Tech',
     status: 'LIVE',
     location: '',
-    province: 'Hồ Chí Minh',
+    province: 'TP. Hồ Chí Minh',
     is_online: false,
     online_url: '',
     start_date: '',
@@ -121,14 +79,14 @@ export const EventForm = ({
     refund_max_days: 7,
     refund_min_days_before_event: 3,
     refund_policy_type: 'STANDARD',
-    blocks: initialData ? [] : DEFAULT_INITIAL_BLOCKS,
+    blocks: [],
     pdf_attachments: [],
   });
 
   const [ticketTiers, setTicketTiers] = useState([
     {
       id: 't1',
-      name: 'Standard Ticket',
+      name: 'Vé tiêu chuẩn',
       type: 'PAID',
       price: 150000,
       total_quantity: 100,
@@ -137,20 +95,8 @@ export const EventForm = ({
     },
   ]);
 
-  const [provinces, setProvinces] = useState([]);
   const [saving, setSaving] = useState(false);
   const [errorNotice, setErrorNotice] = useState(null);
-
-  useEffect(() => {
-    // Load provinces for location selector
-    api.location
-      .getProvinces()
-      .then((res) => {
-        if (Array.isArray(res)) setProvinces(res);
-        else if (res?.provinces) setProvinces(res.provinces);
-      })
-      .catch(() => {});
-  }, []);
 
   useEffect(() => {
     if (!initialData) return;
@@ -212,28 +158,23 @@ export const EventForm = ({
     }));
 
     const finalInitialBlocks =
-      normalizedBlocks.length > 0 ? normalizedBlocks : DEFAULT_INITIAL_BLOCKS;
+      normalizedBlocks.length > 0 ? normalizedBlocks : DEFAULT_EVENT_BLOCKS;
+
+    const resolvedProv =
+      matchProvince(initialData.province || initialData.location_name || initialData.location || initialData.province_code)?.name ||
+      initialData.province ||
+      'TP. Hồ Chí Minh';
 
     setFormData({
       title: initialData.title || '',
       category: initialData.category || 'Tech',
       status: initialData.status || 'LIVE',
       location: initialData.location || '',
-      province: initialData.province || 'Hồ Chí Minh',
+      province: resolvedProv,
       is_online: Boolean(initialData.is_online),
       online_url: initialData.online_url || '',
-      start_date:
-        initialData.start_date || initialData.starts_at
-          ? new Date(initialData.start_date || initialData.starts_at)
-              .toISOString()
-              .slice(0, 16)
-          : '',
-      end_date:
-        initialData.end_date || initialData.ends_at
-          ? new Date(initialData.end_date || initialData.ends_at)
-              .toISOString()
-              .slice(0, 16)
-          : '',
+      start_date: toLocalDateTimeInput(initialData.start_date || initialData.starts_at),
+      end_date: toLocalDateTimeInput(initialData.end_date || initialData.ends_at),
       description: initialData.description || '',
       banner:
         initialData.banner ||
@@ -262,122 +203,10 @@ export const EventForm = ({
     }));
   };
 
-  // Block management handlers
-  const addBlock = (type = 'paragraph') => {
-    const newBlock = {
-      id: `block_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
-      type,
-      title:
-        type === 'schedule'
-          ? 'Lịch trình sự kiện (Agenda)'
-          : type === 'media'
-          ? 'Hình ảnh / Sơ đồ'
-          : 'Tiêu đề đoạn văn bản',
-      content: '',
-      text: '',
-      url: type === 'media' ? '/images/seat-map-theater.svg' : '',
-      media_url: type === 'media' ? '/images/seat-map-theater.svg' : '',
-      caption: '',
-      items:
-        type === 'schedule'
-          ? [
-              {
-                id: `item_1`,
-                time: '09:00',
-                title: 'Bắt đầu hoạt động',
-                desc: 'Mô tả chi tiết',
-              },
-            ]
-          : [],
-    };
-    setFormData((prev) => ({
-      ...prev,
-      blocks: [...(prev.blocks || []), newBlock],
-    }));
-  };
-
-  const removeBlock = (id) => {
-    setFormData((prev) => ({
-      ...prev,
-      blocks: (prev.blocks || []).filter((b) => b.id !== id),
-    }));
-  };
-
-  const moveBlock = (index, direction) => {
-    setFormData((prev) => {
-      const blocks = [...(prev.blocks || [])];
-      const targetIndex = index + direction;
-      if (targetIndex < 0 || targetIndex >= blocks.length) return prev;
-      const temp = blocks[index];
-      blocks[index] = blocks[targetIndex];
-      blocks[targetIndex] = temp;
-      return { ...prev, blocks };
-    });
-  };
-
-  const updateBlock = (id, field, value) => {
-    setFormData((prev) => ({
-      ...prev,
-      blocks: (prev.blocks || []).map((b) => {
-        if (b.id !== id) return b;
-        const updated = { ...b, [field]: value };
-        if (field === 'content') updated.text = value;
-        if (field === 'text') updated.content = value;
-        if (field === 'url') updated.media_url = value;
-        if (field === 'media_url') updated.url = value;
-        return updated;
-      }),
-    }));
-  };
-
-  const addScheduleItem = (blockId) => {
-    setFormData((prev) => ({
-      ...prev,
-      blocks: (prev.blocks || []).map((b) => {
-        if (b.id !== blockId) return b;
-        const items = b.items || [];
-        const newItem = {
-          id: `item_${Date.now()}_${items.length + 1}`,
-          time: '',
-          title: '',
-          desc: '',
-        };
-        return { ...b, items: [...items, newItem] };
-      }),
-    }));
-  };
-
-  const updateScheduleItem = (blockId, itemId, field, value) => {
-    setFormData((prev) => ({
-      ...prev,
-      blocks: (prev.blocks || []).map((b) => {
-        if (b.id !== blockId) return b;
-        return {
-          ...b,
-          items: (b.items || []).map((it) => {
-            if (it.id !== itemId) return it;
-            const updated = { ...it, [field]: value };
-            if (field === 'desc') updated.description = value;
-            if (field === 'description') updated.desc = value;
-            return updated;
-          }),
-        };
-      }),
-    }));
-  };
-
-  const removeScheduleItem = (blockId, itemId) => {
-    setFormData((prev) => ({
-      ...prev,
-      blocks: (prev.blocks || []).map((b) => {
-        if (b.id !== blockId) return b;
-        return {
-          ...b,
-          items: (b.items || []).filter((it) => it.id !== itemId),
-        };
-      }),
-    }));
-  };
+  const {
+    addBlock, removeBlock, moveBlock, updateBlock,
+    addScheduleItem, updateScheduleItem, removeScheduleItem,
+  } = useContentBlocks(setFormData);
 
   // Ticket tier handlers
   const handleAddTier = () => {
@@ -415,6 +244,7 @@ export const EventForm = ({
     if (saving) return;
     if (!formData.title.trim()) {
       setErrorNotice('Vui lòng nhập tên sự kiện.');
+      toast.warning('Vui lòng nhập tên sự kiện.', 'Thông tin sự kiện');
       return;
     }
 
@@ -425,8 +255,18 @@ export const EventForm = ({
       );
       if (!dateCheck.valid) {
         setErrorNotice(dateCheck.error);
+        toast.warning(dateCheck.error, 'Thời gian sự kiện');
         return;
       }
+    }
+
+    // Validation: Province must be one of the 34 valid provinces
+    const matchedProv = matchProvince(formData.province);
+
+    if (!matchedProv) {
+      setErrorNotice('Vị trí tổ chức bắt buộc phải chọn là một trong 34 tỉnh thành chuẩn hóa của hệ thống.');
+      toast.warning('Vị trí tổ chức bắt buộc phải chọn là một trong 34 tỉnh thành chuẩn hóa của hệ thống.', 'Địa điểm');
+      return;
     }
 
     setSaving(true);
@@ -442,8 +282,18 @@ export const EventForm = ({
         firstTextBlock?.text?.trim() ||
         '';
 
+      const finalProvince = matchedProv.name;
+      const rawLoc = formData.location?.trim() || '';
+      const finalLocation = rawLoc
+        ? (rawLoc.includes(finalProvince) ? rawLoc : `${rawLoc}, ${finalProvince}`)
+        : finalProvince;
+
       const payload = {
         ...formData,
+        province: finalProvince,
+        province_code: matchedProv.code,
+        location: finalLocation,
+        location_name: finalLocation,
         description: finalDescription,
         blocks: formData.blocks || [],
         blog_blocks: formData.blocks || [],
@@ -483,7 +333,6 @@ export const EventForm = ({
       <EventBasicSection
         formData={formData}
         onChange={handleChange}
-        provinces={provinces}
         isEditing={isEditing}
         saving={saving}
       />
@@ -502,7 +351,7 @@ export const EventForm = ({
         saving={saving}
       />
 
-      {/* 3. Media Covers & Banners */}
+      {/* 3. Media Covers & Banners (via ImageUploader inside EventMediaSection) */}
       <EventMediaSection
         cover={formData.cover}
         banner={formData.banner}
@@ -515,16 +364,7 @@ export const EventForm = ({
         eventId={eventId}
       />
 
-      {/* 4. Refund Policy Settings */}
-      <EventRefundSection
-        allowRefunds={formData.allow_refunds}
-        refundMaxDays={formData.refund_max_days}
-        refundMinDaysBeforeEvent={formData.refund_min_days_before_event}
-        onChange={handleChange}
-        saving={saving}
-      />
-
-      {/* 5. Optional Initial Ticket Tiers */}
+      {/* 4. Optional Initial Ticket Tiers */}
       {includeTiers && (
         <EventTiersSection
           tiers={ticketTiers}

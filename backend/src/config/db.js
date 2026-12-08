@@ -14,6 +14,16 @@ const { Pool } = pg;
 const isProduction = process.env.NODE_ENV === 'production';
 const connectionString = process.env.DATABASE_URL;
 
+const isLocalHost = Boolean(
+  (connectionString &&
+    (connectionString.includes('localhost') ||
+      connectionString.includes('127.0.0.1') ||
+      connectionString.includes('::1'))) ||
+  (!connectionString &&
+    (!process.env.DB_HOST ||
+      ['localhost', '127.0.0.1', '::1'].includes(process.env.DB_HOST)))
+);
+
 // Supabase SSL handling:
 // Supabase requires SSL encryption. Local Docker/dev (e.g. localhost/pgsql) typically does not.
 const requiresSsl =
@@ -22,7 +32,7 @@ const requiresSsl =
     (connectionString.includes('sslmode=require') ||
       connectionString.includes('supabase.co') ||
       connectionString.includes('supabase.com'))) ||
-  (isProduction && process.env.DB_SSL !== 'false');
+  (isProduction && !isLocalHost && process.env.DB_SSL !== 'false');
 
 const poolConfig = connectionString
   ? {
@@ -30,7 +40,7 @@ const poolConfig = connectionString
       ssl: requiresSsl ? { rejectUnauthorized: false } : false,
       max: parseInt(process.env.DB_POOL_MAX || (isProduction ? '5' : '10'), 10),
       idleTimeoutMillis: parseInt(process.env.DB_IDLE_TIMEOUT || '30000', 10),
-      connectionTimeoutMillis: parseInt(process.env.DB_CONNECTION_TIMEOUT || '5000', 10),
+      connectionTimeoutMillis: parseInt(process.env.DB_CONNECTION_TIMEOUT || '15000', 10),
     }
   : {
       host: process.env.DB_HOST || 'localhost',
@@ -41,7 +51,7 @@ const poolConfig = connectionString
       ssl: requiresSsl ? { rejectUnauthorized: false } : false,
       max: parseInt(process.env.DB_POOL_MAX || (isProduction ? '5' : '10'), 10),
       idleTimeoutMillis: parseInt(process.env.DB_IDLE_TIMEOUT || '30000', 10),
-      connectionTimeoutMillis: parseInt(process.env.DB_CONNECTION_TIMEOUT || '5000', 10),
+      connectionTimeoutMillis: parseInt(process.env.DB_CONNECTION_TIMEOUT || '15000', 10),
     };
 
 export const pool = new Pool(poolConfig);
@@ -173,11 +183,11 @@ export const withTransaction = async (callback) => {
  * If remaining_quantity < quantity, rowCount === 0 and an InventoryExhaustedError (409) is thrown.
  *
  * Deadlock Prevention:
- * Cart items are sorted by ticket_tier_id ascending before acquiring row locks, ensuring
+ * Ticket items are sorted by ticket_tier_id ascending before acquiring row locks, ensuring
  * uniform global lock acquisition order across concurrent checkout requests.
  *
  * @param {import('pg').PoolClient} client - Dedicated PostgreSQL client in an active transaction
- * @param {Array<{ ticket_tier_id: number|string, quantity: number }>} items - Cart items to reserve
+ * @param {Array<{ ticket_tier_id: number|string, quantity: number }>} items - Ticket items to reserve
  * @returns {Promise<Array<{ id: number|string, remaining_quantity: number }>>} Updated tier rows
  * @throws {InventoryExhaustedError} When any tier cannot satisfy the requested quantity
  */
@@ -229,10 +239,10 @@ export const reserveTickets = async (client, items) => {
 };
 
 /**
- * Restores remaining_quantity for ticket tiers when an order or cart reservation expires/cancels.
+ * Restores remaining_quantity for ticket tiers when an order or ticket reservation expires/cancels.
  *
  * @param {import('pg').PoolClient|import('pg').Pool} client - Database client or pool
- * @param {Array<{ ticket_tier_id: number|string, quantity: number }>} items - Cart items to restore
+ * @param {Array<{ ticket_tier_id: number|string, quantity: number }>} items - Ticket items to restore
  * @returns {Promise<Array<{ id: number|string, remaining_quantity: number }>>}
  */
 export const releaseTickets = async (client, items) => {

@@ -7,7 +7,6 @@
 
 import eventsService from './events.service.js';
 import locationService from './location.service.js';
-import { query } from '../config/db.js';
 
 class RecommendationService {
   constructor() {

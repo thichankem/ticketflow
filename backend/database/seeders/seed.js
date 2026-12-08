@@ -31,18 +31,18 @@ dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 dotenv.config();
 
 const VIETNAMESE_PROVINCES = [
-  { name: 'Hà Nội', venue: 'Trung tâm Hội nghị Quốc gia, Hà Nội' },
-  { name: 'TP. Hồ Chí Minh', venue: 'Trung tâm Hội chợ và Triển lãm Sài Gòn (SECC), Quận 7' },
-  { name: 'Đà Nẵng', venue: 'Cung Thể thao Tiên Sơn, Đà Nẵng' },
-  { name: 'Hải Phòng', venue: 'Nhà hát Lớn Hải Phòng' },
-  { name: 'Cần Thơ', venue: 'Trung tâm Văn hóa TP. Cần Thơ, Ninh Kiều' },
-  { name: 'Khánh Hòa (Nha Trang)', venue: 'Trung tâm Hội nghị Diamond Bay, Nha Trang' },
-  { name: 'Lâm Đồng (Đà Lạt)', venue: 'Quảng trường Lâm Viên, Đà Lạt' },
-  { name: 'Thừa Thiên Huế', venue: 'Trung tâm Văn hóa Thông tin Huế, Lê Lợi' },
-  { name: 'Bà Rịa - Vũng Tàu', venue: 'Khách sạn Pullman Vũng Tàu Convention Center' },
-  { name: 'Quảng Ninh (Hạ Long)', venue: 'Cung Quy hoạch Triển lãm Hạ Long' },
-  { name: 'Bình Dương', venue: 'Trung tâm Triển lãm Quốc tế WTC Expo Bình Dương' },
-  { name: 'Đồng Nai (Biên Hòa)', venue: 'Trung tâm Hội nghị The Mira Central Park, Biên Hòa' },
+  { code: 'HN', name: 'Hà Nội', venue: 'Trung tâm Hội nghị Quốc gia, Hà Nội' },
+  { code: 'HCM', name: 'TP. Hồ Chí Minh', venue: 'Trung tâm Hội chợ và Triển lãm Sài Gòn (SECC), Quận 7' },
+  { code: 'DN', name: 'Đà Nẵng', venue: 'Cung Thể thao Tiên Sơn, Đà Nẵng' },
+  { code: 'HP', name: 'Hải Phòng', venue: 'Nhà hát Lớn Hải Phòng' },
+  { code: 'CT', name: 'Cần Thơ', venue: 'Trung tâm Văn hóa TP. Cần Thơ, Ninh Kiều' },
+  { code: 'KH', name: 'Khánh Hòa (Nha Trang)', venue: 'Trung tâm Hội nghị Diamond Bay, Nha Trang' },
+  { code: 'LD', name: 'Lâm Đồng (Đà Lạt)', venue: 'Quảng trường Lâm Viên, Đà Lạt' },
+  { code: 'TTH', name: 'Thừa Thiên Huế', venue: 'Trung tâm Văn hóa Thông tin Huế, Lê Lợi' },
+  { code: 'VT', name: 'Bà Rịa - Vũng Tàu', venue: 'Khách sạn Pullman Vũng Tàu Convention Center' },
+  { code: 'QN', name: 'Quảng Ninh (Hạ Long)', venue: 'Cung Quy hoạch Triển lãm Hạ Long' },
+  { code: 'BD', name: 'Bình Dương', venue: 'Trung tâm Triển lãm Quốc tế WTC Expo Bình Dương' },
+  { code: 'DNAI', name: 'Đồng Nai (Biên Hòa)', venue: 'Trung tâm Hội nghị The Mira Central Park, Biên Hòa' },
 ];
 
 const CATEGORIES = ['TECH', 'MUSIC', 'SPORTS', 'FILM', 'COMMUNITY', 'BUSINESS', 'DESIGN', 'FOOD'];
@@ -62,12 +62,14 @@ export async function seedDatabase() {
 
     console.log('[CLEAN] Clearing existing database tables...');
     await client.query(`
-      TRUNCATE TABLE 
-        seat_reservations, event_favorites, announcements, notifications, 
-        payouts, attendees, order_items, orders, 
-        promo_codes, ticket_tiers, event_settings, events, 
-        account_users, organizers, users, accounts 
-      CASCADE;
+      TRUNCATE TABLE
+        star_follows, stars, news_posts, audit_logs, payment_transactions,
+        refund_requests, escrow_deficit_ledger, event_media_assets, reports,
+        seat_reservations, event_favorites, announcements, notifications,
+        payouts, escrow_accounts, attendees, order_items, orders,
+        promo_codes, ticket_tiers, event_settings, events,
+        account_users, organizers, users, accounts
+      RESTART IDENTITY CASCADE;
     `);
 
     // 1. Password Hashes (both password123 and BootstrapPass123!)
@@ -78,10 +80,10 @@ export async function seedDatabase() {
     console.log('[SEED] Populating accounts...');
     await client.query(`
       INSERT INTO accounts (id, name, email, currency_code, timezone, short_id, stripe_account_id, stripe_connect_setup_complete, is_suspended, account_verified_at, created_at, updated_at)
-      VALUES 
-        (1, 'Ticketflow Platform Org', 'admin@ticketflow.local', 'USD', 'Asia/Ho_Chi_Minh', 'acc_admin', 'acct_mock_admin', true, false, NOW(), NOW(), NOW()),
-        (2, 'Global Events Producer Org', 'organizer@ticketflow.local', 'USD', 'Asia/Ho_Chi_Minh', 'acc_organizer', 'acct_mock_org', true, false, NOW(), NOW(), NOW()),
-        (3, 'Community Attendee Org', 'attendee@ticketflow.local', 'USD', 'Asia/Ho_Chi_Minh', 'acc_attendee', 'acct_mock_att', true, false, NOW(), NOW(), NOW());
+      VALUES
+        (1, 'Ticketflow Platform Org', 'admin@ticketflow.local', 'VND', 'Asia/Ho_Chi_Minh', 'acc_admin', 'acct_mock_admin', true, false, NOW(), NOW(), NOW()),
+        (2, 'Global Events Producer Org', 'organizer@ticketflow.local', 'VND', 'Asia/Ho_Chi_Minh', 'acc_organizer', 'acct_mock_org', true, false, NOW(), NOW(), NOW()),
+        (3, 'Community Attendee Org', 'attendee@ticketflow.local', 'VND', 'Asia/Ho_Chi_Minh', 'acc_attendee', 'acct_mock_att', true, false, NOW(), NOW(), NOW());
     `);
 
     // 3. Users (Seed 56 users: 1..6 canonical + 50 extra production users)
@@ -134,38 +136,50 @@ export async function seedDatabase() {
     // 5. Organizers
     await client.query(`
       INSERT INTO organizers (id, account_id, name, email, phone, website, description, currency, timezone, status, created_at, updated_at)
-      VALUES 
-        (1, 1, 'Ticketflow Platform Org', 'admin@ticketflow.local', '+84-28-3822-0001', 'https://ticketflow.local', 'Platform master management organizer profile.', 'USD', 'Asia/Ho_Chi_Minh', 'ACTIVE', NOW(), NOW()),
-        (2, 2, 'Global Events Producer', 'organizer@ticketflow.local', '+84-28-3822-0099', 'https://ticketflow.local', 'Primary organizer profile for public events and meetups.', 'USD', 'Asia/Ho_Chi_Minh', 'ACTIVE', NOW(), NOW());
+      VALUES
+        (1, 1, 'Ticketflow Platform Org', 'admin@ticketflow.local', '0901000001', 'https://ticketflow.local', 'Platform master management organizer profile.', 'VND', 'Asia/Ho_Chi_Minh', 'ACTIVE', NOW(), NOW()),
+        (2, 2, 'Global Events Producer', 'organizer@ticketflow.local', '0908222099', 'https://ticketflow.local', 'Primary organizer profile for public events and meetups.', 'VND', 'Asia/Ho_Chi_Minh', 'ACTIVE', NOW(), NOW());
     `);
 
     // 6. Events (IDs 1 to 8 from canonical demoEvents)
     console.log('[SEED] Populating canonical demo events 1..8...');
+    const SUPABASE_BASE = (process.env.SUPABASE_URL || 'https://kmciluchcfajlawrwbgs.supabase.co').replace(/\/$/, '');
+    const sbEventCover = (id) => `${SUPABASE_BASE}/storage/v1/object/public/event-images/catalog/events/${String(((Number(id) - 1) % 200) + 1).padStart(3, '0')}/cover.webp`;
+    const sbEventBanner = (id) => `${SUPABASE_BASE}/storage/v1/object/public/event-images/catalog/events/${String(((Number(id) - 1) % 200) + 1).padStart(3, '0')}/banner.webp`;
+    const sbEventDoc = (id) => `${SUPABASE_BASE}/storage/v1/object/public/event-docs/catalog/documents/document_${String(((Number(id) - 1) % 200) + 1).padStart(3, '0')}.pdf`;
+
     for (const ev of demoEvents) {
+      const coverUrl = sbEventCover(ev.id);
+      const bannerUrl = sbEventBanner(ev.id);
+      const provCode = ev.province_code || 'HCM';
       const locDetails = JSON.stringify({
         venue: ev.location,
+        location_name: ev.location,
+        province_code: provCode,
+        cover: coverUrl,
+        banner: bannerUrl,
         tags: [ev.category, 'TicketFlow', 'Sự kiện nổi bật'],
         blog_blocks: [
           { type: 'paragraph', text: ev.description },
           { type: 'schedule', items: [{ time: '08:30', title: 'Đón tiếp khách tham dự' }, { time: '09:30', title: 'Phiên thảo luận chính' }, { time: '16:30', title: 'Bế mạc & Giao lưu' }] }
         ],
         pdf_attachments: [
-          { id: `att_${ev.id}_1`, title: 'Cẩm nang tham dự sự kiện (PDF)', filename: 'handbook.pdf', size: '1.4 MB', url: `/api/events/${ev.id}/attachments/handbook.pdf`, uploaded_at: new Date().toISOString() }
+          { id: `att_${ev.id}_1`, title: 'Cẩm nang tham dự sự kiện (PDF)', filename: `document_${String(ev.id).padStart(3, '0')}.pdf`, size: '1.4 MB', url: sbEventDoc(ev.id), uploaded_at: new Date().toISOString() }
         ],
         refund_policy: { allow_refund: true, max_days_after_order: 7, min_days_before_event: 3, refund_percentage: 100 },
-        seat_map_url: '/images/seat-map-theater.svg'
+        seat_map_url: null
       });
 
       await client.query(`
         INSERT INTO events (
           id, short_id, account_id, organizer_id, user_id, title, slug,
           description, status, type, category, currency, timezone,
-          location, location_details, start_date, end_date, ticket_quantity_available,
+          location, location_name, province_code, location_details, cover, banner, start_date, end_date, ticket_quantity_available,
           created_at, updated_at
         ) VALUES (
           $1, $2, $3, $4, $5, $6, $7,
-          $8, 'LIVE', 'SINGLE', $9, 'USD', 'Asia/Ho_Chi_Minh',
-          $10, $11, $12, $13, 500,
+          $8, 'LIVE', 'SINGLE', $9, 'VND', 'Asia/Ho_Chi_Minh',
+          $10, $10, $11, $12, $13, $14, $15, $16, 500,
           NOW(), NOW()
         );
       `, [
@@ -179,7 +193,10 @@ export async function seedDatabase() {
         ev.description,
         ev.category,
         ev.location,
+        provCode,
         locDetails,
+        coverUrl,
+        bannerUrl,
         ev.starts_at,
         ev.ends_at,
       ]);
@@ -213,14 +230,14 @@ export async function seedDatabase() {
       INSERT INTO events (
         id, short_id, account_id, organizer_id, user_id, title, slug,
         description, status, type, category, currency, timezone,
-        location, location_details, start_date, end_date, ticket_quantity_available,
+        location, location_name, province_code, location_details, start_date, end_date, ticket_quantity_available,
         created_at, updated_at
       ) VALUES (
         9, 'tech-conf-2026', 2, 2, 2, 'Tech Conference 2026', 'tech-conf-2026',
         'Premier developer conference on cloud, AI and distributed systems.',
-        'LIVE', 'SINGLE', 'TECH', 'USD', 'Asia/Ho_Chi_Minh',
-        'Moscone Center, San Francisco', '{"venue":"Moscone Center"}'::jsonb,
-        '2026-12-01T09:00:00Z', '2026-12-03T18:00:00Z', 500, NOW(), NOW()
+        'LIVE', 'SINGLE', 'TECH', 'VND', 'Asia/Ho_Chi_Minh',
+        'TP. Hồ Chí Minh', 'SECC Convention Center, TP. Hồ Chí Minh', 'HCM', '{"venue":"SECC Convention Center"}'::jsonb,
+        NOW() + INTERVAL '20 days', NOW() + INTERVAL '22 days', 500, NOW(), NOW()
       );
 
       INSERT INTO event_settings (
@@ -293,10 +310,10 @@ export async function seedDatabase() {
       await client.query(`
         INSERT INTO promo_codes (
           id, event_id, code, discount_type, discount, discount_applies_to,
-          max_allowed_usages, order_usage_count, attendee_usage_count, created_at, updated_at
+          max_allowed_usages, order_usage_count, attendee_usage_count, expiry_date, created_at, updated_at
         ) VALUES (
           $1, $2, $3, $4, $5, 'ORDER',
-          $6, 0, 0, NOW(), NOW()
+          $6, 0, 0, $7, NOW(), NOW()
         );
       `, [
         p.id,
@@ -305,6 +322,7 @@ export async function seedDatabase() {
         p.discount_type || 'PERCENTAGE',
         p.discount_amount,
         p.max_uses || 50,
+        p.expiry_date || p.expiry || new Date(Date.now() + 365 * 86400000).toISOString(),
       ]);
     }
 
@@ -341,8 +359,12 @@ export async function seedDatabase() {
       const startsAt = new Date(Date.now() + (i * 3 + 2) * 86400000).toISOString();
       const endsAt = new Date(Date.now() + (i * 3 + 4) * 86400000).toISOString();
 
+      const coverUrl = sbEventCover(evId);
+      const bannerUrl = sbEventBanner(evId);
       const locDetails = JSON.stringify({
         venue: prov.venue,
+        cover: coverUrl,
+        banner: bannerUrl,
         tags: [cat, prov.name, 'TicketFlow', 'Sự kiện 2026'],
         blog_blocks: [
           { type: 'heading', level: 1, text: `Tổng quan về ${title}` },
@@ -359,9 +381,9 @@ export async function seedDatabase() {
           {
             id: `att_${evId}_brochure`,
             title: `Cẩm nang sự kiện ${title} (PDF)`,
-            filename: `${slug}-brochure.pdf`,
+            filename: `document_${String(evId).padStart(3, '0')}.pdf`,
             size: '2.5 MB',
-            url: `/api/events/${evId}/attachments/${slug}-brochure.pdf`,
+            url: sbEventDoc(evId),
             uploaded_at: new Date().toISOString()
           }
         ],
@@ -371,19 +393,19 @@ export async function seedDatabase() {
           min_days_before_event: 3,
           refund_percentage: 100
         },
-        seat_map_url: '/images/seat-map-theater.svg'
+        seat_map_url: null
       });
 
       await client.query(`
         INSERT INTO events (
           id, short_id, account_id, organizer_id, user_id, title, slug,
           description, status, type, category, currency, timezone,
-          location, location_details, start_date, end_date, ticket_quantity_available,
+          location, location_name, province_code, location_details, cover, banner, start_date, end_date, ticket_quantity_available,
           created_at, updated_at
         ) VALUES (
           $1, $2, 2, 2, 2, $3, $4,
-          $5, 'LIVE', 'SINGLE', $6, 'USD', 'Asia/Ho_Chi_Minh',
-          $7, $8, $9, $10, 500,
+          $5, 'LIVE', 'SINGLE', $6, 'VND', 'Asia/Ho_Chi_Minh',
+          $7, $8, $9, $10, $11, $12, $13, $14, 500,
           NOW(), NOW()
         );
       `, [
@@ -394,7 +416,11 @@ export async function seedDatabase() {
         `<p>${title} diễn ra tại ${prov.venue}, ${prov.name}. Đặt vé ngay hôm nay để nhận ưu đãi.</p>`,
         cat,
         prov.name,
+        prov.venue,
+        prov.code,
         locDetails,
+        coverUrl,
+        bannerUrl,
         startsAt,
         endsAt,
       ]);
@@ -408,7 +434,7 @@ export async function seedDatabase() {
           offline_payment_instructions, is_online_event, created_at, updated_at
         ) VALUES (
           $1,
-          'Vui lòng xem lại giỏ hàng của bạn. Thời gian giữ chỗ là 15 phút.',
+          'Vui lòng xem lại thông tin vé đã chọn của bạn. Thời gian giữ chỗ là 15 phút.',
           'Chúc mừng bạn đã đặt vé thành công! Biên lai điện tử và mã QR đã sẵn sàng.',
           'Tự động xếp chỗ liền kề cho đơn hàng nhóm.',
           'Tiếp tục đặt vé',
@@ -432,7 +458,7 @@ export async function seedDatabase() {
           $1, $2, 'Vé Tiêu Chuẩn (General)', 'Vé vào cổng tiêu chuẩn và tham gia tất cả các hoạt động chung.',
           $3, 'PAID', 100, 100, 1, 6, false, 1, NOW(), NOW()
         );
-      `, [tierStdId, evId, 25 + (i % 5) * 5]);
+      `, [tierStdId, evId, 250000 + (i % 5) * 50000]);
 
       const tierVipId = ++currentTierId;
       await client.query(`
@@ -444,7 +470,7 @@ export async function seedDatabase() {
           $1, $2, 'Vé VIP Khán Đài (VIP Pass)', 'Khu vực khán đài ưu tiên, đồ uống chào mừng và quà lưu niệm.',
           $3, 'PAID', 50, 50, 1, 4, false, 2, NOW(), NOW()
         );
-      `, [tierVipId, evId, 60 + (i % 5) * 10]);
+      `, [tierVipId, evId, 600000 + (i % 5) * 100000]);
 
       if (i % 2 === 0) {
         const tierFreeId = ++currentTierId;
@@ -492,12 +518,12 @@ export async function seedDatabase() {
       const orderShortId = `ord_${1000 + ordId}`;
       const publicId = `ord_pub_${Date.now()}_${ordId}_${Math.random().toString(36).substring(2, 6)}`;
       const qty = (ordId % 3) + 1; // 1, 2, or 3 tickets per order
-      const unitPrice = 30;
+      const unitPrice = 300000;
       const subtotal = qty * unitPrice;
-      const discount = ordId % 3 === 0 ? 5 : 0;
+      const discount = ordId % 3 === 0 ? 50000 : 0;
       const total = Math.max(0, subtotal - discount);
       const refunded = status === 'REFUNDED' ? total : 0;
-      const paymentStatus = status === 'COMPLETED' ? 'PAYMENT_RECEIVED' : (status === 'REFUNDED' ? 'REFUNDED' : 'AWAITING_PAYMENT');
+      const paymentStatus = status === 'COMPLETED' ? 'PAYMENT_RECEIVED' : (status === 'REFUNDED' ? 'REFUNDED' : 'UNPAID');
 
       await client.query(`
         INSERT INTO orders (
@@ -506,7 +532,7 @@ export async function seedDatabase() {
           discount_amount, total_gross, total_refunded, reserved_until, created_at, updated_at
         ) VALUES (
           $1, $2, $3, $4, $5, $6, $7, $8,
-          $9, $10, $11, 'USD', $12, $12,
+          $9, $10, $11, 'VND', $12, $12,
           $13, $14, $15, NOW() + interval '15 minutes', NOW() - interval '${ordId} hours', NOW()
         );
       `, [
@@ -626,7 +652,157 @@ export async function seedDatabase() {
       ON CONFLICT (id) DO NOTHING;
     `);
 
-    // 19. Synchronize All Relational Database Sequences
+    // 18b. Populate Stars & Organizers Showcase Directory + News Posts + Reports
+    console.log('[SEED] Populating Stars directory, News Posts, and sample Reports...');
+    const sbStarAvatar = (n) => `${SUPABASE_BASE}/storage/v1/object/public/event-images/catalog/stars/avatars/avatar_${String(n).padStart(3, '0')}.webp`;
+    const sbStarCover = (n) => `${SUPABASE_BASE}/storage/v1/object/public/event-images/catalog/stars/wallpapers/wallpaper_${String(n).padStart(3, '0')}.webp`;
+    const sbNewsCover = (n) => `${SUPABASE_BASE}/storage/v1/object/public/event-images/catalog/news/${String(n).padStart(3, '0')}/cover.webp`;
+
+    const starSeedData = [
+      { id: 1, slug: 'son-tung-mtp-001', name: 'Sơn Tùng M-TP', role: 'Nghệ sĩ / Headliner', role_type: 'ARTIST', genre: 'Pop / R&B', bio: 'Nghệ sĩ hàng đầu V-Pop với các sân khấu Sky Tour và lễ hội âm nhạc quy mô lớn.', location: 'TP. Hồ Chí Minh', quote: 'Âm nhạc là cầu nối không giới hạn.', followers: 425000, orgId: null },
+      { id: 2, slug: 'chillies-band-002', name: 'Chillies', role: 'Ban nhạc Indie', role_type: 'BAND', genre: 'Indie Rock / Pop', bio: 'Ban nhạc Indie nổi tiếng với các đêm nhạc live acoustic và concert sân vận động.', location: 'TP. Hồ Chí Minh', quote: 'Sống trọn từng giai điệu trên sân khấu.', followers: 185000, orgId: null },
+      { id: 3, slug: 'hoang-thuy-linh-003', name: 'Hoàng Thùy Linh', role: 'Nghệ sĩ biểu diễn', role_type: 'ARTIST', genre: 'Folk Pop / Electropop', bio: 'Kết hợp tinh hoa dân gian đương đại cùng trình diễn thị giác mãn nhãn.', location: 'Hà Nội', quote: 'Dân gian hòa nhịp cùng hơi thở thời đại.', followers: 310000, orgId: null },
+      { id: 4, slug: 'ca-hoi-hoang-004', name: 'Cá Hồi Hoang', role: 'Ban nhạc Alternative', role_type: 'BAND', genre: 'Alternative Rock', bio: 'Dấu ấn rock độc đáo qua nhiều mùa tour diễn cháy vé toàn quốc.', location: 'Đà Lạt / TP.HCM', quote: 'Mỗi đêm diễn là một hành trình mới.', followers: 142000, orgId: null },
+      { id: 5, slug: 'den-vau-005', name: 'Đen Vâu', role: 'Nghệ sĩ Rap / Hip-hop', role_type: 'ARTIST', genre: 'Rap / Hip-Hop', bio: 'Chủ nhân loạt liveshow Show Của Đen ghi dấu với khán giả nhiều thế hệ.', location: 'Hà Nội', quote: 'Mang âm nhạc đi khắp muôn nơi.', followers: 512000, orgId: null },
+      { id: 6, slug: 'touliver-spacespeakers-006', name: 'Touliver & SpaceSpeakers', role: 'Producer / Collective', role_type: 'BAND', genre: 'EDM / Hip-Hop', bio: 'Tổ đội sản xuất âm nhạc điện tử và đại nhạc hội hàng đầu Việt Nam.', location: 'TP. Hồ Chí Minh', quote: 'Định hình chuẩn mực sân khấu điện tử mới.', followers: 268000, orgId: null },
+      { id: 7, slug: 'global-events-producer-007', name: 'Global Events Producer', role: 'Đơn vị tổ chức chính thức', role_type: 'ORGANIZER', genre: 'Concert / Tech Summit', bio: 'Ban tổ chức chính thức các đại nhạc hội, hội nghị công nghệ và sự kiện thể thao trên TicketFlow.', location: 'TP. Hồ Chí Minh', quote: 'Kiến tạo trải nghiệm sự kiện an toàn và đẳng cấp.', followers: 96400, orgId: 2 },
+      { id: 8, slug: 'ticketflow-platform-org-008', name: 'Ticketflow Platform Org', role: 'Đối tác tổ chức sàn', role_type: 'ORGANIZER', genre: 'Festival & Community', bio: 'Đơn vị vận hành và bảo trợ các sự kiện cộng đồng chính thức của nền tảng TicketFlow.', location: 'Hà Nội & TP.HCM', quote: 'Minh bạch, an toàn và kết nối triệu khán giả.', followers: 64200, orgId: 1 },
+    ];
+
+    const starRelatedEvents = JSON.stringify(
+      demoEvents.slice(0, 3).map((ev) => ({
+        id: ev.id,
+        title: ev.title,
+        date: ev.starts_at,
+        status: ev.status,
+        location: ev.location,
+        cover: sbEventCover(ev.id),
+        starting_price: ev.id === 1 ? 4900 : 3500,
+      }))
+    );
+
+    for (const st of starSeedData) {
+      await client.query(`
+        INSERT INTO stars (
+          id, slug, name, role, role_type, verified, avatar, cover, genre, bio, location, quote,
+          followers_count, highlights, gallery, top_tracks, stats, org_capacity, services, partners,
+          contact_info, social_links, events, organizer_id, created_at, updated_at
+        ) VALUES (
+          $1, $2, $3, $4, $5, true, $6, $7, $8, $9, $10, $11,
+          $12, $13::jsonb, $14::jsonb, '[]'::jsonb, $15::jsonb, $16::jsonb, $17::jsonb, $18::jsonb,
+          $19::jsonb, $20::jsonb, $21::jsonb, $22, NOW(), NOW()
+        )
+      `, [
+        st.id, st.slug, st.name, st.role, st.role_type,
+        sbStarAvatar(st.id), sbStarCover(st.id),
+        st.genre, st.bio, st.location, st.quote,
+        st.followers,
+        JSON.stringify(['TicketFlow Featured 2026', st.genre]),
+        JSON.stringify([{ url: sbStarCover(st.id), caption: st.name }]),
+        JSON.stringify({ shows_count: 12 + st.id * 3, years_active: 5 + st.id }),
+        st.orgId ? JSON.stringify({ max_capacity: '25,000+ khán giả', cities: 12 }) : null,
+        JSON.stringify(st.orgId ? ['Sản xuất sân khấu', 'Quản lý ticketing'] : ['Live Concert', 'Festival Headliner']),
+        JSON.stringify(['TicketFlow Official', 'VNPay Partner']),
+        st.orgId ? JSON.stringify({ email: 'organizer@ticketflow.local', hotline: '0908222099' }) : null,
+        JSON.stringify({ website: 'https://ticketflow.local' }),
+        starRelatedEvents,
+        st.orgId,
+      ]);
+    }
+
+    await client.query(`
+      INSERT INTO star_follows (star_id, follower_key, user_id)
+      VALUES (1, 'user_3', 3), (2, 'user_3', 3), (7, 'user_3', 3), (1, 'user_6', 6)
+      ON CONFLICT (star_id, follower_key) DO NOTHING;
+    `);
+
+    const newsCategories = ['ANNOUNCEMENT', 'PREVIEW', 'INTERVIEW', 'GUIDE'];
+    for (let nIdx = 1; nIdx <= 12; nIdx++) {
+      const ev = demoEvents[(nIdx - 1) % demoEvents.length];
+      const cat = newsCategories[(nIdx - 1) % newsCategories.length];
+      const postTitle = nIdx <= demoEvents.length
+        ? `Cẩm nang tham dự & lịch trình chính thức: ${ev.title}`
+        : `Tin tiêu điểm #${nIdx}: Điểm nhấn sự kiện ${ev.title}`;
+      const summary = `Thông tin cập nhật mới nhất về vé, cổng check-in QR và lịch trình chi tiết cho ${ev.title} tại ${ev.location}.`;
+      const blocks = [
+        { id: `nb_${nIdx}_1`, type: 'paragraph', title: 'Tổng quan thông báo', content: summary, text: summary },
+        { id: `nb_${nIdx}_2`, type: 'schedule', title: 'Mốc thời gian mở cửa', items: [{ time: '08:00', title: 'Mở cổng check-in QR' }, { time: '09:30', title: 'Bắt đầu chương trình chính' }] },
+      ];
+      const attachments = [
+        { id: `natt_${nIdx}`, title: `Tài liệu hướng dẫn ${ev.title}`, filename: `document_${String(ev.id).padStart(3, '0')}.pdf`, size: '1.4 MB', url: sbEventDoc(ev.id) },
+      ];
+      await client.query(`
+        INSERT INTO news_posts (
+          id, title, summary, content, category, cover_image, event_id,
+          author_id, author_name, author_role, views_count, is_pinned, blocks, pdf_attachments, created_at, updated_at
+        ) VALUES (
+          $1, $2, $3, $4, $5, $6, $7,
+          2, 'Global Events Producer', 'ORGANIZER', $8, $9, $10::jsonb, $11::jsonb,
+          NOW() - INTERVAL '${13 - nIdx} hours', NOW()
+        )
+      `, [
+        nIdx,
+        postTitle,
+        summary,
+        `${summary}\n\nKhán giả vui lòng kiểm tra mã vé QR trong mục Vé của tôi trước khi đến địa điểm tổ chức.`,
+        cat,
+        sbNewsCover(nIdx),
+        ev.id,
+        150 + nIdx * 42,
+        nIdx <= 2,
+        JSON.stringify(blocks),
+        JSON.stringify(attachments),
+      ]);
+    }
+
+    await client.query(`
+      INSERT INTO reports (
+        id, reporter_id, reporter_name, reporter_email, reporter_role,
+        target_type, target_id, target_title, reason, description, status, created_at, updated_at
+      ) VALUES
+        (1, 3, 'John Attendee', 'attendee@ticketflow.local', 'ATTENDEE', 'EVENT', '2', 'Saigon Jazz Night', 'MISLEADING', 'Kiểm tra lại thông tin giờ mở cửa chính thức trên banner sự kiện.', 'PENDING', NOW() - INTERVAL '6 hours', NOW()),
+        (2, 6, 'Dev Attendee', 'attendee@ticketflow.test', 'ATTENDEE', 'SYSTEM', NULL, 'Cổng thanh toán VNPay', 'TECHNICAL', 'Xác nhận trạng thái giao dịch khi người dùng quay lại từ ngân hàng.', 'RESOLVED', NOW() - INTERVAL '2 days', NOW());
+    `);
+
+    // 19. Populate Escrow Accounts for Financial Reconciliation & Immediate Refund Readiness
+    console.log('[SEED] Populating escrow accounts for events...');
+    await client.query(`
+      WITH event_financials AS (
+        SELECT 
+          e.id AS event_id,
+          COALESCE(SUM(o.total_gross) FILTER (WHERE o.status IN ('COMPLETED', 'REFUNDED')), 0) AS gross_rev,
+          COALESCE(SUM(o.total_refunded), 0) AS ref_amt,
+          COALESCE(e.commission_rate, 0.05) AS comm_rate
+        FROM events e
+        LEFT JOIN orders o ON e.id = o.event_id
+        WHERE e.deleted_at IS NULL
+        GROUP BY e.id, e.commission_rate
+      )
+      INSERT INTO escrow_accounts (
+        event_id, gross_revenue, refunded_amount, current_balance, commission_held,
+        payout_status, deficit_amount, updated_at
+      )
+      SELECT 
+        event_id,
+        gross_rev,
+        ref_amt,
+        GREATEST(0, gross_rev - ref_amt) AS current_balance,
+        ROUND(gross_rev * comm_rate, 2) AS commission_held,
+        CASE WHEN gross_rev < ref_amt THEN 'DEFICIT_RECOVERY' ELSE 'HOLDING' END AS payout_status,
+        GREATEST(0, ref_amt - gross_rev) AS deficit_amount,
+        NOW()
+      FROM event_financials
+      ON CONFLICT (event_id) DO UPDATE SET
+        gross_revenue = EXCLUDED.gross_revenue,
+        refunded_amount = EXCLUDED.refunded_amount,
+        current_balance = EXCLUDED.current_balance,
+        commission_held = EXCLUDED.commission_held,
+        payout_status = EXCLUDED.payout_status,
+        deficit_amount = EXCLUDED.deficit_amount,
+        updated_at = NOW();
+    `);
+
+    // 20. Synchronize All Relational Database Sequences
     console.log('[SEED] Synchronizing PostgreSQL sequence generators...');
     await client.query(`
       SELECT setval('users_id_seq', (SELECT COALESCE(MAX(id), 1) FROM users));
@@ -642,6 +818,13 @@ export async function seedDatabase() {
       SELECT setval('announcements_id_seq', (SELECT COALESCE(MAX(id), 1) FROM announcements));
       SELECT setval('notifications_id_seq', (SELECT COALESCE(MAX(id), 1) FROM notifications));
       SELECT setval('seat_reservations_id_seq', (SELECT COALESCE(MAX(id), 1) FROM seat_reservations));
+      SELECT setval('stars_id_seq', (SELECT COALESCE(MAX(id), 1) FROM stars));
+      SELECT setval('star_follows_id_seq', (SELECT COALESCE(MAX(id), 1) FROM star_follows));
+      SELECT setval('news_posts_id_seq', (SELECT COALESCE(MAX(id), 1) FROM news_posts));
+      SELECT setval('reports_id_seq', (SELECT COALESCE(MAX(id), 1) FROM reports));
+      SELECT setval('refund_requests_id_seq', (SELECT COALESCE(MAX(id), 1) FROM refund_requests));
+      SELECT setval('audit_logs_id_seq', (SELECT COALESCE(MAX(id), 1) FROM audit_logs));
+      SELECT setval('payment_transactions_id_seq', (SELECT COALESCE(MAX(id), 1) FROM payment_transactions));
     `);
 
     await client.query('COMMIT');

@@ -1,29 +1,45 @@
-import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
+import { useToast } from '../context/ToastContext';
 import { Icon } from '../components/ui/Icon';
+import { PasswordInput } from '../components/common/FormControls';
 
 export const LoginPage = () => {
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const location = useLocation();
+  const { user, login, loading: authLoading } = useAuth();
   const { t } = useLanguage();
+  const toast = useToast();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const redirectByRole = (userRole) => {
+  const searchParams = new URLSearchParams(location.search);
+  const redirectParam = searchParams.get('redirect');
+
+  const redirectAfterLogin = (userRole) => {
+    if (redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//')) {
+      navigate(redirectParam, { replace: true });
+      return;
+    }
     const role = (userRole || '').toUpperCase();
     if (role === 'ADMIN') {
-      navigate('/admin');
+      navigate('/admin', { replace: true });
     } else if (role === 'ORGANIZER') {
-      navigate('/organizer');
+      navigate('/organizer', { replace: true });
     } else {
-      navigate('/');
+      navigate('/', { replace: true });
     }
   };
+
+  useEffect(() => {
+    if (user && !authLoading) {
+      redirectAfterLogin(user.role);
+    }
+  }, [user, authLoading]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -31,24 +47,11 @@ export const LoginPage = () => {
       setLoading(true);
       setError(null);
       const res = await login(email, password);
-      redirectByRole(res?.user?.role);
+      toast.success('Đăng nhập thành công! Chào mừng trở lại.', 'Đăng nhập');
+      redirectAfterLogin(res?.user?.role);
     } catch (err) {
       setError(err.message || 'Đăng nhập không thành công. Vui lòng kiểm tra lại thông tin.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleQuickLogin = async (demoEmail, defaultRole) => {
-    setEmail(demoEmail);
-    setPassword('password123');
-    try {
-      setLoading(true);
-      setError(null);
-      const res = await login(demoEmail, 'password123');
-      redirectByRole(res?.user?.role || defaultRole);
-    } catch (err) {
-      setError(err.message || 'Đăng nhập nhanh thất bại.');
+      toast.error(err.message || 'Đăng nhập không thành công.', 'Đăng nhập');
     } finally {
       setLoading(false);
     }
@@ -59,8 +62,14 @@ export const LoginPage = () => {
       <div className="card auth-card">
         <div className="auth-card-header">
           <h1 className="panel-title">{t('auth.login_title', 'Đăng Nhập')}</h1>
-          <p className="auth-card-subtitle">Nhập thông tin tài khoản của bạn để tiếp tục</p>
         </div>
+
+        {redirectParam && (
+          <div className="alert alert-info mb-3 flex items-center gap-2">
+            <Icon name="info" size="xs" ariaHidden />
+            <span>Vui lòng đăng nhập tài khoản để tiếp tục.</span>
+          </div>
+        )}
 
         {error && (
           <div className="alert alert-error">
@@ -69,7 +78,7 @@ export const LoginPage = () => {
           </div>
         )}
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} aria-label="Biểu mẫu đăng nhập">
           <div className="form-group">
             <label htmlFor="email">{t('auth.email_label', 'Địa Chỉ Email')}</label>
             <input
@@ -89,27 +98,12 @@ export const LoginPage = () => {
 
           <div className="form-group">
             <label htmlFor="password">{t('auth.password_label', 'Mật Khẩu')}</label>
-            <div className="password-input-group">
-              <input
-                id="password"
-                type={showPassword ? 'text' : 'password'}
-                className="input"
-                required
-                autoComplete="current-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-              />
-              <button
-                type="button"
-                className="password-toggle-btn flex items-center justify-center"
-                onClick={() => setShowPassword(!showPassword)}
-                aria-pressed={showPassword}
-                aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-              >
-                <Icon name={showPassword ? 'eye-off' : 'eye'} size="sm" ariaHidden />
-              </button>
-            </div>
+            <PasswordInput
+              id="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete="current-password"
+            />
           </div>
 
           <button type="submit" className="btn btn-primary btn-block auth-submit-btn" disabled={loading}>
@@ -127,49 +121,11 @@ export const LoginPage = () => {
           </button>
         </form>
 
-        <div className="auth-demo-box">
-          <div className="auth-demo-header">
-            <span className="auth-demo-label">
-              <Icon name="sparkles" size="xs" ariaHidden />
-              <span>{t('auth.quick_demo', 'Tài khoản thử nghiệm:')}</span>
-            </span>
-          </div>
-          <div className="auth-demo-actions">
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm auth-demo-btn"
-              onClick={() => handleQuickLogin('attendee@ticketflow.local', 'ATTENDEE')}
-              disabled={loading}
-              title="Đăng nhập Khách Mua Vé (attendee@ticketflow.local)"
-            >
-              <span className="auth-demo-role">{t('role.attendee', 'Khách Mua Vé')}</span>
-              <span className="auth-demo-hint">attendee@</span>
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm auth-demo-btn"
-              onClick={() => handleQuickLogin('organizer@ticketflow.local', 'ORGANIZER')}
-              disabled={loading}
-              title="Đăng nhập Ban Tổ Chức (organizer@ticketflow.local)"
-            >
-              <span className="auth-demo-role">{t('role.organizer', 'Ban Tổ Chức')}</span>
-              <span className="auth-demo-hint">organizer@</span>
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm auth-demo-btn"
-              onClick={() => handleQuickLogin('admin@ticketflow.local', 'ADMIN')}
-              disabled={loading}
-              title="Đăng nhập Quản Trị Sàn (admin@ticketflow.local)"
-            >
-              <span className="auth-demo-role">{t('role.admin', 'Quản Trị Sàn')}</span>
-              <span className="auth-demo-hint">admin@</span>
-            </button>
-          </div>
-        </div>
-
         <p className="note auth-switch-note">
-          {t('auth.no_account', 'Chưa có tài khoản?')} <Link to="/register">{t('auth.register_now', 'Đăng ký tài khoản mới')}</Link>
+          {t('auth.no_account', 'Chưa có tài khoản?')}{' '}
+          <Link to={redirectParam ? `/register?redirect=${encodeURIComponent(redirectParam)}` : '/register'}>
+            {t('auth.register_now', 'Đăng ký tài khoản mới')}
+          </Link>
         </p>
       </div>
     </section>

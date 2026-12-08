@@ -1,8 +1,28 @@
 import React, { useState, useMemo } from 'react';
-import { api } from '../../services/api';
-import { formatDate } from '../../utils/display';
+import { formatDate, getInitials } from '../../utils/display';
 import { Modal } from '../Modal';
+import { SearchInput } from '../common/FormControls';
+import { KpiStatGrid } from '../common/PageHeader';
 import { Icon } from '../ui/Icon';
+
+const REPORT_STATUS_MAP = {
+  PENDING: { cls: 'badge-warning', label: 'Chờ xử lý' },
+  INVESTIGATING: { cls: 'badge-info', label: 'Đang xác minh' },
+  RESOLVED: { cls: 'badge-success', label: 'Đã giải quyết' },
+  DISMISSED: { cls: 'badge-secondary', label: 'Đã bác bỏ' },
+};
+
+const REPORT_REASON_LABELS = {
+  FRAUD: 'Lừa đảo / Giả mạo',
+  MISLEADING: 'Thông tin sai lệch',
+  INAPPROPRIATE: 'Nội dung phản cảm',
+  COPYRIGHT: 'Bản quyền',
+  POLICY_VIOLATION: 'Vi phạm chính sách',
+  TECHNICAL: 'Sự cố kỹ thuật',
+  HARASSMENT: 'Gây rối / Quấy rối',
+  SPAM: 'Spam vé',
+  PAYMENT: 'Khiếu nại thanh toán',
+};
 
 export const AdminReportsTab = ({
   reports = [],
@@ -12,7 +32,6 @@ export const AdminReportsTab = ({
   notify,
 }) => {
   const [statusFilter, setStatusFilter] = useState('ALL');
-  const [roleFilter, setRoleFilter] = useState('ALL');
   const [search, setSearch] = useState('');
 
   // Resolution modal state
@@ -21,46 +40,12 @@ export const AdminReportsTab = ({
   const [adminNotes, setAdminNotes] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  // Status badge helper
   const renderReportStatusBadge = (status) => {
-    switch (status) {
-      case 'PENDING':
-        return <span className="badge badge-warning">Chờ xử lý</span>;
-      case 'INVESTIGATING':
-        return <span className="badge badge-info">Đang xác minh</span>;
-      case 'RESOLVED':
-        return <span className="badge badge-success">Đã giải quyết</span>;
-      case 'DISMISSED':
-        return <span className="badge badge-secondary">Đã bác bỏ</span>;
-      default:
-        return <span className="badge badge-secondary">{status}</span>;
-    }
+    const meta = REPORT_STATUS_MAP[status];
+    return <span className={`badge ${meta ? meta.cls : 'badge-secondary'}`}>{meta ? meta.label : status}</span>;
   };
 
-  const renderReasonLabel = (reason) => {
-    switch (reason) {
-      case 'FRAUD':
-        return 'Lừa đảo / Giả mạo';
-      case 'MISLEADING':
-        return 'Thông tin sai lệch';
-      case 'INAPPROPRIATE':
-        return 'Nội dung phản cảm';
-      case 'COPYRIGHT':
-        return 'Bản quyền';
-      case 'POLICY_VIOLATION':
-        return 'Vi phạm chính sách';
-      case 'TECHNICAL':
-        return 'Sự cố kỹ thuật';
-      case 'HARASSMENT':
-        return 'Gây rối / Quấy rối';
-      case 'SPAM':
-        return 'Spam vé';
-      case 'PAYMENT':
-        return 'Khiếu nại thanh toán';
-      default:
-        return reason || 'Khác';
-    }
-  };
+  const renderReasonLabel = (reason) => REPORT_REASON_LABELS[reason] || reason || 'Khác';
 
   // Metrics
   const stats = useMemo(() => {
@@ -88,12 +73,9 @@ export const AdminReportsTab = ({
       const matchesStatus =
         statusFilter === 'ALL' || (r.status || 'PENDING').toUpperCase() === statusFilter.toUpperCase();
 
-      const matchesRole =
-        roleFilter === 'ALL' || (r.reporter_role || 'ATTENDEE').toUpperCase() === roleFilter.toUpperCase();
-
-      return matchesSearch && matchesStatus && matchesRole;
+      return matchesSearch && matchesStatus;
     });
-  }, [reports, search, statusFilter, roleFilter]);
+  }, [reports, search, statusFilter]);
 
   const handleOpenResolve = (rep) => {
     setResolvingReport(rep);
@@ -122,182 +104,144 @@ export const AdminReportsTab = ({
 
   return (
     <div className="stack" role="tabpanel" id="admin-reports-panel">
-      {/* Metrics Row */}
-      <div className="grid grid-4 gap-md mb-md">
-        <div className="card stat-card p-md">
-          <div className="flex justify-between items-center mb-xs">
-            <span className="text-xs muted font-semibold">Tổng Báo Cáo</span>
-            <Icon name="shield" size="xs" className="text-primary" ariaHidden />
+      {/* 4-in-a-row Executive KPI Grid */}
+      <KpiStatGrid
+        cards={[
+          { icon: 'shield', bg: 'rgba(99, 102, 241, 0.1)', color: '#6366f1', title: 'Tổng báo cáo', value: stats.total, unit: 'khiếu nại', valueCls: 'text-main', footLeft: 'Toàn sàn tiếp nhận', footRight: '100%', footCls: 'text-good' },
+          { icon: 'alert', bg: 'rgba(245, 158, 11, 0.1)', color: '#d97706', title: 'Chờ xử lý', value: stats.pending, unit: 'chưa duyệt', valueCls: 'text-amber', footLeft: 'Cần Admin thẩm định', footRight: `${stats.total ? Math.round((stats.pending / stats.total) * 100) : 0}% tồn đọng`, footCls: 'text-amber' },
+          { icon: 'clock', bg: 'rgba(6, 182, 212, 0.1)', color: '#06b6d4', title: 'Đang xác minh', value: stats.investigating, unit: 'vụ việc', valueCls: 'text-info', footLeft: 'Thu thập chứng cứ', footRight: `${stats.total ? Math.round((stats.investigating / stats.total) * 100) : 0}%`, footCls: 'text-info' },
+          { icon: 'check', bg: 'rgba(16, 185, 129, 0.1)', color: '#10b981', title: 'Đã giải quyết', value: stats.resolved, unit: 'đã xử lý', valueCls: 'text-good', footLeft: 'Đã có phán quyết', footRight: `${stats.total ? Math.round((stats.resolved / stats.total) * 100) : 0}% hoàn thành`, footCls: 'text-good' },
+        ]}
+      />
+
+      <section className="admin-table-card">
+        {/* Filter and Search Bar */}
+        <div className="admin-toolbar flex justify-between items-center flex-wrap gap-md">
+          <div className="admin-toolbar-left flex items-center gap-sm flex-wrap flex-1">
+            <SearchInput
+              id="admin-reports-search"
+              value={search}
+              onChange={setSearch}
+              placeholder="Tìm theo sự kiện, người gửi, nội dung..."
+              ariaLabel="Tìm theo sự kiện, người gửi, nội dung"
+            />
+
+            {/* Status Filter Pills */}
+            <div className="filter-pills flex items-center gap-xs flex-wrap" role="group" aria-label="Lọc theo trạng thái báo cáo">
+              {[
+                { key: 'ALL', label: 'Tất cả', count: stats.total },
+                { key: 'PENDING', label: 'Chờ xử lý', count: stats.pending },
+                { key: 'INVESTIGATING', label: 'Đang xác minh', count: stats.investigating },
+                { key: 'RESOLVED', label: 'Đã giải quyết', count: stats.resolved },
+                { key: 'DISMISSED', label: 'Đã bác bỏ', count: stats.dismissed },
+              ].map(({ key, label, count }) => (
+                <button
+                  key={key}
+                  type="button"
+                  className={`filter-pill ${statusFilter === key ? 'active' : ''}`}
+                  onClick={() => setStatusFilter(key)}
+                >
+                  {label} ({count})
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="text-2xl font-bold">{stats.total}</div>
-          <span className="text-2xs muted mt-1">Từ Khán giả & Ban tổ chức</span>
         </div>
-
-        <div className="card stat-card p-md">
-          <div className="flex justify-between items-center mb-xs">
-            <span className="text-xs muted font-semibold">Chờ Xử Lý</span>
-            <span className="badge badge-warning text-xs">Mới</span>
-          </div>
-          <div className="text-2xl font-bold text-warning">{stats.pending}</div>
-          <span className="text-2xs muted mt-1">Cần Admin thẩm định</span>
-        </div>
-
-        <div className="card stat-card p-md">
-          <div className="flex justify-between items-center mb-xs">
-            <span className="text-xs muted font-semibold">Đang Xác Minh</span>
-            <span className="badge badge-info text-xs">Tiến trình</span>
-          </div>
-          <div className="text-2xl font-bold text-info">{stats.investigating}</div>
-          <span className="text-2xs muted mt-1">Đang liên hệ các bên</span>
-        </div>
-
-        <div className="card stat-card p-md">
-          <div className="flex justify-between items-center mb-xs">
-            <span className="text-xs muted font-semibold">Đã Giải Quyết</span>
-            <span className="badge badge-success text-xs">Hoàn tất</span>
-          </div>
-          <div className="text-2xl font-bold text-success">{stats.resolved}</div>
-          <span className="text-2xs muted mt-1">Đã xử lý hoặc chế tài</span>
-        </div>
-      </div>
-
-      {/* Filter and Search Bar */}
-      <div className="card p-md mb-md flex justify-between items-center flex-wrap gap-md">
-        <div className="flex items-center gap-xs flex-wrap">
-          <button
-            type="button"
-            className={`btn btn-xs ${statusFilter === 'ALL' ? 'btn-primary' : 'btn-secondary'}`}
-            onClick={() => setStatusFilter('ALL')}
-          >
-            Tất cả ({stats.total})
-          </button>
-          <button
-            type="button"
-            className={`btn btn-xs ${statusFilter === 'PENDING' ? 'btn-primary' : 'btn-secondary'}`}
-            onClick={() => setStatusFilter('PENDING')}
-          >
-            Chờ xử lý ({stats.pending})
-          </button>
-          <button
-            type="button"
-            className={`btn btn-xs ${statusFilter === 'INVESTIGATING' ? 'btn-primary' : 'btn-secondary'}`}
-            onClick={() => setStatusFilter('INVESTIGATING')}
-          >
-            Đang xác minh ({stats.investigating})
-          </button>
-          <button
-            type="button"
-            className={`btn btn-xs ${statusFilter === 'RESOLVED' ? 'btn-primary' : 'btn-secondary'}`}
-            onClick={() => setStatusFilter('RESOLVED')}
-          >
-            Đã giải quyết ({stats.resolved})
-          </button>
-          <button
-            type="button"
-            className={`btn btn-xs ${statusFilter === 'DISMISSED' ? 'btn-primary' : 'btn-secondary'}`}
-            onClick={() => setStatusFilter('DISMISSED')}
-          >
-            Đã bác bỏ ({stats.dismissed})
-          </button>
-        </div>
-
-        <div className="flex items-center gap-sm flex-wrap">
-          <select
-            className="select select-sm text-xs"
-            value={roleFilter}
-            onChange={(e) => setRoleFilter(e.target.value)}
-            aria-label="Lọc theo người gửi"
-          >
-            <option value="ALL">Mọi người gửi</option>
-            <option value="ATTENDEE">Từ Khách mua vé (Attendee)</option>
-            <option value="ORGANIZER">Từ Ban tổ chức (Organizer)</option>
-          </select>
-
-          <input
-            type="search"
-            className="input input-sm text-xs"
-            placeholder="Tìm theo sự kiện, người gửi, nội dung..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            style={{ minWidth: '220px' }}
-          />
-
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm flex items-center gap-1"
-            onClick={onReload}
-            title="Tải lại danh sách"
-          >
-            <Icon name="refresh" size="xs" ariaHidden />
-            <span>Tải lại</span>
-          </button>
-        </div>
-      </div>
 
       {/* Reports Table */}
       {loading ? (
-        <div className="card loading-state p-xl text-center text-muted">
+        <div className="p-xl text-center text-muted">
           Đang tải danh sách báo cáo vi phạm...
         </div>
       ) : filteredReports.length === 0 ? (
-        <div className="card empty-state p-xl text-center">
-          <div className="empty-icon text-muted mb-sm">
-            <Icon name="shield" size="xl" ariaHidden />
+        <div className="empty-state p-xl text-center" style={{ padding: '3.5rem 1.5rem' }}>
+          <div
+            className="empty-icon text-muted mb-sm mx-auto flex items-center justify-center"
+            style={{
+              width: '64px',
+              height: '64px',
+              borderRadius: '50%',
+              background: 'rgba(13, 148, 136, 0.1)',
+              color: '#0d9488',
+            }}
+          >
+            <Icon name="shield" size="lg" ariaHidden />
           </div>
-          <h3>Không tìm thấy báo cáo nào</h3>
-          <p className="muted text-sm m-0">
-            {search || statusFilter !== 'ALL' || roleFilter !== 'ALL'
+          <h3 className="text-base font-bold text-slate-800 dark:text-slate-200 mt-2 mb-1">
+            Không tìm thấy báo cáo nào
+          </h3>
+          <p className="muted text-sm m-0 max-w-md mx-auto">
+            {search || statusFilter !== 'ALL'
               ? 'Không có báo cáo nào khớp với bộ lọc hiện tại.'
               : 'Hiện không có báo cáo vi phạm nào đang chờ xử lý trên sàn.'}
           </p>
         </div>
       ) : (
-        <div className="card p-0 overflow-hidden" style={{ overflowX: 'auto' }}>
-          <table className="table w-full">
+        <div className="admin-table-container">
+          <table className="data-table admin-modern-table" style={{ width: '100%', minWidth: '850px' }}>
             <thead>
               <tr>
                 <th style={{ width: '60px' }}>ID</th>
-                <th>Người Báo Cáo</th>
-                <th>Đối Tượng Vi Phạm</th>
-                <th>Lý Do</th>
-                <th>Nội Dung Phản Ánh</th>
-                <th>Trạng Thái</th>
-                <th>Thời Gian</th>
-                <th style={{ textAlign: 'right', minWidth: '110px' }}>Hành Động</th>
+                <th style={{ minWidth: '160px' }}>Người Báo Cáo</th>
+                <th style={{ minWidth: '170px' }}>Đối Tượng Vi Phạm</th>
+                <th style={{ width: '140px' }}>Lý Do</th>
+                <th style={{ minWidth: '220px' }}>Nội Dung Phản Ánh</th>
+                <th style={{ width: '120px' }}>Trạng Thái</th>
+                <th style={{ width: '130px' }}>Thời Gian</th>
+                <th style={{ textAlign: 'right', minWidth: '100px' }}>Hành Động</th>
               </tr>
             </thead>
             <tbody>
               {filteredReports.map((rep) => (
-                <tr key={rep.id} style={{ background: rep.status === 'PENDING' ? 'rgba(234, 179, 8, 0.04)' : undefined }}>
-                  <td className="font-mono text-xs font-bold">#{rep.id}</td>
+                <tr key={rep.id} className={rep.status === 'PENDING' ? 'row-pending' : ''}>
                   <td>
-                    <div className="text-xs font-semibold text-foreground">
-                      {rep.reporter_name || 'Khách ẩn danh'}
-                    </div>
-                    {rep.reporter_email && (
-                      <div className="text-2xs muted">{rep.reporter_email}</div>
-                    )}
-                    <span
-                      className={`badge text-2xs mt-1 ${
-                        rep.reporter_role === 'ORGANIZER' ? 'badge-primary' : 'badge-secondary'
-                      }`}
-                    >
-                      {rep.reporter_role === 'ORGANIZER' ? 'Ban Tổ Chức' : 'Khách Mua Vé'}
+                    <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 inline-block">
+                      #{rep.id}
                     </span>
                   </td>
                   <td>
-                    <div className="text-xs font-semibold text-foreground" style={{ maxWidth: '200px' }}>
-                      <span className="badge badge-outline text-2xs mr-1">
-                        {rep.target_type === 'EVENT' ? 'Sự kiện' : rep.target_type === 'ATTENDEE' ? 'Khách' : 'Hệ thống'}
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className={`admin-avatar ${rep.reporter_role === 'ORGANIZER' ? 'admin-avatar-organizer' : 'admin-avatar-attendee'} shrink-0`}
+                        style={{ width: '32px', height: '32px', fontSize: '0.75rem', fontWeight: 600 }}
+                        aria-hidden="true"
+                      >
+                        {getInitials(rep.reporter_name, rep.reporter_email)}
                       </span>
-                      {rep.target_title || `#${rep.target_id || ''}`}
+                      <div className="min-w-0">
+                        <div className="font-semibold text-sm text-slate-900 dark:text-slate-100 truncate">
+                          {rep.reporter_name || 'Khách ẩn danh'}
+                        </div>
+                        {rep.reporter_email && (
+                          <div className="text-xs text-slate-500 dark:text-slate-400 truncate">{rep.reporter_email}</div>
+                        )}
+                        <span
+                          className={`badge text-2xs mt-0.5 ${
+                            rep.reporter_role === 'ORGANIZER' ? 'badge-primary' : 'badge-secondary'
+                          }`}
+                        >
+                          {rep.reporter_role === 'ORGANIZER' ? 'Ban Tổ Chức' : 'Khách Mua Vé'}
+                        </span>
+                      </div>
                     </div>
-                    {rep.target_id && (
-                      <div className="text-2xs muted mt-05">Mã mục tiêu: #{rep.target_id}</div>
-                    )}
                   </td>
                   <td>
-                    <span className="badge badge-warning text-2xs font-semibold">
+                    <div className="text-xs text-foreground min-w-0" style={{ maxWidth: '220px' }}>
+                      <div className="flex items-center gap-1 mb-0.5">
+                        <span className="text-2xs text-muted font-medium">
+                          {rep.target_type === 'EVENT' ? 'Sự kiện' : rep.target_type === 'ATTENDEE' ? 'Khách' : 'Hệ thống'}
+                        </span>
+                      </div>
+                      <div className="font-medium text-slate-800 dark:text-slate-200 truncate" title={rep.target_title || `#${rep.target_id || ''}`}>
+                        {rep.target_title || `Đối tượng #${rep.target_id || ''}`}
+                      </div>
+                      {rep.target_id && (
+                        <div className="text-2xs text-slate-400 font-mono mt-0.5">Mã: #{rep.target_id}</div>
+                      )}
+                    </div>
+                  </td>
+                  <td>
+                    <span className="text-xs text-slate-700 dark:text-slate-300 font-medium whitespace-nowrap">
                       {renderReasonLabel(rep.reason)}
                     </span>
                   </td>
@@ -312,14 +256,18 @@ export const AdminReportsTab = ({
                     )}
                   </td>
                   <td>{renderReportStatusBadge(rep.status)}</td>
-                  <td className="text-2xs muted whitespace-nowrap">
-                    {formatDate(rep.created_at)}
+                  <td>
+                    <div className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">
+                      <Icon name="calendar" size="xs" className="text-slate-400 shrink-0" ariaHidden />
+                      <span className="font-mono">{formatDate(rep.created_at)}</span>
+                    </div>
                   </td>
-                  <td style={{ textAlign: 'right' }}>
+                  <td className="text-right">
                     <button
                       type="button"
-                      className="btn btn-xs btn-primary inline-flex items-center gap-1"
+                      className="btn btn-xs btn-primary inline-flex items-center gap-1.5 font-medium shadow-xs hover:shadow transition-all"
                       onClick={() => handleOpenResolve(rep)}
+                      title="Thẩm định và giải quyết báo cáo"
                     >
                       <Icon name="edit" size="xs" ariaHidden />
                       <span>Xử lý</span>
@@ -331,6 +279,7 @@ export const AdminReportsTab = ({
           </table>
         </div>
       )}
+      </section>
 
       {/* Admin Report Resolution Modal */}
       <Modal
@@ -409,19 +358,7 @@ export const AdminReportsTab = ({
               >
                 {submitting ? (
                   <>
-                    <span
-                      className="spinner-sm"
-                      aria-hidden="true"
-                      style={{
-                        display: 'inline-block',
-                        width: '0.85rem',
-                        height: '0.85rem',
-                        border: '2px solid currentColor',
-                        borderRightColor: 'transparent',
-                        borderRadius: '50%',
-                        animation: 'spin 0.75s linear infinite',
-                      }}
-                    />
+                    <span className="spinner spinner-sm" aria-hidden="true" />
                     <span>Đang cập nhật...</span>
                   </>
                 ) : (

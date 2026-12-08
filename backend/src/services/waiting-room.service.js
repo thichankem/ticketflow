@@ -45,12 +45,7 @@ class WaitingRoomService {
    * Check if event requires waiting room
    */
   isWaitingRoomActive(eventId) {
-    const numEventId = Number(eventId);
-    return this.highTrafficConfigs.has(numEventId);
-  }
-
-  isQueueActive(eventId) {
-    return this.isWaitingRoomActive(eventId);
+    return this.highTrafficConfigs.has(Number(eventId));
   }
 
   /**
@@ -147,41 +142,6 @@ class WaitingRoomService {
       estimated_wait_seconds: estimatedWaitSeconds,
       message: `You are at position #${position} in the waiting room. Please keep this screen open.`,
     };
-  }
-
-  /**
-   * Verify admission token before booking
-   */
-  verifyAdmissionToken(eventId, token) {
-    const numEventId = Number(eventId);
-    if (!this.highTrafficConfigs.has(numEventId)) {
-      return true;
-    }
-    if (!token) return false;
-    const queue = this.queues.get(numEventId) || [];
-    const entry = queue.find((i) => i.token === token && i.admitted);
-    if (!entry) return false;
-    if (entry.consumed) return false; // Token already consumed for an order
-    // Check 15m expiration
-    return Date.now() - entry.admittedAt <= 15 * 60 * 1000;
-  }
-
-  /**
-   * Consume admission token upon successful order reservation
-   */
-  consumeAdmissionToken(eventId, token) {
-    const numEventId = Number(eventId);
-    if (!this.highTrafficConfigs.has(numEventId) || !token) {
-      return true;
-    }
-    const queue = this.queues.get(numEventId) || [];
-    const entry = queue.find((i) => i.token === token && i.admitted);
-    if (entry) {
-      entry.consumed = true;
-      entry.consumedAt = Date.now();
-      return true;
-    }
-    return false;
   }
 }
 

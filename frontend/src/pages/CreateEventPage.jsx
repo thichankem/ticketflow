@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { api } from '../services/api';
 import { useLanguage } from '../context/LanguageContext';
+import { useToast } from '../context/ToastContext';
 import { EventForm } from '../components/events/EventForm';
 import { PageHeader } from '../components/common/PageHeader';
 import { Icon } from '../components/ui/Icon';
@@ -9,6 +10,7 @@ import { Icon } from '../components/ui/Icon';
 export const CreateEventPage = () => {
   const { t } = useLanguage();
   const navigate = useNavigate();
+  const toast = useToast();
   const [errorNotice, setErrorNotice] = useState(null);
 
   const handleSave = async (formData) => {
@@ -16,6 +18,7 @@ export const CreateEventPage = () => {
     try {
       const res = await api.events.create(formData);
       const createdEvent = res?.event || res;
+      toast.success(`Sự kiện "${createdEvent.title || formData.title}" đã được tạo thành công!`, 'Tạo sự kiện');
       navigate('/organizer', {
         state: {
           notice: `Sự kiện "${createdEvent.title || formData.title}" đã được tạo thành công!`,
@@ -24,6 +27,7 @@ export const CreateEventPage = () => {
       });
     } catch (err) {
       setErrorNotice(err.message || 'Lỗi khi tạo sự kiện. Vui lòng thử lại.');
+      toast.error(err.message || 'Lỗi khi tạo sự kiện. Vui lòng thử lại.', 'Tạo sự kiện');
       throw err;
     }
   };
@@ -39,7 +43,6 @@ export const CreateEventPage = () => {
 
       <PageHeader
         title="Tạo Sự Kiện Mới"
-        subtitle="Thiết lập thông tin sự kiện, hình ảnh quảng bá và cấu hình hạng vé mở bán."
       />
 
       {errorNotice && (

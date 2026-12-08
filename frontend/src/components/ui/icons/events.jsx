@@ -12,14 +12,6 @@ export const MapPinIcon = () => (
   </>
 );
 
-export const MapIcon = () => (
-  <>
-    <polygon points="1 6 8 2 15 6 22 2 22 18 15 22 8 18 1 22" />
-    <line x1="8" y1="2" x2="8" y2="18" />
-    <line x1="15" y1="6" x2="15" y2="22" />
-  </>
-);
-
 export const UsersIcon = () => (
   <>
     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />

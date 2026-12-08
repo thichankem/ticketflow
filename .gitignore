@@ -4,6 +4,8 @@
 node_modules/
 .pnp
 .pnp.js
+.venv/
+venv/
 
 # ============================================================
 # BUILD OUTPUTS
@@ -18,18 +20,25 @@ backend/dist/
 public/build/
 public/hot/
 public/storage/
+backend/public/
+*.tsbuildinfo
 
 # ============================================================
 # ENVIRONMENT & SECRETS
 # ============================================================
 .env
 .env.*
-!.env.example
-!.env.*.example
 *.env.local
 *.env.development.local
 *.env.test.local
 *.env.production.local
+.env.backup
+.env.production
+.env.staging
+.env.production.*
+.env.staging.*
+!.env.example
+!.env.*.example
 
 # ============================================================
 # LOGS
@@ -43,9 +52,11 @@ pnpm-debug.log*
 lerna-debug.log*
 
 # ============================================================
-# MARKDOWN DOCS (reports, audits, notes)
+# MARKDOWN DOCS, AUDITS & REPORTS
 # ============================================================
 *.md
+audit/
+docs/
 
 # ============================================================
 # OS FILES
@@ -73,6 +84,8 @@ desktop.ini
 *.sw?
 *.swp
 *.bak
+*.orig
+*.rej
 *~
 
 # ============================================================
@@ -94,9 +107,10 @@ playwright-report/
 playwright/.cache/
 
 # ============================================================
-# CACHE & TEMP
+# CACHE, TEMP & PYTHON
 # ============================================================
 .cache/
+.vite/
 .temp/
 .tmp/
 tmp/
@@ -107,6 +121,19 @@ tmp_translate/
 .parcelcache/
 .turbo/
 .nx/cache
+.ruff_cache/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# ============================================================
+# LOCAL DATABASE FILES
+# ============================================================
+*.sqlite
+*.sqlite3
+*.db
 
 # ============================================================
 # RUNTIME / PACKAGE MANAGERS
@@ -143,11 +170,6 @@ auth.json
 /storage/*.key
 /app-back/
 /openapi.json
-.env.backup
-.env.production
-.env.staging
-.env.production.*
-.env.staging.*
 
 # ============================================================
 # AI AGENT / TOOLS (không cần track)
@@ -156,6 +178,13 @@ auth.json
 .claude/
 .amp/
 .amp/portals/
+.freebuff/
+.cursor/
+.windsurf/
+.gemini/
+.codex/
+.antigravity/
+.aider*
 prompts/
 plans/
 playground/
@@ -165,13 +194,15 @@ release-notes.md
 todo.md
 
 # ============================================================
-# MISC ARTIFACTS
+# GENERATED ASSETS & MISC ARTIFACTS
 # ============================================================
+generated_assets/
+/database/
+.pgdata/
+**/.pgdata/
 artifacts/
 uiux-audit/
 *.zip
 *.tar.gz
 *.rar
-
-.vercel
-.env*
+*.7z

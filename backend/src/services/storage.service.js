@@ -1,7 +1,15 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import sharp from 'sharp';
-import { supabase, SUPABASE_STORAGE_BUCKET } from '../config/supabase.js';
+import { supabase, SUPABASE_STORAGE_BUCKET, isSupabaseConfigured } from '../config/supabase.js';
 import { query } from '../config/db.js';
+import { httpError, assertEventOwnership } from '../utils/http.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const LOCAL_UPLOADS_DIR = path.resolve(__dirname, '../../public/uploads');
 
 export const ALLOWED_IMAGE_MIME_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 
@@ -17,6 +25,7 @@ export const IMAGE_DIMENSION_LIMITS = {
   cover: { maxWidth: 1600, maxHeight: 1600 },
   banner: { maxWidth: 1920, maxHeight: 1080 },
   blog: { maxWidth: 1400, maxHeight: 1400 },
+  avatar: { maxWidth: 512, maxHeight: 512 },
   default: { maxWidth: 1600, maxHeight: 1600 },
 };
 
@@ -79,51 +88,46 @@ class StorageService {
    * @param {string} mediaType - 'cover' | 'banner' | 'blog'
    * @returns {Promise<{ buffer: Buffer, width: number, height: number, size: number, format: string, mimeType: string, originalSize: number }>}
    */
+  _requireMediaEditor(user, authMsg, forbiddenMsg) {
+    if (!user) throw httpError(401, authMsg);
+    const role = (user.role || '').toUpperCase();
+    if (role !== 'ORGANIZER' && role !== 'ADMIN') throw httpError(403, forbiddenMsg);
+    return {
+      role,
+      accountId: Number(user.account_id || user.accountId || user.id || 1),
+    };
+  }
+
+  async _loadOwnedEvent(eventId, role, accountId, forbiddenMsg) {
+    const evRes = await query('SELECT id, account_id, cover, banner FROM events WHERE id = $1', [eventId]);
+    return assertEventOwnership(evRes.rows[0], { role, account_id: accountId }, 'Event does not exist.', forbiddenMsg);
+  }
+
   async optimizeImage(buffer, mediaType = 'cover') {
     if (!Buffer.isBuffer(buffer) || buffer.length < 12) {
-      const err = new Error('Invalid image file or empty file payload.');
-      err.statusCode = 400;
-      throw err;
+      throw httpError(400, 'Invalid image file or empty file payload.');
     }
-
     if (buffer.length > MAX_FILE_SIZE_BYTES) {
-      const err = new Error(
-        `File size (${(buffer.length / 1024 / 1024).toFixed(1)}MB) exceeds maximum limit allowed (10MB).`
-      );
-      err.statusCode = 400;
-      throw err;
+      throw httpError(400, `File size (${(buffer.length / 1024 / 1024).toFixed(1)}MB) exceeds maximum limit allowed (10MB).`);
     }
 
     const detected = this.detectMagicBytes(buffer);
     if (!detected || !ALLOWED_IMAGE_MIME_TYPES.includes(detected)) {
-      const err = new Error(
-        'Unsupported file format. System only accepts PNG, JPEG, or WebP images.'
-      );
-      err.statusCode = 400;
-      throw err;
+      throw httpError(400, 'Unsupported file format. System only accepts PNG, JPEG, or WebP images.');
     }
 
     const limits = IMAGE_DIMENSION_LIMITS[mediaType] || IMAGE_DIMENSION_LIMITS.default;
-
     let imageInstance;
     let metadata;
     try {
-      imageInstance = sharp(buffer, {
-        failOn: 'error',
-        limitInputPixels: MAX_IMAGE_PIXELS,
-      });
+      imageInstance = sharp(buffer, { failOn: 'error', limitInputPixels: MAX_IMAGE_PIXELS });
       metadata = await imageInstance.metadata();
     } catch (sharpErr) {
-      const err = new Error(`Cannot decode image file or file is corrupted: ${sharpErr.message}`);
-      err.statusCode = 400;
-      throw err;
+      throw httpError(400, `Cannot decode image file or file is corrupted: ${sharpErr.message}`);
     }
 
-    const allowedFormats = ['jpeg', 'png', 'webp'];
-    if (!metadata.format || !allowedFormats.includes(metadata.format)) {
-      const err = new Error('Only PNG, JPEG, or WebP image formats are accepted.');
-      err.statusCode = 400;
-      throw err;
+    if (!metadata.format || !['jpeg', 'png', 'webp'].includes(metadata.format)) {
+      throw httpError(400, 'Only PNG, JPEG, or WebP image formats are accepted.');
     }
 
     // Auto-rotate according to EXIF, strip metadata, resize preserving aspect ratio, convert to WebP
@@ -197,6 +201,91 @@ class StorageService {
     return trimmed.replace(/^\/+/, '');
   }
 
+  _decodeImageInput({ fileData, fileName, mimeType }) {
+    let rawBuffer;
+    if (Buffer.isBuffer(fileData)) {
+      rawBuffer = fileData;
+    } else if (typeof fileData === 'string') {
+      const cleanBase64 = fileData.includes(';base64,') ? fileData.split(';base64,')[1] : fileData;
+      rawBuffer = Buffer.from(cleanBase64, 'base64');
+    } else {
+      throw httpError(400, 'Invalid image upload payload.');
+    }
+
+    const lowerName = (fileName || '').toLowerCase();
+    const lowerMime = (mimeType || '').toLowerCase();
+    if (lowerMime.startsWith('video/') || /\.(mp4|mov|avi|mkv|webm|flv|wmv|m4v|3gp)$/i.test(lowerName)) {
+      throw httpError(400, 'Video upload not allowed. System only supports image files (PNG, JPEG, WebP).');
+    }
+    if (lowerMime === 'application/pdf' || /\.pdf$/i.test(lowerName)) {
+      throw httpError(400, 'Do not upload PDF files as event images. Please upload documents in event attachments.');
+    }
+    return rawBuffer;
+  }
+
+  _writeLocalFile(bucket, storagePath, buffer) {
+    const safeRel = this.extractStoragePath(storagePath).replace(/^\/+/, '');
+    if (!safeRel || safeRel.includes('..')) throw httpError(400, 'Invalid storage path.');
+    const targetPath = path.resolve(LOCAL_UPLOADS_DIR, bucket, safeRel);
+    if (!targetPath.startsWith(LOCAL_UPLOADS_DIR)) throw httpError(400, 'Invalid storage target.');
+    fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+    fs.writeFileSync(targetPath, buffer);
+    return `/uploads/${bucket}/${safeRel}`;
+  }
+
+  async _storeObject({ bucket, storagePath, buffer, contentType, cacheControl = 'public, max-age=31536000, immutable', upsert = false }) {
+    if (!isSupabaseConfigured || !supabase) {
+      const localUrl = this._writeLocalFile(bucket, storagePath, buffer);
+      return { path: storagePath, publicUrl: localUrl, isLocal: true };
+    }
+
+    const { data, error } = await supabase.storage
+      .from(bucket)
+      .upload(storagePath, buffer, { contentType, cacheControl, upsert });
+
+    if (error) {
+      throw httpError(502, `Failed to upload to Supabase Storage: ${error.message}`);
+    }
+
+    return {
+      path: data?.path || storagePath,
+      publicUrl: this.getPublicUrl(bucket, storagePath),
+      isLocal: false,
+    };
+  }
+
+  /**
+   * Uploads an authenticated user's profile avatar (allowed for any role).
+   */
+  async uploadUserAvatar({ fileData, fileName, mimeType, user }) {
+    if (!user?.id) throw httpError(401, 'Authentication required to upload avatar.');
+    const rawBuffer = this._decodeImageInput({ fileData, fileName, mimeType });
+    const optimized = await this.optimizeImage(rawBuffer, 'avatar');
+    const storagePath = `avatars/user-${Number(user.id)}/${crypto.randomUUID()}.webp`;
+    const bucket = SUPABASE_STORAGE_BUCKET || 'event-images';
+    const stored = await this._storeObject({
+      bucket,
+      storagePath,
+      buffer: optimized.buffer,
+      contentType: 'image/webp',
+    });
+
+    return {
+      success: true,
+      url: stored.publicUrl,
+      path: stored.path,
+      key: stored.path,
+      metadata: {
+        width: optimized.width,
+        height: optimized.height,
+        size: optimized.size,
+        originalSize: optimized.originalSize,
+        mimeType: 'image/webp',
+        format: 'webp',
+      },
+    };
+  }
+
   /**
    * Uploads an event marketing image (Cover, Banner, Blog media) to Supabase Storage:
    * 1. Verifies caller authorization and event ownership
@@ -216,75 +305,25 @@ class StorageService {
    * @returns {Promise<{ success: boolean, url: string, path: string, key: string, metadata: Object }>}
    */
   async uploadEventImage({ fileData, fileName, mimeType, eventId, mediaType = 'cover', user }) {
-    if (!user) {
-      const err = new Error('Authentication required to upload image.');
-      err.statusCode = 401;
-      throw err;
-    }
+    const { role, accountId } = this._requireMediaEditor(
+      user,
+      'Authentication required to upload image.',
+      'Only Organizers or Administrators can upload event images.'
+    );
 
-    const role = (user.role || '').toUpperCase();
-    if (role !== 'ORGANIZER' && role !== 'ADMIN') {
-      const err = new Error('Only Organizers or Administrators can upload event images.');
-      err.statusCode = 403;
-      throw err;
-    }
+    const rawBuffer = this._decodeImageInput({ fileData, fileName, mimeType });
 
-    const accountId = Number(user.account_id || user.accountId || user.id || 1);
-
-    // Convert payload to Buffer
-    let rawBuffer;
-    if (Buffer.isBuffer(fileData)) {
-      rawBuffer = fileData;
-    } else if (typeof fileData === 'string') {
-      const cleanBase64 = fileData.includes(';base64,') ? fileData.split(';base64,')[1] : fileData;
-      rawBuffer = Buffer.from(cleanBase64, 'base64');
-    } else {
-      const err = new Error('Invalid image upload payload.');
-      err.statusCode = 400;
-      throw err;
-    }
-
-    // Explicit video and PDF rejections with descriptive messages
-    const lowerName = (fileName || '').toLowerCase();
-    const lowerMime = (mimeType || '').toLowerCase();
-    if (
-      lowerMime.startsWith('video/') ||
-      /\.(mp4|mov|avi|mkv|webm|flv|wmv|m4v|3gp)$/i.test(lowerName)
-    ) {
-      const err = new Error(
-        'Video upload not allowed. System only supports image files (PNG, JPEG, WebP).'
-      );
-      err.statusCode = 400;
-      throw err;
-    }
-    if (lowerMime === 'application/pdf' || /\.pdf$/i.test(lowerName)) {
-      const err = new Error(
-        'Do not upload PDF files as event images. Please upload documents in event attachments.'
-      );
-      err.statusCode = 400;
-      throw err;
-    }
-
-    // If eventId provided, verify ownership
     let existingEvent = null;
     let numEventId = null;
     if (eventId) {
       numEventId = parseInt(eventId, 10);
       if (Number.isFinite(numEventId)) {
-        const evRes = await query('SELECT id, account_id, cover, banner FROM events WHERE id = $1', [
+        existingEvent = await this._loadOwnedEvent(
           numEventId,
-        ]);
-        if (evRes.rows.length === 0) {
-          const err = new Error('Event does not exist.');
-          err.statusCode = 404;
-          throw err;
-        }
-        existingEvent = evRes.rows[0];
-        if (role !== 'ADMIN' && Number(existingEvent.account_id) !== accountId) {
-          const err = new Error('You do not have permission to edit images for this event.');
-          err.statusCode = 403;
-          throw err;
-        }
+          role,
+          accountId,
+          'You do not have permission to edit images for this event.'
+        );
       }
     }
 
@@ -296,23 +335,14 @@ class StorageService {
     const targetScope = numEventId || `draft-${accountId}-${Date.now()}`;
     const storagePath = this.generateStoragePath(targetScope, normalizedType);
 
-    // Upload to Supabase Storage
     const bucket = SUPABASE_STORAGE_BUCKET || 'event-images';
-    const { data: uploadData, error: uploadError } = await supabase.storage
-      .from(bucket)
-      .upload(storagePath, optimized.buffer, {
-        contentType: 'image/webp',
-        cacheControl: 'public, max-age=31536000, immutable',
-        upsert: false,
-      });
-
-    if (uploadError) {
-      const err = new Error(`Failed to upload image to Supabase Storage: ${uploadError.message}`);
-      err.statusCode = 502;
-      throw err;
-    }
-
-    const publicUrl = this.getPublicUrl(bucket, storagePath);
+    const stored = await this._storeObject({
+      bucket,
+      storagePath,
+      buffer: optimized.buffer,
+      contentType: 'image/webp',
+    });
+    const publicUrl = stored.publicUrl;
 
     // Persist metadata to PostgreSQL
     let mediaAssetId = null;
@@ -346,9 +376,7 @@ class StorageService {
         `[StorageService.uploadEventImage] DB metadata insert failed. Cleaning up orphan ${storagePath}: ${dbErr.message}`
       );
       await this.deleteFile(bucket, storagePath);
-      const err = new Error('Could not save image metadata to database.');
-      err.statusCode = 500;
-      throw err;
+      throw httpError(500, 'Could not save image metadata to database.');
     }
 
     // If editing existing event and replacing cover or banner:
@@ -376,9 +404,7 @@ class StorageService {
       } catch (updateErr) {
         // Compensating cleanup on DB failure: remove uploaded storage object (TF-P1-D)
         await this.deleteFile(bucket, storagePath).catch(() => {});
-        const err = new Error(`Database error updating event image: ${updateErr.message}`);
-        err.statusCode = 500;
-        throw err;
+        throw httpError(500, `Database error updating event image: ${updateErr.message}`);
       }
     }
 
@@ -420,42 +446,21 @@ class StorageService {
    * @param {Object} params.user
    */
   async deleteEventImage({ eventId, mediaType = 'cover', storagePath, user }) {
-    if (!user) {
-      const err = new Error('Authentication required to delete image.');
-      err.statusCode = 401;
-      throw err;
-    }
-
-    const role = (user.role || '').toUpperCase();
-    if (role !== 'ORGANIZER' && role !== 'ADMIN') {
-      const err = new Error('Only Organizers or Administrators can delete images.');
-      err.statusCode = 403;
-      throw err;
-    }
+    const { role, accountId } = this._requireMediaEditor(
+      user,
+      'Authentication required to delete image.',
+      'Only Organizers or Administrators can delete images.'
+    );
 
     const numEventId = parseInt(eventId, 10);
-    if (!Number.isFinite(numEventId)) {
-      const err = new Error('Invalid event ID.');
-      err.statusCode = 400;
-      throw err;
-    }
+    if (!Number.isFinite(numEventId)) throw httpError(400, 'Invalid event ID.');
 
-    const evRes = await query('SELECT id, account_id, cover, banner FROM events WHERE id = $1', [
+    const event = await this._loadOwnedEvent(
       numEventId,
-    ]);
-    if (evRes.rows.length === 0) {
-      const err = new Error('Event does not exist.');
-      err.statusCode = 404;
-      throw err;
-    }
-    const event = evRes.rows[0];
-
-    const accountId = Number(user.account_id || user.accountId || user.id || 1);
-    if (role !== 'ADMIN' && Number(event.account_id) !== accountId) {
-      const err = new Error('You do not have permission to delete images for this event.');
-      err.statusCode = 403;
-      throw err;
-    }
+      role,
+      accountId,
+      'You do not have permission to delete images for this event.'
+    );
 
     const bucket = SUPABASE_STORAGE_BUCKET || 'event-images';
     let targetPath = this.extractStoragePath(storagePath);
@@ -470,9 +475,7 @@ class StorageService {
 
     // Path traversal check
     if (targetPath.includes('..') || targetPath.includes('//')) {
-      const err = new Error('Invalid storage object path.');
-      err.statusCode = 400;
-      throw err;
+      throw httpError(400, 'Invalid storage object path.');
     }
 
     // Tenant and Registered Asset Scoping Check (TF-P0-06 / TF-P1-D / TF-V3-P1-05 / TF-V4-P1-07)
@@ -498,9 +501,7 @@ class StorageService {
 
     // Both Admin and Organizer MUST only delete assets registered to the specified event
     if (!isRegisteredAsset) {
-      const err = new Error('Forbidden: Cannot delete storage objects that do not belong to this event.');
-      err.statusCode = 403;
-      throw err;
+      throw httpError(403, 'Forbidden: Không thể xóa đối tượng lưu trữ không thuộc tài sản đăng ký của sự kiện này (Cannot delete storage objects that do not belong to this event).');
     }
 
     // Database state update first: only clear cover/banner if this specific asset was actually the cover/banner
@@ -527,10 +528,13 @@ class StorageService {
    */
   getPublicUrl(bucket, filePath) {
     if (!filePath) return '';
-    if (filePath.startsWith('http://') || filePath.startsWith('https://')) {
+    if (filePath.startsWith('http://') || filePath.startsWith('https://') || filePath.startsWith('/uploads/')) {
       return filePath;
     }
     const cleanPath = this.extractStoragePath(filePath);
+    if (!isSupabaseConfigured || !supabase) {
+      return `/uploads/${bucket}/${cleanPath}`;
+    }
     const { data } = supabase.storage.from(bucket).getPublicUrl(cleanPath);
     return data.publicUrl;
   }
@@ -540,6 +544,9 @@ class StorageService {
    */
   async createSignedUrl(bucket, filePath, expiresIn = 3600) {
     const cleanPath = this.extractStoragePath(filePath);
+    if (!isSupabaseConfigured || !supabase) {
+      return `/uploads/${bucket}/${cleanPath}`;
+    }
     const { data, error } = await supabase.storage.from(bucket).createSignedUrl(cleanPath, expiresIn);
     if (error) {
       throw new Error(`Failed to create signed URL: ${error.message}`);
@@ -552,7 +559,13 @@ class StorageService {
    */
   async deleteFile(bucket, filePath) {
     if (!filePath) return false;
-    const cleanPath = this.extractStoragePath(filePath);
+    const cleanPath = this.extractStoragePath(filePath).replace(new RegExp(`^uploads/${bucket}/`), '');
+    const localTarget = path.resolve(LOCAL_UPLOADS_DIR, bucket, cleanPath);
+    if (localTarget.startsWith(LOCAL_UPLOADS_DIR) && fs.existsSync(localTarget)) {
+      fs.unlinkSync(localTarget);
+      return true;
+    }
+    if (!isSupabaseConfigured || !supabase) return false;
     const { error } = await supabase.storage.from(bucket).remove([cleanPath]);
     if (error) {
       console.warn(`[StorageService.deleteFile] Delete error: ${error.message}`);
@@ -591,57 +604,37 @@ class StorageService {
     }
 
     if (mimeType.startsWith('video/')) {
-      const err = new Error(
-        'Video upload not allowed. System only supports PDF documents and images (PNG, JPEG, WebP).'
-      );
-      err.statusCode = 400;
-      throw err;
+      throw httpError(400, 'Video upload not allowed. System only supports PDF documents and images (PNG, JPEG, WebP).');
     }
 
     const allowed = ALLOWED_MIME_TYPES[bucket] || ALLOWED_MIME_TYPES['event-images'];
     if (!allowed.includes(mimeType)) {
-      const err = new Error(
-        `File type ${mimeType} is not permitted in bucket ${bucket}. Allowed types: ${allowed.join(', ')}.`
-      );
-      err.statusCode = 400;
-      throw err;
+      throw httpError(400, `File type ${mimeType} is not permitted in bucket ${bucket}. Allowed types: ${allowed.join(', ')}.`);
     }
 
     if (buffer.length > MAX_FILE_SIZE_BYTES) {
-      const err = new Error(
-        `File size (${Math.round(buffer.length / 1024 / 1024)}MB) exceeds max allowed limit (10MB)`
-      );
-      err.statusCode = 400;
-      throw err;
+      throw httpError(400, `File size (${Math.round(buffer.length / 1024 / 1024)}MB) exceeds max allowed limit (10MB)`);
     }
 
     // Magic bytes verification for PDF
     if (mimeType === 'application/pdf') {
       const isPdfMagic = buffer.length >= 5 && buffer.slice(0, 5).toString('ascii') === '%PDF-';
-      if (!isPdfMagic) {
-        const err = new Error('File content is not valid PDF format');
-        err.statusCode = 400;
-        throw err;
-      }
+      if (!isPdfMagic) throw httpError(400, 'File content is not valid PDF format');
     }
 
-    const { data, error } = await supabase.storage.from(bucket).upload(filePath, buffer, {
+    const stored = await this._storeObject({
+      bucket,
+      storagePath: filePath,
+      buffer,
       contentType: mimeType,
       upsert: true,
     });
 
-    if (error) {
-      const err = new Error(`Supabase Storage upload error: ${error.message}`);
-      err.statusCode = 502;
-      throw err;
-    }
-
-    const publicUrl = this.getPublicUrl(bucket, filePath);
     return {
-      key: data.path,
-      path: data.path,
-      url: publicUrl,
-      publicUrl,
+      key: stored.path,
+      path: stored.path,
+      url: stored.publicUrl,
+      publicUrl: stored.publicUrl,
       status: 'UPLOADED',
     };
   }

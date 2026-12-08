@@ -1,7 +1,6 @@
 import { Router } from 'express';
 import ordersController from '../controllers/orders.controller.js';
 import { authenticateToken, optionalAuthenticateToken } from '../middleware/auth.middleware.js';
-import { requireRole } from '../middleware/rbac.middleware.js';
 import { orderReservationRateLimiter } from '../middleware/rate-limiter.middleware.js';
 
 const router = Router();
@@ -33,6 +32,8 @@ router.post('/:id/payment', optionalAuthenticateToken, ordersController.processP
 router.get('/:id/payment', optionalAuthenticateToken, ordersController.getPaymentStatus);
 router.post('/:id/pay', optionalAuthenticateToken, ordersController.processPayment);
 router.get('/:id/pay', optionalAuthenticateToken, ordersController.getPaymentStatus);
+router.post('/:id/simulate-payment', optionalAuthenticateToken, ordersController.simulatePayment);
+router.post('/:id/demo-confirm', optionalAuthenticateToken, ordersController.simulatePayment);
 
 // Digital Receipt
 router.get('/:id/receipt', optionalAuthenticateToken, ordersController.getReceipt);

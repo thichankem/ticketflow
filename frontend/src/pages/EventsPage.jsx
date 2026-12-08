@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../services/api';
-import { eventStart, formatDate, money, plainText, startingPrice, toneClass, eventCoverImage, EVENT_CATEGORIES } from '../utils/display';
-import { VIETNAM_PROVINCES } from '../utils/location';
+import { eventStart, formatDate, money, plainText, startingPrice, toneClass, eventCoverImage, EVENT_CATEGORIES, SUPABASE_DEFAULT_EVENT_COVER } from '../utils/display';
 import { Icon } from '../components/ui/Icon';
 import { VectorSpinner } from '../components/ui/VectorAnimation';
 import { EmptyStateIllustration } from '../components/ui/EmptyStateIllustration';
 import CategoryScrollNav from '../components/common/CategoryScrollNav';
+import { SearchableProvinceSelect } from '../components/common/SearchableProvinceSelect';
 
 const CATEGORIES = EVENT_CATEGORIES;
 
@@ -36,7 +36,7 @@ export const EventsPage = () => {
     setNotificationState(message);
     setTimeout(() => {
       setNotificationState(null);
-    }, 3500);
+    }, 2500);
   };
 
   // UI-17: Sync state when URL params change from external navigation
@@ -171,6 +171,13 @@ export const EventsPage = () => {
 
   const displayedEvents = filteredEvents.slice(0, visibleCount);
 
+  const getCategoryLabel = (cat) => {
+    if (!cat) return 'Sự kiện';
+    const found = CATEGORIES.find((c) => c.id.toLowerCase() === cat.toLowerCase());
+    if (found) return found.label;
+    return cat.charAt(0).toUpperCase() + cat.slice(1).toLowerCase();
+  };
+
   return (
     <div className="home-container pt-lg pb-4xl">
       {/* Toast Notification (UI-24: Accessible toast) */}
@@ -215,23 +222,19 @@ export const EventsPage = () => {
         </div>
 
         <div className="hero-location-picker">
-          <Icon name="location" size={18} className="pin-icon" ariaHidden />
           <label htmlFor="events-province-select" className="sr-only">Lọc theo tỉnh thành</label>
-          <select
+          <SearchableProvinceSelect
             id="events-province-select"
+            name="eventsProvince"
             value={selectedProvinceFilter}
             onChange={(e) => handleProvinceChange(e.target.value)}
-            className="location-select"
+            allowAll={true}
+            allLabel="Toàn quốc (Tất cả tỉnh/thành)"
+            allValue="ALL"
             title="Lọc sự kiện theo tỉnh/thành"
-            aria-label="Lọc sự kiện theo tỉnh thành"
-          >
-            <option value="ALL">Toàn quốc (Tất cả tỉnh/thành)</option>
-            {VIETNAM_PROVINCES.map((prov) => (
-              <option key={prov.code} value={prov.name}>
-                {prov.name}
-              </option>
-            ))}
-          </select>
+            ariaLabel="Lọc sự kiện theo tỉnh thành"
+            includeIcon={true}
+          />
         </div>
       </div>
 
@@ -340,20 +343,21 @@ export const EventsPage = () => {
                     src={eventCoverImage(event)}
                     alt={event.title}
                     loading="lazy"
-                    onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/images/events/summit.svg'; }}
+                    onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = SUPABASE_DEFAULT_EVENT_COVER; }}
                   />
-                  <div className="cover-meta">
-                    <span className="status-pill">{event.category || 'Sự kiện'}</span>
-                    <span className="price-chip">
-                      {from === null ? 'Đang cập nhật' : from === 0 ? 'MIỄN PHÍ' : `Từ ${money(from)}`}
-                    </span>
-                  </div>
                 </div>
 
                 <div className="event-card-body">
-                  <div className="meta-row">
-                    <span className="event-date-chip">{formatDate(eventStart(event))}</span>
-                    <span className="location-chip">{event.location ? event.location.split(',')[0] : 'Toàn quốc'}</span>
+                  <div className="meta-row flex items-center gap-1.5 text-xs text-muted">
+                    <span className="font-semibold text-primary">{getCategoryLabel(event.category)}</span>
+                    <span>•</span>
+                    <span>{formatDate(eventStart(event))}</span>
+                    {event.location && (
+                      <>
+                        <span>•</span>
+                        <span className="truncate">{event.location.split(',')[0]}</span>
+                      </>
+                    )}
                   </div>
 
                   <h2 className="event-title">
@@ -364,8 +368,11 @@ export const EventsPage = () => {
                     {plainText(event.description).slice(0, 130)}...
                   </p>
 
-                  <div className="card-actions">
-                    <Link to={`/events/${event.id}`} className="btn btn-primary btn-sm btn-block inline-flex items-center justify-center gap-1.5">
+                  <div className="card-actions flex items-center justify-between gap-2 mt-auto pt-2">
+                    <span className="font-bold text-sm text-primary">
+                      {from === null ? 'Đang cập nhật' : from === 0 ? 'Miễn phí' : `Từ ${money(from)}`}
+                    </span>
+                    <Link to={`/events/${event.id}`} className="btn btn-primary btn-sm inline-flex items-center gap-1">
                       <span>Xem vé & Chi tiết</span>
                       <Icon name="arrow-right" size="xs" ariaHidden />
                     </Link>

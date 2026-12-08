@@ -12,10 +12,10 @@ export const VIETNAM_PROVINCES = [
   { name: 'Khánh Hòa', code: 'KH', lat: 12.2388, lng: 109.1967, aliases: ['khanh hoa', 'nha trang', 'nhatrang'] },
   { name: 'Lâm Đồng', code: 'LD', lat: 11.9404, lng: 108.4583, aliases: ['lam dong', 'da lat', 'dalat'] },
   { name: 'Quảng Ninh', code: 'QN', lat: 20.9505, lng: 107.0734, aliases: ['quang ninh', 'ha long', 'halong'] },
-  { name: 'Thừa Thiên Huế', code: 'HUE', lat: 16.4637, lng: 107.5909, aliases: ['hue', 'thua thien hue'] },
+  { name: 'Thừa Thiên Huế', code: 'HUE', lat: 16.4637, lng: 107.5909, aliases: ['hue', 'thua thien hue', 'tth'] },
   { name: 'Bà Rịa - Vũng Tàu', code: 'VT', lat: 10.3460, lng: 107.0843, aliases: ['vung tau', 'vungtau', 'ba ria'] },
   { name: 'Bình Dương', code: 'BD', lat: 10.9805, lng: 106.6519, aliases: ['binh duong', 'thu dau mot'] },
-  { name: 'Đồng Nai', code: 'DNA', lat: 10.9574, lng: 106.8427, aliases: ['dong nai', 'bien hoa'] },
+  { name: 'Đồng Nai', code: 'DNA', lat: 10.9574, lng: 106.8427, aliases: ['dong nai', 'bien hoa', 'dnai'] },
   { name: 'Kiên Giang', code: 'KG', lat: 10.0125, lng: 105.0809, aliases: ['kien giang', 'phu quoc', 'rach gia'] },
   { name: 'Quảng Nam', code: 'QNA', lat: 15.5684, lng: 108.4755, aliases: ['quang nam', 'hoi an', 'tam ky'] },
   { name: 'Bình Định', code: 'BDI', lat: 13.7820, lng: 109.2197, aliases: ['binh dinh', 'quy nhon'] },
@@ -24,15 +24,26 @@ export const VIETNAM_PROVINCES = [
   { name: 'Bắc Ninh', code: 'BN', lat: 21.1861, lng: 106.0763, aliases: ['bac ninh'] },
   { name: 'Hải Dương', code: 'HD', lat: 20.9373, lng: 106.3150, aliases: ['hai duong'] },
   { name: 'Nam Định', code: 'ND', lat: 20.4344, lng: 106.1773, aliases: ['nam dinh'] },
-  { name: 'Thái Nguyên', code: 'TN', lat: 21.5942, lng: 105.8482, aliases: ['thai nguyen'] },
+  { name: 'Thái Nguyên', code: 'TN', lat: 21.5942, lng: 105.8482, aliases: ['thai nguyen', 'tng'] },
   { name: 'Đắk Lắk', code: 'DL', lat: 12.6667, lng: 108.0383, aliases: ['dak lak', 'buon ma thuot'] },
   { name: 'An Giang', code: 'AG', lat: 10.3759, lng: 105.4185, aliases: ['an giang', 'long xuyen'] },
+  { name: 'Lào Cai', code: 'LC', lat: 22.3364, lng: 103.8438, aliases: ['lao cai', 'sa pa', 'sapa'] },
+  { name: 'Tây Ninh', code: 'TNI', lat: 11.3100, lng: 106.0983, aliases: ['tay ninh'] },
+  { name: 'Tiền Giang', code: 'TG', lat: 10.3592, lng: 106.3639, aliases: ['tien giang', 'my tho'] },
+  { name: 'Bến Tre', code: 'BT', lat: 10.2415, lng: 106.3759, aliases: ['ben tre'] },
+  { name: 'Bình Thuận', code: 'BTH', lat: 10.9333, lng: 108.1000, aliases: ['binh thuan', 'phan thiet'] },
+  { name: 'Gia Lai', code: 'GL', lat: 13.9833, lng: 108.0000, aliases: ['gia lai', 'pleiku'] },
+  { name: 'Quảng Bình', code: 'QB', lat: 17.4687, lng: 106.6236, aliases: ['quang binh', 'dong hoi'] },
+  { name: 'Vĩnh Phúc', code: 'VP', lat: 21.3089, lng: 105.6049, aliases: ['vinh phuc', 'vinh yen'] },
+  { name: 'Thái Bình', code: 'TB', lat: 20.4464, lng: 106.3366, aliases: ['thai binh'] },
+  { name: 'Hưng Yên', code: 'HY', lat: 20.6464, lng: 106.0511, aliases: ['hung yen'] },
+  { name: 'Cà Mau', code: 'CM', lat: 9.1769, lng: 105.1524, aliases: ['ca mau'] },
 ];
 
 /**
  * Remove Vietnamese accents and convert to lower case for fuzzy matching.
  */
-function normalizeText(str) {
+export function normalizeText(str) {
   if (!str) return '';
   return str
     .toLowerCase()
@@ -40,6 +51,20 @@ function normalizeText(str) {
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[đĐ]/g, 'd')
     .trim();
+}
+
+export function matchesSearchTokens(query, fields = []) {
+  const rawQuery = String(query || '').trim().toLowerCase();
+  if (!rawQuery) return true;
+  const rawCombined = fields.map((f) => f || '').join(' ').toLowerCase();
+  if (rawCombined.includes(rawQuery)) return true;
+
+  const normQuery = normalizeText(rawQuery);
+  const normCombined = normalizeText(rawCombined);
+  if (normCombined.includes(normQuery)) return true;
+
+  const tokens = normQuery.split(/\s+/).filter(Boolean);
+  return tokens.every((token) => normCombined.includes(token));
 }
 
 /**
