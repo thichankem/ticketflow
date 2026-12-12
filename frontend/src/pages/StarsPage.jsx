@@ -1,8 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../services/api';
 import { useLanguage } from '../context/LanguageContext';
 import { formatFollowers, starAvatarImage, starCoverImage, SUPABASE_DEFAULT_STAR_AVATAR, SUPABASE_DEFAULT_STAR_COVER } from '../utils/display';
+import { matchesSearchTokens } from '../utils/location';
+import { HighlightText } from '../components/common/HighlightText';
 import { Icon } from '../components/ui/Icon';
 import { VectorSpinner } from '../components/ui/VectorAnimation';
 
@@ -35,7 +37,6 @@ export const StarsPage = () => {
       try {
         setLoading(true);
         const res = await api.stars.list({
-          search,
           role: selectedRole !== 'ALL' ? selectedRole : '',
           limit: 100,
         });
@@ -49,12 +50,18 @@ export const StarsPage = () => {
       }
     };
 
-    const timer = setTimeout(fetchStars, 150);
+    fetchStars();
     return () => {
       isMounted = false;
-      clearTimeout(timer);
     };
-  }, [search, selectedRole]);
+  }, [selectedRole]);
+
+  const filteredStars = useMemo(() => {
+    if (!search.trim()) return stars;
+    return stars.filter((star) =>
+      matchesSearchTokens(search, [star.name, star.genre, star.bio, star.role_type])
+    );
+  }, [stars, search]);
 
   const handleToggleFollow = async (star, e) => {
     e.preventDefault();
@@ -134,7 +141,7 @@ export const StarsPage = () => {
           <VectorSpinner size={36} />
           <p className="muted mt-3">Đang tải danh sách nghệ sĩ và lịch hoạt động...</p>
         </div>
-      ) : stars.length === 0 ? (
+      ) : filteredStars.length === 0 ? (
         <div className="card empty-state text-center p-12 my-8">
           <div className="empty-state-icon mx-auto mb-3">
             <Icon name="star" size="xl" className="text-muted" ariaHidden />
@@ -174,12 +181,12 @@ export const StarsPage = () => {
             </div>
 
             <div className="stars-count-badge">
-              <span>Hiển thị <strong>{stars.length}</strong> gương mặt nổi bật</span>
+              <span>Hiển thị <strong>{filteredStars.length}</strong> gương mặt nổi bật</span>
             </div>
           </div>
 
           <div className="stars-grid">
-            {stars.map((star) => {
+            {filteredStars.map((star) => {
               const isFollowed = followedStars.includes(star.id);
               const eventsCount = star.events?.length || 0;
 
@@ -220,7 +227,9 @@ export const StarsPage = () => {
                     <div className="star-meta-header">
                       <div className="star-name-row">
                         <Link to={`/stars/${star.slug || star.id}`} className="star-name-link">
-                          <h2 className="star-name">{star.name}</h2>
+                          <h2 className="star-name">
+                            <HighlightText text={star.name} query={search} />
+                          </h2>
                         </Link>
                         {star.verified && (
                           <span className="star-tick-icon" title="Đã xác thực">
@@ -229,11 +238,20 @@ export const StarsPage = () => {
                         )}
                       </div>
                       <div className="star-role-text text-xs text-muted">
-                        <span>{star.genre || (star.role_type === 'ORGANIZER' ? 'Ban tổ chức' : 'Nghệ sĩ')}</span>
+                        <span>
+                          <HighlightText
+                            text={star.genre || (star.role_type === 'ORGANIZER' ? 'Ban tổ chức' : 'Nghệ sĩ')}
+                            query={search}
+                          />
+                        </span>
                       </div>
                     </div>
 
-                    {star.bio && <p className="star-bio-excerpt">{star.bio}</p>}
+                    {star.bio && (
+                      <p className="star-bio-excerpt">
+                        <HighlightText text={star.bio} query={search} />
+                      </p>
+                    )}
 
                     {/* Stats Row */}
                     <div className="star-stats-row">

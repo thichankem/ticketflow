@@ -2,6 +2,8 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import * as XLSX from 'xlsx';
 import { money, formatDate, getInitials, isWithinDateRange } from '../../utils/display';
+import { matchesSearchTokens } from '../../utils/location';
+import { HighlightText } from '../common/HighlightText';
 import { StatusBadge } from '../common/StatusBadge';
 import { Icon } from '../ui/Icon';
 import { Modal } from '../Modal';
@@ -80,17 +82,17 @@ export const AdminOrdersTab = ({ orders = [] }) => {
 
   const filteredOrders = useMemo(() => {
     return orders.filter((ord) => {
-      const q = search.toLowerCase();
-      const buyerName = (ord.buyer_name || ord.buyer?.name || '').toLowerCase();
-      const buyerEmail = (ord.buyer_email || ord.buyer?.email || '').toLowerCase();
-      const orderCode = (ord.orderShortId || `ORD-${ord.id}`).toLowerCase();
+      const buyerName = ord.buyer_name || ord.buyer?.name || ord.customer_name || '';
+      const buyerEmail = ord.buyer_email || ord.buyer?.email || ord.customer_email || '';
+      const orderCode = ord.orderShortId || `ORD-${ord.id}`;
 
-      const matchesSearch =
-        !q ||
-        buyerName.includes(q) ||
-        buyerEmail.includes(q) ||
-        orderCode.includes(q) ||
-        String(ord.id).includes(q);
+      const matchesSearch = matchesSearchTokens(search, [
+        buyerName,
+        buyerEmail,
+        orderCode,
+        ord.event_title,
+        ord.id != null ? String(ord.id) : '',
+      ]);
 
       const statusKey = (ord.status || 'COMPLETED').toUpperCase();
       const normalizedStatus = statusKey === 'RESERVED' ? 'PENDING_PAYMENT' : statusKey;
@@ -357,7 +359,7 @@ export const AdminOrdersTab = ({ orders = [] }) => {
                   <tr key={ord.id}>
                     <td>
                       <span className="font-mono text-xs font-semibold text-slate-800 dark:text-slate-200">
-                        {ord.orderShortId || `ORD-${ord.id}`}
+                        <HighlightText text={ord.orderShortId || `ORD-${ord.id}`} query={search} />
                       </span>
                     </td>
                     <td>
@@ -371,10 +373,10 @@ export const AdminOrdersTab = ({ orders = [] }) => {
                         </span>
                         <div className="min-w-0">
                           <div className="font-semibold text-sm text-slate-900 dark:text-slate-100 truncate" title={buyerName}>
-                            {buyerName}
+                            <HighlightText text={buyerName} query={search} />
                           </div>
                           <div className="text-xs text-slate-500 dark:text-slate-400 truncate" title={buyerEmail}>
-                            {buyerEmail}
+                            <HighlightText text={buyerEmail} query={search} />
                           </div>
                         </div>
                       </div>
@@ -385,7 +387,7 @@ export const AdminOrdersTab = ({ orders = [] }) => {
                           <Icon name="calendar" size="xs" ariaHidden />
                         </span>
                         <span className="text-sm font-medium text-slate-800 dark:text-slate-200 truncate max-w-[200px]">
-                          {ord.event_title || `Sự kiện #${ord.event_id}`}
+                          <HighlightText text={ord.event_title || `Sự kiện #${ord.event_id}`} query={search} />
                         </span>
                       </div>
                     </td>

@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { formatDate, SUPABASE_DEFAULT_EVENT_COVER } from '../../utils/display';
 import { matchesSearchTokens } from '../../utils/location';
+import { HighlightText } from '../common/HighlightText';
 import { StatusBadge } from '../common/StatusBadge';
 import { SearchInput } from '../common/FormControls';
 import { Icon } from '../ui/Icon';
@@ -131,36 +132,39 @@ export const OrganizerEventsTab = ({
 
                   <div className="event-card-body">
                     <h3
+                      className="event-card-heading-clamp"
                       style={{ cursor: 'pointer' }}
                       onClick={() => onSelectEvent(String(ev.id))}
-                      title="Xem chi tiết sự kiện"
+                      title={ev.title}
                     >
-                      {ev.title}
+                      <HighlightText text={ev.title} query={search} />
                     </h3>
-                    <p className="muted text-xs">
-                      {formatDate(ev.start_date || ev.starts_at)} · {ev.location || 'Online / TBA'}
+                    <p className="muted text-xs event-card-meta-clamp" title={ev.location || 'Online / TBA'}>
+                      {formatDate(ev.start_date || ev.starts_at)} · <HighlightText text={ev.location || 'Online / TBA'} query={search} />
                     </p>
 
-                    <div className="stack gap-xs mt-xs">
-                      <div className="flex justify-between text-xs muted">
-                        <span>Đã bán: {sold} vé</span>
-                        <span>{soldPct}%</span>
+                    <div className="event-card-bottom">
+                      <div className="stack gap-xs">
+                        <div className="flex justify-between text-xs muted">
+                          <span>Đã bán: {sold} vé</span>
+                          <span>{soldPct}%</span>
+                        </div>
+                        <div className="progress-bar">
+                          <div className="progress-fill" style={{ width: `${soldPct}%` }} />
+                        </div>
                       </div>
-                      <div className="progress-bar">
-                        <div className="progress-fill" style={{ width: `${soldPct}%` }} />
-                      </div>
-                    </div>
 
-                    <div className="event-card-footer mt-md flex justify-between items-center gap-xs">
-                      <button
-                        type="button"
-                        className="btn btn-primary btn-sm w-full flex items-center justify-center gap-1.5"
-                        onClick={() => onSelectEvent(String(ev.id))}
-                        title="Xem chi tiết sự kiện"
-                      >
-                        <Icon name="eye" size="xs" ariaHidden />
-                        <span>Chi tiết sự kiện</span>
-                      </button>
+                      <div className="event-card-footer">
+                        <button
+                          type="button"
+                          className="btn btn-primary btn-sm w-full flex items-center justify-center gap-1.5"
+                          onClick={() => onSelectEvent(String(ev.id))}
+                          title="Xem chi tiết sự kiện"
+                        >
+                          <Icon name="eye" size="xs" ariaHidden />
+                          <span>Chi tiết sự kiện</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </article>

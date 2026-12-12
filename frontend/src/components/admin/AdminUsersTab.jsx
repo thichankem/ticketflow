@@ -1,6 +1,8 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { api } from '../../services/api';
 import { formatDate, getInitials } from '../../utils/display';
+import { matchesSearchTokens } from '../../utils/location';
+import { HighlightText } from '../common/HighlightText';
 import { SearchInput, PaginationBar } from '../common/FormControls';
 import { Modal } from '../Modal';
 import { ConfirmModal } from '../common/ConfirmModal';
@@ -42,13 +44,13 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
 
   const filteredUsers = useMemo(() => {
     return users.filter((u) => {
-      const q = search.toLowerCase().trim();
-      const matchesSearch =
-        !q ||
-        (u.name || '').toLowerCase().includes(q) ||
-        (u.email || '').toLowerCase().includes(q) ||
-        (u.phone || '').toLowerCase().includes(q) ||
-        String(u.id).includes(q);
+      const matchesSearch = matchesSearchTokens(search, [
+        u.name,
+        u.email,
+        u.phone,
+        u.id != null ? String(u.id) : '',
+        u.role,
+      ]);
 
       const matchesRole = roleFilter === 'ALL' || u.role === roleFilter;
 
@@ -184,7 +186,9 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
                 return (
                   <tr key={u.id}>
                     <td>
-                      <strong className="font-mono text-xs text-muted">#{u.id}</strong>
+                      <strong className="font-mono text-xs text-muted">
+                        #<HighlightText text={String(u.id)} query={search} />
+                      </strong>
                     </td>
                     <td>
                       <div className="flex items-center gap-sm">
@@ -195,7 +199,9 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
                         </div>
                         <div className="min-w-0">
                           <div className="font-semibold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
-                            <span className="truncate">{u.name || 'Chưa đặt tên'}</span>
+                            <span className="truncate">
+                              <HighlightText text={u.name || 'Chưa đặt tên'} query={search} />
+                            </span>
                             {isCurrentUser && (
                               <span className="badge badge-subtle text-2xs py-0 px-1 font-semibold">
                                 Bạn
@@ -207,13 +213,17 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
                               </span>
                             )}
                           </div>
-                          {u.phone && <div className="text-xs text-slate-500 font-mono">{u.phone}</div>}
+                          {u.phone && (
+                            <div className="text-xs text-slate-500 font-mono">
+                              <HighlightText text={u.phone} query={search} />
+                            </div>
+                          )}
                         </div>
                       </div>
                     </td>
                     <td>
                       <span className="font-mono text-xs text-slate-600 dark:text-slate-400 select-all">
-                        {u.email}
+                        <HighlightText text={u.email} query={search} />
                       </span>
                     </td>
                     <td>

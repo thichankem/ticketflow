@@ -68,20 +68,151 @@ export function matchesSearchTokens(query, fields = []) {
 }
 
 /**
- * Identify province from an arbitrary text/address string.
+ * Computes merged [start, end) character ranges in the original text that match
+ * the search query (supports Vietnamese accent-insensitive and multi-token matching).
  */
-export function matchProvince(locationText) {
-  if (!locationText) return null;
-  const normalized = normalizeText(locationText);
+export function getHighlightRanges(text, query) {
+  const str = String(text ?? '');
+  const rawQuery = String(query ?? '').trim();
+  if (!str || !rawQuery) return [];
 
+  const normChars = [];
+  const origIndices = [];
+  for (let i = 0; i < str.length; i += 1) {
+    const decomposed = str[i]
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd');
+    for (let j = 0; j < decomposed.length; j += 1) {
+      normChars.push(decomposed[j]);
+      origIndices.push(i);
+    }
+  }
+
+  const normText = normChars.join('');
+  const normQuery = normalizeText(rawQuery);
+  if (!normQuery) return [];
+
+  const tokens = Array.from(new Set(normQuery.split(/\s+/).filter((t) => t.length >= 1))).sort((a, b) => b.length - a.length);
+  const ranges = [];
+
+  for (const token of tokens) {
+    let from = 0;
+    while (from <= normText.length - token.length) {
+      const idx = normText.indexOf(token, from);
+      if (idx === -1) break;
+      const startOrig = origIndices[idx];
+      const endOrig = origIndices[idx + token.length - 1] + 1;
+      ranges.push([startOrig, endOrig]);
+      from = idx + token.length;
+    }
+  }
+
+  if (ranges.length === 0) return [];
+  ranges.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+
+  const merged = [ranges[0]];
+  for (let i = 1; i < ranges.length; i += 1) {
+    const prev = merged[merged.length - 1];
+    const curr = ranges[i];
+    if (curr[0] <= prev[1]) {
+      prev[1] = Math.max(prev[1], curr[1]);
+    } else {
+      merged.push(curr);
+    }
+  }
+  return merged;
+}
+
+const EXTRA_CODE_MAP = {
+  tth: 'HUE',
+  dnai: 'DNA',
+  tng: 'TN',
+};
+
+function findProvinceInSegment(normSeg) {
+  if (!normSeg) return null;
+  const codeAlias = EXTRA_CODE_MAP[normSeg];
+  if (codeAlias) {
+    return VIETNAM_PROVINCES.find((p) => p.code === codeAlias) || null;
+  }
+  for (const prov of VIETNAM_PROVINCES) {
+    if (normalizeText(prov.code) === normSeg) return prov;
+  }
   for (const prov of VIETNAM_PROVINCES) {
     const provNorm = normalizeText(prov.name);
-    if (normalized.includes(provNorm)) return prov;
+    if (normSeg.includes(provNorm)) return prov;
     for (const alias of prov.aliases) {
-      if (normalized.includes(alias)) return prov;
+      if (alias.length <= 3 ? normSeg === alias : normSeg.includes(alias)) return prov;
     }
   }
   return null;
+}
+
+/**
+ * Identify province from an arbitrary text/address string.
+ * Prioritizes exact code match and trailing comma-separated city segment (e.g. "..., TP. Vũng Tàu").
+ */
+export function matchProvince(locationText) {
+  if (!locationText) return null;
+  const str = String(locationText).trim();
+  const normalized = normalizeText(str);
+  if (!normalized) return null;
+
+  // 1. Exact code match (e.g. 'HCM', 'TTH', 'DNAI')
+  const exactCode = findProvinceInSegment(normalized);
+  if (str.length <= 6 && exactCode) return exactCode;
+
+  // 2. Trailing comma-separated segment (province is usually at the end of full address)
+  const parts = str.split(',').map((s) => normalizeText(s)).filter(Boolean);
+  for (let i = parts.length - 1; i >= 0; i -= 1) {
+    const found = findProvinceInSegment(parts[i]);
+    if (found) return found;
+  }
+
+  return findProvinceInSegment(normalized);
+}
+
+/**
+ * Resolve canonical province object for an event (prefers province_code & province).
+ */
+export function resolveEventProvince(event) {
+  if (!event) return null;
+  return (
+    matchProvince(event.province_code) ||
+    matchProvince(event.province) ||
+    matchProvince(event.location)
+  );
+}
+
+/**
+ * Clean city/province label for card badges & list summaries.
+ */
+export function eventProvinceLabel(event) {
+  const prov = resolveEventProvince(event);
+  if (prov) return prov.name;
+  if (event?.province) return event.province;
+  if (event?.location) {
+    const parts = String(event.location).split(',').map((s) => s.trim()).filter(Boolean);
+    return parts[parts.length - 1] || event.location;
+  }
+  return 'Toàn quốc';
+}
+
+/**
+ * Check whether an event belongs to a chosen province filter ('ALL' matches everything).
+ */
+export function matchesEventProvince(event, provinceFilter) {
+  const raw = String(provinceFilter || '').trim();
+  if (!raw || raw.toUpperCase() === 'ALL') return true;
+  const targetProv = matchProvince(raw);
+  const eventProv = resolveEventProvince(event);
+  if (targetProv && eventProv) {
+    return targetProv.code === eventProv.code;
+  }
+  if (eventProv && normalizeText(eventProv.name) === normalizeText(raw)) return true;
+  return false;
 }
 
 /**

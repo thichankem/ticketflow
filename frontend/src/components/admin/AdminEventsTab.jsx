@@ -2,6 +2,8 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../../services/api';
 import { formatDate } from '../../utils/display';
+import { matchesSearchTokens } from '../../utils/location';
+import { HighlightText } from '../common/HighlightText';
 import { StatusBadge } from '../common/StatusBadge';
 import { ConfirmModal } from '../common/ConfirmModal';
 import { SearchInput, PaginationBar } from '../common/FormControls';
@@ -48,12 +50,13 @@ export const AdminEventsTab = ({ events = [], onReload, notify }) => {
 
   const filteredEvents = useMemo(() => {
     return nonDraftEvents.filter((ev) => {
-      const q = search.toLowerCase();
-      const matchesSearch =
-        !q ||
-        (ev.title || '').toLowerCase().includes(q) ||
-        (ev.organizer_name || '').toLowerCase().includes(q) ||
-        String(ev.id).includes(q);
+      const matchesSearch = matchesSearchTokens(search, [
+        ev.title,
+        ev.organizer_name,
+        ev.location,
+        ev.category,
+        ev.id != null ? String(ev.id) : '',
+      ]);
 
       const statusKey = (ev.status || '').toUpperCase();
       const matchesStatus = statusFilter === 'ALL' || statusKey === statusFilter;
@@ -179,16 +182,18 @@ export const AdminEventsTab = ({ events = [], onReload, notify }) => {
                 return (
                   <tr key={ev.id}>
                     <td>
-                      <strong className="font-mono text-xs text-muted">#{ev.id}</strong>
+                      <strong className="font-mono text-xs text-muted">
+                        #<HighlightText text={String(ev.id)} query={search} />
+                      </strong>
                     </td>
                     <td>
                       <div className="font-semibold text-sm text-slate-900 dark:text-slate-100 line-clamp-1" title={ev.title}>
-                        {ev.title}
+                        <HighlightText text={ev.title} query={search} />
                       </div>
                     </td>
                     <td>
                       <div className="text-xs font-medium text-slate-700 dark:text-slate-300 truncate" title={ev.organizer_name || `Organizer #${ev.organizer_id || 1}`}>
-                        {ev.organizer_name || `Organizer #${ev.organizer_id || 1}`}
+                        <HighlightText text={ev.organizer_name || `Organizer #${ev.organizer_id || 1}`} query={search} />
                       </div>
                     </td>
                     <td>
