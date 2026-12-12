@@ -4,10 +4,9 @@ import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
-import { NEWS_CATEGORIES, newsCoverImage, SUPABASE_DEFAULT_NEWS_COVER } from '../utils/display';
+import { NEWS_CATEGORIES, getNewsCategoryMeta, formatDate, newsCoverImage, SUPABASE_DEFAULT_NEWS_COVER } from '../utils/display';
 import { useContentBlocks, resolvePostContent } from '../utils/blocks';
 import { Icon } from '../components/ui/Icon';
-import { VectorSpinner } from '../components/ui/VectorAnimation';
 import { ConfirmModal } from '../components/common/ConfirmModal';
 import { EventBlocksSection } from '../components/events/form/EventBlocksSection';
 
@@ -216,6 +215,26 @@ export const NewsPage = () => {
         </div>
       </form>
 
+      {/* News Category Filter Pills */}
+      <div className="news-category-bar mb-xl" role="tablist" aria-label="Lọc chuyên mục tin tức">
+        {NEWS_CATEGORIES.map((cat) => {
+          const isActive = activeCategory === cat.id;
+          return (
+            <button
+              key={cat.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              className={`category-pill ${isActive ? 'active' : ''}`}
+              onClick={() => setActiveCategory(cat.id)}
+            >
+              {cat.icon && <Icon name={cat.icon} size="xs" className="category-pill-icon" ariaHidden />}
+              <span>{cat.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
       {/* Catalog Header Section - Unified with EventsPage */}
       <div className="section-header-row section-header-flex mb-xl">
         <div>
@@ -243,9 +262,17 @@ export const NewsPage = () => {
 
       {/* Main Content Area */}
       {loading ? (
-        <div className="loading-state card p-12 text-center flex flex-col items-center justify-center">
-          <VectorSpinner size={40} />
-          <p className="muted mt-4">Đang tải bảng tin và thông báo mới nhất...</p>
+        <div className="tf-skeleton-news-grid" aria-busy="true" aria-label="Đang tải bảng tin">
+          {[1, 2, 3, 4].map((idx) => (
+            <div key={idx} className="tf-skeleton-news-card">
+              <div className="tf-skeleton tf-skeleton-news-thumb" />
+              <div className="tf-skeleton-body">
+                <div className="tf-skeleton tf-skeleton-line-sm" />
+                <div className="tf-skeleton tf-skeleton-line-lg" />
+                <div className="tf-skeleton tf-skeleton-line-md" />
+              </div>
+            </div>
+          ))}
         </div>
       ) : error ? (
         <div className="alert alert-error mb-lg">
@@ -277,32 +304,51 @@ export const NewsPage = () => {
         </div>
       ) : (
         <div className="news-feed-grid">
-          {posts.map((post) => (
-            <Link
-              key={post.id}
-              to={`/news/${post.id}`}
-              className="news-feed-item no-underline"
-            >
-              {/* Left: Thumbnail poster */}
-              <div className="news-thumbnail-box">
-                <img
-                  src={newsCoverImage(post)}
-                  alt={post.title}
-                  className="news-thumbnail-img"
-                  loading="lazy"
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = SUPABASE_DEFAULT_NEWS_COVER;
-                  }}
-                />
-              </div>
+          {posts.map((post) => {
+            const catMeta = getNewsCategoryMeta(post.category);
+            return (
+              <Link
+                key={post.id}
+                to={`/news/${post.id}`}
+                className="news-feed-item no-underline"
+              >
+                {/* Left: Thumbnail poster */}
+                <div className="news-thumbnail-box">
+                  <img
+                    src={newsCoverImage(post)}
+                    alt={post.title}
+                    className="news-thumbnail-img"
+                    loading="lazy"
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = SUPABASE_DEFAULT_NEWS_COVER;
+                    }}
+                  />
+                </div>
 
-              {/* Right: Article Title */}
-              <div className="news-item-content">
-                <h2 className="news-item-title">{post.title}</h2>
-              </div>
-            </Link>
-          ))}
+                {/* Right: Article Metadata, Title & Summary */}
+                <div className="news-item-content">
+                  <div className="news-item-meta-row">
+                    {post.category && (
+                      <span className={`badge ${catMeta.tone || 'badge-secondary'}`}>
+                        {catMeta.label || post.category}
+                      </span>
+                    )}
+                    {(post.published_at || post.created_at) && (
+                      <span className="news-item-date">
+                        <Icon name="calendar" size="xs" ariaHidden />
+                        <span>{formatDate(post.published_at || post.created_at)}</span>
+                      </span>
+                    )}
+                  </div>
+                  <h2 className="news-item-title">{post.title}</h2>
+                  {post.summary && (
+                    <p className="news-item-excerpt">{post.summary}</p>
+                  )}
+                </div>
+              </Link>
+            );
+          })}
         </div>
       )}
 

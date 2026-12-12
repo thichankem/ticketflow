@@ -8,14 +8,23 @@ import {
   startingPrice,
   toneClass,
   eventCoverImage,
+  EVENT_CATEGORIES,
   SUPABASE_DEFAULT_EVENT_COVER,
 } from '../utils/display';
 
+const resolveCategoryLabel = (cat) => {
+  if (!cat) return 'Sự kiện';
+  const found = EVENT_CATEGORIES.find((c) => c.id.toLowerCase() === String(cat).toLowerCase());
+  if (found) return found.label;
+  return String(cat).charAt(0).toUpperCase() + String(cat).slice(1).toLowerCase();
+};
+
 export const EventSliderCard = ({ event, ctaTo, ctaLabel = 'Xem vé & Chi tiết' }) => {
   const from = startingPrice(event.ticket_tiers || event.tiers);
+  const categoryLabel = resolveCategoryLabel(event.category);
   return (
     <article className="tkb-card">
-      <div className={`tkb-card-cover ${toneClass(event.category)}`}>
+      <Link to={`/events/${event.id}`} className={`tkb-card-cover ${toneClass(event.category)}`} tabIndex={-1} aria-hidden="true">
         <img
           src={eventCoverImage(event)}
           alt={event.title}
@@ -25,21 +34,32 @@ export const EventSliderCard = ({ event, ctaTo, ctaLabel = 'Xem vé & Chi tiết
             e.currentTarget.src = SUPABASE_DEFAULT_EVENT_COVER;
           }}
         />
-      </div>
+        <span className="tkb-card-cover-vignette" aria-hidden="true" />
+        <span className="tkb-card-cover-badge">{categoryLabel}</span>
+      </Link>
       <div className="tkb-card-body">
-        <span className="tkb-card-price">
-          {from === null ? 'Đang cập nhật' : from === 0 ? 'Miễn phí' : `Từ ${money(from)}`}
-        </span>
+        <div className="tkb-card-price-row">
+          <span className="tkb-card-price">
+            {from === null ? 'Đang cập nhật' : from === 0 ? 'Miễn phí' : `Từ ${money(from)}`}
+          </span>
+        </div>
         <h3 className="tkb-card-title">
           <Link to={`/events/${event.id}`}>{event.title}</Link>
         </h3>
         <div className="tkb-card-meta">
-          <span className="tkb-meta-item">{formatDate(eventStart(event))}</span>
-          <span className="tkb-meta-item">{event.location ? event.location.split(',')[0] : 'Toàn quốc'}</span>
+          <span className="tkb-meta-item">
+            <Icon name="calendar" size="xs" className="tkb-meta-icon" ariaHidden />
+            <span>{formatDate(eventStart(event))}</span>
+          </span>
+          <span className="tkb-meta-item">
+            <Icon name="map-pin" size="xs" className="tkb-meta-icon" ariaHidden />
+            <span className="truncate">{event.location ? event.location.split(',')[0] : 'Toàn quốc'}</span>
+          </span>
         </div>
         <div className="tkb-card-action">
           <Link to={ctaTo || `/events/${event.id}`} className="tkb-btn-book">
-            {ctaLabel}
+            <span>{ctaLabel}</span>
+            <Icon name="arrow-right" size="xs" className="tkb-btn-book-arrow" ariaHidden />
           </Link>
         </div>
       </div>

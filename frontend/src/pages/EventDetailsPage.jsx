@@ -211,6 +211,15 @@ export const EventDetailsPage = () => {
 
   return (
     <article className="event-details-layout">
+      {/* Breadcrumb Navigation */}
+      <nav className="breadcrumb-nav" aria-label="Đường dẫn trang">
+        <Link to="/" className="text-muted no-underline">Trang chủ</Link>
+        <span>/</span>
+        <Link to="/events" className="text-muted no-underline">Sự kiện</Link>
+        <span>/</span>
+        <span className="text-ink font-semibold truncate">{event.title}</span>
+      </nav>
+
       {/* Hero Header Banner */}
       <header className={`event-banner ${toneClass(event.category)}`}>
         <img
@@ -232,19 +241,33 @@ export const EventDetailsPage = () => {
                 ? 'Đang mở bán'
                 : event.status || 'Đang mở bán'}
             </span>
+            {event.category && (
+              <span className="banner-category-chip">
+                {EVENT_CATEGORIES.find((c) => c.id.toLowerCase() === event.category.toLowerCase())?.label ||
+                  event.category.charAt(0).toUpperCase() + event.category.slice(1).toLowerCase()}
+              </span>
+            )}
           </div>
 
           <h1 className="event-details-headline">{event.title}</h1>
 
           <div className="banner-facts">
-            {event.category && (
-              <span>
-                {EVENT_CATEGORIES.find((c) => c.id.toLowerCase() === event.category.toLowerCase())?.label ||
-                  event.category.charAt(0).toUpperCase() + event.category.slice(1).toLowerCase()}
+            <span className="banner-fact-chip">
+              <Icon name="calendar" size="xs" ariaHidden />
+              <span>{formatRange(event)}</span>
+            </span>
+            {event.location && (
+              <span className="banner-fact-chip">
+                <Icon name="map-pin" size="xs" ariaHidden />
+                <span>{event.location}</span>
               </span>
             )}
-            <span>{formatRange(event)}</span>
-            {event.location && <span>{event.location}</span>}
+            {distInfo && (
+              <span className="banner-fact-chip banner-fact-chip-accent">
+                <Icon name="compass" size="xs" ariaHidden />
+                <span>{distInfo.label}</span>
+              </span>
+            )}
           </div>
         </div>
       </header>
@@ -412,6 +435,8 @@ export const EventDetailsPage = () => {
                         <div className="tier-stock-status">
                           {isSoldOut ? (
                             <span className="sold-tag">{t('event.sold_out', 'Đã hết vé')}</span>
+                          ) : tier.remaining_quantity <= 10 ? (
+                            <span className="stock-count stock-count-low">Sắp hết · Còn {tier.remaining_quantity} vé</span>
                           ) : (
                             <span className="stock-count">Còn {tier.remaining_quantity} vé</span>
                           )}

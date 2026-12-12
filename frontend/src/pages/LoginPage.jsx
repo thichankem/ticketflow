@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
 import { Icon } from '../components/ui/Icon';
+import { BrandMark } from '../components/ui/BrandLogo';
 import { PasswordInput } from '../components/common/FormControls';
 
 export const LoginPage = () => {
@@ -61,7 +62,13 @@ export const LoginPage = () => {
     <section className="auth-shell">
       <div className="card auth-card">
         <div className="auth-card-header">
+          <div className="auth-brand-emblem">
+            <BrandMark size={42} />
+          </div>
           <h1 className="panel-title">{t('auth.login_title', 'Đăng Nhập')}</h1>
+          <p className="auth-card-subtitle">
+            Chào mừng trở lại Ticketflow. Quản lý vé điện tử và theo dõi các sự kiện bạn yêu thích.
+          </p>
         </div>
 
         {redirectParam && (

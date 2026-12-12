@@ -89,6 +89,7 @@ export const CategoryScrollNav = ({
               onClick={() => onSelectCategory && onSelectCategory(cat.id)}
               aria-pressed={isActive}
             >
+              {cat.icon && <Icon name={cat.icon} size="xs" className="category-pill-icon" ariaHidden />}
               <span>{cat.label}</span>
             </button>
           );

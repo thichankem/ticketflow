@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
 import { Icon } from '../components/ui/Icon';
+import { BrandMark } from '../components/ui/BrandLogo';
 import { PasswordInput } from '../components/common/FormControls';
 
 export const RegisterPage = () => {
@@ -45,7 +46,13 @@ export const RegisterPage = () => {
     <section className="auth-shell">
       <div className="card auth-card">
         <div className="auth-card-header">
+          <div className="auth-brand-emblem">
+            <BrandMark size={42} />
+          </div>
           <h1 className="panel-title">{t('auth.register_title', 'Đăng Ký')}</h1>
+          <p className="auth-card-subtitle">
+            Tạo tài khoản miễn phí để đặt vé nhanh, lưu mã QR và nhận thông báo mở bán sớm.
+          </p>
         </div>
 
         {error && (

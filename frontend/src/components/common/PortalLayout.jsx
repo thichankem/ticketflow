@@ -192,7 +192,17 @@ export const PortalLayout = ({
       <footer className={`site-footer ${portalKey}-footer`}>
         <div className="footer-inner">
           <div className="footer-brand-section">
-            <div className="footer-brand">{footerBrandText}</div>
+            <div className="footer-brand-row">
+              <BrandMark size={28} />
+              <div className="footer-brand">{footerBrandText}</div>
+            </div>
+            <p className="footer-tagline">
+              {portalKey === 'admin'
+                ? 'Trung tâm giám sát vận hành, kiểm duyệt và điều phối toàn sàn Ticketflow.'
+                : portalKey === 'organizer'
+                ? 'Không gian phát hành vé, quản trị doanh thu và chăm sóc khán giả dành cho Ban tổ chức.'
+                : 'Nền tảng đặt vé sự kiện trực tuyến với mã QR tức thì và thanh toán an toàn.'}
+            </p>
           </div>
           <div className="footer-links">{footerLinks}</div>
         </div>

@@ -188,9 +188,6 @@ export const HomePage = () => {
 
   return (
     <div className="home-container">
-      {/* Accessible Document Heading Level 1 (UI-003) */}
-      <h1 className="sr-only">Ticketflow — Nền Tảng Đặt Vé &amp; Quản Lý Sự Kiện Trực Tuyến</h1>
-
       {/* Toast Notification (UI-24: Accessible toast with status role & aria-live) */}
       {notificationState && (
         <div className="toast-floating flex items-center gap-sm" role="status" aria-live="polite">
@@ -198,35 +195,77 @@ export const HomePage = () => {
         </div>
       )}
 
-      {/* Quick Search & Location Bar */}
-      <form onSubmit={handleSearchSubmit} className="hero-search-wrapper mb-175" role="search" aria-label="Tìm kiếm sự kiện">
-        <div className="hero-search-field">
-          <Icon name="search" size="md" className="search-icon" ariaHidden />
-          <label htmlFor="home-search-input" className="sr-only">Tìm kiếm sự kiện</label>
-          <input
-            id="home-search-input"
-            type="search"
-            className="hero-search-input"
-            placeholder={t('home.search_placeholder', 'Tìm sự kiện theo tên, nghệ sĩ, ca sĩ, ban nhạc hoặc địa điểm...')}
-            aria-label={t('home.search_placeholder', 'Tìm sự kiện theo tên, nghệ sĩ, ca sĩ, ban nhạc hoặc địa điểm...')}
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
+      {/* Editorial Dark-Stage Hero Banner with Integrated Search & Location Picker */}
+      <section className="home-hero-stage" aria-label="Khám phá sự kiện Ticketflow">
+        <div className="home-hero-glow-a" aria-hidden="true" />
+        <div className="home-hero-glow-b" aria-hidden="true" />
+        <div className="home-hero-inner">
+          <div className="home-hero-eyebrow">
+            <span className="home-hero-live-dot" aria-hidden="true" />
+            <span>Sàn đặt vé sự kiện trực tuyến · Vé QR tức thì</span>
+          </div>
 
-        <div className="hero-location-picker">
-          <label htmlFor="userProvinceSelect" className="sr-only">Vị trí của bạn</label>
-          <SearchableProvinceSelect
-            id="userProvinceSelect"
-            name="userProvince"
-            value={userProvince}
-            onChange={handleProvinceChange}
-            title="Chọn tỉnh/thành của bạn để tính khoảng cách"
-            ariaLabel="Chọn tỉnh thành của bạn để tính khoảng cách"
-            includeIcon={true}
-          />
+          <h1 className="home-hero-title">
+            Khám phá &amp; đặt vé{' '}
+            <span className="home-hero-title-accent">sự kiện đỉnh cao</span>
+          </h1>
+
+          <p className="home-hero-lead">
+            Hòa nhạc, sân khấu nghệ thuật, triển lãm công nghệ và hội thảo chuyên sâu trên toàn quốc — giữ chỗ nhanh, thanh toán an toàn.
+          </p>
+
+          {/* Quick Search & Location Bar */}
+          <form onSubmit={handleSearchSubmit} className="hero-search-wrapper home-hero-search" role="search" aria-label="Tìm kiếm sự kiện">
+            <div className="hero-search-field">
+              <Icon name="search" size="md" className="search-icon" ariaHidden />
+              <label htmlFor="home-search-input" className="sr-only">Tìm kiếm sự kiện</label>
+              <input
+                id="home-search-input"
+                type="search"
+                className="hero-search-input"
+                placeholder={t('home.search_placeholder', 'Tìm sự kiện theo tên, nghệ sĩ, ca sĩ, ban nhạc hoặc địa điểm...')}
+                aria-label={t('home.search_placeholder', 'Tìm sự kiện theo tên, nghệ sĩ, ca sĩ, ban nhạc hoặc địa điểm...')}
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </div>
+
+            <div className="hero-location-picker">
+              <label htmlFor="userProvinceSelect" className="sr-only">Vị trí của bạn</label>
+              <SearchableProvinceSelect
+                id="userProvinceSelect"
+                name="userProvince"
+                value={userProvince}
+                onChange={handleProvinceChange}
+                title="Chọn tỉnh/thành của bạn để tính khoảng cách"
+                ariaLabel="Chọn tỉnh thành của bạn để tính khoảng cách"
+                includeIcon={true}
+              />
+            </div>
+
+            <button type="submit" className="btn btn-primary hero-search-submit">
+              <span>Tìm kiếm</span>
+              <Icon name="arrow-right" size="xs" ariaHidden />
+            </button>
+          </form>
+
+          {/* Hero Trust & Discovery Metrics */}
+          <div className="home-hero-trust-row">
+            <span className="home-hero-trust-chip">
+              <Icon name="ticket" size="xs" ariaHidden />
+              <span>{events.length > 0 ? `${events.length.toLocaleString('vi-VN')} sự kiện đang mở` : 'Đa dạng sự kiện toàn quốc'}</span>
+            </span>
+            <span className="home-hero-trust-chip">
+              <Icon name="qr" size="xs" ariaHidden />
+              <span>Xuất vé QR điện tử tức thì</span>
+            </span>
+            <span className="home-hero-trust-chip">
+              <Icon name="shield" size="xs" ariaHidden />
+              <span>Thanh toán bảo mật VNPay</span>
+            </span>
+          </div>
         </div>
-      </form>
+      </section>
 
       {/* Category Ribbon Pills */}
       <CategoryScrollNav
@@ -234,6 +273,26 @@ export const HomePage = () => {
         onSelectCategory={goToEvents}
         className="mb-2xl"
       />
+
+      {/* Shimmer Skeleton Loading State */}
+      {loading && (
+        <section className="tf-skeleton-section" aria-busy="true" aria-label="Đang tải danh sách sự kiện">
+          <div className="tf-skeleton tf-skeleton-heading" />
+          <div className="tf-skeleton-grid">
+            {[1, 2, 3, 4].map((idx) => (
+              <div key={idx} className="tf-skeleton-card">
+                <div className="tf-skeleton tf-skeleton-cover" />
+                <div className="tf-skeleton-body">
+                  <div className="tf-skeleton tf-skeleton-line-sm" />
+                  <div className="tf-skeleton tf-skeleton-line-lg" />
+                  <div className="tf-skeleton tf-skeleton-line-md" />
+                  <div className="tf-skeleton tf-skeleton-btn" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ====================================================================
           PHẦN 1: GỢI Ý (SỰ KIỆN NỔI BẬT)
@@ -283,30 +342,32 @@ export const HomePage = () => {
       {/* ====================================================================
           PHẦN 2: SỰ KIỆN SẮP TỚI
           ==================================================================== */}
-      <SliderSection
-        id="section-upcoming"
-        title="Sự kiện sắp diễn ra"
-        cardBasis="portrait"
-        actionButton={
-          <div className="tkb-tabs">
-            <button
-              type="button"
-              className={`tkb-tab-btn ${upcomingTab === 'coming_soon' ? 'active' : ''}`}
-              onClick={() => setUpcomingTab('coming_soon')}
-            >
-              {t('home.upcoming_heading', 'Sắp diễn ra')}
-            </button>
-            <button
-              type="button"
-              className={`tkb-tab-btn ${upcomingTab === 'newly_opened' ? 'active' : ''}`}
-              onClick={() => setUpcomingTab('newly_opened')}
-            >
-              {t('home.featured_heading', 'Mới mở bán')}
-            </button>
-          </div>
-        }
-      >
-        {upcomingEvents.length > 0 ? upcomingEvents.map((event) => {            const from = startingPrice(event.ticket_tiers || event.tiers);
+      {!loading && events.length > 0 && (
+        <SliderSection
+          id="section-upcoming"
+          title="Sự kiện sắp diễn ra"
+          cardBasis="portrait"
+          actionButton={
+            <div className="tkb-tabs">
+              <button
+                type="button"
+                className={`tkb-tab-btn ${upcomingTab === 'coming_soon' ? 'active' : ''}`}
+                onClick={() => setUpcomingTab('coming_soon')}
+              >
+                {t('home.upcoming_heading', 'Sắp diễn ra')}
+              </button>
+              <button
+                type="button"
+                className={`tkb-tab-btn ${upcomingTab === 'newly_opened' ? 'active' : ''}`}
+                onClick={() => setUpcomingTab('newly_opened')}
+              >
+                {t('home.featured_heading', 'Mới mở bán')}
+              </button>
+            </div>
+          }
+        >
+          {upcomingEvents.length > 0 ? upcomingEvents.map((event) => {
+            const from = startingPrice(event.ticket_tiers || event.tiers);
             const countdownText = computeEventCountdown(event.start_date || event.starts_at, event.end_date || event.ends_at);
 
             return (
@@ -377,6 +438,7 @@ export const HomePage = () => {
             );
           }) : null}
         </SliderSection>
+      )}
 
       {/* ====================================================================
           PHẦN 3: NHẠC SỐNG & CONCERT
@@ -417,20 +479,51 @@ export const HomePage = () => {
         </SliderSection>
       )}
 
+      {workshopEvents.length > 0 && (
+        <SliderSection
+          id="section-workshops"
+          title="Công nghệ, Hội thảo & Workshop"
+          cardBasis="default"
+          actionButton={
+            <Link to="/events?category=Tech" className="tkb-view-all-link flex items-center gap-1">
+              <span>Xem tất cả</span>
+              <Icon name="arrow-right" size="xs" ariaHidden />
+            </Link>
+          }
+        >
+          {workshopEvents.map((event) => (
+            <EventSliderCard key={`workshop-${event.id}`} event={event} />
+          ))}
+        </SliderSection>
+      )}
+
       {/* ====================================================================
           CTA KHÁM PHÁ TOÀN BỘ SỰ KIỆN
           ==================================================================== */}
       <section className="home-discovery-banner">
+        <span className="home-discovery-badge">Khám phá toàn sàn</span>
         <h2 className="home-discovery-heading">
           Tất cả sự kiện đang mở bán
         </h2>
-        <Link
-          to="/events"
-          className="btn btn-primary home-discovery-cta inline-flex items-center gap-2"
-        >
-          <span>Xem tất cả sự kiện</span>
-          <Icon name="arrow-right" size="sm" ariaHidden />
-        </Link>
+        <p className="home-discovery-sub">
+          Lọc theo tỉnh thành, thể loại và mức giá phù hợp để không bỏ lỡ những trải nghiệm trực tiếp đáng nhớ nhất.
+        </p>
+        <div className="home-discovery-actions">
+          <Link
+            to="/events"
+            className="btn btn-primary home-discovery-cta inline-flex items-center gap-2"
+          >
+            <span>Xem tất cả sự kiện</span>
+            <Icon name="arrow-right" size="sm" ariaHidden />
+          </Link>
+          <Link
+            to="/stars"
+            className="btn home-discovery-cta-secondary inline-flex items-center gap-2"
+          >
+            <Icon name="star" size="sm" ariaHidden />
+            <span>Khám phá Stars &amp; Nghệ sĩ</span>
+          </Link>
+        </div>
       </section>
     </div>
   );

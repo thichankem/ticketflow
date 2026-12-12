@@ -3,7 +3,6 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../services/api';
 import { eventStart, formatDate, money, plainText, startingPrice, toneClass, eventCoverImage, EVENT_CATEGORIES, SUPABASE_DEFAULT_EVENT_COVER } from '../utils/display';
 import { Icon } from '../components/ui/Icon';
-import { VectorSpinner } from '../components/ui/VectorAnimation';
 import { EmptyStateIllustration } from '../components/ui/EmptyStateIllustration';
 import CategoryScrollNav from '../components/common/CategoryScrollNav';
 import { SearchableProvinceSelect } from '../components/common/SearchableProvinceSelect';
@@ -285,11 +284,56 @@ export const EventsPage = () => {
         </div>
       </div>
 
-      {/* Loading state */}
+      {/* Loading state with Shimmer Skeletons */}
       {loading && (
-        <div className="card loading-state flex flex-col items-center justify-center p-6 text-center">
-          <VectorSpinner size={36} />
-          <p className="muted mt-3">Đang tải danh sách sự kiện...</p>
+        <div className="tf-skeleton-grid tf-skeleton-grid-3" aria-busy="true" aria-label="Đang tải danh sách sự kiện">
+          {[1, 2, 3, 4, 5, 6].map((idx) => (
+            <div key={idx} className="tf-skeleton-card">
+              <div className="tf-skeleton tf-skeleton-cover" />
+              <div className="tf-skeleton-body">
+                <div className="tf-skeleton tf-skeleton-line-sm" />
+                <div className="tf-skeleton tf-skeleton-line-lg" />
+                <div className="tf-skeleton tf-skeleton-line-md" />
+                <div className="tf-skeleton tf-skeleton-btn" />
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Active Filters Summary Bar */}
+      {!loading && (search || selectedCategory !== 'ALL' || selectedProvinceFilter !== 'ALL') && (
+        <div className="events-active-filters" aria-label="Bộ lọc đang áp dụng">
+          <span className="events-active-filters-label">Đang lọc:</span>
+          {selectedCategory !== 'ALL' && (
+            <span className="events-filter-chip">
+              <span>{getCategoryLabel(selectedCategory)}</span>
+              <button type="button" onClick={() => handleCategoryChange('ALL')} aria-label="Xóa lọc thể loại">
+                <Icon name="x" size="xs" ariaHidden />
+              </button>
+            </span>
+          )}
+          {selectedProvinceFilter !== 'ALL' && (
+            <span className="events-filter-chip">
+              <Icon name="map-pin" size="xs" ariaHidden />
+              <span>{selectedProvinceFilter}</span>
+              <button type="button" onClick={() => handleProvinceChange('ALL')} aria-label="Xóa lọc tỉnh thành">
+                <Icon name="x" size="xs" ariaHidden />
+              </button>
+            </span>
+          )}
+          {search && (
+            <span className="events-filter-chip">
+              <Icon name="search" size="xs" ariaHidden />
+              <span>&ldquo;{search}&rdquo;</span>
+              <button type="button" onClick={() => handleSearchChange('')} aria-label="Xóa từ khóa tìm kiếm">
+                <Icon name="x" size="xs" ariaHidden />
+              </button>
+            </span>
+          )}
+          <button type="button" className="events-filter-reset-link" onClick={handleResetFilters}>
+            Xóa tất cả
+          </button>
         </div>
       )}
 
@@ -338,25 +382,28 @@ export const EventsPage = () => {
 
             return (
               <article key={event.id} className="event-card">
-                <div className={`event-cover ${toneClass(event.category)}`}>
+                <Link to={`/events/${event.id}`} className={`event-cover ${toneClass(event.category)}`} tabIndex={-1} aria-hidden="true">
                   <img
                     src={eventCoverImage(event)}
                     alt={event.title}
                     loading="lazy"
                     onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = SUPABASE_DEFAULT_EVENT_COVER; }}
                   />
-                </div>
+                  <span className="tkb-card-cover-vignette" aria-hidden="true" />
+                  <span className="tkb-card-cover-badge">{getCategoryLabel(event.category)}</span>
+                </Link>
 
                 <div className="event-card-body">
-                  <div className="meta-row flex items-center gap-1.5 text-xs text-muted">
-                    <span className="font-semibold text-primary">{getCategoryLabel(event.category)}</span>
-                    <span>•</span>
-                    <span>{formatDate(eventStart(event))}</span>
+                  <div className="event-card-meta-row">
+                    <span className="event-card-meta-chip">
+                      <Icon name="calendar" size="xs" ariaHidden />
+                      <span>{formatDate(eventStart(event))}</span>
+                    </span>
                     {event.location && (
-                      <>
-                        <span>•</span>
+                      <span className="event-card-meta-chip truncate">
+                        <Icon name="map-pin" size="xs" ariaHidden />
                         <span className="truncate">{event.location.split(',')[0]}</span>
-                      </>
+                      </span>
                     )}
                   </div>
 
@@ -368,12 +415,15 @@ export const EventsPage = () => {
                     {plainText(event.description).slice(0, 130)}...
                   </p>
 
-                  <div className="card-actions flex items-center justify-between gap-2 mt-auto pt-2">
-                    <span className="font-bold text-sm text-primary">
-                      {from === null ? 'Đang cập nhật' : from === 0 ? 'Miễn phí' : `Từ ${money(from)}`}
-                    </span>
+                  <div className="card-actions event-card-footer">
+                    <div className="event-price-stack">
+                      <span className="event-price-micro">Giá từ</span>
+                      <span className="event-price-val">
+                        {from === null ? 'Đang cập nhật' : from === 0 ? 'Miễn phí' : money(from)}
+                      </span>
+                    </div>
                     <Link to={`/events/${event.id}`} className="btn btn-primary btn-sm inline-flex items-center gap-1">
-                      <span>Xem vé & Chi tiết</span>
+                      <span>Xem vé &amp; Chi tiết</span>
                       <Icon name="arrow-right" size="xs" ariaHidden />
                     </Link>
                   </div>
