@@ -29,6 +29,34 @@ export const setAuthToken = (token) => {
 
 export const getAuthToken = () => authToken;
 
+let refreshPromise = null;
+
+async function trySilentRefresh() {
+  if (refreshPromise) return refreshPromise;
+  refreshPromise = (async () => {
+    try {
+      const res = await fetch(`${API_BASE}/auth/refresh`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({}),
+      });
+      if (!res.ok) return null;
+      const data = await res.json().catch(() => null);
+      if (data?.token) {
+        setAuthToken(data.token);
+        return data.token;
+      }
+      return null;
+    } catch {
+      return null;
+    } finally {
+      refreshPromise = null;
+    }
+  })();
+  return refreshPromise;
+}
+
 export const apiFetch = async (endpoint, options = {}) => {
   const {
     method = 'GET',
@@ -90,7 +118,21 @@ export const apiFetch = async (endpoint, options = {}) => {
     if (!response.ok) {
       const errorMsg = data?.message || data?.error || `Request failed with status ${response.status}`;
 
-      // Automatically redirect to login when an authenticated request receives 401 Unauthorized
+      // Silently attempt refresh before treating 401 as expired session
+      if (
+        response.status === 401 &&
+        !options._retriedAfterRefresh &&
+        !url.includes('/auth/login') &&
+        !url.includes('/auth/register') &&
+        !url.includes('/auth/refresh')
+      ) {
+        const renewedToken = await trySilentRefresh();
+        if (renewedToken) {
+          return apiFetch(endpoint, { ...options, _retriedAfterRefresh: true });
+        }
+      }
+
+      // Redirect to login only when session truly cannot be refreshed
       if (
         response.status === 401 &&
         !skipAuthRedirect &&
@@ -240,8 +282,14 @@ export const api = {
       return apiFetch(endpoint, { method: 'DELETE', body: data });
     },
 
-    // Organizer Dashboard
+    // Organizer Dashboard & Finance
     getOrganizerDashboard: () => apiFetch('/events/organizer/dashboard'),
+    getOrganizerFinance: (params = {}) => {
+      const q = buildQuery(params, ['event_id', 'provider']);
+      return apiFetch(`/events/organizer/finance${q}`);
+    },
+    updateOrganizerPayoutSettings: (data) =>
+      apiFetch('/events/organizer/payout-settings', { method: 'PUT', body: data }),
 
     // Excel Exports (Phân hệ 2.14)
     exportAttendees: (id) => api.downloadCsv(`${API_BASE_URL}/events/${id}/export/attendees`, `danh_sach_nguoi_tham_du_su_kien_${id}.xlsx`),
@@ -288,7 +336,11 @@ export const api = {
     refund: (id, data, token = null) => orderReq(`/orders/${id}/refund`, { method: 'POST', body: data, token }),
     cancel: (id, data = {}, token = null) => orderReq(`/orders/${id}/cancel`, { method: 'POST', body: data, token }),
     processPayment: (id, data, token = null) => orderReq(`/orders/${id}/payment`, { method: 'POST', body: data, token }),
-    simulatePayment: (id, token = null) => orderReq(`/orders/${id}/simulate-payment`, { method: 'POST', body: {}, token }),
+    simulatePayment: (id, token = null, data = {}) => orderReq(`/orders/${id}/simulate-payment`, { method: 'POST', body: data, token }),
+    vnpayCallback: (queryString) => {
+      const qs = queryString ? (queryString.startsWith('?') ? queryString : `?${queryString}`) : '';
+      return apiFetch(`/orders/vnpay/callback${qs}`);
+    },
     getReceipt: (id, token = null) => orderReq(`/orders/${id}/receipt`, { token, appendQuery: true }),
   },
 

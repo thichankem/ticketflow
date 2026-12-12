@@ -11,7 +11,15 @@ export const OrganizerLayout = ({ children }) => {
     <>
       <NavLink to="/organizer" end className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
         <Icon name="studio" size="sm" ariaHidden />
-        <span>{t('nav.organizer_studio', 'Bảng Quản Trị Sự Kiện')}</span>
+        <span>{t('nav.organizer_studio', 'Quản lý sự kiện')}</span>
+      </NavLink>
+      <NavLink to="/organizer/news" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+        <Icon name="newspaper" size="sm" ariaHidden />
+        <span>{t('nav.organizer_news', 'Quản lý tin tức')}</span>
+      </NavLink>
+      <NavLink to="/organizer/finance" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+        <Icon name="dollar-sign" size="sm" ariaHidden />
+        <span>Đối soát &amp; Dòng tiền</span>
       </NavLink>
       <NavLink to="/organizer/events/new" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
         <Icon name="plus" size="sm" ariaHidden />
@@ -24,7 +32,19 @@ export const OrganizerLayout = ({ children }) => {
     <>
       <NavLink to="/organizer" end className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}>
         <Icon name="studio" size="sm" ariaHidden className="mr-2" />
-        {t('nav.organizer_studio', 'Bảng Quản Trị Sự Kiện')}
+        {t('nav.organizer_studio', 'Quản lý sự kiện')}
+      </NavLink>
+      <NavLink to="/organizer/news" className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}>
+        <Icon name="newspaper" size="sm" ariaHidden className="mr-2" />
+        {t('nav.organizer_news', 'Quản lý tin tức')}
+      </NavLink>
+      <NavLink to="/organizer/finance" className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}>
+        <Icon name="dollar-sign" size="sm" ariaHidden className="mr-2" />
+        Đối soát &amp; Dòng tiền
+      </NavLink>
+      <NavLink to="/organizer/events/new" className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}>
+        <Icon name="plus" size="sm" ariaHidden className="mr-2" />
+        {t('nav.create_event', 'Tạo Sự Kiện')}
       </NavLink>
       <button type="button" className="drawer-link" onClick={openReport}>
         <Icon name="shield" size="sm" ariaHidden className="mr-2" />
@@ -43,6 +63,7 @@ export const OrganizerLayout = ({ children }) => {
       portalKey="organizer"
       logoTo="/organizer"
       logoAriaLabel="Ticketflow Organizer Studio"
+      headerLeftExtra={<span className="portal-role-badge portal-role-organizer">Studio BTC</span>}
       navAriaLabel="Organizer Navigation"
       desktopNav={desktopNav}
       showReportInNav

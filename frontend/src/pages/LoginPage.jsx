@@ -21,18 +21,22 @@ export const LoginPage = () => {
   const redirectParam = searchParams.get('redirect');
 
   const redirectAfterLogin = (userRole) => {
-    if (redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//')) {
-      navigate(redirectParam, { replace: true });
+    const role = (userRole || '').toUpperCase();
+    const safeRedirect = redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//') ? redirectParam : null;
+
+    if (role === 'ADMIN') {
+      const canUseRedirect = safeRedirect && (safeRedirect.startsWith('/admin') || safeRedirect.startsWith('/profile') || safeRedirect.startsWith('/notifications'));
+      navigate(canUseRedirect ? safeRedirect : '/admin', { replace: true });
       return;
     }
-    const role = (userRole || '').toUpperCase();
-    if (role === 'ADMIN') {
-      navigate('/admin', { replace: true });
-    } else if (role === 'ORGANIZER') {
-      navigate('/organizer', { replace: true });
-    } else {
-      navigate('/', { replace: true });
+
+    if (role === 'ORGANIZER') {
+      const canUseRedirect = safeRedirect && (safeRedirect.startsWith('/organizer') || safeRedirect.startsWith('/profile') || safeRedirect.startsWith('/notifications'));
+      navigate(canUseRedirect ? safeRedirect : '/organizer', { replace: true });
+      return;
     }
+
+    navigate(safeRedirect && !safeRedirect.startsWith('/login') ? safeRedirect : '/', { replace: true });
   };
 
   useEffect(() => {

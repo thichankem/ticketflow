@@ -15,6 +15,8 @@ const ReceiptPage = lazy(() => import('./pages/ReceiptPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
 const AdminEventDetailPage = lazy(() => import('./pages/AdminEventDetailPage'));
 const OrganizerPage = lazy(() => import('./pages/OrganizerPage'));
+const OrganizerNewsPage = lazy(() => import('./pages/OrganizerNewsPage'));
+const OrganizerFinancePage = lazy(() => import('./pages/OrganizerFinancePage'));
 const CreateEventPage = lazy(() => import('./pages/CreateEventPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 const RegisterPage = lazy(() => import('./pages/RegisterPage'));
@@ -100,6 +102,10 @@ const RoleGate = ({ allowedRoles, title, children }) => {
             <Link to="/admin" className="btn btn-primary">
               Quay Về Bảng Quản Trị Sàn
             </Link>
+          ) : currentRole === 'ORGANIZER' ? (
+            <Link to="/organizer" className="btn btn-primary">
+              Quay Về Studio Ban Tổ Chức
+            </Link>
           ) : (
             <Link to="/login" className="btn btn-primary">
               Đăng Nhập Bằng Tài Khoản Khác
@@ -112,6 +118,29 @@ const RoleGate = ({ allowedRoles, title, children }) => {
       </div>
     </div>
   );
+};
+
+/**
+ * Role-aware layout for /news and /news/:id:
+ * Keeps the active role's header (Organizer / Admin) unless ?public=1 is explicitly requested
+ * to preview the unauthenticated public guest view.
+ */
+const NewsPortalLayout = ({ children }) => {
+  const { user } = useAuth();
+  const location = useLocation();
+  const params = new URLSearchParams(location.search);
+  const isPublicGuestPreview = params.get('public') === '1';
+
+  if (isPublicGuestPreview) {
+    return <AttendeeLayout forceGuest>{children}</AttendeeLayout>;
+  }
+  if (user?.role === 'ORGANIZER') {
+    return <OrganizerLayout>{children}</OrganizerLayout>;
+  }
+  if (user?.role === 'ADMIN') {
+    return <AdminLayout>{children}</AdminLayout>;
+  }
+  return <AttendeeLayout>{children}</AttendeeLayout>;
 };
 
 export function App() {
@@ -165,37 +194,37 @@ export function App() {
         <Route
           path="/news"
           element={
-            <AttendeeLayout>
+            <NewsPortalLayout>
               <NewsPage />
-            </AttendeeLayout>
+            </NewsPortalLayout>
           }
         />
         <Route
           path="/news/:id"
           element={
-            <AttendeeLayout>
+            <NewsPortalLayout>
               <NewsDetailPage />
-            </AttendeeLayout>
+            </NewsPortalLayout>
           }
         />
         <Route
           path="/checkout"
           element={
-            <RequireAuth>
+            <RoleGate allowedRoles={['ATTENDEE']} title="Khách Hàng Đặt Vé">
               <AttendeeLayout>
                 <CheckoutPage />
               </AttendeeLayout>
-            </RequireAuth>
+            </RoleGate>
           }
         />
         <Route
           path="/my-tickets"
           element={
-            <RequireAuth>
+            <RoleGate allowedRoles={['ATTENDEE']} title="Khách Hàng Đặt Vé">
               <AttendeeLayout>
                 <MyTicketsPage />
               </AttendeeLayout>
-            </RequireAuth>
+            </RoleGate>
           }
         />
         <Route
@@ -260,6 +289,26 @@ export function App() {
             <OrganizerLayout>
               <RoleGate allowedRoles={['ORGANIZER']} title="Ban Tổ Chức Sự Kiện">
                 <OrganizerPage />
+              </RoleGate>
+            </OrganizerLayout>
+          }
+        />
+        <Route
+          path="/organizer/news"
+          element={
+            <OrganizerLayout>
+              <RoleGate allowedRoles={['ORGANIZER']} title="Quản Lý Tin Tức Ban Tổ Chức">
+                <OrganizerNewsPage />
+              </RoleGate>
+            </OrganizerLayout>
+          }
+        />
+        <Route
+          path="/organizer/finance"
+          element={
+            <OrganizerLayout>
+              <RoleGate allowedRoles={['ORGANIZER']} title="Doanh Thu & Đối Soát">
+                <OrganizerFinancePage />
               </RoleGate>
             </OrganizerLayout>
           }

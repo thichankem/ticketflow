@@ -4,6 +4,25 @@ import { toast } from './ToastContext';
 
 const AuthContext = createContext(null);
 
+function clearCachedOrderSession() {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.removeItem('tf_my_orders');
+    }
+    if (typeof sessionStorage !== 'undefined') {
+      sessionStorage.removeItem('tf_active_guest_token');
+      for (let i = sessionStorage.length - 1; i >= 0; i -= 1) {
+        const key = sessionStorage.key(i);
+        if (key && (key.startsWith('tf_guest_token_') || key.startsWith('tf_awaiting_payment_'))) {
+          sessionStorage.removeItem(key);
+        }
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(getAuthToken());
@@ -52,7 +71,7 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     if (!token || !user) return;
     const sendHeartbeat = () => {
-      api.post('/auth/heartbeat', {}).catch(() => {});
+      api.post('/auth/heartbeat', {}, { skipAuthRedirect: true }).catch(() => {});
     };
     sendHeartbeat();
     const interval = setInterval(sendHeartbeat, 60000);
@@ -60,6 +79,7 @@ export const AuthProvider = ({ children }) => {
   }, [token, user]);
 
   const login = async (email, password) => {
+    clearCachedOrderSession();
     const res = await api.post('/auth/login', { email, password });
     setAuthToken(res.token);
     setToken(res.token);
@@ -68,6 +88,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const register = async (name, email, password, role = 'ATTENDEE') => {
+    clearCachedOrderSession();
     const res = await api.post('/auth/register', { name, email, password, role });
     setAuthToken(res.token);
     setToken(res.token);
@@ -81,6 +102,7 @@ export const AuthProvider = ({ children }) => {
     } catch {
       // ignore
     }
+    clearCachedOrderSession();
     setAuthToken(null);
     setToken(null);
     setUser(null);

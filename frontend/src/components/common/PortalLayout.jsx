@@ -25,10 +25,12 @@ export const PortalLayout = ({
   footerBrandText = 'Ticketflow',
   footerLinks = null,
   reportTargetTitle = null,
+  forceGuest = false,
   menuOpen,
   onMenuOpenChange,
 }) => {
-  const { user, isAuthenticated, logout } = useAuth();
+  const { user, isAuthenticated: rawAuth, logout } = useAuth();
+  const isAuthenticated = forceGuest ? false : rawAuth;
   const { t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
