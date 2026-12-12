@@ -2,6 +2,8 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../services/api';
 import { eventStart, formatDate, money, plainText, startingPrice, toneClass, eventCoverImage, EVENT_CATEGORIES, SUPABASE_DEFAULT_EVENT_COVER } from '../utils/display';
+import { matchesSearchTokens, matchesEventProvince, eventProvinceLabel } from '../utils/location';
+import { HighlightText } from '../components/common/HighlightText';
 import { Icon } from '../components/ui/Icon';
 import { VectorSpinner } from '../components/ui/VectorAnimation';
 import { EmptyStateIllustration } from '../components/ui/EmptyStateIllustration';
@@ -118,22 +120,22 @@ export const EventsPage = () => {
   // Filter & Sort Logic
   const filteredEvents = useMemo(() => {
     let list = events.filter((ev) => {
-      const query = search.trim().toLowerCase();
-      const matchesSearch =
-        !query ||
-        (ev.title && ev.title.toLowerCase().includes(query)) ||
-        (ev.description && ev.description.toLowerCase().includes(query)) ||
-        (ev.location && ev.location.toLowerCase().includes(query));
+      const matchesSearch = matchesSearchTokens(search, [
+        ev.title,
+        plainText(ev.description),
+        ev.venue_name,
+        ev.location,
+        ev.category,
+        ev.province,
+        ev.province_code,
+        ...(Array.isArray(ev.tags) ? ev.tags : []),
+      ]);
 
       const matchesCategory =
         selectedCategory === 'ALL' ||
         (ev.category && ev.category.toLowerCase() === selectedCategory.toLowerCase());
 
-      const matchesProvince =
-        selectedProvinceFilter === 'ALL' ||
-        (ev.province_code && ev.province_code.toLowerCase() === selectedProvinceFilter.toLowerCase()) ||
-        (ev.province && ev.province.toLowerCase() === selectedProvinceFilter.toLowerCase()) ||
-        (ev.location && ev.location.toLowerCase().includes(selectedProvinceFilter.toLowerCase()));
+      const matchesProvince = matchesEventProvince(ev, selectedProvinceFilter);
 
       return matchesSearch && matchesCategory && matchesProvince;
     });
@@ -349,30 +351,45 @@ export const EventsPage = () => {
 
                 <div className="event-card-body">
                   <div className="meta-row flex items-center gap-1.5 text-xs text-muted">
-                    <span className="font-semibold text-primary">{getCategoryLabel(event.category)}</span>
+                    <span className="font-semibold text-primary">
+                      <HighlightText text={getCategoryLabel(event.category)} query={search} />
+                    </span>
                     <span>•</span>
                     <span>{formatDate(eventStart(event))}</span>
-                    {event.location && (
+                    {eventProvinceLabel(event) && (
                       <>
                         <span>•</span>
-                        <span className="truncate">{event.location.split(',')[0]}</span>
+                        <span className="truncate">
+                          <HighlightText text={eventProvinceLabel(event)} query={search} />
+                        </span>
                       </>
                     )}
                   </div>
 
                   <h2 className="event-title">
-                    <Link to={`/events/${event.id}`}>{event.title}</Link>
+                    <Link to={`/events/${event.id}`}>
+                      <HighlightText text={event.title} query={search} />
+                    </Link>
                   </h2>
 
                   <p className="event-excerpt">
-                    {plainText(event.description).slice(0, 130)}...
+                    <HighlightText
+                      text={
+                        plainText(event.description)
+                          ? (plainText(event.description).length > 185
+                              ? `${plainText(event.description).slice(0, 185).trim()}...`
+                              : plainText(event.description))
+                          : 'Khám phá thông tin chi tiết, lịch trình và hạng vé chính thức của sự kiện.'
+                      }
+                      query={search}
+                    />
                   </p>
 
                   <div className="card-actions flex items-center justify-between gap-2 mt-auto pt-2">
-                    <span className="font-bold text-sm text-primary">
+                    <span className="font-bold text-sm text-primary whitespace-nowrap">
                       {from === null ? 'Đang cập nhật' : from === 0 ? 'Miễn phí' : `Từ ${money(from)}`}
                     </span>
-                    <Link to={`/events/${event.id}`} className="btn btn-primary btn-sm inline-flex items-center gap-1">
+                    <Link to={`/events/${event.id}`} className="btn btn-primary btn-sm inline-flex items-center gap-1 whitespace-nowrap">
                       <span>Xem vé & Chi tiết</span>
                       <Icon name="arrow-right" size="xs" ariaHidden />
                     </Link>

@@ -92,12 +92,22 @@ function formatEvent(r) {
   const rawBanner = r.banner || r.banner_url || locDetails.banner || locDetails.banner_url;
   const bannerImg = resolveImageUrl(rawBanner) || eventBanner(r.slug || r.short_id, r.category, r.id) || coverImg;
   const rawSeatMap = r.seat_map_url || locDetails.seat_map_url;
+  const resolvedProv =
+    locationService.getProvinceByCode(r.province_code) ||
+    locationService.matchProvince(locDetails.province_name || r.province) ||
+    locationService.matchProvince(r.location);
   return {
     ...r,
     id: Number(r.id),
     account_id: Number(r.account_id),
     category: r.category || 'TECH',
+    province_code: resolvedProv?.code || r.province_code || 'HCM',
+    province: resolvedProv?.name || locDetails.province_name || 'TP. Hồ Chí Minh',
     location: r.location || 'TP. Hồ Chí Minh',
+    venue_name: locDetails.venue_name || locDetails.venue || r.location_name || null,
+    street_address: locDetails.street_address || null,
+    checkin_note: locDetails.checkin_note || null,
+    map_query: locDetails.map_query || r.location || r.location_name || 'TP. Hồ Chí Minh',
     cover: coverImg,
     image_url: coverImg,
     banner: bannerImg,
@@ -243,7 +253,14 @@ class EventsService {
     }
 
     const assignedProv = matchedProv || locationService.getProvinceByCode('HCM');
-    const finalLocationName = location_name || location || assignedProv.name;
+    const incomingLocDetails = parseLocationDetails(eventData.location_details);
+    const finalVenueName =
+      eventData.venue_name ||
+      incomingLocDetails.venue_name ||
+      location_name ||
+      location ||
+      assignedProv.name;
+    const finalLocationFull = location || finalVenueName || assignedProv.name;
     const finalProvinceCode = assignedProv.code || 'HCM';
     const finalTags = tags && tags.length > 0 ? tags : ['Event', category];
     const finalRefundPolicy = refund_policy || defaultRefundPolicy;
@@ -251,9 +268,15 @@ class EventsService {
     const finalBanner = banner || banner_url || finalCover || null;
 
     const locationDetails = JSON.stringify({
-      venue: finalLocationName,
-      location_name: finalLocationName,
+      ...incomingLocDetails,
+      venue: finalVenueName,
+      venue_name: finalVenueName,
+      location_name: finalVenueName,
+      street_address: eventData.street_address || incomingLocDetails.street_address || finalLocationFull,
+      checkin_note: eventData.checkin_note ?? incomingLocDetails.checkin_note ?? '',
       province_code: finalProvinceCode,
+      province_name: assignedProv.name,
+      map_query: incomingLocDetails.map_query || finalLocationFull,
       tags: finalTags,
       blog_blocks: (blog_blocks && blog_blocks.length > 0)
         ? blog_blocks
@@ -288,8 +311,8 @@ class EventsService {
         finalEndDate,
         shortId,
         category,
-        finalLocationName,
-        finalLocationName,
+        finalLocationFull,
+        finalVenueName,
         finalProvinceCode,
         finalTags,
         JSON.stringify(finalRefundPolicy),
@@ -415,10 +438,16 @@ class EventsService {
       }
     }
 
+    const incomingLocDetails = parseLocationDetails(updates.location_details);
     const mergedDetails = JSON.stringify({
       ...currentDetails,
-      venue: nextLocationName || nextLocation || currentDetails.venue,
+      ...incomingLocDetails,
+      venue: updates.venue_name || nextLocationName || nextLocation || currentDetails.venue,
+      venue_name: updates.venue_name || incomingLocDetails.venue_name || nextLocationName || currentDetails.venue_name,
       location_name: nextLocationName || currentDetails.location_name,
+      street_address: updates.street_address || incomingLocDetails.street_address || currentDetails.street_address,
+      checkin_note: updates.checkin_note !== undefined ? updates.checkin_note : (incomingLocDetails.checkin_note ?? currentDetails.checkin_note),
+      map_query: incomingLocDetails.map_query || nextLocation || currentDetails.map_query,
       province_code: nextProvinceCode || currentDetails.province_code,
       cover: updatedCover,
       banner: updatedBanner,
@@ -873,6 +902,214 @@ class EventsService {
     }
     list.sort((a, b) => a.id - b.id);
     return list;
+  }
+
+  async getOrganizerFinance(user, { event_id = null, provider = null } = {}) {
+    if (!user) throw httpError(401, 'Unauthorized');
+    const accountId = Number(user.account_id || 1);
+    const isAdmin = user.role === 'ADMIN';
+
+    let payoutConfig = {
+      payout_bank_code: '',
+      payout_bank_name: '',
+      payout_account_number: '',
+      payout_account_holder: '',
+      payout_branch: '',
+      payout_updated_at: null,
+    };
+
+    try {
+      const orgRes = await query(
+        `SELECT payout_bank_code, payout_bank_name, payout_account_number, payout_account_holder, payout_branch, payout_updated_at
+         FROM organizers WHERE account_id = $1 LIMIT 1`,
+        [accountId]
+      );
+      if (orgRes.rowCount > 0) {
+        payoutConfig = {
+          payout_bank_code: orgRes.rows[0].payout_bank_code || '',
+          payout_bank_name: orgRes.rows[0].payout_bank_name || '',
+          payout_account_number: orgRes.rows[0].payout_account_number || '',
+          payout_account_holder: orgRes.rows[0].payout_account_holder || '',
+          payout_branch: orgRes.rows[0].payout_branch || '',
+          payout_updated_at: orgRes.rows[0].payout_updated_at || null,
+        };
+      }
+    } catch {}
+
+    const filterEventId = event_id ? Number(event_id) : null;
+    const filterProvider = provider ? String(provider).toUpperCase().trim() : null;
+
+    const escrowRes = await query(
+      `SELECT e.id AS event_id, e.title AS event_title,
+              COALESCE(ea.gross_revenue, 0)::numeric AS gross_revenue,
+              COALESCE(ea.refunded_amount, 0)::numeric AS refunded_amount,
+              COALESCE(ea.commission_held, 0)::numeric AS commission_held,
+              COALESCE(ea.current_balance, 0)::numeric AS current_balance,
+              COALESCE(ea.payout_status, 'HOLDING') AS payout_status
+       FROM events e
+       LEFT JOIN escrow_accounts ea ON ea.event_id = e.id
+       WHERE ($1 = TRUE OR e.account_id = $2) AND e.deleted_at IS NULL
+         AND ($3::bigint IS NULL OR e.id = $3)
+       ORDER BY e.id ASC`,
+      [isAdmin, accountId, filterEventId]
+    );
+
+    const perEventEscrow = (escrowRes.rows || []).map((r) => ({
+      event_id: Number(r.event_id),
+      event_title: r.event_title,
+      gross_revenue: Number(r.gross_revenue),
+      refunded_amount: Number(r.refunded_amount),
+      commission_held: Number(r.commission_held),
+      current_balance: Number(r.current_balance),
+      payout_status: r.payout_status,
+    }));
+
+    const escrowSummary = perEventEscrow.reduce(
+      (acc, item) => ({
+        gross_revenue: acc.gross_revenue + item.gross_revenue,
+        refunded_amount: acc.refunded_amount + item.refunded_amount,
+        commission_held: acc.commission_held + item.commission_held,
+        current_balance: acc.current_balance + item.current_balance,
+      }),
+      { gross_revenue: 0, refunded_amount: 0, commission_held: 0, current_balance: 0 }
+    );
+
+    // Fetch payment history across completed/paid/refunded orders + payment_transactions
+    const txRes = await query(
+      `SELECT o.id AS order_id,
+              o.short_id AS order_short_id,
+              o.event_id,
+              e.title AS event_title,
+              COALESCE(o.first_name, '') AS buyer_name,
+              COALESCE(o.email, '') AS buyer_email,
+              COALESCE(pt.amount, o.total_gross, 0)::numeric AS amount,
+              COALESCE(pt.provider, o.payment_gateway, CASE WHEN o.total_gross = 0 THEN 'FREE' ELSE 'VNPAY' END) AS provider,
+              COALESCE(pt.bank_code, o.vnp_bank_code, '') AS bank_code,
+              COALESCE(pt.transaction_reference, o.payment_transaction_id, '') AS transaction_reference,
+              COALESCE(pt.provider_txn_ref, o.provider_txn_ref, o.short_id, '') AS provider_txn_ref,
+              COALESCE(pt.status, CASE WHEN o.status IN ('COMPLETED', 'PAID') THEN 'SUCCESS' ELSE o.status END) AS tx_status,
+              o.status AS order_status,
+              COALESCE(pt.created_at, o.updated_at, o.created_at) AS created_at
+       FROM orders o
+       INNER JOIN events e ON o.event_id = e.id
+       LEFT JOIN LATERAL (
+         SELECT amount, provider, bank_code, transaction_reference, provider_txn_ref, status, created_at
+         FROM payment_transactions
+         WHERE order_id = o.id
+         ORDER BY id DESC
+         LIMIT 1
+       ) pt ON TRUE
+       WHERE ($1 = TRUE OR e.account_id = $2)
+         AND e.deleted_at IS NULL
+         AND o.status IN ('COMPLETED', 'PAID', 'REFUNDED', 'PENDING_PAYMENT', 'EXPIRED_PAYMENT_PENDING_REFUND')
+         AND ($3::bigint IS NULL OR o.event_id = $3)
+       ORDER BY COALESCE(pt.created_at, o.updated_at, o.created_at) DESC, o.id DESC
+       LIMIT 250`,
+      [isAdmin, accountId, filterEventId]
+    );
+
+    const allTransactions = (txRes.rows || []).map((r) => ({
+      order_id: Number(r.order_id),
+      order_short_id: r.order_short_id || `TF-ORD-${r.order_id}`,
+      event_id: Number(r.event_id),
+      event_title: r.event_title,
+      buyer_name: r.buyer_name,
+      buyer_email: r.buyer_email,
+      amount: Number(r.amount),
+      provider: String(r.provider || 'VNPAY').toUpperCase(),
+      bank_code: r.bank_code || '',
+      transaction_reference: r.transaction_reference || '',
+      provider_txn_ref: r.provider_txn_ref || '',
+      tx_status: r.tx_status,
+      order_status: r.order_status,
+      created_at: r.created_at,
+    }));
+
+    const methodMap = {
+      VIETQR: { provider: 'VIETQR', label: 'Chuyển khoản VietQR', count: 0, amount: 0 },
+      VNPAY: { provider: 'VNPAY', label: 'Cổng VNPay', count: 0, amount: 0 },
+      FREE: { provider: 'FREE', label: 'Vé miễn phí (0 ₫)', count: 0, amount: 0 },
+    };
+
+    for (const tx of allTransactions) {
+      if (tx.order_status !== 'COMPLETED' && tx.order_status !== 'PAID') continue;
+      const key = methodMap[tx.provider] ? tx.provider : (tx.amount === 0 ? 'FREE' : 'VNPAY');
+      methodMap[key].count += 1;
+      methodMap[key].amount += tx.amount;
+    }
+
+    const transactions = filterProvider && filterProvider !== 'ALL'
+      ? allTransactions.filter((tx) => tx.provider === filterProvider)
+      : allTransactions;
+
+    return {
+      payoutConfig,
+      escrowSummary,
+      perEventEscrow,
+      methodBreakdown: Object.values(methodMap),
+      transactions,
+    };
+  }
+
+  async updateOrganizerPayoutSettings(user, payload = {}) {
+    if (!user) throw httpError(401, 'Unauthorized');
+    const accountId = Number(user.account_id || 1);
+    const {
+      payout_bank_code = '',
+      payout_bank_name = '',
+      payout_account_number = '',
+      payout_account_holder = '',
+      payout_branch = '',
+    } = payload;
+
+    const cleanAccNo = String(payout_account_number || '').replace(/\s+/g, '').trim();
+    const cleanHolder = String(payout_account_holder || '').trim().toUpperCase();
+    const cleanBankName = String(payout_bank_name || '').trim();
+    const cleanBankCode = String(payout_bank_code || '').trim().toUpperCase();
+    const cleanBranch = String(payout_branch || '').trim();
+
+    if (!cleanBankName || !cleanAccNo || !cleanHolder) {
+      throw httpError(400, 'Vui lòng nhập đầy đủ Tên ngân hàng, Số tài khoản và Tên chủ tài khoản.');
+    }
+    if (!/^[0-9A-Za-z]{6,32}$/.test(cleanAccNo)) {
+      throw httpError(400, 'Số tài khoản ngân hàng không hợp lệ (tối thiểu 6 ký tự).');
+    }
+
+    const existingOrg = await query('SELECT id FROM organizers WHERE account_id = $1 LIMIT 1', [accountId]);
+    if (existingOrg.rowCount === 0) {
+      await query(
+        `INSERT INTO organizers (
+           account_id, name, email, payout_bank_code, payout_bank_name,
+           payout_account_number, payout_account_holder, payout_branch, payout_updated_at, created_at, updated_at
+         ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NOW(), NOW(), NOW())`,
+        [accountId, user.name || 'Organizer', user.email || '', cleanBankCode, cleanBankName, cleanAccNo, cleanHolder, cleanBranch]
+      );
+    } else {
+      await query(
+        `UPDATE organizers
+         SET payout_bank_code = $1,
+             payout_bank_name = $2,
+             payout_account_number = $3,
+             payout_account_holder = $4,
+             payout_branch = $5,
+             payout_updated_at = NOW(),
+             updated_at = NOW()
+         WHERE account_id = $6`,
+        [cleanBankCode, cleanBankName, cleanAccNo, cleanHolder, cleanBranch, accountId]
+      );
+    }
+
+    return {
+      payoutConfig: {
+        payout_bank_code: cleanBankCode,
+        payout_bank_name: cleanBankName,
+        payout_account_number: cleanAccNo,
+        payout_account_holder: cleanHolder,
+        payout_branch: cleanBranch,
+        payout_updated_at: new Date().toISOString(),
+      },
+      message: 'Đã cập nhật tài khoản nhận thanh toán thành công!',
+    };
   }
 }
 

@@ -3,7 +3,9 @@ import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
-import { money, startingPrice, eventCoverImage, EVENT_CATEGORIES, SUPABASE_DEFAULT_EVENT_COVER } from '../utils/display';
+import { money, startingPrice, eventCoverImage, EVENT_CATEGORIES, SUPABASE_DEFAULT_EVENT_COVER, eventStart, formatDate, plainText, toneClass } from '../utils/display';
+import { matchesSearchTokens, matchesEventProvince, eventProvinceLabel } from '../utils/location';
+import { HighlightText } from '../components/common/HighlightText';
 import SliderSection, { EventSliderCard } from '../components/SliderSection';
 import CategoryScrollNav from '../components/common/CategoryScrollNav';
 import { SearchableProvinceSelect } from '../components/common/SearchableProvinceSelect';
@@ -65,7 +67,7 @@ export const HomePage = () => {
   const [upcomingTab, setUpcomingTab] = useState('coming_soon'); // 'coming_soon' | 'newly_opened'
 
   const [userProvince, setUserProvince] = useState(() => {
-    return localStorage.getItem('tf_user_province') || 'Hà Nội';
+    return localStorage.getItem('tf_user_province') || 'ALL';
   });
 
   const [notificationState, setNotificationState] = useState(null); // toast message
@@ -169,21 +171,41 @@ export const HomePage = () => {
     return events.filter((e) => e.category && (e.category.toLowerCase().includes('tech') || e.category.toLowerCase().includes('business'))).slice(0, 6);
   }, [events]);
 
+  const liveSearchResults = useMemo(() => {
+    const q = search.trim();
+    if (!q) return [];
+    return events.filter((ev) => {
+      if (!matchesEventProvince(ev, userProvince)) return false;
+      return matchesSearchTokens(q, [
+        ev.title,
+        plainText(ev.description),
+        ev.venue_name,
+        ev.location,
+        ev.category,
+        ev.province,
+        ev.province_code,
+        ...(Array.isArray(ev.tags) ? ev.tags : []),
+      ]);
+    });
+  }, [events, search, userProvince]);
+
+  const isLiveSearching = Boolean(search.trim());
+
   const goToEvents = (catId = 'ALL') => {
-    if (catId && catId !== 'ALL') {
-      navigate(`/events?category=${encodeURIComponent(catId)}`);
-    } else {
-      navigate('/events');
-    }
+    const params = new URLSearchParams();
+    if (catId && catId !== 'ALL') params.set('category', catId);
+    if (userProvince && userProvince !== 'ALL') params.set('province', userProvince);
+    const qs = params.toString();
+    navigate(qs ? `/events?${qs}` : '/events');
   };
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
-    if (search.trim()) {
-      navigate(`/events?search=${encodeURIComponent(search.trim())}`);
-    } else {
-      navigate('/events');
-    }
+    const params = new URLSearchParams();
+    if (search.trim()) params.set('search', search.trim());
+    if (userProvince && userProvince !== 'ALL') params.set('province', userProvince);
+    const qs = params.toString();
+    navigate(qs ? `/events?${qs}` : '/events');
   };
 
   return (
@@ -212,6 +234,17 @@ export const HomePage = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
+          {search && (
+            <button
+              type="button"
+              className="btn-clear-search flex items-center justify-center"
+              onClick={() => setSearch('')}
+              title="Xóa tìm kiếm"
+              aria-label="Xóa nội dung tìm kiếm"
+            >
+              <Icon name="x" size="xs" ariaHidden />
+            </button>
+          )}
         </div>
 
         <div className="hero-location-picker">
@@ -221,11 +254,18 @@ export const HomePage = () => {
             name="userProvince"
             value={userProvince}
             onChange={handleProvinceChange}
-            title="Chọn tỉnh/thành của bạn để tính khoảng cách"
-            ariaLabel="Chọn tỉnh thành của bạn để tính khoảng cách"
+            allowAll={true}
+            allLabel="Toàn quốc"
+            allValue="ALL"
+            title="Chọn tỉnh/thành phố để lọc sự kiện & tính khoảng cách"
+            ariaLabel="Chọn tỉnh thành để lọc sự kiện và tính khoảng cách"
             includeIcon={true}
           />
         </div>
+
+        <button type="submit" className="btn btn-primary home-search-submit-btn">
+          Tìm kiếm
+        </button>
       </form>
 
       {/* Category Ribbon Pills */}
@@ -235,10 +275,146 @@ export const HomePage = () => {
         className="mb-2xl"
       />
 
+      {/* Live Instant Search Results on Home */}
+      {isLiveSearching && (
+        <section className="home-search-results-section" aria-label="Kết quả tìm kiếm sự kiện">
+          <div className="home-search-results-header">
+            <div>
+              <h2 className="tkb-section-title m-0">
+                Kết quả tìm kiếm cho &ldquo;{search.trim()}&rdquo;
+                {userProvince && userProvince !== 'ALL' ? ` tại ${userProvince}` : ''}
+              </h2>
+              <p className="text-sm muted m-0 mt-1">
+                Tìm thấy <strong>{liveSearchResults.length}</strong> sự kiện phù hợp
+                {userProvince && userProvince !== 'ALL' && (
+                  <>
+                    {' · '}
+                    <button
+                      type="button"
+                      className="btn-link text-primary font-semibold"
+                      style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer' }}
+                      onClick={() => handleProvinceChange('ALL')}
+                    >
+                      Tìm trên toàn quốc
+                    </button>
+                  </>
+                )}
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => setSearch('')}
+              >
+                Xóa tìm kiếm
+              </button>
+              <Link
+                to={`/events?search=${encodeURIComponent(search.trim())}${userProvince && userProvince !== 'ALL' ? `&province=${encodeURIComponent(userProvince)}` : ''}`}
+                className="btn btn-outline btn-sm"
+              >
+                Lọc nâng cao →
+              </Link>
+            </div>
+          </div>
+
+          {liveSearchResults.length === 0 ? (
+            <div className="card empty-state p-xl text-center">
+              <h3 className="text-lg font-bold mb-1">
+                Không tìm thấy sự kiện phù hợp{userProvince && userProvince !== 'ALL' ? ` tại ${userProvince}` : ''}
+              </h3>
+              <p className="muted text-sm mb-3">
+                Thử chuyển khu vực sang &ldquo;Toàn quốc&rdquo; hoặc nhập từ khóa ngắn hơn (tên sự kiện, thể loại, thành phố...).
+              </p>
+              <div className="flex justify-center gap-2 flex-wrap">
+                {userProvince && userProvince !== 'ALL' && (
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={() => handleProvinceChange('ALL')}
+                  >
+                    Tìm &ldquo;{search.trim()}&rdquo; trên toàn quốc
+                  </button>
+                )}
+                <button type="button" className="btn btn-secondary btn-sm" onClick={() => setSearch('')}>
+                  Quay lại trang chủ
+                </button>
+                <Link to="/events" className="btn btn-outline btn-sm">
+                  Xem tất cả sự kiện
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <div className="grid-cards">
+              {liveSearchResults.slice(0, 12).map((ev) => {
+                const from = startingPrice(ev.ticket_tiers || ev.tiers);
+                const snippet = plainText(ev.description);
+                return (
+                  <article key={`home-search-${ev.id}`} className="event-card">
+                    <div className={`event-cover ${toneClass(ev.category)}`}>
+                      <img
+                        src={eventCoverImage(ev)}
+                        alt={ev.title}
+                        loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = SUPABASE_DEFAULT_EVENT_COVER;
+                        }}
+                      />
+                    </div>
+                    <div className="event-card-body">
+                      <div className="meta-row flex items-center gap-1.5 text-xs text-muted">
+                        <span className="font-semibold text-primary">
+                          <HighlightText text={ev.category || 'Sự kiện'} query={search} />
+                        </span>
+                        <span>•</span>
+                        <span>{formatDate(eventStart(ev))}</span>
+                        {eventProvinceLabel(ev) && (
+                          <>
+                            <span>•</span>
+                            <span className="truncate">
+                              <HighlightText text={eventProvinceLabel(ev)} query={search} />
+                            </span>
+                          </>
+                        )}
+                      </div>
+                      <h3 className="event-title">
+                        <Link to={`/events/${ev.id}`}>
+                          <HighlightText text={ev.title} query={search} />
+                        </Link>
+                      </h3>
+                      <p className="event-excerpt">
+                        <HighlightText
+                          text={
+                            snippet
+                              ? (snippet.length > 185 ? `${snippet.slice(0, 185).trim()}...` : snippet)
+                              : 'Khám phá thông tin chi tiết, lịch trình và hạng vé chính thức của sự kiện.'
+                          }
+                          query={search}
+                        />
+                      </p>
+                      <div className="card-actions flex items-center justify-between gap-2 mt-auto pt-2">
+                        <span className="font-bold text-sm text-primary whitespace-nowrap">
+                          {from === null ? 'Đang cập nhật' : from === 0 ? 'Miễn phí' : `Từ ${money(from)}`}
+                        </span>
+                        <Link to={`/events/${ev.id}`} className="btn btn-primary btn-sm inline-flex items-center gap-1 whitespace-nowrap">
+                          <span>Xem vé &amp; Chi tiết</span>
+                          <Icon name="arrow-right" size="xs" ariaHidden />
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      )}
+
       {/* ====================================================================
           PHẦN 1: GỢI Ý (SỰ KIỆN NỔI BẬT)
           ==================================================================== */}
-      {recommendations.length > 0 && !search && (
+      {!isLiveSearching && recommendations.length > 0 && (
         <SliderSection
           id="section-recommendations"
           title="Gợi ý sự kiện"
@@ -283,6 +459,7 @@ export const HomePage = () => {
       {/* ====================================================================
           PHẦN 2: SỰ KIỆN SẮP TỚI
           ==================================================================== */}
+      {!isLiveSearching && (
       <SliderSection
         id="section-upcoming"
         title="Sự kiện sắp diễn ra"
@@ -377,11 +554,12 @@ export const HomePage = () => {
             );
           }) : null}
         </SliderSection>
+      )}
 
       {/* ====================================================================
           PHẦN 3: NHẠC SỐNG & CONCERT
           ==================================================================== */}
-      {musicEvents.length > 0 && (
+      {!isLiveSearching && musicEvents.length > 0 && (
         <SliderSection
           id="section-music"
           title="Nhạc sống & Concert"
@@ -399,7 +577,7 @@ export const HomePage = () => {
         </SliderSection>
       )}
 
-      {theaterEvents.length > 0 && (
+      {!isLiveSearching && theaterEvents.length > 0 && (
         <SliderSection
           id="section-theater"
           title="Sân khấu & Nghệ thuật"

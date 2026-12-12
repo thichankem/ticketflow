@@ -66,7 +66,9 @@ export const EventForm = ({
     title: '',
     category: 'Tech',
     status: 'LIVE',
+    venue_name: '',
     location: '',
+    checkin_note: '',
     province: 'TP. Hồ Chí Minh',
     is_online: false,
     online_url: '',
@@ -165,11 +167,28 @@ export const EventForm = ({
       initialData.province ||
       'TP. Hồ Chí Minh';
 
+    const locDetailsObj =
+      typeof initialData.location_details === 'object' && initialData.location_details !== null
+        ? initialData.location_details
+        : {};
+    const resolvedVenue =
+      initialData.venue_name ||
+      locDetailsObj.venue_name ||
+      initialData.location_name ||
+      '';
+    const resolvedStreet =
+      initialData.street_address ||
+      locDetailsObj.street_address ||
+      initialData.location ||
+      '';
+
     setFormData({
       title: initialData.title || '',
       category: initialData.category || 'Tech',
       status: initialData.status || 'LIVE',
-      location: initialData.location || '',
+      venue_name: resolvedVenue,
+      location: resolvedStreet,
+      checkin_note: initialData.checkin_note || locDetailsObj.checkin_note || '',
       province: resolvedProv,
       is_online: Boolean(initialData.is_online),
       online_url: initialData.online_url || '',
@@ -283,17 +302,39 @@ export const EventForm = ({
         '';
 
       const finalProvince = matchedProv.name;
+      const venueName = formData.venue_name?.trim() || '';
       const rawLoc = formData.location?.trim() || '';
-      const finalLocation = rawLoc
-        ? (rawLoc.includes(finalProvince) ? rawLoc : `${rawLoc}, ${finalProvince}`)
+      const checkinNote = formData.checkin_note?.trim() || '';
+
+      let combinedLocation = rawLoc;
+      if (venueName && rawLoc && !rawLoc.toLowerCase().includes(venueName.toLowerCase())) {
+        combinedLocation = `${venueName} — ${rawLoc}`;
+      } else if (!combinedLocation && venueName) {
+        combinedLocation = venueName;
+      }
+      const finalLocation = combinedLocation
+        ? (combinedLocation.includes(finalProvince) ? combinedLocation : `${combinedLocation}, ${finalProvince}`)
         : finalProvince;
 
       const payload = {
         ...formData,
         province: finalProvince,
         province_code: matchedProv.code,
+        venue_name: venueName || undefined,
         location: finalLocation,
-        location_name: finalLocation,
+        location_name: venueName || finalLocation,
+        street_address: rawLoc || finalLocation,
+        checkin_note: checkinNote || undefined,
+        location_details: {
+          venue: venueName || finalLocation,
+          venue_name: venueName || finalLocation,
+          location_name: venueName || finalLocation,
+          street_address: rawLoc || finalLocation,
+          checkin_note: checkinNote,
+          province_code: matchedProv.code,
+          province_name: finalProvince,
+          map_query: finalLocation,
+        },
         description: finalDescription,
         blocks: formData.blocks || [],
         blog_blocks: formData.blocks || [],
