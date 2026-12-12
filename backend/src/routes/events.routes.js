@@ -10,8 +10,10 @@ import { handleUploadMiddleware } from '../middleware/upload.middleware.js';
 
 const router = Router();
 
-// Organizer Dashboard (Must be before /:id)
+// Organizer Dashboard & Finance / Payout Settings (Must be before /:id)
 router.get('/organizer/dashboard', authenticateToken, requireRole('ORGANIZER', 'ADMIN'), eventsController.organizerDashboard);
+router.get('/organizer/finance', authenticateToken, requireRole('ORGANIZER', 'ADMIN'), eventsController.getOrganizerFinance);
+router.put('/organizer/payout-settings', authenticateToken, requireRole('ORGANIZER', 'ADMIN'), eventsController.updateOrganizerPayoutSettings);
 
 // User In-App Notifications (Must be before /:id)
 router.get('/notifications', authenticateToken, eventsController.getNotifications);

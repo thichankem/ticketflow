@@ -362,6 +362,50 @@ export const EventAnalyticsDashboard = ({
         getTooltipStyle={getTooltipStyle}
       />
 
+      {/* Payment Method Breakdown Strip */}
+      {(() => {
+        const completed = (orders || []).filter((o) =>
+          ['COMPLETED', 'PAID', 'CONFIRMED'].includes(String(o.status || '').toUpperCase())
+        );
+        const groups = { VIETQR: { count: 0, amount: 0 }, VNPAY: { count: 0, amount: 0 }, FREE: { count: 0, amount: 0 } };
+        for (const o of completed) {
+          const amt = Number(o.total_gross || o.total || 0);
+          const gw = String(o.payment_gateway || o.payment_method || (amt === 0 ? 'FREE' : 'VNPAY')).toUpperCase();
+          const key = groups[gw] ? gw : (amt === 0 ? 'FREE' : 'VNPAY');
+          groups[key].count += 1;
+          groups[key].amount += amt;
+        }
+        return (
+          <div className="org-finance-methods-grid">
+            <div className="card org-finance-method-card">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-bold">Chuyển khoản VietQR</span>
+                <span className="badge badge-primary">{groups.VIETQR.count} đơn</span>
+              </div>
+              <div className="org-finance-method-amount">
+                {groups.VIETQR.amount.toLocaleString('vi-VN')} ₫
+              </div>
+            </div>
+            <div className="card org-finance-method-card">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-bold">Cổng VNPay</span>
+                <span className="badge badge-info">{groups.VNPAY.count} đơn</span>
+              </div>
+              <div className="org-finance-method-amount">
+                {groups.VNPAY.amount.toLocaleString('vi-VN')} ₫
+              </div>
+            </div>
+            <div className="card org-finance-method-card">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-bold">Vé miễn phí (0 ₫)</span>
+                <span className="badge badge-secondary">{groups.FREE.count} đơn</span>
+              </div>
+              <div className="org-finance-method-amount">0 ₫</div>
+            </div>
+          </div>
+        );
+      })()}
+
       {/* Detailed Tabular Breakdown */}
       <EventDailyBreakdownTable
         analyticsData={analyticsData}

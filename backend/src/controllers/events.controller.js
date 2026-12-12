@@ -33,6 +33,19 @@ export default {
 
   organizerDashboard: asyncHandler(async (req, res) => res.status(200).json({ events: await eventsService.getOrganizerDashboard(req.user) })),
 
+  getOrganizerFinance: asyncHandler(async (req, res) => {
+    const data = await eventsService.getOrganizerFinance(req.user, {
+      event_id: req.query.event_id,
+      provider: req.query.provider,
+    });
+    return res.status(200).json(data);
+  }),
+
+  updateOrganizerPayoutSettings: asyncHandler(async (req, res) => {
+    const data = await eventsService.updateOrganizerPayoutSettings(req.user, req.body);
+    return res.status(200).json(data);
+  }),
+
   recommendations: asyncHandler(async (req, res) => {
     const { current_id, category, tags, province, limit } = req.query;
     const parsedTags = typeof tags === 'string' ? tags.split(',') : (Array.isArray(tags) ? tags : []);

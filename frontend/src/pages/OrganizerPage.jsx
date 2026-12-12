@@ -13,7 +13,7 @@ import { OrganizerAttendeesTab } from '../components/organizer/OrganizerAttendee
 import { OrganizerPostsTab } from '../components/organizer/OrganizerPostsTab';
 import { StatusBadge } from '../components/common/StatusBadge';
 import { ConfirmModal } from '../components/common/ConfirmModal';
-import { formatDate, eventCoverImage, SUPABASE_DEFAULT_EVENT_COVER } from '../utils/display';
+import { formatDate, eventCoverImage, SUPABASE_DEFAULT_EVENT_COVER, money } from '../utils/display';
 import { Icon } from '../components/ui/Icon';
 
 export const OrganizerPage = () => {
@@ -26,10 +26,7 @@ export const OrganizerPage = () => {
   // If routeEventId exists, we are in the Event Details view
   const isDetailView = Boolean(routeEventId);
 
-  // Main Studio Tab (outside detail view): 'events' | 'news'
-  const [mainStudioTab, setMainStudioTab] = useState('events');
-
-  // SubTab for Event Details view: 'overview' | 'tiers' | 'promos' | 'attendees'
+  // SubTab for Event Details view: 'overview' | 'tiers' | 'promos' | 'attendees' | 'news'
   const [eventSubTab, setEventSubTab] = useState('overview');
 
   // Edit event mode
@@ -422,6 +419,13 @@ export const OrganizerPage = () => {
               >
                 Người tham dự
               </button>
+              <button
+                type="button"
+                className={`tab-btn ${eventSubTab === 'news' ? 'active' : ''}`}
+                onClick={() => setEventSubTab('news')}
+              >
+                Tin tức sự kiện
+              </button>
             </div>
 
             {/* Sub-Tab Contents */}
@@ -461,6 +465,13 @@ export const OrganizerPage = () => {
                 notify={notify}
               />
             )}
+
+            {eventSubTab === 'news' && (
+              <OrganizerPostsTab
+                selectedEventId={String(selectedEvent.id)}
+                notify={notify}
+              />
+            )}
           </div>
         )
       ) : (
@@ -473,55 +484,57 @@ export const OrganizerPage = () => {
                 <Icon name="studio" size="lg" ariaHidden className="text-primary mr-1" />
                 <span>{t('organizer.title', 'Studio Ban Tổ Chức')}</span>
               </h1>
+              <p className="text-sm muted m-0 mt-1">
+                Quản lý sự kiện, hạng vé, doanh thu và bản tin thông báo gửi tới khán giả.
+              </p>
             </div>
 
-            {mainStudioTab === 'events' && (
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  className="btn btn-primary flex items-center gap-1.5"
-                  onClick={() => navigate('/organizer/events/new')}
-                >
-                  <Icon name="plus" size="sm" ariaHidden />
-                  <span>Tạo sự kiện mới</span>
-                </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                className="btn btn-primary flex items-center gap-1.5 font-semibold"
+                onClick={() => navigate('/organizer/events/new')}
+              >
+                <Icon name="plus" size="sm" ariaHidden />
+                <span>Tạo sự kiện mới</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Studio KPI Summary Strip */}
+          {(() => {
+            const totalEvents = events.length;
+            const liveEvents = events.filter((e) => ['LIVE', 'PUBLISHED'].includes(String(e.status || '').toUpperCase())).length;
+            const totalSold = events.reduce((sum, e) => sum + (Number(e.tickets_sold) || 0), 0);
+            const totalGross = events.reduce((sum, e) => sum + (Number(e.gross_revenue) || 0), 0);
+            return (
+              <div className="organizer-kpi-strip mb-lg" aria-label="Thống kê nhanh Studio">
+                <div className="organizer-kpi-card">
+                  <span className="organizer-kpi-label">Sự kiện đang quản lý</span>
+                  <strong className="organizer-kpi-value">{totalEvents}</strong>
+                </div>
+                <div className="organizer-kpi-card">
+                  <span className="organizer-kpi-label">Đang mở bán</span>
+                  <strong className="organizer-kpi-value text-primary">{liveEvents}</strong>
+                </div>
+                <div className="organizer-kpi-card">
+                  <span className="organizer-kpi-label">Tổng vé đã bán</span>
+                  <strong className="organizer-kpi-value">{totalSold.toLocaleString('vi-VN')}</strong>
+                </div>
+                <div className="organizer-kpi-card">
+                  <span className="organizer-kpi-label">Tổng doanh thu gộp</span>
+                  <strong className="organizer-kpi-value">{money(totalGross, 'VND')}</strong>
+                </div>
               </div>
-            )}
-          </div>
+            );
+          })()}
 
-          {/* Main Studio Navigation Tabs */}
-          <div
-            className="tabs-nav mb-lg border-b overflow-x-auto whitespace-nowrap"
-            style={{ scrollbarWidth: 'thin' }}
-          >
-            <button
-              type="button"
-              className={`tab-btn ${mainStudioTab === 'events' ? 'active' : ''}`}
-              onClick={() => setMainStudioTab('events')}
-            >
-              <Icon name="calendar" size="xs" ariaHidden className="mr-1.5" />
-              <span>Sự kiện của tôi ({events.length})</span>
-            </button>
-            <button
-              type="button"
-              className={`tab-btn ${mainStudioTab === 'news' ? 'active' : ''}`}
-              onClick={() => setMainStudioTab('news')}
-            >
-              <Icon name="newspaper" size="xs" ariaHidden className="mr-1.5" />
-              <span>Tin tức</span>
-            </button>
-          </div>
-
-          {/* Tab Contents */}
-          {mainStudioTab === 'events' ? (
-            <OrganizerEventsTab
-              events={events}
-              loading={loadingEvents}
-              onSelectEvent={handleSelectEvent}
-            />
-          ) : (
-            <OrganizerPostsTab notify={notify} />
-          )}
+          {/* Events List Workspace */}
+          <OrganizerEventsTab
+            events={events}
+            loading={loadingEvents}
+            onSelectEvent={handleSelectEvent}
+          />
         </div>
       )}
 
