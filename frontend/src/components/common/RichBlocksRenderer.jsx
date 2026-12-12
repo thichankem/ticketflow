@@ -25,17 +25,21 @@ export const RichBlocksRenderer = ({
       if (!textContent.trim()) return null;
       const hasHtml = sanitizeHtml && /<[a-z][\s\S]*>/i.test(textContent);
       return (
-        <section key={b.id || idx} className="card blog-article-card mb-md p-lg">
+        <section key={b.id || idx} className="card blog-article-card mb-md">
           {(b.title || fallbackTitle) && (
-            <h2 className="section-title text-xl font-bold mb-md text-slate-900 dark:text-white">
+            <h2 className="section-title blog-section-heading">
               {b.title || fallbackTitle}
             </h2>
           )}
           {hasHtml ? (
             <div className="prose blog-body" dangerouslySetInnerHTML={{ __html: sanitizeHtml(textContent) }} />
           ) : (
-            <div className="prose blog-body whitespace-pre-line text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
-              {textContent}
+            <div className="prose blog-body blog-body-paragraphs">
+              {String(textContent)
+                .split(/\n{2,}/)
+                .map((para, pIdx) => (
+                  <p key={pIdx} className="whitespace-pre-line">{para.trim()}</p>
+                ))}
             </div>
           )}
         </section>
@@ -324,62 +328,77 @@ export const PostArticleBody = ({
   fallbackCover = SUPABASE_DEFAULT_EVENT_COVER,
   defaultMediaAlt = 'Ảnh minh họa',
   eventAction = null,
+  showInlineEventCard = true,
   onPreviewPdf,
-}) => (
-  <>
-    {post.cover_image && (
-      <figure className="news-detail-hero-cover mb-8 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-xl bg-slate-900">
-        <img
-          src={coverSrc || post.cover_image}
-          alt={post.title}
-          className="w-full h-auto max-h-[500px] object-cover object-center block"
-          onError={(e) => {
-            e.currentTarget.onerror = null;
-            e.currentTarget.src = fallbackCover;
-          }}
-        />
-      </figure>
-    )}
+}) => {
+  const hasBlocks = Array.isArray(post.blocks) && post.blocks.length > 0;
+  const trimmedContent = (post.content || '').trim();
+  const isContentDerivedFromBlocks =
+    hasBlocks &&
+    trimmedContent &&
+    post.blocks.some((b) => {
+      const snippet = (b?.content || b?.text || '').trim().slice(0, 60);
+      return snippet && trimmedContent.includes(snippet);
+    });
+  const showOpeningProse = Boolean(trimmedContent) && !isContentDerivedFromBlocks;
 
-    {post.summary && (
-      <div className="news-detail-lead-summary mb-8 p-5 rounded-2xl bg-teal-50/50 dark:bg-teal-950/20 border-l-4 border-teal-500 text-slate-800 dark:text-slate-200 text-base sm:text-lg font-medium leading-relaxed italic">
-        &ldquo;{post.summary}&rdquo;
-      </div>
-    )}
+  return (
+    <>
+      {post.cover_image && (
+        <figure className="news-detail-hero-cover mb-8 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-xl bg-slate-900">
+          <img
+            src={coverSrc || post.cover_image}
+            alt={post.title}
+            className="w-full h-auto max-h-[500px] object-cover object-center block"
+            onError={(e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = fallbackCover;
+            }}
+          />
+        </figure>
+      )}
 
-    {post.event_title && (
-      <section className="card news-linked-event-card mb-8 p-5 rounded-2xl bg-gradient-to-r from-teal-500/10 via-emerald-500/5 to-transparent border border-teal-500/30 flex items-center justify-between flex-wrap gap-4 shadow-sm">
-        <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-xl bg-teal-500/20 text-teal-700 dark:text-teal-300 flex items-center justify-center flex-shrink-0">
-            <Icon name="calendar" size="md" ariaHidden />
-          </div>
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400 block mb-0.5">
-              Sự kiện liên kết chính thức
-            </span>
-            <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white m-0">{post.event_title}</h3>
-          </div>
+      {post.summary && (
+        <div className="news-detail-lead-summary mb-8">
+          {post.summary}
         </div>
-        {eventAction}
-      </section>
-    )}
+      )}
 
-    <section className="news-detail-body space-y-6">
-      {Array.isArray(post.blocks) && post.blocks.length > 0 ? (
-        <RichBlocksRenderer
-          blocks={post.blocks}
-          fallbackTitle=""
-          defaultMediaAlt={defaultMediaAlt}
-          onPreviewPdf={onPreviewPdf}
-        />
-      ) : (
-        <section className="card blog-article-card mb-md p-lg">
-          <h2 className="section-title text-xl font-bold mb-md text-slate-900 dark:text-white">Nội dung chi tiết</h2>
-          <div className="prose blog-body whitespace-pre-line text-sm sm:text-base leading-relaxed text-slate-800 dark:text-slate-200">
-            {post.content}
+      {showInlineEventCard && post.event_title && (
+        <section className="card news-linked-event-card mb-8 p-5 rounded-2xl bg-gradient-to-r from-teal-500/10 via-emerald-500/5 to-transparent border border-teal-500/30 flex items-center justify-between flex-wrap gap-4 shadow-sm">
+          <div className="flex items-center gap-3.5">
+            <div className="w-12 h-12 rounded-xl bg-teal-500/20 text-teal-700 dark:text-teal-300 flex items-center justify-center flex-shrink-0">
+              <Icon name="calendar" size="md" ariaHidden />
+            </div>
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400 block mb-0.5">
+                Sự kiện liên kết chính thức
+              </span>
+              <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white m-0">{post.event_title}</h3>
+            </div>
           </div>
+          {eventAction}
         </section>
       )}
-    </section>
-  </>
-);
+
+      <section className="news-detail-body space-y-6">
+        {showOpeningProse && (
+          <div className="news-editorial-lead-prose">
+            {trimmedContent.split(/\n{2,}/).map((para, pIdx) => (
+              <p key={pIdx} className="whitespace-pre-line">{para.trim()}</p>
+            ))}
+          </div>
+        )}
+
+        {hasBlocks && (
+          <RichBlocksRenderer
+            blocks={post.blocks}
+            fallbackTitle=""
+            defaultMediaAlt={defaultMediaAlt}
+            onPreviewPdf={onPreviewPdf}
+          />
+        )}
+      </section>
+    </>
+  );
+};

@@ -716,42 +716,386 @@ export async function seedDatabase() {
       ON CONFLICT (star_id, follower_key) DO NOTHING;
     `);
 
-    const newsCategories = ['ANNOUNCEMENT', 'PREVIEW', 'INTERVIEW', 'GUIDE'];
-    for (let nIdx = 1; nIdx <= 12; nIdx++) {
-      const ev = demoEvents[(nIdx - 1) % demoEvents.length];
-      const cat = newsCategories[(nIdx - 1) % newsCategories.length];
-      const postTitle = nIdx <= demoEvents.length
-        ? `Cẩm nang tham dự & lịch trình chính thức: ${ev.title}`
-        : `Tin tiêu điểm #${nIdx}: Điểm nhấn sự kiện ${ev.title}`;
-      const summary = `Thông tin cập nhật mới nhất về vé, cổng check-in QR và lịch trình chi tiết cho ${ev.title} tại ${ev.location}.`;
-      const blocks = [
-        { id: `nb_${nIdx}_1`, type: 'paragraph', title: 'Tổng quan thông báo', content: summary, text: summary },
-        { id: `nb_${nIdx}_2`, type: 'schedule', title: 'Mốc thời gian mở cửa', items: [{ time: '08:00', title: 'Mở cổng check-in QR' }, { time: '09:30', title: 'Bắt đầu chương trình chính' }] },
-      ];
-      const attachments = [
-        { id: `natt_${nIdx}`, title: `Tài liệu hướng dẫn ${ev.title}`, filename: `document_${String(ev.id).padStart(3, '0')}.pdf`, size: '1.4 MB', url: sbEventDoc(ev.id) },
-      ];
+    const editorialNewsPosts = [
+      {
+        id: 1,
+        title: 'Công bố dàn nghệ sĩ khách mời & khung giờ biểu diễn chính thức tại Saigon Jazz Night',
+        summary: 'Đêm nhạc bên sông Sài Gòn hé lộ bộ tứ nghệ sĩ Jazz quốc tế cùng hai set diễn trọn vẹn trong không gian ghế ngồi ấm cúng tại Riverside Hall.',
+        content: 'Sau gần ba tháng dàn dựng âm thanh và tuyển chọn tác phẩm, Ban tổ chức Saigon Jazz Night chính thức xác nhận sự góp mặt của Saigon Brass Quartet cùng khách mời đặc biệt – nghệ sĩ trumpet Kenji Takahashi đến từ Tokyo.\n\nKhác với các lễ hội âm nhạc ngoài trời đông đúc, Saigon Jazz Night theo đuổi trải nghiệm thưởng thức thính phòng gần gũi. Toàn bộ khán phòng Riverside Hall chỉ mở tối đa 120 chỗ ngồi theo mô hình bàn trà và ghế tầng trên để giữ trọn vẹn độ vang tự nhiên của kèn đồng, piano cơ và contrabass.',
+        category: 'ANNOUNCEMENT',
+        event_id: 2,
+        author_id: 2,
+        author_name: 'Global Events Producer',
+        author_role: 'ORGANIZER',
+        views_count: 1420,
+        is_pinned: true,
+        hoursAgo: 2,
+        blocks: [
+          {
+            id: 'nb_1_1',
+            type: 'paragraph',
+            title: 'Hai chương âm nhạc nối tiếp bên bờ sông Sài Gòn',
+            content: 'Chương trình được biên tập thành hai phần có mạch cảm xúc rõ rệt. Phần mở màn mang âm hưởng Classic Swing và Bossa Nova thập niên 1960, tạo không gian thư giãn cho khán giả sau giờ làm việc. Sau 15 phút giải lao, phần hai chuyển sang Contemporary Jazz với những màn đối đáp ngẫu hứng giữa kèn saxophone tenor, trống jazz và trumpet.\n\nĐặc biệt, ở tiết mục Encore cuối đêm, toàn bộ nghệ sĩ sẽ cùng trình diễn bản phối mới lấy cảm hứng từ âm thanh đô thị Sài Gòn về đêm.',
+          },
+          {
+            id: 'nb_1_2',
+            type: 'paragraph',
+            title: 'Quyền lợi hạng vé & Lưu ý trang phục',
+            content: 'Khán giả sở hữu vé Floor Seat ngồi sát sân khấu ở cự ly chưa tới 4 mét, cảm nhận trực tiếp từng nhịp chạm của dây đàn và bộ gõ. Trong khi đó, vé Balcony trên tầng lửng bao gồm tầm nhìn toàn cảnh khán phòng kèm một phần đồ uống chào mừng được phục vụ riêng tại sảnh chờ.\n\nBan tổ chức khuyến khích trang phục lịch sự (Smart Casual). Để giữ không gian lắng đọng cho phần thu âm live, khán giả vui lòng chuyển điện thoại sang chế độ im lặng và hạn chế sử dụng đèn flash khi chụp ảnh.',
+          },
+          {
+            id: 'nb_1_3',
+            type: 'schedule',
+            title: 'Lịch trình đêm nhạc chi tiết',
+            items: [
+              { time: '18:30', title: 'Mở cửa đón khách & Check-in QR', desc: 'Quét mã QR tại sảnh chính Riverside Hall, thưởng thức vinyl interlude và đồ uống nhẹ.' },
+              { time: '19:30', title: 'Set 1: Saigon Brass Quartet – Classic Swing', desc: '45 phút trình diễn các tác phẩm kinh điển của Miles Davis và Chet Baker.' },
+              { time: '20:30', title: 'Giải lao & Giao lưu đĩa than', desc: '15 phút nghỉ giữa giờ tại khu vực lounge hướng sông.' },
+              { time: '20:45', title: 'Set 2: Contemporary Jazz ft. Kenji Takahashi', desc: 'Các bản phối hiện đại và màn ngẫu hứng trumpet cuối đêm.' },
+            ],
+          },
+          {
+            id: 'nb_1_4',
+            type: 'paragraph',
+            title: 'Hướng dẫn di chuyển & gửi xe',
+            content: 'Riverside Hall có hầm giữ xe máy và bãi đỗ ô tô ngay trong khuôn viên tòa nhà, mở cửa từ 18:00 đến 23:30. Nếu đi bằng xe công nghệ, bạn nên đặt điểm đón/trả tại Cổng B đường Tôn Đức Thắng để tránh ùn ứ khu vực bến tàu vào khung giờ cao điểm.',
+          },
+        ],
+        attachments: [],
+      },
+      {
+        id: 2,
+        title: '5 lưu ý quan trọng bảo vệ mã vé QR khi tham dự sự kiện trực tiếp',
+        summary: 'Tuyệt đối không đăng ảnh chụp rõ mã QR lên mạng xã hội và luôn xuất trình vé chính chủ từ mục Vé của tôi để tránh mất quyền vào cổng.',
+        content: 'Trên nền tảng TicketFlow, mỗi vé điện tử sau khi thanh toán thành công đều được cấp một mã định danh QR duy nhất gắn liền với hệ thống soát vé tại cổng sự kiện. Mã này hoạt động theo cơ chế chỉ hợp lệ cho một lượt check-in đầu tiên.\n\nThực tế ở nhiều đêm nhạc lớn, không ít khán giả vì quá hào hứng đã vô tình để lộ mã vé lên mạng xã hội trước ngày diễn, dẫn đến việc kẻ gian dùng ảnh chụp đó vào cổng trước. Dưới đây là 5 nguyên tắc đơn giản nhưng cực kỳ quan trọng để bảo vệ tấm vé của bạn.',
+        category: 'GUIDE',
+        event_id: null,
+        author_id: 1,
+        author_name: 'Ban Biên Tập TicketFlow',
+        author_role: 'ADMIN',
+        views_count: 2380,
+        is_pinned: true,
+        hoursAgo: 5,
+        blocks: [
+          {
+            id: 'nb_2_1',
+            type: 'paragraph',
+            title: '1. Tuyệt đối không đăng ảnh chụp màn hình vé công khai',
+            content: 'Nhiều bạn trẻ có thói quen chụp ảnh vé điện tử để đăng story Instagram, Facebook hoặc TikTok. Ngay cả khi bạn dùng sticker che bớt một phần mã QR, thuật toán phục hồi mã vạch vẫn có thể đọc được toàn bộ chuỗi ký tự bên dưới. Nếu muốn chia sẻ niềm vui sắp đi xem show, hãy chỉ chụp ảnh poster sự kiện hoặc che hoàn toàn vùng QR và mã vé.',
+          },
+          {
+            id: 'nb_2_2',
+            type: 'paragraph',
+            title: '2. Mở vé trực tiếp từ mục Vé của tôi tại cổng check-in',
+            content: 'Khi đến khu vực soát vé, bạn nên đăng nhập sẵn vào TicketFlow và mở mục Vé của tôi. Nhấp vào ô mã QR để bật chế độ phóng to toàn màn hình trên nền trắng, đồng thời tăng độ sáng điện thoại lên 80–100%. Cách này giúp máy quét nhận diện chỉ trong 1 giây, giảm tình trạng ùn tắc phía sau.',
+          },
+          {
+            id: 'nb_2_3',
+            type: 'paragraph',
+            title: '3. Đi theo nhóm nhiều người vẫn nên nhập đúng thông tin từng thành viên',
+            content: 'Khi đặt một đơn hàng gồm nhiều vé cho bạn bè hoặc người thân, TicketFlow cho phép điền riêng họ tên và email của từng người tham dự. Việc nhập chính xác giúp Ban tổ chức đối chiếu nhanh trong trường hợp một thành viên trong nhóm đến muộn hoặc điện thoại hết pin ngay tại cổng.',
+          },
+          {
+            id: 'nb_2_4',
+            type: 'paragraph',
+            title: '4. Cảnh giác với giao dịch chuyển nhượng vé ngoài hệ thống',
+            content: 'TicketFlow không bảo đảm tính hợp lệ cho các giao dịch mua đi bán lại vé qua ảnh chụp màn hình hoặc tin nhắn cá nhân. Một ảnh chụp mã QR có thể bị người bán gửi cho nhiều người mua cùng lúc, và chỉ người quét đầu tiên mới vào được sân khấu.',
+          },
+        ],
+        attachments: [],
+      },
+      {
+        id: 3,
+        title: 'Global Tech Summit 2026 công bố lịch trình Keynote AI & Kiến trúc Hệ thống phân tán',
+        summary: 'Ba ngày hội nghị chuyên sâu với hơn 24 phiên thảo luận kỹ thuật, phòng thực hành trực tiếp và khu vực Architecture Clinic dành cho kỹ sư phần mềm tại TP.HCM.',
+        content: 'Global Tech Summit 2026 chính thức công bố toàn bộ lịch trình chi tiết và danh sách diễn giả đến từ các đội ngũ hạ tầng đám mây, AI và bảo mật hàng đầu khu vực.\n\nVới chủ đề "Building Resilient Systems in the Era of Autonomous Agents", hội nghị năm nay không dừng lại ở các bài nói chuyện tổng quan mà đi thẳng vào kiến trúc thực chiến, bài học xử lý sự cố quy mô lớn và tối ưu chi phí vận hành.',
+        category: 'SCHEDULE',
+        event_id: 1,
+        author_id: 2,
+        author_name: 'Global Events Producer',
+        author_role: 'ORGANIZER',
+        views_count: 980,
+        is_pinned: false,
+        hoursAgo: 9,
+        blocks: [
+          {
+            id: 'nb_3_1',
+            type: 'paragraph',
+            title: 'Cấu trúc 3 Track chuyên sâu & Phòng Architecture Clinic',
+            content: 'Buổi sáng của cả ba ngày hội nghị sẽ diễn ra tại Hội trường chính với các bài Keynote từ những kiến trúc sư hệ thống kỳ cựu. Từ 13:30 trở đi, người tham dự có thể tự do lựa chọn tham gia một trong ba track song song: Distributed Systems & Databases, Applied AI Engineering và Cloud Security & Observability.\n\nNgoài ra, khu vực Architecture Clinic mở cửa xuyên suốt buổi chiều để các nhóm kỹ sư mang sơ đồ hệ thống thực tế của công ty mình tới trao đổi 1-1 cùng chuyên gia.',
+          },
+          {
+            id: 'nb_3_2',
+            type: 'schedule',
+            title: 'Lịch trình tiêu biểu Ngày khai mạc',
+            items: [
+              { time: '08:00', title: 'Đón khách, Check-in QR & Cấp thẻ đại biểu', desc: 'Nhận bộ welcome kit tại sảnh A, dùng cà phê sáng kết nối cộng đồng.' },
+              { time: '09:00', title: 'Opening Keynote: Designing Resilient AI Platforms', desc: 'Hội trường chính — Cách vận hành hệ thống AI chịu tải cao và kiểm soát độ trễ.' },
+              { time: '11:00', title: 'Panel: Multi-Region Postgres & Zero-Downtime Migrations', desc: 'Chia sẻ kinh nghiệm chuyển đổi cơ sở dữ liệu hàng trăm triệu bản ghi.' },
+              { time: '13:30', title: '3 Track chuyên đề song song', desc: 'Diễn ra tại các phòng Workshop 1, 2 và 3 (có phiên hỏi đáp 20 phút cuối mỗi bài).' },
+              { time: '17:30', title: 'Tech Mixer & Lightning Talks', desc: 'Giao lưu tự do cùng diễn giả và các đội ngũ kỹ thuật.' },
+            ],
+          },
+          {
+            id: 'nb_3_3',
+            type: 'paragraph',
+            title: 'Chuẩn bị trước khi tham dự',
+            content: 'Người tham dự các phiên Workshop thực hành buổi chiều nên mang theo laptop cá nhân đã cài sẵn Docker và Git. Wi-Fi băng thông cao và ổ cắm điện được bố trí đầy đủ dưới từng dãy bàn trong các phòng chuyên đề.',
+          },
+        ],
+        attachments: [
+          { id: 'natt_3', title: 'Sơ đồ hội trường & Lịch trình PDF Global Tech Summit', filename: 'gts2026-agenda.pdf', size: '1.8 MB', url: sbEventDoc(1) },
+        ],
+      },
+      {
+        id: 4,
+        title: 'Dalat Highland Marathon: Thời gian nhận Race-kit, gửi đồ và chiến thuật chạy cung đường đồi thông',
+        summary: 'Hướng dẫn đầy đủ từ khâu nhận Bib gắn chip, chuẩn bị trang phục giữ ấm sáng sớm đến vị trí 6 trạm tiếp nước quanh Hồ Xuân Hương.',
+        content: 'Chỉ còn vài tuần nữa là giải chạy Dalat Highland Marathon chính thức khởi tranh giữa tiết trời se lạnh đặc trưng của cao nguyên Lâm Viên. Để các vận động viên ở cả hai cự ly 10K và Bán Marathon (21K) có sự chuẩn bị tốt nhất, Ban tổ chức tổng hợp đầy đủ các thông tin vận hành quan trọng.\n\nTheo dự báo, nhiệt độ lúc 04:30 sáng tại khu vực Hồ Xuân Hương dao động từ 13 đến 15°C kèm sương mù nhẹ trên các đoạn dốc quanh đồi thông. Việc khởi động kỹ và chọn trang phục nhiều lớp mỏng là yếu tố then chốt giúp cơ thể giữ nhiệt ổn định.',
+        category: 'GUIDE',
+        event_id: 3,
+        author_id: 2,
+        author_name: 'Global Events Producer',
+        author_role: 'ORGANIZER',
+        views_count: 865,
+        is_pinned: false,
+        hoursAgo: 14,
+        blocks: [
+          {
+            id: 'nb_4_1',
+            type: 'paragraph',
+            title: 'Quy trình nhận Race-kit tại Expo Đà Lạt',
+            content: 'Quầy phát Race-kit (gồm số Bib gắn chip tính giờ, áo đấu chính thức, túi gửi đồ và cẩm nang cung đường) mở cửa từ 09:30 đến 19:30 ngày thứ Sáu và thứ Bảy trước ngày chạy. Vận động viên xuất trình mã QR vé trên TicketFlow cùng CCCD bản gốc hoặc VNeID để hoàn tất thủ tục trong chưa đầy 2 phút.\n\nTrong trường hợp nhờ bạn bè nhận hộ, người nhận thay cần mang theo ảnh chụp CCCD và ảnh chụp mã QR ủy quyền của chủ vé.',
+          },
+          {
+            id: 'nb_4_2',
+            type: 'schedule',
+            title: 'Lịch trình ngày thi đấu chính thức (Chủ Nhật)',
+            items: [
+              { time: '03:45', title: 'Mở khu vực gửi đồ & Kiểm tra chip Bib', desc: 'Quảng trường Lâm Viên — Đặt đúng tem số Bib lên túi gửi đồ.' },
+              { time: '04:15', title: 'Khởi động tập thể cùng HLV', desc: 'Làm nóng khớp gối và cổ chân dưới sự hướng dẫn tại sân khấu chính.' },
+              { time: '04:45', title: 'Xuất phát cự ly 21K (Half Marathon)', desc: 'Chia làm 2 wave xuất phát cách nhau 3 phút để đảm bảo thông thoáng.' },
+              { time: '05:30', title: 'Xuất phát cự ly 10K', desc: 'Cung đường ven Hồ Xuân Hương và dốc thông thoáng mát.' },
+              { time: '09:30', title: 'Trao giải & Lễ hội âm nhạc về đích', desc: 'Tôn vinh các VĐV đạt thành tích cao và phục hồi thể lực.' },
+            ],
+          },
+          {
+            id: 'nb_4_3',
+            type: 'paragraph',
+            title: 'Bố trí 6 trạm tiếp nước, điện giải & hỗ trợ y tế',
+            content: 'Trên toàn tuyến đường chạy có 6 trạm tiếp nước đặt cách nhau mỗi 2.5 km, trang bị đầy đủ nước lọc, nước điện giải, chuối và miếng bọt biển làm mát. Đội ngũ y tế lưu động bằng xe máy điện luôn túc trực xuyên suốt cung đường dốc, sẵn sàng hỗ trợ chỉ trong vòng 2 phút khi có tín hiệu từ tình nguyện viên.',
+          },
+        ],
+        attachments: [
+          { id: 'natt_4', title: 'Bản đồ cung đường chạy & Cao độ Dalat Highland Marathon', filename: 'dalat-course-map.pdf', size: '2.1 MB', url: sbEventDoc(3) },
+        ],
+      },
+      {
+        id: 5,
+        title: 'Midnight EDM Flash Sale: Sơ đồ 3 sân khấu Warehouse 9 & Quy định an ninh kiểm soát cổng',
+        summary: 'Đêm nhạc điện tử giới hạn số lượng vé tại Quận 4 công bố 3 phòng nhạc theo từng dòng nhạc riêng biệt cùng quy định kiểm tra độ tuổi và vật dụng.',
+        content: 'Midnight EDM Flash Sale được thiết kế như một đêm tiệc âm thanh – ánh sáng tập trung vào chất lượng hệ thống loa và sự thoải mái khi di chuyển của khán giả. Thay vì nhồi nhét hàng nghìn người trong một không gian chật chội, Ban tổ chức giới hạn chặt chẽ lượng vé phát hành cho từng phòng nhạc tại Warehouse 9.\n\nSân khấu trung tâm Main Warehouse sẽ trình diễn Big Room, Progressive House và Bass; Room 2 tập trung vào Melodic Techno; trong khi Room 3 là không gian đĩa than và UK Garage dành cho những ai muốn tìm nhịp điệu sâu lắng hơn.',
+        category: 'ANNOUNCEMENT',
+        event_id: 6,
+        author_id: 2,
+        author_name: 'Global Events Producer',
+        author_role: 'ORGANIZER',
+        views_count: 1150,
+        is_pinned: false,
+        hoursAgo: 20,
+        blocks: [
+          {
+            id: 'nb_5_1',
+            type: 'schedule',
+            title: 'Khung giờ hoạt động đêm nhạc',
+            items: [
+              { time: '20:30', title: 'Mở cổng an ninh, đổi vòng tay & Soát vé QR', desc: 'Cổng chính Warehouse 9, Quận 4 — Xuất trình CCCD/VNeID để xác minh 18+.' },
+              { time: '21:30', title: 'Warm-up Set đồng loạt tại 3 phòng nhạc', desc: 'Khởi động bầu không khí với dàn resident DJ.' },
+              { time: '23:30', title: 'Main Headliner Set & Hệ thống Laser đồng bộ', desc: 'Cao trào tại sân khấu trung tâm Main Warehouse.' },
+              { time: '02:30', title: 'Back-to-Back Closing Set', desc: 'Khép lại đêm nhạc lúc 03:30 sáng.' },
+            ],
+          },
+          {
+            id: 'nb_5_2',
+            type: 'paragraph',
+            title: 'Quy định độ tuổi & Danh sách vật dụng kiểm tra tại cổng',
+            content: 'Sự kiện chỉ dành cho khán giả từ đủ 18 tuổi trở lên. Khi qua cửa soát vé, nhân viên an ninh sẽ kiểm tra giấy tờ tùy thân bản gốc hoặc ứng dụng VNeID định danh mức 2.\n\nĐể đảm bảo an toàn chung, tuyệt đối không mang chai thủy tinh, vật sắc nhọn, pháo sáng, bình khí, máy ảnh chuyên nghiệp ống kính rời hoặc đồ uống từ bên ngoài. Túi đeo chéo kích thước nhỏ, sạc dự phòng và nút bịt tai chống ồn cá nhân được phép mang vào bình thường.',
+          },
+        ],
+        attachments: [],
+      },
+      {
+        id: 6,
+        title: 'Ưu đãi vé Sinh viên & Nhóm thiết kế tại UX Studio Workshop TP.HCM (Giảm ngay 20%)',
+        summary: 'Áp dụng mã SAVE20 ở bước chọn vé để nhận ưu đãi cho workshop thực hành thiết kế sản phẩm cả ngày kèm bộ tài liệu in ấn mang về.',
+        content: 'UX Studio Workshop không phải là một buổi hội thảo nghe diễn giả nói chuyện một chiều. Toàn bộ 8 tiếng tại Design Hall Quận 1 được chia thành các bàn nhóm nhỏ từ 5–6 người, cùng làm việc trực tiếp trên các đề bài sản phẩm thực tế như luồng đặt vé di động, bảng điều khiển tài chính và hệ thống thiết kế đa nền tảng.\n\nNhằm tạo điều kiện cho các bạn sinh viên năm cuối và những nhóm thiết kế trẻ đến tham gia cùng đồng đội, Ban tổ chức mở đợt ưu đãi giảm 20% giá vé thông qua mã khuyến mãi SAVE20 trên TicketFlow.',
+        category: 'PROMO',
+        event_id: 8,
+        author_id: 2,
+        author_name: 'Global Events Producer',
+        author_role: 'ORGANIZER',
+        views_count: 640,
+        is_pinned: false,
+        hoursAgo: 28,
+        blocks: [
+          {
+            id: 'nb_6_1',
+            type: 'paragraph',
+            title: 'Học viên nhận được gì trong ngày Workshop?',
+            content: 'Mỗi người tham dự sẽ được phát một cuốn sổ tay Take-home Brief in màu khổ A4, bộ thẻ đánh giá Heuristic Usability và quyền truy cập thư viện Figma mẫu sau chương trình. Vào cuối buổi chiều, các mentor sẽ chọn ngẫu nhiên 6 bài làm của các nhóm để góp ý trực tiếp ngay trên màn hình lớn.',
+          },
+          {
+            id: 'nb_6_2',
+            type: 'paragraph',
+            title: 'Hướng dẫn áp dụng mã SAVE20 khi đặt vé',
+            content: 'Bước 1: Mở trang sự kiện UX Studio Workshop và chọn hạng vé phù hợp.\nBước 2: Ở khung bên phải, nhập chính xác mã SAVE20 vào ô Mã giảm giá ưu đãi rồi bấm Áp dụng.\nBước 3: Kiểm tra số tiền đã được giảm trước khi bấm giữ chỗ và thanh toán. Số lượt mã ưu đãi có giới hạn và sẽ tự động đóng khi hết suất.',
+          },
+        ],
+        attachments: [],
+      },
+      {
+        id: 7,
+        title: 'Indie Film Weekend Hà Nội: Lịch chiếu 4 phim dài độc lập & 2 buổi Q&A cùng đạo diễn',
+        summary: 'Cập nhật khung giờ từng suất chiếu tại Rạp Quốc gia, quy định ghế ngồi theo số thứ tự và nguyên tắc đóng cửa phòng chiếu sau 10 phút.',
+        content: 'Indie Film Weekend mang đến Hà Nội 4 bộ phim truyện độc lập từng ghi dấu ấn tại các liên hoan phim khu vực Đông Nam Á, đi kèm 2 chùm phim ngắn của các đạo diễn trẻ trong nước.\n\nĐiểm đặc biệt của sự kiện năm nay là ngay sau hai suất chiếu tối thứ Bảy và Chủ Nhật, khán giả sẽ có 40 phút đối thoại trực tiếp cùng đạo diễn và quay phim về quá trình sản xuất với ngân sách tinh gọn.',
+        category: 'SCHEDULE',
+        event_id: 4,
+        author_id: 2,
+        author_name: 'Global Events Producer',
+        author_role: 'ORGANIZER',
+        views_count: 510,
+        is_pinned: false,
+        hoursAgo: 36,
+        blocks: [
+          {
+            id: 'nb_7_1',
+            type: 'schedule',
+            title: 'Lịch chiếu chọn lọc cuối tuần',
+            items: [
+              { time: '09:30', title: 'Chùm phim ngắn trẻ & Giao lưu mở màn (Thứ 7)', desc: 'Phòng chiếu 2 — Đón khách từ 09:00.' },
+              { time: '14:00', title: 'Phim dài #1 & #2', desc: 'Có phụ đề song ngữ Việt – Anh.' },
+              { time: '19:00', title: 'Phim dài #3 & Q&A cùng Đạo diễn', desc: 'Phần hỏi đáp kéo dài 40 phút sau khi kết thúc phim.' },
+              { time: '15:00', title: 'Phim bế mạc & Thảo luận bàn tròn (Chủ Nhật)', desc: 'Tổng kết cuối tuần điện ảnh độc lập.' },
+            ],
+          },
+          {
+            id: 'nb_7_2',
+            type: 'paragraph',
+            title: 'Quy định vào rạp & Bảo đảm trải nghiệm xem phim',
+            content: 'Để tôn trọng tác phẩm và không làm gián đoạn cảm xúc của khán giả trong phòng tối, cửa phòng chiếu sẽ đóng sau đúng 10 phút kể từ lúc phim bắt đầu. Người đến muộn sau mốc này sẽ được hướng dẫn chờ đến giờ nghỉ chuyển suất kế tiếp.',
+          },
+        ],
+        attachments: [],
+      },
+      {
+        id: 8,
+        title: 'Mở đăng ký vé khán giả miễn phí cho Startup Pitch Night Đà Nẵng',
+        summary: '8 nhà sáng lập công nghệ trình bày giải pháp trong 5 phút trước hội đồng cố vấn, nhà đầu tư thiên thần và cộng đồng sản phẩm tại The Hive.',
+        content: 'Startup Pitch Night quay trở lại Đà Nẵng với nhịp độ nhanh, thẳng thắn và thực chất: mỗi đội ngũ sáng lập chỉ có đúng 5 phút trình bày trên sân khấu, không dùng slide dài dòng, tiếp nối bằng 10 phút phản biện trực diện từ hội đồng gồm các nhà vận hành doanh nghiệp và nhà đầu tư.\n\nDù bạn đang ấp ủ một ý tưởng sản phẩm mới hay đang làm kỹ sư, thiết kế, marketing muốn tìm hiểu cách một startup gọi vốn và kiểm chứng thị trường, đây là buổi tối đáng có mặt.',
+        category: 'PROMO',
+        event_id: 7,
+        author_id: 2,
+        author_name: 'Global Events Producer',
+        author_role: 'ORGANIZER',
+        views_count: 430,
+        is_pinned: false,
+        hoursAgo: 48,
+        blocks: [
+          {
+            id: 'nb_8_1',
+            type: 'paragraph',
+            title: 'Vé khán giả miễn phí nhưng cần giữ chỗ trước',
+            content: 'Không gian The Hive Đà Nẵng có sức chứa giới hạn để đảm bảo mọi khán giả đều nghe rõ phần hỏi đáp và có cơ hội kết nối sau chương trình. Vé khán giả hoàn toàn miễn phí (0 ₫), bạn chỉ cần chọn vé và hoàn tất đăng ký trên TicketFlow để nhận mã QR vào cổng.',
+          },
+          {
+            id: 'nb_8_2',
+            type: 'paragraph',
+            title: 'Khung thời gian Networking sau phần Pitching',
+            content: 'Từ 21:00 đến 22:00 là phần giao lưu tự do giữa các đội thi, cố vấn và khán giả. Các nhà sáng lập sẽ đứng tại khu vực bàn giới thiệu sản phẩm để bạn trải nghiệm bản demo thực tế và trao đổi cơ hội hợp tác.',
+          },
+        ],
+        attachments: [],
+      },
+      {
+        id: 9,
+        title: 'Gặp gỡ cuối tuần tại Riverside Community Meetup: Mang theo câu chuyện & dự án cộng đồng của bạn',
+        summary: 'Buổi kết nối mở hoàn toàn miễn phí dành cho câu lạc bộ sinh viên, tình nguyện viên và diễn giả trẻ tại Bến Bạch Đằng, TP.HCM.',
+        content: 'Không bảng chiếu phức tạp hay nghi thức trang trọng, Riverside Community Meetup tạo nên một buổi sáng cuối tuần nhẹ nhàng bên bờ sông để các trưởng nhóm cộng đồng, câu lạc bộ sinh viên và những người lần đầu cầm micro chia sẻ kinh nghiệm thực tế.\n\nTại đây, mọi người trao đổi thẳng thắn về cách duy trì thành viên, tìm tài trợ nhỏ cho dự án xã hội và phối hợp tổ chức những buổi sinh hoạt định kỳ hiệu quả.',
+        category: 'ANNOUNCEMENT',
+        event_id: 5,
+        author_id: 2,
+        author_name: 'Global Events Producer',
+        author_role: 'ORGANIZER',
+        views_count: 375,
+        is_pinned: false,
+        hoursAgo: 62,
+        blocks: [
+          {
+            id: 'nb_9_1',
+            type: 'paragraph',
+            title: 'Vé cộng đồng miễn phí & Hạng vé Supporter',
+            content: 'Vé tham dự thông thường được phát hành miễn phí để ai cũng có thể tham gia. Nếu muốn đóng góp thêm vào quỹ cà phê, bánh ngọt và in ấn tài liệu cho buổi gặp mặt, bạn có thể chọn hạng vé Supporter khi đăng ký.',
+          },
+        ],
+        attachments: [],
+      },
+      {
+        id: 10,
+        title: 'Chính sách hoàn hủy vé & cơ chế bảo vệ người mua minh bạch trên TicketFlow',
+        summary: 'Tìm hiểu cách TicketFlow bảo vệ quyền lợi người tham dự thông qua cơ chế giữ quỹ an toàn và quy trình hoàn tiền trực tiếp tại mục Vé của tôi.',
+        content: 'Sự an tâm của người mua vé là nền tảng cốt lõi khi TicketFlow xây dựng hệ thống giao dịch trực tuyến. Bên cạnh việc phát hành vé điện tử QR tức thì, nền tảng áp dụng quy trình kiểm soát dòng tiền rõ ràng đối với mọi sự kiện mở bán.\n\nTrong trường hợp bất khả kháng khiến sự kiện bị hoãn hoặc hủy bỏ bởi Ban tổ chức, hệ thống sẽ tự động kích hoạt quy trình hoàn trả 100% giá trị vé về phương thức thanh toán ban đầu của khách hàng.',
+        category: 'GENERAL',
+        event_id: null,
+        author_id: 1,
+        author_name: 'Ban Biên Tập TicketFlow',
+        author_role: 'ADMIN',
+        views_count: 790,
+        is_pinned: false,
+        hoursAgo: 78,
+        blocks: [
+          {
+            id: 'nb_10_1',
+            type: 'paragraph',
+            title: 'Chủ động gửi yêu cầu hoàn vé trực tiếp trên hệ thống',
+            content: 'Đối với những sự kiện có áp dụng chính sách cho phép hoàn hủy trước ngày diễn, bạn không cần nhắn tin chờ đợi thủ công. Chỉ cần vào mục Vé của tôi, chọn đơn hàng hợp lệ, bấm nút Hủy vé và xác nhận lý do. Hệ thống sẽ đối chiếu điều kiện thời gian của sự kiện và cập nhật trạng thái xử lý minh bạch ngay trên giao diện.',
+          },
+          {
+            id: 'nb_10_2',
+            type: 'paragraph',
+            title: 'Báo cáo sự cố & Hỗ trợ kịp thời',
+            content: 'Nếu gặp bất kỳ vấn đề nào liên quan đến thông tin sự kiện, vé điện tử hoặc giao dịch thanh toán, bạn có thể sử dụng tính năng Báo cáo ngay trên thanh điều hướng hoặc trên từng thẻ đơn hàng để đội ngũ Quản trị viên tiếp nhận và kiểm tra.',
+          },
+        ],
+        attachments: [],
+      },
+    ];
+
+    for (const post of editorialNewsPosts) {
       await client.query(`
         INSERT INTO news_posts (
           id, title, summary, content, category, cover_image, event_id,
           author_id, author_name, author_role, views_count, is_pinned, blocks, pdf_attachments, created_at, updated_at
         ) VALUES (
           $1, $2, $3, $4, $5, $6, $7,
-          2, 'Global Events Producer', 'ORGANIZER', $8, $9, $10::jsonb, $11::jsonb,
-          NOW() - INTERVAL '${13 - nIdx} hours', NOW()
+          $8, $9, $10, $11, $12, $13::jsonb, $14::jsonb,
+          NOW() - ($15 || ' hours')::interval, NOW()
         )
       `, [
-        nIdx,
-        postTitle,
-        summary,
-        `${summary}\n\nKhán giả vui lòng kiểm tra mã vé QR trong mục Vé của tôi trước khi đến địa điểm tổ chức.`,
-        cat,
-        sbNewsCover(nIdx),
-        ev.id,
-        150 + nIdx * 42,
-        nIdx <= 2,
-        JSON.stringify(blocks),
-        JSON.stringify(attachments),
+        post.id,
+        post.title,
+        post.summary,
+        post.content,
+        post.category,
+        post.event_id ? sbEventCover(post.event_id) : sbNewsCover(post.id),
+        post.event_id,
+        post.author_id,
+        post.author_name,
+        post.author_role,
+        post.views_count,
+        post.is_pinned,
+        JSON.stringify(post.blocks),
+        JSON.stringify(post.attachments),
+        String(post.hoursAgo),
       ]);
     }
 
