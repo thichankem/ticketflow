@@ -43,6 +43,122 @@ export class PaymentGatewayService {
     };
   }
 
+  isRealSandboxConfigured() {
+    const tmn = process.env.VNP_TMN_CODE;
+    const secret = process.env.VNP_HASH_SECRET;
+    return Boolean(tmn && secret && tmn !== DEFAULT_TMN_CODE && secret !== DEFAULT_HASH_SECRET);
+  }
+
+  getPlatformBankConfig() {
+    return {
+      bankCode: process.env.PLATFORM_BANK_CODE || 'MB',
+      bankBin: process.env.PLATFORM_BANK_BIN || '970422',
+      bankName: process.env.PLATFORM_BANK_NAME || 'MB Bank (Ngân hàng Quân Đội)',
+      accountNo: process.env.PLATFORM_BANK_ACCOUNT || '0987654321000',
+      accountName: process.env.PLATFORM_BANK_ACCOUNT_NAME || 'CONG TY TNHH TICKETFLOW VIETNAM',
+    };
+  }
+
+  buildVietQRPayload({ orderId, orderCode, amount }) {
+    const bank = this.getPlatformBankConfig();
+    const numericAmount = Math.max(0, Math.round(Number(amount || 0)));
+    const compactCode = String(orderCode || `TF${orderId}`).replace(/[^A-Z0-9]/gi, '').toUpperCase();
+    const addInfo = compactCode.startsWith('TF') ? compactCode : `TF${orderId}${compactCode.slice(-6)}`;
+    const qrImageUrl = `https://img.vietqr.io/image/${encodeURIComponent(bank.bankBin)}-${encodeURIComponent(bank.accountNo)}-compact2.png?amount=${numericAmount}&addInfo=${encodeURIComponent(addInfo)}&accountName=${encodeURIComponent(bank.accountName)}`;
+
+    return {
+      bankCode: bank.bankCode,
+      bankBin: bank.bankBin,
+      bankName: bank.bankName,
+      accountNo: bank.accountNo,
+      accountName: bank.accountName,
+      amount: numericAmount,
+      addInfo,
+      qrImageUrl,
+    };
+  }
+
+  isPayOSConfigured() {
+    return Boolean(
+      process.env.PAYOS_CLIENT_ID &&
+      process.env.PAYOS_API_KEY &&
+      process.env.PAYOS_CHECKSUM_KEY
+    );
+  }
+
+  _signPayOSData(dataObj, checksumKey) {
+    const sorted = Object.keys(dataObj)
+      .sort()
+      .map((k) => `${k}=${dataObj[k] !== undefined && dataObj[k] !== null ? dataObj[k] : ''}`)
+      .join('&');
+    return crypto.createHmac('sha256', checksumKey).update(sorted).digest('hex');
+  }
+
+  async createPayOSPaymentLink({ orderId, orderCode, amount, description = null }) {
+    if (!this.isPayOSConfigured()) {
+      throw httpError(500, 'PayOS credentials are not configured');
+    }
+    const frontendBase = (process.env.FRONTEND_URL || 'http://localhost:5173').replace(/\/$/, '');
+    const numericOrderCode = Number(`${orderId}${String(Date.now()).slice(-4)}`);
+    const finalAmount = Math.max(1000, Math.round(Number(amount || 0)));
+    const desc = String(description || `TF${orderId}`).slice(0, 25);
+    const returnUrl = `${frontendBase}/orders/${orderId}/receipt?payment_status=SUCCESS`;
+    const cancelUrl = `${frontendBase}/checkout?cancelled=1`;
+
+    const signature = this._signPayOSData(
+      {
+        amount: finalAmount,
+        cancelUrl,
+        description: desc,
+        orderCode: numericOrderCode,
+        returnUrl,
+      },
+      process.env.PAYOS_CHECKSUM_KEY
+    );
+
+    const payload = {
+      orderCode: numericOrderCode,
+      amount: finalAmount,
+      description: desc,
+      returnUrl,
+      cancelUrl,
+      signature,
+    };
+
+    const res = await fetch('https://api-merchant.payos.vn/v2/payment-requests', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-client-id': process.env.PAYOS_CLIENT_ID,
+        'x-api-key': process.env.PAYOS_API_KEY,
+      },
+      body: JSON.stringify(payload),
+    });
+    const json = await res.json();
+    if (!res.ok || json.code !== '00' || !json.data) {
+      throw httpError(502, `PayOS error: ${json.desc || res.statusText}`);
+    }
+    return {
+      checkoutUrl: json.data.checkoutUrl,
+      qrCode: json.data.qrCode,
+      bin: json.data.bin,
+      accountNumber: json.data.accountNumber,
+      accountName: json.data.accountName,
+      amount: json.data.amount,
+      description: json.data.description,
+      paymentLinkId: json.data.paymentLinkId,
+      payosOrderCode: numericOrderCode,
+    };
+  }
+
+  verifyPayOSWebhook(body = {}) {
+    if (!this.isPayOSConfigured()) return false;
+    const { data, signature } = body;
+    if (!data || !signature) return false;
+    const expected = this._signPayOSData(data, process.env.PAYOS_CHECKSUM_KEY);
+    return this._timingSafeEqualStrings(signature, expected, true);
+  }
+
   _hmacSha512(data, secret) {
     return crypto.createHmac('sha512', secret).update(Buffer.from(data, 'utf-8')).digest('hex');
   }

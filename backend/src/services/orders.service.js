@@ -9,6 +9,7 @@ import recommendationService from './recommendation.service.js';
 import refundService from './refund.service.js';
 import paymentService from './payment.service.js';
 import attendeeService from './attendee.service.js';
+import mailService from './mail.service.js';
 
 export { InventoryExhaustedError };
 
@@ -56,7 +57,8 @@ const resolveCheckoutPayment = ({ status, expiresAt, total, subtotal, discount, 
     throw httpError(400, 'Reservation hold has expired. Please reserve your tickets again.');
   }
   const isFreeOrder = Number(total) === 0 || Number(subtotal) - Number(discount) <= 0;
-  const isGateway = paymentMethod === 'VNPAY' || paymentMethod === 'GATEWAY_REDIRECT';
+  const normalizedMethod = String(paymentMethod || 'VNPAY').toUpperCase();
+  const isGateway = ['VNPAY', 'VIETQR', 'PAYOS', 'GATEWAY_REDIRECT'].includes(normalizedMethod);
   if (!isFreeOrder && !isGateway) {
     throw httpError(400, 'Invalid payment method. Please use the online payment gateway.');
   }
@@ -73,7 +75,7 @@ const resolveCheckoutPayment = ({ status, expiresAt, total, subtotal, discount, 
     isFreeOrder: false,
     resolvedOrderStatus: 'PENDING_PAYMENT',
     resolvedPaymentStatus: 'PENDING',
-    resolvedPaymentGateway: paymentMethod || 'VNPAY',
+    resolvedPaymentGateway: normalizedMethod === 'PAYOS' ? 'VIETQR' : normalizedMethod,
     resolvedPaymentTxnId: paymentIntentId || `PI-${orderId}-${Date.now()}`,
   };
 };
@@ -615,8 +617,8 @@ class OrdersService {
         const attTierId = att.ticket_tier_id || defaultTierId;
 
         if (isInDb) {
-          const publicId = `att_pub_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`;
-          const shortId = `att_${Date.now().toString().slice(-6)}`;
+          const publicId = `att_pub_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
+          const shortId = `att_${crypto.randomBytes(6).toString('hex')}`;
           const attRes = await client.query(
             `INSERT INTO attendees (
                short_id, public_id, order_id, ticket_tier_id, event_id,
@@ -660,12 +662,17 @@ class OrdersService {
       recommendationService.trackPurchase(order.user_id, order.event_id);
     }
 
+    if (resolvedOrderStatus === 'COMPLETED') {
+      mailService.sendOrderConfirmationEmail(order.id).catch(() => {});
+    }
+
     return {
       order,
       status: order.status,
       payment_status: order.payment_status,
       payment_url: !isFreeOrder ? `/api/orders/${order.id}/payment` : null,
       payment_intent_id: order.payment_transaction_id,
+      email_configured: mailService.isConfigured(),
       attendees: createdAttendees,
     };
   }
@@ -943,6 +950,12 @@ class OrdersService {
           discount_amount,
           total_gross,
           status,
+          payment_gateway,
+          payment_status,
+          payment_transaction_id,
+          provider_txn_ref,
+          vnp_bank_code,
+          updated_at AS paid_at,
           created_at
         FROM orders
         WHERE event_id = $1
@@ -960,6 +973,12 @@ class OrdersService {
         discount_amount: Number(r.discount_amount),
         total_gross: Number(r.total_gross),
         status: r.status,
+        payment_gateway: r.payment_gateway || (Number(r.total_gross) === 0 ? 'FREE' : 'VNPAY'),
+        payment_status: r.payment_status || '',
+        payment_transaction_id: r.payment_transaction_id || null,
+        provider_txn_ref: r.provider_txn_ref || null,
+        bank_code: r.vnp_bank_code || null,
+        paid_at: r.paid_at || null,
         created_at: r.created_at,
       }));
     } catch (dbErr) {

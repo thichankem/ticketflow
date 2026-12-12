@@ -3,14 +3,35 @@ import { api } from '../services/api';
 
 const BookingContext = createContext(null);
 
+const BOOKING_STORAGE_KEY = 'tf_booking_state_v1';
+
+const readStoredBooking = () => {
+  try {
+    const raw = sessionStorage.getItem(BOOKING_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed?.expiresAt && new Date(parsed.expiresAt).getTime() <= Date.now()) {
+      sessionStorage.removeItem(BOOKING_STORAGE_KEY);
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+};
+
 export const BookingProvider = ({ children }) => {
-  const [selectedTickets, setSelectedTickets] = useState([]); // [{ tier, quantity }]
-  const [promoCode, setPromoCode] = useState('');
-  const [appliedPromo, setAppliedPromo] = useState(null);
-  const [discountAmount, setDiscountAmount] = useState(0);
+  const initialStored = readStoredBooking();
+  const [selectedEventId, setSelectedEventId] = useState(() => initialStored?.selectedEventId || null);
+  const [selectedTickets, setSelectedTickets] = useState(() =>
+    Array.isArray(initialStored?.selectedTickets) ? initialStored.selectedTickets : []
+  ); // [{ tier, quantity }]
+  const [promoCode, setPromoCode] = useState(() => initialStored?.promoCode || '');
+  const [appliedPromo, setAppliedPromo] = useState(() => initialStored?.appliedPromo || null);
+  const [discountAmount, setDiscountAmount] = useState(() => Number(initialStored?.discountAmount || 0));
 
   // Reservation state
-  const [activeOrder, setActiveOrder] = useState(null);
+  const [activeOrder, setActiveOrder] = useState(() => initialStored?.activeOrder || null);
   const [guestToken, setGuestToken] = useState(() => {
     try {
       return sessionStorage.getItem('tf_active_guest_token') || null;
@@ -18,8 +39,35 @@ export const BookingProvider = ({ children }) => {
       return null;
     }
   });
-  const [expiresAt, setExpiresAt] = useState(null);
-  const [remainingSeconds, setRemainingSeconds] = useState(0);
+  const [expiresAt, setExpiresAt] = useState(() => initialStored?.expiresAt || null);
+  const [remainingSeconds, setRemainingSeconds] = useState(() => {
+    if (!initialStored?.expiresAt) return 0;
+    return Math.max(0, Math.floor((new Date(initialStored.expiresAt).getTime() - Date.now()) / 1000));
+  });
+
+  // Persist booking hold across browser refreshes
+  useEffect(() => {
+    try {
+      if (!selectedTickets.length && !activeOrder) {
+        sessionStorage.removeItem(BOOKING_STORAGE_KEY);
+        return;
+      }
+      sessionStorage.setItem(
+        BOOKING_STORAGE_KEY,
+        JSON.stringify({
+          selectedEventId,
+          selectedTickets,
+          promoCode,
+          appliedPromo,
+          discountAmount,
+          activeOrder,
+          expiresAt,
+        })
+      );
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [selectedEventId, selectedTickets, promoCode, appliedPromo, discountAmount, activeOrder, expiresAt]);
 
   // Compute subtotal in minor units (cents)
   const subtotal = selectedTickets.reduce((sum, item) => sum + (item.tier.price * item.quantity), 0);
@@ -58,17 +106,38 @@ export const BookingProvider = ({ children }) => {
     return () => clearInterval(interval);
   }, [expiresAt, activeOrder, guestToken]);
 
-  const updateQuantity = (tier, quantity) => {
-    const qty = parseInt(quantity, 10);
-    setSelectedTickets(prev => {
-      const filtered = prev.filter(item => item.tier.id !== tier.id);
-      let updated = filtered;
-      if (qty > 0) {
-        updated = [...filtered, { tier, quantity: qty }];
+  const updateQuantity = (tier, quantity, eventId = null) => {
+    const qty = parseInt(quantity, 10) || 0;
+    const normalizedEventId = eventId != null ? Number(eventId) : (tier?.event_id != null ? Number(tier.event_id) : null);
+
+    setSelectedTickets((prev) => {
+      const switchingEvent =
+        normalizedEventId != null &&
+        selectedEventId != null &&
+        Number(selectedEventId) !== normalizedEventId;
+
+      const base = switchingEvent ? [] : prev;
+      if (switchingEvent) {
+        setAppliedPromo(null);
+        setPromoCode('');
+        setDiscountAmount(0);
+        setActiveOrder(null);
+        setExpiresAt(null);
       }
-      // Recalculate promo discount against updated subtotal
-      if (appliedPromo) {
-        const newSub = updated.reduce((sum, item) => sum + (item.tier.price * item.quantity), 0);
+
+      if (normalizedEventId != null) {
+        setSelectedEventId(normalizedEventId);
+      }
+
+      const filtered = base.filter((item) => item.tier.id !== tier.id);
+      const updated = qty > 0 ? [...filtered, { tier, quantity: qty }] : filtered;
+
+      if (updated.length === 0) {
+        setAppliedPromo(null);
+        setPromoCode('');
+        setDiscountAmount(0);
+      } else if (!switchingEvent && appliedPromo) {
+        const newSub = updated.reduce((sum, item) => sum + item.tier.price * item.quantity, 0);
         const discountVal = Number(appliedPromo.discount ?? appliedPromo.discount_amount ?? 0);
         if (appliedPromo.discount_type === 'PERCENTAGE') {
           setDiscountAmount(Math.floor((newSub * discountVal) / 100));
@@ -81,12 +150,16 @@ export const BookingProvider = ({ children }) => {
   };
 
   const clearBooking = () => {
+    setSelectedEventId(null);
     setSelectedTickets([]);
     setPromoCode('');
     setAppliedPromo(null);
     setDiscountAmount(0);
     setActiveOrder(null);
     setExpiresAt(null);
+    try {
+      sessionStorage.removeItem(BOOKING_STORAGE_KEY);
+    } catch {}
   };
 
   const applyPromoCode = async (eventId, code) => {
@@ -103,7 +176,7 @@ export const BookingProvider = ({ children }) => {
     return res;
   };
 
-  const reserveTickets = async (eventId) => {
+  const reserveTickets = async (eventId, eventMeta = null) => {
     if (selectedTickets.length === 0) {
       throw new Error('Please select at least one ticket');
     }
@@ -130,11 +203,16 @@ export const BookingProvider = ({ children }) => {
     const orderData = {
       ...(res.order || {}),
       id: res.orderId,
+      event_id: Number(eventId),
+      event_title: res.order?.event_title || eventMeta?.title || 'Sự kiện Ticketflow',
+      event_location: res.order?.event_location || eventMeta?.location || '',
+      event_date: res.order?.event_date || res.order?.starts_at || eventMeta?.starts_at || null,
       orderShortId: res.orderShortId,
       session_token: token,
       guest_session_token: token,
     };
 
+    setSelectedEventId(Number(eventId));
     setActiveOrder(orderData);
     setExpiresAt(res.expires_at);
     return { ...res, order: orderData, session_token: token };
@@ -187,8 +265,8 @@ export const BookingProvider = ({ children }) => {
       (typeof sessionStorage !== 'undefined' ? (sessionStorage.getItem(`tf_guest_token_${targetId}`) || sessionStorage.getItem('tf_active_guest_token')) : null);
 
     const res = await (api.orders.processPayment
-      ? api.orders.processPayment(targetId, { gateway: 'VNPAY', payment_method: paymentMethod }, token)
-      : api.post(`/orders/${targetId}/payment`, { gateway: 'VNPAY', payment_method: paymentMethod, order_token: token }));
+      ? api.orders.processPayment(targetId, { gateway: paymentMethod, payment_method: paymentMethod }, token)
+      : api.post(`/orders/${targetId}/payment`, { gateway: paymentMethod, payment_method: paymentMethod, order_token: token }));
 
     return res;
   };
@@ -196,6 +274,7 @@ export const BookingProvider = ({ children }) => {
   return (
     <BookingContext.Provider
       value={{
+        selectedEventId,
         selectedTickets,
         cartItems: selectedTickets,
         guestToken,

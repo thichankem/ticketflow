@@ -10,6 +10,7 @@ router.get('/my', authenticateToken, ordersController.getMyOrders);
 
 // Payment Webhook Callback (Must be before /:id)
 router.post('/webhook/payment-callback', ordersController.paymentWebhook);
+router.post('/webhook/payos', ordersController.payosWebhook);
 router.get('/vnpay/callback', ordersController.vnpayCallback);
 router.get('/vnpay-callback', ordersController.vnpayCallback);
 

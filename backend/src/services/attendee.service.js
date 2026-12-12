@@ -108,8 +108,8 @@ export class AttendeeService {
     if (chosenTier) tierId = Number(chosenTier.id);
 
     const barcode = `TKT-${numEventId}-${Date.now().toString().slice(-6)}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
-    const shortId = `att_${Date.now().toString().slice(-8)}`;
-    const publicId = `guest_${Math.random().toString(36).substring(2, 10)}`;
+    const shortId = `att_${crypto.randomBytes(6).toString('hex')}`;
+    const publicId = `guest_${crypto.randomBytes(6).toString('hex')}`;
 
     let newAttendee = null;
 
@@ -130,8 +130,8 @@ export class AttendeeService {
         ) RETURNING id
       `,
         [
-          `ord_guest_${Date.now().toString().slice(-6)}`,
-          `pub_guest_${Date.now().toString().slice(-6)}`,
+          `ord_guest_${crypto.randomBytes(6).toString('hex')}`,
+          `pub_guest_${crypto.randomBytes(6).toString('hex')}`,
           numEventId,
           user ? Number(user.id) : null,
           firstName,

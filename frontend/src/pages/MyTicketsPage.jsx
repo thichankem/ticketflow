@@ -5,10 +5,13 @@ import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
 import { money, formatDateTime, eventCoverImage, SUPABASE_DEFAULT_EVENT_COVER, getStoredGuestToken, isWithinDateRange } from '../utils/display';
+import { matchesSearchTokens } from '../utils/location';
+import { HighlightText } from '../components/common/HighlightText';
 import { useWindowReturn } from '../utils/blocks';
 import { QrCodeSvg } from '../utils/qr';
 import { Modal } from '../components/Modal';
 import { ReportModal } from '../components/common/ReportModal';
+import { PaymentGatewayModal } from '../components/common/PaymentGatewayModal';
 import { Icon } from '../components/ui/Icon';
 import { VectorSpinner } from '../components/ui/VectorAnimation';
 import { EmptyStateIllustration } from '../components/ui/EmptyStateIllustration';
@@ -61,6 +64,7 @@ export const MyTicketsPage = () => {
   const [orderVisibleCount, setOrderVisibleCount] = useState(10);
   const [copiedCode, setCopiedCode] = useState(null);
   const [zoomTargetTicket, setZoomTargetTicket] = useState(null);
+  const [latestNewsByEventId, setLatestNewsByEventId] = useState({});
 
   const handleCopyCode = (code) => {
     if (!code) return;
@@ -90,25 +94,35 @@ export const MyTicketsPage = () => {
   // Resume payment states for pending orders
   const [resumingOrderId, setResumingOrderId] = useState(null);
   const [awaitingOrderId, setAwaitingOrderId] = useState(null);
+  const [simPaymentTarget, setSimPaymentTarget] = useState(null);
+  const [simSubmitting, setSimSubmitting] = useState(false);
 
   const handleResumePayment = async (order) => {
     if (!order || resumingOrderId) return;
     const orderId = order.id;
+    const preferredMethod = String(order.payment_gateway || order.payment_method || order.paymentMethod || 'VIETQR').toUpperCase() === 'VNPAY' ? 'VNPAY' : 'VIETQR';
     setResumingOrderId(orderId);
     try {
       const token = getStoredGuestToken(orderId, order.session_token);
 
-      const payRes = await api.orders.processPayment(orderId, { gateway: 'VNPAY', payment_method: 'VNPAY' }, token);
+      const payRes = await api.orders.processPayment(orderId, { gateway: preferredMethod, payment_method: preferredMethod }, token);
       const paymentUrl = payRes?.payment_url;
-      if (paymentUrl) {
+      if (payRes?.gateway_mode === 'VNPAY_SANDBOX' && paymentUrl) {
         setAwaitingOrderId(orderId);
         if (typeof sessionStorage !== 'undefined') {
           sessionStorage.setItem(`tf_awaiting_payment_${orderId}`, 'true');
         }
         window.open(paymentUrl, '_blank', 'noopener,noreferrer');
-        toast.info('Đã mở cổng thanh toán VNPay. Khi quay lại trang này, vé sẽ được tự động kích hoạt!', 'Thanh toán VNPay');
+        toast.info('Đã mở cổng VNPay Sandbox. Sau khi hoàn tất, quay lại để hệ thống đồng bộ trạng thái đơn hàng.', 'Thanh toán VNPay');
       } else {
-        toast.error('Không tìm thấy liên kết thanh toán. Vui lòng thử lại.', 'Lỗi thanh toán');
+        setSimPaymentTarget({
+          order,
+          paymentUrl,
+          token,
+          paymentMethod: preferredMethod,
+          gatewayMode: payRes?.gateway_mode,
+          vietqr: payRes?.vietqr || null,
+        });
       }
     } catch (err) {
       console.warn('Could not resume payment:', err);
@@ -118,36 +132,48 @@ export const MyTicketsPage = () => {
     }
   };
 
-  // Auto-confirm upon returning to tab if awaiting payment
-  useWindowReturn(async () => {
-    let activeAwaiting = awaitingOrderId;
-    if (!activeAwaiting && typeof sessionStorage !== 'undefined') {
-      const foundKey = Object.keys(sessionStorage).find((k) => k.startsWith('tf_awaiting_payment_'));
-      if (foundKey) activeAwaiting = foundKey.replace('tf_awaiting_payment_', '');
-    }
-    if (!activeAwaiting) return;
-
-    sessionStorage?.removeItem(`tf_awaiting_payment_${activeAwaiting}`);
-    setAwaitingOrderId(null);
-    toast.info('Phát hiện bạn đã hoàn tất giao dịch. Đang tự động kích hoạt vé điện tử...', 'Xác nhận thanh toán');
-
+  const handleConfirmSimulatedResume = async (status, bankCode) => {
+    if (!simPaymentTarget?.order || simSubmitting) return;
+    const targetOrder = simPaymentTarget.order;
+    setSimSubmitting(true);
     try {
-      const simRes = await api.orders.simulatePayment(activeAwaiting, getStoredGuestToken(activeAwaiting));
-      if (simRes?.success || simRes?.order?.status === 'PAID' || simRes?.order?.status === 'COMPLETED') {
+      const res = await api.orders.simulatePayment(targetOrder.id, simPaymentTarget.token, {
+        status,
+        bank_code: bankCode,
+        payment_method: simPaymentTarget.paymentMethod || 'VIETQR',
+      });
+      if (user?.id) {
         try {
-          const local = JSON.parse(localStorage.getItem('tf_my_orders') || '[]');
+          const storageKey = `tf_my_orders_${user.id}`;
+          const local = JSON.parse(localStorage.getItem(storageKey) || '[]');
+          const nextSt = status === 'FAILED' ? 'CANCELLED' : 'PAID';
           localStorage.setItem(
-            'tf_my_orders',
-            JSON.stringify(local.map((o) => (String(o.id || o.order?.id) === String(activeAwaiting) ? { ...o, status: 'PAID' } : o)))
+            storageKey,
+            JSON.stringify(local.map((o) => (String(o.id || o.order?.id) === String(targetOrder.id) ? { ...o, status: nextSt } : o)))
           );
         } catch {}
-        toast.success('Thanh toán VNPay thành công! Vé điện tử đã sẵn sàng.', 'Thanh toán hoàn tất');
       }
-    } catch (err) {
-      console.warn('Auto-confirm in MyTickets error:', err);
-    } finally {
+      setSimPaymentTarget(null);
+      if (status === 'FAILED' || res?.cancelled) {
+        toast.info('Giao dịch đã bị hủy. Vé giữ chỗ đã được hoàn lại hệ thống.', 'Đã hủy giao dịch');
+      } else {
+        toast.success('Thanh toán VNPay thành công! Vé điện tử và mã QR đã sẵn sàng.', 'Thanh toán hoàn tất');
+      }
       await loadOrders();
+    } catch (err) {
+      toast.error(err.message || 'Không thể xử lý giao dịch thanh toán', 'Lỗi giao dịch');
+    } finally {
+      setSimSubmitting(false);
     }
+  };
+
+  // Sync live status (no blind auto-complete) upon returning from external VNPay Sandbox tab
+  useWindowReturn(async () => {
+    if (!awaitingOrderId) return;
+    const orderId = awaitingOrderId;
+    setAwaitingOrderId(null);
+    sessionStorage?.removeItem(`tf_awaiting_payment_${orderId}`);
+    await loadOrders();
   });
 
   // Redirect to login if unauthenticated
@@ -178,11 +204,14 @@ export const MyTicketsPage = () => {
         setLoadError(err.message || 'Không thể kết nối đến máy chủ để tải danh sách đơn vé.');
       }
 
-      // UI-22: Merge with local orders stored from checkout (for guest orders)
+      // UI-22: Merge with user-scoped local orders stored from checkout
       try {
-        const local = JSON.parse(localStorage.getItem('tf_my_orders') || '[]');
+        const storageKey = user?.id ? `tf_my_orders_${user.id}` : null;
+        const local = storageKey ? JSON.parse(localStorage.getItem(storageKey) || '[]') : [];
         const existingIds = new Set(fetched.map((o) => String(o.id)));
-        const unverifiedLocal = local.filter((it) => !existingIds.has(String(it.id || it.order?.id)));
+        const unverifiedLocal = local.filter(
+          (it) => (!it.user_id || Number(it.user_id) === Number(user?.id)) && !existingIds.has(String(it.id || it.order?.id))
+        );
 
         if (unverifiedLocal.length > 0) {
           const verifiedLocal = await Promise.all(
@@ -255,22 +284,38 @@ export const MyTicketsPage = () => {
     }
   }, [user]);
 
+  useEffect(() => {
+    if (!orders.length) return;
+    let active = true;
+    api.news.list({ limit: 100 })
+      .then((res) => {
+        if (!active) return;
+        const posts = res?.posts || [];
+        const map = {};
+        for (const p of posts) {
+          if (p.event_id && !map[String(p.event_id)]) {
+            map[String(p.event_id)] = p;
+          }
+        }
+        setLatestNewsByEventId(map);
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, [orders]);
+
   // Date range filter helper
   const matchesDate = (order) =>
     isWithinDateRange(order.created_at, dateRange, false) ||
     isWithinDateRange(order.event_date || order.starts_at, dateRange, false);
 
   const filteredHistoryOrders = useMemo(() => {
-    const q = orderSearch.trim().toLowerCase();
+    const q = orderSearch.trim();
     return orders.filter((o) => {
       if (!matchesDate(o)) return false;
       if (!q) return true;
-      const code = (o.orderShortId || `TF-ORD-${o.id}`).toLowerCase();
-      return (
-        code.includes(q) ||
-        (o.event_title || '').toLowerCase().includes(q) ||
-        o.attendees?.some((a) => (a.name || '').toLowerCase().includes(q) || (a.email || '').toLowerCase().includes(q))
-      );
+      const code = o.orderShortId || `TF-ORD-${o.id}`;
+      const attendeeFields = (o.attendees || []).flatMap((a) => [a.name, a.email, a.ticket_code, a.barcode]);
+      return matchesSearchTokens(q, [code, o.event_title, o.event_location, ...attendeeFields]);
     });
   }, [orders, orderSearch, dateRange]);
 
@@ -309,15 +354,18 @@ export const MyTicketsPage = () => {
         )
       );
 
-      // Update localStorage with authoritative server status
-      const local = JSON.parse(localStorage.getItem('tf_my_orders') || '[]');
-      const updatedLocal = local.map((it) => {
-        if (String(it.order?.id || it.id) === String(refundTargetOrder.id)) {
-          return { ...it, status: returnedStatus, refundReason };
-        }
-        return it;
-      });
-      localStorage.setItem('tf_my_orders', JSON.stringify(updatedLocal));
+      // Update user-scoped localStorage with authoritative server status
+      if (user?.id) {
+        const storageKey = `tf_my_orders_${user.id}`;
+        const local = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        const updatedLocal = local.map((it) => {
+          if (String(it.order?.id || it.id) === String(refundTargetOrder.id)) {
+            return { ...it, status: returnedStatus, refundReason };
+          }
+          return it;
+        });
+        localStorage.setItem(storageKey, JSON.stringify(updatedLocal));
+      }
 
       if (returnedStatus === 'REFUNDED') {
         const msg = `Đã hoàn tiền thành công cho đơn #${refundTargetOrder.orderShortId || refundTargetOrder.id}. Tiền đã được hoàn về tài khoản ban đầu.`;
@@ -532,7 +580,7 @@ export const MyTicketsPage = () => {
                   <span className="order-ref-code flex items-center gap-1">
                     <span className="text-muted text-xs">Mã đơn:</span>
                     <span className="font-mono text-xs font-semibold text-slate-800 dark:text-slate-200">
-                      {orderCode}
+                      <HighlightText text={orderCode} query={orderSearch} />
                     </span>
                     <button
                       type="button"
@@ -575,14 +623,16 @@ export const MyTicketsPage = () => {
                 <div className="order-event-info">
                   <h2 className="order-event-title">
                     <Link to={`/events/${order.event_id || order.id}`} title="Xem chi tiết sự kiện">
-                      {order.event_title || 'Sự kiện Ticketflow'}
+                      <HighlightText text={order.event_title || 'Sự kiện Ticketflow'} query={orderSearch} />
                     </Link>
                   </h2>
                   <div className="order-event-meta-row flex items-center gap-2 text-xs text-muted">
                     {order.event_location && (
                       <span className="flex items-center gap-1">
                         <Icon name="location" size="xs" className="text-primary" ariaHidden />
-                        <span>{order.event_location}</span>
+                        <span>
+                          <HighlightText text={order.event_location} query={orderSearch} />
+                        </span>
                       </span>
                     )}
                     {order.event_date && (
@@ -609,13 +659,17 @@ export const MyTicketsPage = () => {
                           <div className="ticket-info-col">
                             <div className="ticket-fields-grid">
                               <div className="ticket-field">
-                                <span className="field-label">Người tham dự</span>
-                                <span className="field-value font-bold">{att.name || 'Khách mời'}</span>
+                                <span className="field-label">Chủ đơn / Sử dụng</span>
+                                <span className="field-value font-bold">
+                                  <HighlightText text={att.name ? `${att.name} (Chuyển nhượng qua QR)` : 'Vé QR độc lập'} query={orderSearch} />
+                                </span>
                               </div>
 
                               <div className="ticket-field">
                                 <span className="field-label">Email liên hệ</span>
-                                <span className="field-value font-mono text-sm">{att.email || '—'}</span>
+                                <span className="field-value font-mono text-sm">
+                                  <HighlightText text={att.email || '—'} query={orderSearch} />
+                                </span>
                               </div>
 
                               {att.seat && (
@@ -748,6 +802,24 @@ export const MyTicketsPage = () => {
                   </div>
                 )}
 
+                {/* Subtle 1-line BTC News Strip for active orders */}
+                {!isPast && !isCancelled && !isRefunded && order.event_id && latestNewsByEventId[String(order.event_id)] && (() => {
+                  const latestPost = latestNewsByEventId[String(order.event_id)];
+                  return (
+                    <Link to={`/news/${latestPost.id}`} className="order-btc-news-strip">
+                      <span className="order-btc-news-badge">
+                        <Icon name="bell" size="xs" ariaHidden />
+                        <span>Cập nhật từ BTC</span>
+                      </span>
+                      <span className="order-btc-news-title">{latestPost.title}</span>
+                      <span className="order-btc-news-cta">
+                        <span>Xem chi tiết</span>
+                        <Icon name="arrow-right" size="xs" ariaHidden />
+                      </span>
+                    </Link>
+                  );
+                })()}
+
                 {/* Footer Action Bar */}
                 <div className="order-card-footer">
                   <div className="order-footer-left">
@@ -766,6 +838,17 @@ export const MyTicketsPage = () => {
                       <Icon name="eye" size="xs" ariaHidden />
                       <span>Xem sự kiện</span>
                     </Link>
+
+                    {(statusInfo.isTicketActive || order.status === 'COMPLETED' || order.status === 'PAID') && (
+                      <Link
+                        to={`/orders/${order.id}/receipt`}
+                        className="btn btn-secondary btn-sm flex items-center gap-1.5"
+                        title="Xem & in biên lai điện tử"
+                      >
+                        <Icon name="file-text" size="xs" ariaHidden />
+                        <span>Biên lai</span>
+                      </Link>
+                    )}
 
                     <button
                       type="button"
@@ -969,6 +1052,25 @@ export const MyTicketsPage = () => {
           </div>
         </Modal>
       )}
+      {/* VietQR / VNPay Gateway Modal */}
+      <PaymentGatewayModal
+        isOpen={Boolean(simPaymentTarget)}
+        onClose={() => setSimPaymentTarget(null)}
+        orderCode={simPaymentTarget?.order?.orderShortId || `TF-ORD-${simPaymentTarget?.order?.id || ''}`}
+        amount={simPaymentTarget?.order?.total || 0}
+        eventTitle={simPaymentTarget?.order?.event_title}
+        paymentMethod={simPaymentTarget?.paymentMethod || 'VIETQR'}
+        gatewayMode={simPaymentTarget?.gatewayMode}
+        vietqr={simPaymentTarget?.vietqr}
+        paymentUrl={simPaymentTarget?.paymentUrl}
+        submitting={simSubmitting}
+        onConfirmSuccess={(bankCode) => handleConfirmSimulatedResume('SUCCESS', bankCode)}
+        onConfirmFailure={(bankCode) => handleConfirmSimulatedResume('FAILED', bankCode)}
+        onCheckStatus={async () => {
+          setSimPaymentTarget(null);
+          await loadOrders();
+        }}
+      />
     </div>
   );
 };
