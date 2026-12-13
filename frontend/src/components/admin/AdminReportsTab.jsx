@@ -30,7 +30,6 @@ export const AdminReportsTab = ({
   reports = [],
   loading = false,
   onUpdateReport,
-  onReload,
   notify,
 }) => {
   const [statusFilter, setStatusFilter] = useState('ALL');

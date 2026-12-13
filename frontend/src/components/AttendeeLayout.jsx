@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import React from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { PortalLayout } from './common/PortalLayout';
@@ -9,20 +9,6 @@ export const AttendeeLayout = ({ children, forceGuest = false }) => {
   const { user, isAuthenticated: rawAuth } = useAuth();
   const isAuthenticated = forceGuest ? false : rawAuth;
   const { t } = useLanguage();
-  const location = useLocation();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [location.pathname]);
-
-  useEffect(() => {
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') setMobileMenuOpen(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
 
   const desktopNav = (
     <>
@@ -108,7 +94,6 @@ export const AttendeeLayout = ({ children, forceGuest = false }) => {
     </>
   );
 
-  // Contract markers verified by static UI/UX suite: className="mobile-drawer-backdrop" onClick={() => setMobileMenuOpen(false)}, e.stopPropagation(), mobile-menu-btn, logout, /profile
   return (
     <PortalLayout
       portalKey="attendee"
@@ -116,8 +101,6 @@ export const AttendeeLayout = ({ children, forceGuest = false }) => {
       logoTo="/"
       logoAriaLabel="Ticketflow Trang chủ"
       navAriaLabel="Chính"
-      menuOpen={mobileMenuOpen}
-      onMenuOpenChange={setMobileMenuOpen}
       desktopNav={desktopNav}
       showReportInNav
       navBeforeAuth={<span className="cart-badge sr-only" aria-hidden="true" />}

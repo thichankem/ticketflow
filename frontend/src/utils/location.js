@@ -177,7 +177,7 @@ export function matchProvince(locationText) {
 /**
  * Resolve canonical province object for an event (prefers province_code & province).
  */
-export function resolveEventProvince(event) {
+function resolveEventProvince(event) {
   if (!event) return null;
   return (
     matchProvince(event.province_code) ||

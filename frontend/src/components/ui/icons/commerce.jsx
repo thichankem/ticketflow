@@ -11,13 +11,6 @@ export const TicketIcon = () => (
   </>
 );
 
-export const TicketCheckIcon = () => (
-  <>
-    <path d="M3.5 8.5a1.5 1.5 0 0 1 1.5-1.5h14a1.5 1.5 0 0 1 1.5 1.5v1.5a2 2 0 0 0 0 4v1.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5v-1.5a2 2 0 0 0 0-4V8.5z" />
-    <polyline points="8 12 10.5 14.5 15.5 9.5" />
-  </>
-);
-
 export const CreditCardIcon = () => (
   <>
     <rect x="2.5" y="5.5" width="19" height="13" rx="2" />
@@ -48,14 +41,6 @@ export const DollarSignIcon = () => (
   <>
     <line x1="12" y1="2" x2="12" y2="22" />
     <path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-  </>
-);
-
-export const PercentIcon = () => (
-  <>
-    <line x1="19" y1="5" x2="5" y2="19" />
-    <circle cx="7" cy="7" r="2.5" />
-    <circle cx="17" cy="17" r="2.5" />
   </>
 );
 

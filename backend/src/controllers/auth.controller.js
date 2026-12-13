@@ -1,7 +1,7 @@
 import authService from '../services/auth.service.js';
 import storageService from '../services/storage.service.js';
 import { recordUserActivity, activeUserSessions } from '../middleware/auth.middleware.js';
-import { asyncHandler } from '../utils/http.js';
+import { asyncHandler, extractUploadPayload } from '../utils/http.js';
 
 const setRefreshCookie = (res, refreshToken) => {
   res.cookie('refreshToken', refreshToken, {
@@ -55,14 +55,9 @@ export default {
   }),
 
   uploadAvatar: asyncHandler(async (req, res) => {
-    const fileData = req.file ? req.file.buffer : req.body.fileData;
-    if (!fileData) return res.status(400).json({ error: 'Image data (uploaded file or fileData) is required.' });
-
+    const { fileData, fileName, mimeType } = extractUploadPayload(req, 'avatar.webp');
     const result = await storageService.uploadUserAvatar({
-      fileData,
-      fileName: req.file?.originalname || req.body.fileName || 'avatar.webp',
-      mimeType: req.file?.mimetype || req.body.mimeType || 'image/webp',
-      user: req.user,
+      fileData, fileName, mimeType, user: req.user,
     });
 
     return res.status(200).json({

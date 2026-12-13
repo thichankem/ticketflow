@@ -1,30 +1,18 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
 import { api } from '../services/api';
 import { subscribeUserNotifications } from '../services/supabase';
-import { formatDateTime, formatRelativeTime } from '../utils/display';
-import AttendeeLayout from '../components/AttendeeLayout';
-import OrganizerLayout from '../components/OrganizerLayout';
-import AdminLayout from '../components/AdminLayout';
-import Modal from '../components/Modal';
+import { formatDateTime, formatRelativeTime, getNotifMeta } from '../utils/display';
+import { RolePortalLayout } from '../components/common/RolePortalLayout';
+import { SearchInput } from '../components/common/FormControls';
 import { Icon } from '../components/ui/Icon';
 import { VectorSpinner } from '../components/ui/VectorAnimation';
 import { EmptyStateIllustration } from '../components/ui/EmptyStateIllustration';
 
-const NOTIF_TYPE_META = {
-  RESTOCK: { icon: 'ticket', label: 'Restock Vé' },
-  BROADCAST: { icon: 'bell', label: 'Thông Báo Chung' },
-  REFUND: { icon: 'refresh', label: 'Hoàn Tiền' },
-};
-
-const formatFullDateTime = (timestamp) => formatDateTime(timestamp) || '';
-
 export const NotificationsPage = () => {
   const { user, isAuthenticated, loading: authLoading } = useAuth();
-  const { t } = useLanguage();
   const toast = useToast();
   const navigate = useNavigate();
 
@@ -33,8 +21,6 @@ export const NotificationsPage = () => {
   const [error, setError] = useState(null);
   const [activeFilter, setActiveFilter] = useState('all'); // 'all' | 'unread' | 'read'
   const [searchQuery, setSearchQuery] = useState('');
-  const [clearModalOpen, setClearModalOpen] = useState(false);
-  const [actionMessage, setActionMessage] = useState(null);
 
   // Redirect to login if unauthenticated
   useEffect(() => {
@@ -72,11 +58,9 @@ export const NotificationsPage = () => {
   }, [isAuthenticated, user?.id]);
 
   const flashAction = (msg, variant = 'success') => {
-    setActionMessage(msg);
     if (variant === 'error') toast.error(msg, 'Hộp thư');
     else if (variant === 'info') toast.info(msg, 'Hộp thư thông báo');
     else toast.success(msg, 'Hộp thư thông báo');
-    setTimeout(() => setActionMessage(null), variant === 'error' ? 3000 : 2500);
   };
 
   // Actions with error handling and user feedback
@@ -113,17 +97,6 @@ export const NotificationsPage = () => {
     }
   };
 
-  const handleConfirmClearAll = async () => {
-    try {
-      await api.notifications.clearAll();
-      setNotifications([]);
-      setClearModalOpen(false);
-      flashAction('Đã dọn sạch toàn bộ thông báo hộp thư.', 'info');
-    } catch (err) {
-      flashAction(`Lỗi dọn sạch thông báo: ${err.message}`, 'error');
-    }
-  };
-
   // Metrics
   const totalCount = notifications.length;
   const unreadCount = notifications.filter((n) => !n.is_read).length;
@@ -151,26 +124,18 @@ export const NotificationsPage = () => {
     return result;
   }, [notifications, activeFilter, searchQuery]);
 
-  // Layout choice based on role
-  const Layout =
-    user?.role === 'ADMIN'
-      ? AdminLayout
-      : user?.role === 'ORGANIZER'
-      ? OrganizerLayout
-      : AttendeeLayout;
-
   if (authLoading || (!user && isAuthenticated)) {
     return (
-      <Layout>
+      <RolePortalLayout>
         <div className="page-suspense-fallback" style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <div className="spinner" />
         </div>
-      </Layout>
+      </RolePortalLayout>
     );
   }
 
   return (
-    <Layout>
+    <RolePortalLayout>
       <div className="notifications-page-shell">
         {/* Breadcrumb & Navigation */}
         <div className="notif-page-breadcrumb">
@@ -201,31 +166,8 @@ export const NotificationsPage = () => {
                 <span>Đọc tất cả ({unreadCount})</span>
               </button>
             )}
-            {totalCount > 0 && (
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm text-danger flex items-center gap-1.5"
-                onClick={() => setClearModalOpen(true)}
-              >
-                <Icon name="trash" size="xs" ariaHidden />
-                <span>Xóa tất cả</span>
-              </button>
-            )}
           </div>
         </div>
-
-        {/* Feedback alert */}
-        {actionMessage && (
-          <div className="alert alert-success notif-alert-banner flex items-center justify-between" role="status">
-            <span className="flex items-center gap-1.5">
-              <Icon name="check" size="xs" ariaHidden />
-              <span>{actionMessage}</span>
-            </span>
-            <button type="button" className="alert-close-btn flex items-center justify-center" onClick={() => setActionMessage(null)} aria-label="Đóng thông báo">
-              <Icon name="x" size="xs" ariaHidden />
-            </button>
-          </div>
-        )}
 
         {/* Stats Row */}
         <div className="notif-stats-grid">
@@ -267,27 +209,17 @@ export const NotificationsPage = () => {
             ))}
           </div>
 
-          <div className="notif-search-box flex items-center">
-            <Icon name="search" size={16} ariaHidden className="notif-search-icon" />
-            <input
-              type="search"
-              placeholder="Tìm kiếm theo tiêu đề hoặc nội dung..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="notif-search-input"
-              aria-label="Tìm kiếm thông báo"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                className="notif-search-clear flex items-center justify-center"
-                onClick={() => setSearchQuery('')}
-                aria-label="Xóa từ khóa tìm kiếm"
-              >
-                <Icon name="x" size="xs" ariaHidden />
-              </button>
-            )}
-          </div>
+          <SearchInput
+            id="notif-search-input"
+            value={searchQuery}
+            onChange={setSearchQuery}
+            placeholder="Tìm kiếm theo tiêu đề hoặc nội dung..."
+            ariaLabel="Tìm kiếm thông báo"
+            wrapperClassName="notif-search-box flex items-center"
+            inputClassName="notif-search-input"
+            clearClassName="notif-search-clear flex items-center justify-center"
+            iconClassName="notif-search-icon"
+          />
         </div>
 
         {/* Error state (UI-14) */}
@@ -347,7 +279,7 @@ export const NotificationsPage = () => {
                         {!n.is_read ? 'Mới • Chưa đọc' : 'Đã đọc'}
                       </span>
                       {n.type && (() => {
-                        const meta = NOTIF_TYPE_META[n.type] || { icon: 'bell', label: 'Thông Báo' };
+                        const meta = getNotifMeta(n.type);
                         return (
                           <span className="notif-card-type-tag flex items-center gap-1">
                             <Icon name={meta.icon} size="xs" ariaHidden />
@@ -355,7 +287,7 @@ export const NotificationsPage = () => {
                           </span>
                         );
                       })()}
-                      <span className="notif-card-timestamp flex items-center gap-1" title={formatFullDateTime(n.created_at)}>
+                      <span className="notif-card-timestamp flex items-center gap-1" title={formatDateTime(n.created_at) || ''}>
                         <Icon name="clock" size="xs" ariaHidden />
                         <span>{formatRelativeTime(n.created_at)}</span>
                       </span>
@@ -393,42 +325,8 @@ export const NotificationsPage = () => {
             ))}
           </div>
         )}
-
-        {/* Modal Confirm Clear All */}
-        <Modal
-          isOpen={clearModalOpen}
-          onClose={() => setClearModalOpen(false)}
-          title="Xác Nhận Xóa Toàn Bộ Thông Báo"
-          subtitle="Hành động này sẽ xóa vĩnh viễn tất cả thông báo trong hộp thư của bạn."
-          size="sm"
-          footer={
-            <div className="flex justify-end gap-2 w-full">
-              <button
-                type="button"
-                className="btn btn-secondary"
-                onClick={() => setClearModalOpen(false)}
-              >
-                Hủy bỏ
-              </button>
-              <button
-                type="button"
-                className="btn btn-danger"
-                onClick={handleConfirmClearAll}
-              >
-                Xác nhận xóa hết
-              </button>
-            </div>
-          }
-        >
-          <div className="modal-confirm-content">
-            <p className="text-sm">
-              Bạn có chắc chắn muốn xóa toàn bộ <strong>{totalCount}</strong> thông báo trong hộp thư không?
-              Sau khi xóa, bạn sẽ không thể khôi phục lại các thông báo này.
-            </p>
-          </div>
-        </Modal>
       </div>
-    </Layout>
+    </RolePortalLayout>
   );
 };
 

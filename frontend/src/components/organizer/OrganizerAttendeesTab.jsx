@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { api } from '../../services/api';
-import { useLanguage } from '../../context/LanguageContext';
 import { matchesSearchTokens } from '../../utils/location';
 import { HighlightText } from '../common/HighlightText';
 import { StatusBadge } from '../common/StatusBadge';
@@ -9,7 +8,6 @@ import { SearchInput, EventSelectorBar } from '../common/FormControls';
 import { Icon } from '../ui/Icon';
 
 export const OrganizerAttendeesTab = ({ selectedEventId, events = [], onSelectEvent, notify, hideEventSelector = false }) => {
-  const { t } = useLanguage();
   const [attendees, setAttendees] = useState([]);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState('');

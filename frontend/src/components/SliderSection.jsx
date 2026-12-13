@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect, useCallback } from 'react';
+import React, { useRef, useState, useEffect, useCallback, useId } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from './ui/Icon';
 import { eventProvinceLabel } from '../utils/location';
@@ -67,7 +67,6 @@ export const EventSliderCard = ({ event, ctaTo, ctaLabel = 'Xem vé & Chi tiết
  */
 export const SliderSection = ({
   id,
-  badge,
   title,
   subtitle,
   actionButton,
@@ -144,7 +143,8 @@ export const SliderSection = ({
     });
   };
 
-  const carouselId = id || `carousel-${Math.random().toString(36).slice(2, 9)}`;
+  const reactId = useId();
+  const carouselId = id || `carousel-${reactId.replace(/:/g, '')}`;
 
   return (
     <section

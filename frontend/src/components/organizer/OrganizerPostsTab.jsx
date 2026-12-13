@@ -108,7 +108,7 @@ export const OrganizerPostsTab = ({ selectedEventId = null, notify = () => {} })
               href={`/news/${viewingPost.id}?public=1`}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-outline btn-sm inline-flex items-center gap-1.5 font-semibold"
+              className="btn btn-secondary btn-sm inline-flex items-center gap-1.5 font-semibold"
               title="Mở giao diện công khai dành cho khách chưa đăng nhập"
             >
               <Icon name="external-link" size="xs" ariaHidden />
@@ -355,7 +355,7 @@ export const OrganizerPostsTab = ({ selectedEventId = null, notify = () => {} })
                     <div className="news-organizer-actions">
                       <button
                         type="button"
-                        className="btn btn-xs btn-outline inline-flex items-center justify-center gap-1 flex-1 font-semibold"
+                        className="btn btn-xs btn-secondary inline-flex items-center justify-center gap-1 flex-1 font-semibold"
                         onClick={() => setViewingPost(post)}
                       >
                         <Icon name="eye" size="xs" ariaHidden />
@@ -371,7 +371,7 @@ export const OrganizerPostsTab = ({ selectedEventId = null, notify = () => {} })
                       </button>
                       <button
                         type="button"
-                        className="btn btn-xs btn-outline inline-flex items-center justify-center text-red-600 hover:bg-red-50 border-red-200"
+                        className="btn btn-xs btn-outline-danger inline-flex items-center justify-center"
                         onClick={() => setPostToDelete(post)}
                         title="Xóa bài viết"
                         aria-label={`Xóa bài viết ${post.title}`}

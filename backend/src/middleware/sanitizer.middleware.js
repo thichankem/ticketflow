@@ -12,7 +12,7 @@ const ALLOWED_TAGS = new Set([
 
 const ALLOWED_ATTRS = new Set(['href', 'src', 'alt', 'title', 'target', 'class', 'width', 'height', 'loading']);
 
-export function sanitizeString(val) {
+function sanitizeString(val) {
   if (typeof val !== 'string') return val;
   let str = val;
   let prev;
@@ -73,7 +73,7 @@ export function sanitizeString(val) {
   return str;
 }
 
-export function sanitizeDeep(data) {
+function sanitizeDeep(data) {
   if (!data || typeof data !== 'object') {
     return typeof data === 'string' ? sanitizeString(data) : data;
   }
@@ -99,5 +99,3 @@ export const sanitizerMiddleware = (req, res, next) => {
   }
   next();
 };
-
-export default sanitizerMiddleware;

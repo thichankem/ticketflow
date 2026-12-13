@@ -124,9 +124,10 @@ describe('Tier 1: Feature Coverage (>=5 per feature area)', () => {
       }
     });
 
-    test('1.5: Dark theme fallback tokens defined in :root[data-theme="dark"]', () => {
-      assert.ok(cssContent.includes(':root[data-theme="dark"]'), 'Expected dark theme override block');
-      assert.ok(cssContent.includes('--bg-subtle: #1e293b'), 'Expected dark --bg-subtle token');
+    test('1.5: Light theme canvas, card, and primary tokens defined in :root', () => {
+      assert.ok(cssContent.includes('--bg-canvas:'), 'Expected --bg-canvas token in :root');
+      assert.ok(cssContent.includes('--bg-card:'), 'Expected --bg-card token in :root');
+      assert.ok(cssContent.includes('--primary:'), 'Expected --primary token in :root');
     });
   });
 
@@ -148,8 +149,8 @@ describe('Tier 1: Feature Coverage (>=5 per feature area)', () => {
       assert.match(cssContent, /\.grid-2\s*\{[^}]*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
     });
 
-    test('2.5: .grid-3 and .col-span-2 utilities defined with column repetition and span', () => {
-      assert.match(cssContent, /\.grid-3\s*\{[^}]*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
+    test('2.5: .grid-cols-2 and .col-span-2 utilities defined with column repetition and span', () => {
+      assert.match(cssContent, /\.grid-cols-2\s*\{[^}]*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
       assert.match(cssContent, /\.col-span-2\s*\{[^}]*grid-column:\s*span\s*2/);
     });
   });
@@ -175,8 +176,8 @@ describe('Tier 1: Feature Coverage (>=5 per feature area)', () => {
       assert.ok(cssContent.includes('overflow-x: auto'), 'Expected overflow-x: auto for table container');
     });
 
-    test('3.4: Button variants (.btn-ghost, .btn-warning, .btn-success, .btn-close) defined', () => {
-      const btns = ['.btn-ghost', '.btn-warning', '.btn-success', '.btn-close'];
+    test('3.4: Button variants (.btn-ghost, .btn-secondary, .btn-danger, .btn-close) defined', () => {
+      const btns = ['.btn-ghost', '.btn-secondary', '.btn-danger', '.btn-close'];
       for (const b of btns) {
         assert.ok(cssContent.includes(b), `Expected button variant ${b}`);
       }
@@ -203,10 +204,11 @@ describe('Tier 1: Feature Coverage (>=5 per feature area)', () => {
       assert.ok(cssContent.includes('.badge-role-admin'), 'Expected .badge-role-admin');
     });
 
-    test('4.3: Lifecycle badges (.badge-status-active, .badge-status-suspended, .badge-success) defined', () => {
-      assert.ok(cssContent.includes('.badge-status-active'), 'Expected .badge-status-active');
-      assert.ok(cssContent.includes('.badge-status-suspended'), 'Expected .badge-status-suspended');
+    test('4.3: Lifecycle badge variants (.badge-success, .badge-warning, .badge-danger, .badge-info) defined', () => {
       assert.ok(cssContent.includes('.badge-success'), 'Expected .badge-success');
+      assert.ok(cssContent.includes('.badge-warning'), 'Expected .badge-warning');
+      assert.ok(cssContent.includes('.badge-danger'), 'Expected .badge-danger');
+      assert.ok(cssContent.includes('.badge-info'), 'Expected .badge-info');
     });
 
     test('4.4: StatusBadge component maps event and order statuses to semantic badge classes', () => {
@@ -286,17 +288,18 @@ describe('Tier 1: Feature Coverage (>=5 per feature area)', () => {
 
   // --- Feature 7: Header Responsive Breakpoint & Overflow (PROJECT §7) ---
   describe('7. Header Responsive Breakpoint & Overflow', () => {
-    test('7.1: AttendeeLayout defines responsive navigation with hamburger menu button', () => {
+    test('7.1: PortalLayout/AttendeeLayout define responsive navigation with hamburger menu button', () => {
       const attendeeLayoutFile = path.join(rootDir, 'frontend', 'src', 'components', 'AttendeeLayout.jsx');
-      assert.ok(fs.existsSync(attendeeLayoutFile));
-      const content = fs.readFileSync(attendeeLayoutFile, 'utf-8');
-      assert.ok(content.includes('mobile-menu-btn') || content.includes('mobileMenuOpen'));
+      const portalLayoutFile = path.join(rootDir, 'frontend', 'src', 'components', 'common', 'PortalLayout.jsx');
+      assert.ok(fs.existsSync(attendeeLayoutFile) && fs.existsSync(portalLayoutFile));
+      const content = fs.readFileSync(portalLayoutFile, 'utf-8') + fs.readFileSync(attendeeLayoutFile, 'utf-8');
+      assert.ok(content.includes('mobile-menu-btn') && content.includes('mobileMenuOpen'));
     });
 
-    test('7.2: AttendeeLayout defines mobile drawer panel overlay', () => {
-      const attendeeLayoutFile = path.join(rootDir, 'frontend', 'src', 'components', 'AttendeeLayout.jsx');
-      const content = fs.readFileSync(attendeeLayoutFile, 'utf-8');
-      assert.ok(content.includes('mobile-drawer-panel') || content.includes('mobile-drawer-backdrop'));
+    test('7.2: PortalLayout/AttendeeLayout define mobile drawer panel overlay', () => {
+      const portalLayoutFile = path.join(rootDir, 'frontend', 'src', 'components', 'common', 'PortalLayout.jsx');
+      const content = fs.readFileSync(portalLayoutFile, 'utf-8');
+      assert.ok(content.includes('mobile-drawer-panel') && content.includes('mobile-drawer-backdrop'));
     });
 
     test('7.3: Responsive media query breakpoints for navbar defined in index.css', () => {
@@ -315,12 +318,14 @@ describe('Tier 1: Feature Coverage (>=5 per feature area)', () => {
 
   // --- Feature 8: Mobile Drawer Links & Active States (PROJECT §8) ---
   describe('8. Mobile Drawer Links & Active States', () => {
-    test('8.1: OrganizerLayout specification declares navigation to /organizer and /organizer/events/new', () => {
+    test('8.1: OrganizerLayout specification declares Studio navigation without navbar event-creation shortcut', () => {
       const orgLayoutFile = path.join(rootDir, 'frontend', 'src', 'components', 'OrganizerLayout.jsx');
       assert.ok(fs.existsSync(orgLayoutFile));
       const content = fs.readFileSync(orgLayoutFile, 'utf-8');
       assert.ok(content.includes('/organizer'));
-      assert.ok(content.includes('events/new') || content.includes('/organizer/events/new'));
+      assert.ok(content.includes('/organizer/news'));
+      assert.ok(content.includes('/organizer/finance'));
+      assert.ok(!content.includes('/organizer/events/new'), 'Organizer taskbar should not expose /organizer/events/new link');
     });
 
     test('8.2: AdminLayout specification declares executive console navigation to /admin', () => {
@@ -339,21 +344,21 @@ describe('Tier 1: Feature Coverage (>=5 per feature area)', () => {
       assert.ok(adminLayout.includes('isActive'), 'AdminLayout NavLink must use ({ isActive }) function');
     });
 
-    test('8.4: Mobile drawer panels across layouts include profile shortcut link to /profile', () => {
-      const layouts = ['AttendeeLayout.jsx', 'OrganizerLayout.jsx', 'AdminLayout.jsx'];
-      for (const layout of layouts) {
-        const filePath = path.join(rootDir, 'frontend', 'src', 'components', layout);
-        const content = fs.readFileSync(filePath, 'utf-8');
-        assert.ok(content.includes('/profile'), `${layout} must include link to /profile`);
+    test('8.4: Mobile drawer panels across layouts inherit /profile shortcut link from PortalLayout', () => {
+      const portalSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'common', 'PortalLayout.jsx'), 'utf-8');
+      assert.ok(portalSrc.includes('/profile'), 'PortalLayout must include link to /profile');
+      for (const layout of ['AttendeeLayout.jsx', 'OrganizerLayout.jsx', 'AdminLayout.jsx']) {
+        const content = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', layout), 'utf-8');
+        assert.ok(content.includes('PortalLayout'), `${layout} must delegate shell chrome to PortalLayout`);
       }
     });
 
-    test('8.5: Mobile drawer panels across layouts include logout action handler', () => {
-      const layouts = ['AttendeeLayout.jsx', 'OrganizerLayout.jsx', 'AdminLayout.jsx'];
-      for (const layout of layouts) {
-        const filePath = path.join(rootDir, 'frontend', 'src', 'components', layout);
-        const content = fs.readFileSync(filePath, 'utf-8');
-        assert.ok(content.includes('logout') || content.includes('Đăng Xuất'), `${layout} must include logout action`);
+    test('8.5: Mobile drawer panels across layouts inherit logout action handler from PortalLayout', () => {
+      const portalSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'common', 'PortalLayout.jsx'), 'utf-8');
+      assert.ok(portalSrc.includes('logout') || portalSrc.includes('Đăng Xuất'), 'PortalLayout must include logout action');
+      for (const layout of ['AttendeeLayout.jsx', 'OrganizerLayout.jsx', 'AdminLayout.jsx']) {
+        const content = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', layout), 'utf-8');
+        assert.ok(content.includes('PortalLayout'), `${layout} must delegate drawer logout to PortalLayout`);
       }
     });
   });
@@ -491,33 +496,33 @@ describe('Tier 1: Feature Coverage (>=5 per feature area)', () => {
     });
   });
 
-  // --- Feature 13: Mass Refund Double Prefix Fix (PROJECT §13) ---
-  describe('13. Mass Refund Double Prefix Fix', () => {
-    test('13.1: Canonical mass-refund endpoint specification is /admin/events/:id/mass-refund without duplicate /api/api', () => {
+  // --- Feature 13: Admin Events Moderation & Delete Safeguards ---
+  describe('13. Admin Events Moderation & Delete Safeguards', () => {
+    test('13.1: AdminEventsTab invokes canonical api.admin endpoints without duplicate /api/api prefix', () => {
       const adminEventsSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'admin', 'AdminEventsTab.jsx'), 'utf-8');
-      assert.ok(adminEventsSrc.includes('/admin/events/${massRefundTarget.id}/mass-refund'), 'AdminEventsTab must invoke canonical mass refund endpoint');
+      assert.ok(adminEventsSrc.includes('api.admin.updateEventStatus') && adminEventsSrc.includes('api.admin.deleteEvent'), 'AdminEventsTab must invoke canonical api.admin event moderation methods');
       assert.ok(!adminEventsSrc.includes('/api/api'), 'Must not contain duplicate /api/api prefix');
     });
 
-    test('13.2: AdminEventsTab includes mass refund trigger for cancelled/affected events', () => {
+    test('13.2: AdminEventsTab hides organizer DRAFT events from Admin inspection list', () => {
       const adminEventsFile = path.join(rootDir, 'frontend', 'src', 'components', 'admin', 'AdminEventsTab.jsx');
       assert.ok(fs.existsSync(adminEventsFile));
       const content = fs.readFileSync(adminEventsFile, 'utf-8');
-      assert.ok(content.includes('mass-refund') || content.includes('massRefundTarget'));
+      assert.ok(content.includes("!== 'DRAFT'"));
     });
 
-    test('13.3: Mass refund requires confirmation dialog prior to dispatching financial refund', () => {
+    test('13.3: Destructive event deletion requires ConfirmModal confirmation prior to dispatch', () => {
       const adminEventsFile = path.join(rootDir, 'frontend', 'src', 'components', 'admin', 'AdminEventsTab.jsx');
       const content = fs.readFileSync(adminEventsFile, 'utf-8');
-      assert.ok(content.includes('ConfirmModal') || content.includes('confirmMassRefund'));
+      assert.ok(content.includes('ConfirmModal') && content.includes('confirmDelete'));
     });
 
-    test('13.4: Mass refund response contract returns count of refunded orders and invalidated tickets', () => {
+    test('13.4: AdminEventsTab notifies administrator on status change or event deletion', () => {
       const adminEventsSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'admin', 'AdminEventsTab.jsx'), 'utf-8');
-      assert.ok(adminEventsSrc.includes('confirmMassRefund') && adminEventsSrc.includes('notify'), 'AdminEventsTab must notify administrator upon refund execution');
+      assert.ok(adminEventsSrc.includes('confirmDelete') && adminEventsSrc.includes('notify'), 'AdminEventsTab must notify administrator upon moderation actions');
     });
 
-    test('13.5: Mass refund operation triggers onReload callback to refresh admin events list', () => {
+    test('13.5: AdminEventsTab triggers onReload callback to refresh admin events list', () => {
       const adminEventsFile = path.join(rootDir, 'frontend', 'src', 'components', 'admin', 'AdminEventsTab.jsx');
       const content = fs.readFileSync(adminEventsFile, 'utf-8');
       assert.ok(content.includes('onReload'));
@@ -526,21 +531,19 @@ describe('Tier 1: Feature Coverage (>=5 per feature area)', () => {
 
   // --- Feature 14: EventForm & ImageUploader Prop Alignment (PROJECT §14) ---
   describe('14. EventForm & ImageUploader Prop Alignment', () => {
-    test('14.1: ImageUploader prop contract supports dual value resolution (value || initialUrl)', () => {
+    test('14.1: ImageUploader prop contract resolves value cleanly', () => {
       const uploaderSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'ImageUploader.jsx'), 'utf-8');
-      assert.ok(uploaderSrc.includes('value') && uploaderSrc.includes('initialUrl'), 'ImageUploader must declare value and initialUrl props');
-      assert.ok(uploaderSrc.includes('effectiveValue = value !== undefined'), 'ImageUploader must resolve effectiveValue cleanly');
+      assert.ok(uploaderSrc.includes('value') && uploaderSrc.includes("effectiveValue = value || ''"), 'ImageUploader must resolve effectiveValue from value prop');
     });
 
-    test('14.2: ImageUploader prop contract supports dual event callback resolution (onChange || onUploadComplete)', () => {
+    test('14.2: ImageUploader prop contract dispatches changes via canonical onChange callback', () => {
       const uploaderSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'ImageUploader.jsx'), 'utf-8');
-      assert.ok(uploaderSrc.includes('triggerChange'), 'ImageUploader must declare triggerChange dispatcher');
-      assert.ok(uploaderSrc.includes('onChange') && uploaderSrc.includes('onUploadComplete'), 'ImageUploader must support both onChange and onUploadComplete');
+      assert.ok(uploaderSrc.includes('triggerChange') && uploaderSrc.includes('onChange?.(url, metadata)'), 'ImageUploader must dispatch updates via onChange');
     });
 
-    test('14.3: ImageUploader prop contract supports dual media type resolution (mediaType || targetType)', () => {
+    test('14.3: ImageUploader prop contract resolves mediaType from aspect fallback', () => {
       const uploaderSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'ImageUploader.jsx'), 'utf-8');
-      assert.ok(uploaderSrc.includes('mediaType || targetType'), 'ImageUploader must resolve mediaType with targetType fallback');
+      assert.ok(uploaderSrc.includes("mediaType || (aspect === 'banner' ? 'banner' : 'cover')"), 'ImageUploader must resolve mediaType with aspect fallback');
     });
 
     test('14.4: EventForm configures distinct uploaders for Cover Image and Banner Image', () => {
@@ -689,10 +692,10 @@ describe('Tier 1: Feature Coverage (>=5 per feature area)', () => {
       assert.ok(content.includes('refund') || content.includes('Hủy vé'));
     });
 
-    test('18.5: Ticket specification enforces non-transferable attendee tickets (transfer eradicated)', () => {
+    test('18.5: Ticket specification enforces non-transferable attendee tickets (transfer API eradicated)', () => {
       const myTicketsFile = path.join(rootDir, 'frontend', 'src', 'pages', 'MyTicketsPage.jsx');
       const content = fs.readFileSync(myTicketsFile, 'utf-8');
-      assert.ok(!content.includes('Chuyển nhượng') && !content.includes('transferTicket'), 'Ticket transfer must be eradicated');
+      assert.ok(!content.includes('transferTicket') && !content.includes('handleTransfer'), 'Ticket transfer handlers must be eradicated');
     });
   });
 
@@ -747,10 +750,10 @@ describe('Tier 1: Feature Coverage (>=5 per feature area)', () => {
       assert.ok(content.includes('buyerPhone'));
     });
 
-    test('19.5: Dynamic attendee inputs in CheckoutPage generate indexed unique IDs (#att-name-0)', () => {
+    test('19.5: Buyer contact form inputs in CheckoutPage associate buyerName and buyerEmail IDs', () => {
       const checkoutSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'pages', 'CheckoutPage.jsx'), 'utf-8');
-      assert.ok(checkoutSrc.includes('att-name-${idx}') && checkoutSrc.includes('att-email-${idx}'), 'CheckoutPage must generate indexed attendee input IDs');
-      assert.ok(checkoutSrc.includes('htmlFor={`att-name-${idx}`}') && checkoutSrc.includes('id={`att-name-${idx}`}'), 'CheckoutPage must link label htmlFor to indexed attendee input ID');
+      assert.ok(checkoutSrc.includes('htmlFor="buyerName"') && checkoutSrc.includes('id="buyerName"'), 'CheckoutPage must bind buyerName label to input');
+      assert.ok(checkoutSrc.includes('htmlFor="buyerEmail"') && checkoutSrc.includes('id="buyerEmail"'), 'CheckoutPage must bind buyerEmail label to input');
     });
   });
 
@@ -869,8 +872,8 @@ describe('Tier 2: Boundary & Corner Cases (>=5 per feature area)', () => {
 
   // --- Feature 2 Boundary: Layout Utilities ---
   describe('2. Layout Utilities Boundary', () => {
-    test('2.b1: Responsive grid collapse collapses grid-2 and grid-3 on viewports <= 768px', () => {
-      assert.match(cssContent, /@media\s*\(max-width:\s*768px\)\s*\{[^}]*\.grid-2,\s*\.grid-3[^}]*1fr/);
+    test('2.b1: Responsive grid collapse collapses grid-2 and grid-cols-2 on viewports <= 768px', () => {
+      assert.match(cssContent, /@media\s*\(max-width:\s*768px\)\s*\{[^}]*\.grid-2,\s*\.grid-cols-2[^}]*1fr/);
     });
 
     test('2.b2: Grid template definitions use minmax(0, 1fr) preventing blowout from wide content', () => {
@@ -1007,15 +1010,15 @@ describe('Tier 2: Boundary & Corner Cases (>=5 per feature area)', () => {
     });
 
     test('7.b2: Drawer backdrop dismiss callback executes cleanly when backdrop is clicked', () => {
-      const attendeeLayout = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'AttendeeLayout.jsx'), 'utf-8');
-      assert.ok(attendeeLayout.includes('className="mobile-drawer-backdrop" onClick={() => setMobileMenuOpen(false)}'), 'Backdrop click must close mobile drawer');
-      assert.ok(attendeeLayout.includes('e.stopPropagation()'), 'Drawer panel click must stop event propagation');
+      const portalLayout = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'common', 'PortalLayout.jsx'), 'utf-8');
+      assert.ok(portalLayout.includes('className="mobile-drawer-backdrop" onClick={() => setMobileMenuOpen(false)}'), 'Backdrop click must close mobile drawer');
+      assert.ok(portalLayout.includes('e.stopPropagation()'), 'Drawer panel click must stop event propagation');
     });
 
-    test('7.b3: Drawer Escape key handler dismisses open drawer in AttendeeLayout', () => {
-      const attendeeLayout = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'AttendeeLayout.jsx'), 'utf-8');
-      assert.ok(attendeeLayout.includes("e.key === 'Escape'"), 'AttendeeLayout must listen for Escape key');
-      assert.ok(attendeeLayout.includes('setMobileMenuOpen(false)'), 'Escape key must trigger setMobileMenuOpen(false)');
+    test('7.b3: Drawer Escape key handler dismisses open drawer in PortalLayout', () => {
+      const portalLayout = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'common', 'PortalLayout.jsx'), 'utf-8');
+      assert.ok(portalLayout.includes("e.key === 'Escape'"), 'PortalLayout must listen for Escape key');
+      assert.ok(portalLayout.includes('setInternalOpen(false)'), 'Escape key must trigger setInternalOpen(false)');
     });
 
     test('7.b4: Mobile drawer panel specifies fixed overlay, high z-index, and backdrop blur', () => {
@@ -1024,9 +1027,9 @@ describe('Tier 2: Boundary & Corner Cases (>=5 per feature area)', () => {
     });
 
     test('7.b5: Viewport navigation automatically dismisses mobile menu on location change', () => {
-      const attendeeLayout = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'AttendeeLayout.jsx'), 'utf-8');
-      assert.ok(attendeeLayout.includes('setMobileMenuOpen(false);'), 'Drawer must close on route change');
-      assert.ok(attendeeLayout.includes('[location.pathname]'), 'Drawer closure effect must depend on location.pathname');
+      const portalLayout = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'common', 'PortalLayout.jsx'), 'utf-8');
+      assert.ok(portalLayout.includes('setInternalOpen(false);'), 'Drawer must close on route change');
+      assert.ok(portalLayout.includes('[location.pathname'), 'Drawer closure effect must depend on location.pathname');
     });
   });
 
@@ -1043,8 +1046,8 @@ describe('Tier 2: Boundary & Corner Cases (>=5 per feature area)', () => {
     });
 
     test('8.b3: Clicking any drawer link automatically initiates drawer closure via location change', () => {
-      const attendeeLayout = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'AttendeeLayout.jsx'), 'utf-8');
-      assert.ok(attendeeLayout.includes('setMobileMenuOpen(false);'), 'Drawer menu must reset on link navigation');
+      const portalLayout = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'common', 'PortalLayout.jsx'), 'utf-8');
+      assert.ok(portalLayout.includes('setInternalOpen(false);'), 'Drawer menu must reset on link navigation');
     });
 
     test('8.b4: Unauthenticated drawer access triggers redirect or RoleGate card', () => {
@@ -1089,8 +1092,8 @@ describe('Tier 2: Boundary & Corner Cases (>=5 per feature area)', () => {
     });
 
     test('9.b5: Auth logout immediately resets workspace visibility to public guest view', () => {
-      const attendeeLayout = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'AttendeeLayout.jsx'), 'utf-8');
-      assert.ok(attendeeLayout.includes('isAuthenticated') && attendeeLayout.includes('logout'), 'AttendeeLayout must check isAuthenticated and bind logout');
+      const portalLayout = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'common', 'PortalLayout.jsx'), 'utf-8');
+      assert.ok(portalLayout.includes('isAuthenticated') && portalLayout.includes('logout'), 'PortalLayout must check isAuthenticated and bind logout');
       const authContext = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'context', 'AuthContext.jsx'), 'utf-8');
       assert.ok(authContext.includes('setUser(null)') || authContext.includes('logout'), 'AuthContext must clear user state on logout');
     });
@@ -1100,7 +1103,7 @@ describe('Tier 2: Boundary & Corner Cases (>=5 per feature area)', () => {
   describe('10. Mobile Booking Layout Boundary', () => {
     test('10.b1: Selecting zero tickets disables reservation action button', () => {
       const eventDetailsSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'pages', 'EventDetailsPage.jsx'), 'utf-8');
-      assert.ok(eventDetailsSrc.includes('disabled={totalTicketsSelected === 0 || reserving}'), 'Reserve button must be disabled when 0 tickets selected');
+      assert.ok(eventDetailsSrc.includes('disabled={totalTicketsSelected === 0 || reserving || isEventEnded}'), 'Reserve button must be disabled when 0 tickets selected or event ended');
     });
 
     test('10.b2: Quantity dropdown options cap at remaining_quantity', () => {
@@ -1181,33 +1184,32 @@ describe('Tier 2: Boundary & Corner Cases (>=5 per feature area)', () => {
     });
   });
 
-  // --- Feature 13 Boundary: Mass Refund Endpoint ---
-  describe('13. Mass Refund Endpoint Boundary', () => {
-    test('13.b1: Double-click protection: submitting mass refund sets processing flag', () => {
+  // --- Feature 13 Boundary: Event Delete Confirmation ---
+  describe('13. Event Delete Confirmation Boundary', () => {
+    test('13.b1: Double-click protection: deleting event sets processing flag', () => {
       const adminEventsSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'admin', 'AdminEventsTab.jsx'), 'utf-8');
-      assert.ok(adminEventsSrc.includes('setProcessing(true)'), 'AdminEventsTab must set processing true during mass refund');
+      assert.ok(adminEventsSrc.includes('setProcessing(true)'), 'AdminEventsTab must set processing true during delete');
     });
 
-    test('13.b2: Dismissing ConfirmModal safely aborts mass refund without dispatching request', () => {
+    test('13.b2: Dismissing ConfirmModal safely aborts deletion without dispatching request', () => {
       const adminEventsSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'admin', 'AdminEventsTab.jsx'), 'utf-8');
-      assert.ok(adminEventsSrc.includes('onClose={() => setMassRefundTarget(null)}'), 'AdminEventsTab must cancel mass refund on modal close');
+      assert.ok(adminEventsSrc.includes('onClose={() => setDeleteTarget(null)}'), 'AdminEventsTab must cancel deletion on modal close');
     });
 
-    test('13.b3: Invoking mass refund when massRefundTarget is null is a safe no-op', () => {
+    test('13.b3: Invoking confirmDelete when deleteTarget is null is a safe no-op', () => {
       const adminEventsSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'admin', 'AdminEventsTab.jsx'), 'utf-8');
-      assert.ok(adminEventsSrc.includes('if (!massRefundTarget) return;'), 'AdminEventsTab must guard null massRefundTarget');
+      assert.ok(adminEventsSrc.includes('if (!deleteTarget) return;'), 'AdminEventsTab must guard null deleteTarget');
     });
 
-    test('13.b4: API error during mass refund clears processing flag and displays notification', () => {
+    test('13.b4: API error during deletion clears processing flag and displays notification', () => {
       const adminEventsSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'admin', 'AdminEventsTab.jsx'), 'utf-8');
       assert.ok(adminEventsSrc.includes('setProcessing(false)'), 'AdminEventsTab must clear processing flag in finally block');
-      assert.ok(adminEventsSrc.includes('notify(`Lỗi thực hiện hoàn tiền hàng loạt: ${err.message}`, \'error\')'), 'AdminEventsTab must notify error');
+      assert.ok(adminEventsSrc.includes('notify(`Lỗi xóa sự kiện: ${err.message}`, \'error\')'), 'AdminEventsTab must notify error');
     });
 
-    test('13.b5: Mass refund verifies 100% of order value is credited and tickets cancelled', () => {
+    test('13.b5: Delete confirmation warns tickets of all buyers will be invalidated', () => {
       const adminEventsSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'admin', 'AdminEventsTab.jsx'), 'utf-8');
-      assert.ok(adminEventsSrc.includes('hoàn tiền 100%'), 'ConfirmModal message must explicitly specify 100% refund');
-      assert.ok(adminEventsSrc.includes('CANCELLED'), 'ConfirmModal message must warn tickets will be cancelled');
+      assert.ok(adminEventsSrc.includes('vô hiệu hóa vé'), 'ConfirmModal message must warn buyer tickets will be invalidated');
     });
   });
 
@@ -1381,9 +1383,9 @@ describe('Tier 2: Boundary & Corner Cases (>=5 per feature area)', () => {
       }
     });
 
-    test('19.b2: Dynamic attendee forms ensure unique IDs across repeated tickets in CheckoutPage', () => {
+    test('19.b2: Buyer contact inputs enforce required validation and buyerPhone format check in CheckoutPage', () => {
       const checkoutSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'pages', 'CheckoutPage.jsx'), 'utf-8');
-      assert.ok(checkoutSrc.includes('att-name-${idx}') && checkoutSrc.includes('att-email-${idx}'), 'CheckoutPage must interpolate attendee index into input IDs');
+      assert.ok(checkoutSrc.includes('buyerName') && checkoutSrc.includes('buyerEmail') && checkoutSrc.includes('buyerPhone'), 'CheckoutPage must manage canonical buyer fields');
     });
 
     test('19.b3: Password visibility toggle buttons specify accessible aria-label', () => {
@@ -1456,7 +1458,8 @@ describe('Tier 2: Boundary & Corner Cases (>=5 per feature area)', () => {
 
     test('21.b2: Expired access token triggers refresh attempt via /auth/refresh', () => {
       const authSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'context', 'AuthContext.jsx'), 'utf-8');
-      assert.ok(authSrc.includes("api.post('/auth/refresh'") || authSrc.includes('/auth/refresh'), 'AuthContext must attempt token refresh via /auth/refresh');
+      const apiSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'services', 'api.js'), 'utf-8');
+      assert.ok(authSrc.includes('api.auth.refresh') && apiSrc.includes('/auth/refresh'), 'AuthContext must attempt token refresh via api.auth.refresh (/auth/refresh)');
     });
 
     test('21.b3: Empty response payload [] handles cleanly without null reference crashes', async () => {
@@ -2088,10 +2091,10 @@ describe('Tier 4: Real-World Application Scenarios (5 Workloads)', () => {
     const orderId = reserveRes.body.orderId;
     assert.strictEqual(reserveRes.body.order.status, 'RESERVED');
 
-    // UI Contract: Checkout Page renders countdown timer and dynamic attendee forms
+    // UI Contract: Checkout Page renders countdown timer and buyer contact form
     const checkoutPageSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'pages', 'CheckoutPage.jsx'), 'utf-8');
     assert.ok(checkoutPageSrc.includes('totalHoldSeconds'), 'CheckoutPage must implement 15-minute hold timer');
-    assert.ok(checkoutPageSrc.includes('attendeeForms'), 'CheckoutPage must collect dynamic individual attendee forms');
+    assert.ok(checkoutPageSrc.includes('buyerName') && checkoutPageSrc.includes('buyerEmail'), 'CheckoutPage must collect buyer contact details');
     assert.ok(checkoutPageSrc.includes('submitting'), 'CheckoutPage must enforce double-submit locking');
 
     // Step 5: Finalize Checkout with Card Payment
@@ -2246,9 +2249,9 @@ describe('Tier 4: Real-World Application Scenarios (5 Workloads)', () => {
     assert.ok(alpha.barcode);
     assert.ok(beta.barcode);
 
-    // UI Contract: Organizer Layout and navigation contains Studio workspace link
+    // UI Contract: Organizer Layout and navigation contains Studio workspace links
     const orgLayoutSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'OrganizerLayout.jsx'), 'utf-8');
-    assert.ok(orgLayoutSrc.includes('/organizer') && orgLayoutSrc.includes('/organizer/events/new'), 'OrganizerLayout must contain studio and event creation routes');
+    assert.ok(orgLayoutSrc.includes('/organizer') && orgLayoutSrc.includes('/organizer/finance'), 'OrganizerLayout must contain studio and finance routes');
 
     // Step 3: Organizer inspects roster
     const clientOrg = await createTestClient();
@@ -2269,10 +2272,10 @@ describe('Tier 4: Real-World Application Scenarios (5 Workloads)', () => {
   });
 
   test('4.5: IDOR Malicious Cancellation Defense & Security Isolation', async () => {
-    // Phase 1: Admin Console and Mass Refund Endpoint UI Contract (Flow C)
+    // Phase 1: Admin Console Moderation UI Contract
     const adminTabSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'admin', 'AdminEventsTab.jsx'), 'utf-8');
-    assert.ok(adminTabSrc.includes('/admin/events/${massRefundTarget.id}/mass-refund'), 'AdminEventsTab must call mass refund without duplicate /api/api prefix');
-    assert.ok(adminTabSrc.includes('ConfirmModal'), 'AdminEventsTab must present ConfirmModal before mass refund');
+    assert.ok(adminTabSrc.includes('api.admin.deleteEvent'), 'AdminEventsTab must use canonical api.admin endpoints');
+    assert.ok(adminTabSrc.includes('ConfirmModal'), 'AdminEventsTab must present ConfirmModal before deletion');
 
     const adminLayoutSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'AdminLayout.jsx'), 'utf-8');
     assert.ok(adminLayoutSrc.includes('health-pill') || adminLayoutSrc.includes('status-live-dot'), 'AdminLayout must render system health indicators');

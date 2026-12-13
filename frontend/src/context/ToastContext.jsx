@@ -13,7 +13,7 @@ import Icon from '../components/ui/Icon';
 const ToastContext = createContext(null);
 
 // Universal default duration: exactly 2.5 seconds (2500ms) for all notification popups
-export const TOAST_DEFAULT_DURATION = 3000;
+const TOAST_DEFAULT_DURATION = 3000;
 
 // Global singleton bridge so toasts can also be triggered from anywhere (services, utilities, callbacks)
 let globalToastInstance = null;
@@ -189,9 +189,6 @@ export const ToastProvider = ({ children }) => {
 
   useEffect(() => {
     globalToastInstance = { show, success, error, info, warning, removeToast };
-    if (typeof window !== 'undefined') {
-      window.toast = toast;
-    }
     return () => {
       globalToastInstance = null;
     };
@@ -205,12 +202,4 @@ export const ToastProvider = ({ children }) => {
   );
 };
 
-export const useToast = () => {
-  const ctx = useContext(ToastContext);
-  if (!ctx) {
-    return toast;
-  }
-  return ctx;
-};
-
-export default ToastContext;
+export const useToast = () => useContext(ToastContext) || toast;

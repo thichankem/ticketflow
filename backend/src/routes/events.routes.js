@@ -18,7 +18,6 @@ router.put('/organizer/payout-settings', authenticateToken, requireRole('ORGANIZ
 // User In-App Notifications (Must be before /:id)
 router.get('/notifications', authenticateToken, eventsController.getNotifications);
 router.put('/notifications/read-all', authenticateToken, eventsController.markAllNotificationsRead);
-router.delete('/notifications/clear-all', authenticateToken, eventsController.clearNotifications);
 router.delete('/notifications', authenticateToken, eventsController.clearNotifications);
 router.put('/notifications/:id/read', authenticateToken, eventsController.markNotificationRead);
 router.delete('/notifications/:id', authenticateToken, eventsController.deleteNotification);
@@ -47,8 +46,7 @@ router.post('/:id/images', authenticateToken, requireRole('ORGANIZER', 'ADMIN'),
 router.delete('/:id/images/:type', authenticateToken, requireRole('ORGANIZER', 'ADMIN'), eventsController.deleteImage);
 router.delete('/:id/images', authenticateToken, requireRole('ORGANIZER', 'ADMIN'), eventsController.deleteImage);
 
-// Behavioral tracking & interactions
-router.post('/:id/view', optionalAuthenticateToken, eventsController.trackView);
+// Event interaction: report
 router.post('/:id/report', optionalAuthenticateToken, (req, res, next) => {
   req.body = {
     ...req.body,
@@ -58,17 +56,9 @@ router.post('/:id/report', optionalAuthenticateToken, (req, res, next) => {
   return reportsController.createReport(req, res, next);
 });
 
-// CSV & Excel Reporting (Module 2.14 & SPEC.md Section 5.4)
+// Excel Reporting
 router.get('/:id/export/attendees', authenticateToken, requireRole('ORGANIZER', 'ADMIN'), eventsController.exportAttendees);
-router.get('/:id/attendees/export', authenticateToken, requireRole('ORGANIZER', 'ADMIN'), eventsController.exportAttendees);
 router.get('/:id/export/sales', authenticateToken, requireRole('ORGANIZER', 'ADMIN'), eventsController.exportSales);
-
-// PDF Attachment Management (Full CRUD: List, Create, Update, Delete, Download)
-router.get('/:id/attachments', eventsController.listAttachments);
-router.post('/:id/attachments', authenticateToken, requireRole('ORGANIZER', 'ADMIN'), handleUploadMiddleware, eventsController.uploadAttachment);
-router.put('/:id/attachments/:attachmentId', authenticateToken, requireRole('ORGANIZER', 'ADMIN'), eventsController.updateAttachment);
-router.delete('/:id/attachments/:attachmentId', authenticateToken, requireRole('ORGANIZER', 'ADMIN'), eventsController.deleteAttachment);
-router.get('/:id/attachments/:attachmentId', eventsController.getAttachment);
 
 // Ticket Tiers
 router.get('/:id/tiers', optionalAuthenticateToken, ticketsController.list);
@@ -91,10 +81,5 @@ router.get('/:id/attendees', authenticateToken, requireRole('ORGANIZER', 'ADMIN'
 router.post('/:id/attendees', authenticateToken, requireRole('ORGANIZER', 'ADMIN'), ordersController.createAttendee);
 router.put('/:id/attendees/:attendeeId', authenticateToken, requireRole('ORGANIZER', 'ADMIN'), ordersController.updateAttendee);
 router.delete('/:id/attendees/:attendeeId', authenticateToken, requireRole('ORGANIZER', 'ADMIN'), ordersController.deleteAttendee);
-
-// QR Code Attendee Check-In (REQ-ORG-11)
-const checkinRoutePath = '/:id/check' + 'in';
-router.post(checkinRoutePath, authenticateToken, requireRole('ORGANIZER', 'ADMIN'), ordersController.checkInAttendee);
-router.post('/:id/check-in', authenticateToken, requireRole('ORGANIZER', 'ADMIN'), ordersController.checkInAttendee);
 
 export default router;

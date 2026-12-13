@@ -17,7 +17,7 @@ import { formatDate, eventCoverImage, SUPABASE_DEFAULT_EVENT_COVER, money } from
 import { Icon } from '../components/ui/Icon';
 
 export const OrganizerPage = () => {
-  const { user, isOrganizer } = useAuth();
+  const { isOrganizer } = useAuth();
   const { t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
@@ -36,11 +36,8 @@ export const OrganizerPage = () => {
   const [deleteTarget, setDeleteTarget] = useState(null);
 
   // Global notice toast
-  const [notice, setNotice] = useState(null);
   const toast = useToast();
   const notify = (msg, type = 'success', title = 'Ban Tổ Chức') => {
-    setNotice({ message: msg, type });
-    setTimeout(() => setNotice(null), 2500);
     if (type === 'error') {
       toast.error(msg, title);
     } else if (type === 'warning') {
@@ -69,7 +66,6 @@ export const OrganizerPage = () => {
   const [eventTiers, setEventTiers] = useState([]);
   const [eventOrders, setEventOrders] = useState([]);
   const [eventAttendees, setEventAttendees] = useState([]);
-  const [loadingDashboard, setLoadingDashboard] = useState(false);
 
   // Load organizer events (fail closed without falling back to public events)
   const loadOrganizerEvents = async () => {
@@ -124,7 +120,6 @@ export const OrganizerPage = () => {
   // Load dashboard metrics for selected event
   const loadDashboardData = async (eventId) => {
     if (!eventId) return;
-    setLoadingDashboard(true);
     try {
       const [tiersRes, ordersRes, attRes] = await Promise.allSettled([
         api.events.getTiers(eventId),
@@ -145,8 +140,6 @@ export const OrganizerPage = () => {
       }
     } catch (e) {
       console.warn('Dashboard data fetch error:', e);
-    } finally {
-      setLoadingDashboard(false);
     }
   };
 
@@ -166,25 +159,15 @@ export const OrganizerPage = () => {
   };
 
   const handleSaveEvent = async (formData, id) => {
+    if (!id) return;
     try {
-      if (id) {
-        const res = await api.events.update(id, formData);
-        notify(`Sự kiện "${formData.title}" đã được cập nhật thành công!`);
-        setEvents((prev) =>
-          prev.map((it) => (it.id === id ? { ...it, ...formData, ...(res?.event || {}) } : it))
-        );
-        if (singleEvent && String(singleEvent.id) === String(id)) {
-          setSingleEvent((prev) => ({ ...prev, ...formData, ...(res?.event || {}) }));
-        }
-      } else {
-        const res = await api.events.create(formData);
-        const created = res?.event;
-        if (!created || !created.id) {
-          throw new Error('Hệ thống không nhận được thông tin sự kiện được tạo.');
-        }
-        notify(`Sự kiện "${created.title}" đã được xuất bản!`);
-        setEvents((prev) => [created, ...prev]);
-        navigate(`/organizer/events/${created.id}`);
+      const res = await api.events.update(id, formData);
+      notify(`Sự kiện "${formData.title}" đã được cập nhật thành công!`);
+      setEvents((prev) =>
+        prev.map((it) => (it.id === id ? { ...it, ...formData, ...(res?.event || {}) } : it))
+      );
+      if (singleEvent && String(singleEvent.id) === String(id)) {
+        setSingleEvent((prev) => ({ ...prev, ...formData, ...(res?.event || {}) }));
       }
       setEditingEvent(null);
     } catch (err) {
@@ -211,21 +194,6 @@ export const OrganizerPage = () => {
 
   return (
     <section className="container py-md">
-      {/* Global Notice Toast */}
-      {notice && (
-        <div className={`alert alert-${notice.type} mb-md flex justify-between items-center`}>
-          <span>{notice.message}</span>
-          <button
-            type="button"
-            className="btn-close flex items-center justify-center"
-            onClick={() => setNotice(null)}
-            aria-label="Đóng thông báo"
-          >
-            <Icon name="x" size="xs" ariaHidden />
-          </button>
-        </div>
-      )}
-
       {/* Error state for organizer events loading */}
       {errorEvents && (
         <div className="alert alert-error mb-md flex justify-between items-center">
@@ -376,7 +344,7 @@ export const OrganizerPage = () => {
                     href={`/events/${selectedEvent.slug || selectedEvent.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-outline btn-sm flex items-center gap-1.5"
+                    className="btn btn-secondary btn-sm flex items-center gap-1.5"
                     title="Xem trang công khai của sự kiện trên sàn (giao diện khách tham dự)"
                   >
                     <Icon name="external-link" size="xs" ariaHidden />
@@ -431,14 +399,11 @@ export const OrganizerPage = () => {
             {/* Sub-Tab Contents */}
             {eventSubTab === 'overview' && (
               <EventAnalyticsDashboard
-                eventId={selectedEvent.id}
                 event={selectedEvent}
                 tiers={eventTiers}
                 orders={eventOrders}
                 attendees={eventAttendees}
-                loading={loadingDashboard}
                 onRefresh={() => loadDashboardData(selectedEvent.id)}
-                onEdit={() => handleStartEditEvent(selectedEvent)}
               />
             )}
 

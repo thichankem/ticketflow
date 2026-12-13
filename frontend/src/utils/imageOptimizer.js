@@ -1,12 +1,6 @@
 /**
- * TicketFlow Client-Side Image Optimizer & Validator
- *
- * Enforces strict constraints:
- * - Prohibits video uploads explicitly.
- * - Prohibits PDF uploads.
- * - Enforces maximum input file size (10MB).
- * - Automatically resizes dimensions (e.g. 1920x1080 for banners, 1200x1200 for posters/content).
- * - Automatically compresses format into optimized WebP (with JPEG fallback).
+ * TicketFlow Client-Side Image Validator & File Size Formatter
+ * Enforces allowed image types (PNG, JPG, WebP) and 10MB max raw file size.
  */
 
 export const MAX_RAW_FILE_SIZE_BYTES = 10 * 1024 * 1024; // 10MB

@@ -44,7 +44,6 @@ export default defineConfig({
       '@supabase/supabase-js',
       'dompurify',
       'qrcode',
-      'html5-qrcode',
     ],
   },
   server: {
@@ -59,10 +58,6 @@ export default defineConfig({
         target: 'http://localhost:3000',
         changeOrigin: true,
       },
-      '/documents': {
-        target: 'http://localhost:3000',
-        changeOrigin: true,
-      },
     },
   },
   preview: {
@@ -74,10 +69,6 @@ export default defineConfig({
         credentials: true,
       },
       '/uploads': {
-        target: 'http://localhost:3000',
-        changeOrigin: true,
-      },
-      '/documents': {
         target: 'http://localhost:3000',
         changeOrigin: true,
       },

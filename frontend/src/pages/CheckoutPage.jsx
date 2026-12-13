@@ -5,9 +5,9 @@ import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
 import { api } from '../services/api';
-import { money, formatDate, isValidVnPhone, getStoredGuestToken } from '../utils/display';
+import { money, formatDate, isValidVnPhone, getStoredGuestToken, upsertLocalOrder, updateLocalOrder } from '../utils/display';
 import { useWindowReturn } from '../utils/blocks';
-import { QrCodeSvg } from '../utils/qr';
+import { TicketQrCard } from '../components/common/TicketQrCard';
 import { Icon } from '../components/ui/Icon';
 import { SuccessVectorAnimation, PendingPaymentAnimation, VectorSpinner } from '../components/ui/VectorAnimation';
 import { EmptyStateIllustration } from '../components/ui/EmptyStateIllustration';
@@ -179,16 +179,9 @@ export const CheckoutPage = () => {
         sessionStorage.removeItem(`tf_awaiting_payment_${orderId}`);
         setIsAwaitingGateway(false);
         setGatewayModalOpen(false);
-        try {
-          if (user?.id) {
-            const storageKey = `tf_my_orders_${user.id}`;
-            const local = JSON.parse(localStorage.getItem(storageKey) || '[]');
-            localStorage.setItem(
-              storageKey,
-              JSON.stringify(local.map((o) => (String(o.id || o.order?.id) === String(orderId) ? { ...o, status: 'CANCELLED' } : o)))
-            );
-          }
-        } catch {}
+        if (user?.id) {
+          updateLocalOrder(user.id, orderId, (o) => ({ ...o, status: 'CANCELLED' }));
+        }
         clearBooking?.();
         setPaymentCancelledInfo({
           orderId,
@@ -204,16 +197,13 @@ export const CheckoutPage = () => {
         sessionStorage.removeItem(`tf_awaiting_payment_${orderId}`);
         setIsAwaitingGateway(false);
         setGatewayModalOpen(false);
-        try {
-          if (user?.id) {
-            const storageKey = `tf_my_orders_${user.id}`;
-            const local = JSON.parse(localStorage.getItem(storageKey) || '[]');
-            localStorage.setItem(
-              storageKey,
-              JSON.stringify(local.map((o) => (String(o.id || o.order?.id) === String(orderId) ? { ...o, status: 'PAID', attendees: simRes.attendees || o.attendees } : o)))
-            );
-          }
-        } catch {}
+        if (user?.id) {
+          updateLocalOrder(user.id, orderId, (o) => ({
+            ...o,
+            status: 'PAID',
+            attendees: simRes.attendees || o.attendees,
+          }));
+        }
         if (!silent) {
           toast.success('Thanh toán VNPay thành công! Vé điện tử của bạn đã được kích hoạt.', 'Thanh toán hoàn tất');
         }
@@ -392,35 +382,27 @@ export const CheckoutPage = () => {
       }
 
       // Save order to user-scoped localStorage for My Tickets view (UI-22)
-      try {
-        if (user?.id) {
-          const storageKey = `tf_my_orders_${user.id}`;
-          const orderStatus = res.order?.status === 'COMPLETED' ? 'PAID' : (res.status || res.order?.status || (isPending ? 'PENDING_PAYMENT' : 'PAID'));
-          const orderRecord = {
-            id: activeOrder.id,
-            user_id: user.id,
-            orderShortId: res.orderShortId || res.order?.orderShortId || `TF-ORD-${activeOrder.id}`,
-            event_id: activeOrder.event_id || activeOrder.eventId,
-            event_title: activeOrder.event_title || activeOrder.title || 'Sự kiện Ticketflow',
-            event_location: activeOrder.event_location || activeOrder.location || '',
-            event_date: activeOrder.event_date || activeOrder.starts_at || null,
-            subtotal: activeOrder.subtotal || total,
-            discount: activeOrder.discount || 0,
-            total: total,
-            attendees: res.attendees || attendees,
-            paymentMethod: paymentMethod || 'VNPAY',
-            payment_method: paymentMethod || 'VNPAY',
-            created_at: new Date().toISOString(),
-            status: orderStatus,
-            session_token: sessionToken,
-            order: res.order || { id: activeOrder.id, orderShortId: res.orderShortId || `TF-ORD-${activeOrder.id}`, total },
-          };
-          const existing = JSON.parse(localStorage.getItem(storageKey) || '[]');
-          const filtered = existing.filter((it) => String(it.id || it.order?.id) !== String(activeOrder.id));
-          localStorage.setItem(storageKey, JSON.stringify([orderRecord, ...filtered]));
-        }
-      } catch {
-        // Ignore storage errors
+      if (user?.id) {
+        const orderStatus = res.order?.status === 'COMPLETED' ? 'PAID' : (res.status || res.order?.status || (isPending ? 'PENDING_PAYMENT' : 'PAID'));
+        upsertLocalOrder(user.id, {
+          id: activeOrder.id,
+          user_id: user.id,
+          orderShortId: res.orderShortId || res.order?.orderShortId || `TF-ORD-${activeOrder.id}`,
+          event_id: activeOrder.event_id || activeOrder.eventId,
+          event_title: activeOrder.event_title || activeOrder.title || 'Sự kiện Ticketflow',
+          event_location: activeOrder.event_location || activeOrder.location || '',
+          event_date: activeOrder.event_date || activeOrder.starts_at || null,
+          subtotal: activeOrder.subtotal || total,
+          discount: activeOrder.discount || 0,
+          total,
+          attendees: res.attendees || attendees,
+          paymentMethod: paymentMethod || 'VNPAY',
+          payment_method: paymentMethod || 'VNPAY',
+          created_at: new Date().toISOString(),
+          status: orderStatus,
+          session_token: sessionToken,
+          order: res.order || { id: activeOrder.id, orderShortId: res.orderShortId || `TF-ORD-${activeOrder.id}`, total },
+        });
       }
 
       setCompletedResult({
@@ -660,7 +642,7 @@ export const CheckoutPage = () => {
                       onClick={handleOpenVNPayGateway}
                       disabled={isAutoConfirming}
                     >
-                      <Icon name={completedResult?.paymentMethod === 'VIETQR' ? 'qr-code' : 'external-link'} size="sm" ariaHidden />
+                      <Icon name={completedResult?.paymentMethod === 'VIETQR' ? 'qr' : 'external-link'} size="sm" ariaHidden />
                       <span>
                         {isAutoConfirming
                           ? 'Đang xác thực giao dịch...'
@@ -719,40 +701,15 @@ export const CheckoutPage = () => {
 
                 <div className="tickets-grid">
                   {attendees?.map((att, idx) => (
-                    <div key={att.id || idx} className="e-ticket-card">
-                      <div className="ticket-top-band">
-                        <span className="font-semibold text-slate-800 dark:text-slate-200">{eventTitle || 'Vé tham dự'}</span>
-                        <span className="text-xs text-muted font-medium">{att.tier_name || 'Tiêu chuẩn'}</span>
-                      </div>
-
-                      <div className="ticket-main-body">
-                        <div className="ticket-info-col">
-                          <div className="ticket-field">
-                            <span className="field-label">Hình thức sử dụng</span>
-                            <span className="field-value font-medium">Vé QR độc lập (Chuyển nhượng tự do qua QR)</span>
-                          </div>
-                          <div className="ticket-field">
-                            <span className="field-label">Quy chế chỗ ngồi</span>
-                            <span className="field-value text-slate-600 dark:text-slate-300">
-                              Ghế tự do theo hạng vé (Open Seating)
-                            </span>
-                          </div>
-                          <div className="ticket-field">
-                            <span className="field-label">Mã vé</span>
-                            <span className="field-value font-mono font-semibold text-slate-900 dark:text-slate-100">{att.ticket_code || att.barcode || `TKF-${orderCode}-${idx + 1}`}</span>
-                          </div>
-                          <div className="ticket-field">
-                            <span className="field-label">Trạng thái</span>
-                            <span className="badge badge-success">Vé hợp lệ</span>
-                          </div>
-                        </div>
-
-                        <div className="ticket-qr-col">
-                          <QrCodeSvg value={att.ticket_code || att.barcode || `TKF-${orderCode}-${idx}`} size={130} />
-                          <div className="qr-caption text-2xs text-muted mt-1">Quét QR tại cổng</div>
-                        </div>
-                      </div>
-                    </div>
+                    <TicketQrCard
+                      key={att.id || idx}
+                      eventTitle={eventTitle}
+                      tierName={att.tier_name}
+                      ticketCode={att.ticket_code || att.barcode || `TKF-${orderCode}-${idx + 1}`}
+                      qrValue={att.ticket_code || att.barcode || `TKF-${orderCode}-${idx}`}
+                      statusBadge="Vé hợp lệ"
+                      qrSize={130}
+                    />
                   ))}
                 </div>
               </div>

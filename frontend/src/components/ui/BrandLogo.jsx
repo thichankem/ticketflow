@@ -107,17 +107,3 @@ export const BrandMark = ({ size = 34, className = '', ariaHidden = true }) => {
     </svg>
   );
 };
-
-export const BrandLogo = ({
-  size = 34,
-  className = '',
-}) => {
-  return (
-    <div className={`brand-logo-container ${className}`} style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
-      <BrandMark size={size} />
-      <span className="brand-name font-bold tracking-tight">Ticketflow</span>
-    </div>
-  );
-};
-
-export default BrandMark;

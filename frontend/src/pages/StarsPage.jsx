@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import { useLanguage } from '../context/LanguageContext';
 import { formatFollowers, starAvatarImage, starCoverImage, SUPABASE_DEFAULT_STAR_AVATAR, SUPABASE_DEFAULT_STAR_COVER } from '../utils/display';
@@ -17,19 +17,11 @@ const ROLE_FILTERS = [
 
 export const StarsPage = () => {
   const { t } = useLanguage();
-  const navigate = useNavigate();
 
   const [stars, setStars] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [selectedRole, setSelectedRole] = useState('ALL'); // 'ALL' | 'ARTIST' | 'BAND' | 'ORGANIZER'
-  const [followedStars, setFollowedStars] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem('tf_followed_stars') || '[]');
-    } catch {
-      return [];
-    }
-  });
 
   useEffect(() => {
     let isMounted = true;
@@ -62,39 +54,6 @@ export const StarsPage = () => {
       matchesSearchTokens(search, [star.name, star.genre, star.bio, star.role_type])
     );
   }, [stars, search]);
-
-  const handleToggleFollow = async (star, e) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    const starId = star.id;
-    const isCurrentlyFollowed = followedStars.includes(starId);
-    const nextFollowed = isCurrentlyFollowed
-      ? followedStars.filter((id) => id !== starId)
-      : [...followedStars, starId];
-
-    setFollowedStars(nextFollowed);
-    try {
-      localStorage.setItem('tf_followed_stars', JSON.stringify(nextFollowed));
-    } catch {}
-
-    // Optimistically update star follower count
-    setStars((prev) =>
-      prev.map((s) => {
-        if (s.id === starId) {
-          const delta = isCurrentlyFollowed ? -1 : 1;
-          return { ...s, followers_count: Math.max(0, (s.followers_count || 0) + delta) };
-        }
-        return s;
-      })
-    );
-
-    try {
-      await api.stars.toggleFollow(starId);
-    } catch (err) {
-      console.error('Follow sync error:', err);
-    }
-  };
 
   return (
     <div className="home-container pt-lg pb-4xl">
@@ -187,7 +146,6 @@ export const StarsPage = () => {
 
           <div className="stars-grid">
             {filteredStars.map((star) => {
-              const isFollowed = followedStars.includes(star.id);
               const eventsCount = star.events?.length || 0;
 
               return (

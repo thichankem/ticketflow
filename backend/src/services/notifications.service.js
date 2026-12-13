@@ -11,10 +11,6 @@ class NotificationsService {
     return res.rows[0];
   }
 
-  async triggerRestockNotification() {
-    return [];
-  }
-
   async getUserNotifications(userId) {
     const res = await query(
       `SELECT * FROM notifications WHERE user_id = $1 ORDER BY id DESC LIMIT 50`,

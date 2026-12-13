@@ -1,9 +1,8 @@
 import { query } from '../config/db.js';
-import { httpError } from '../utils/http.js';
+import { httpError, padCatalogId, parseJsonValue } from '../utils/http.js';
 import { resolveImageUrl } from './events.service.js';
 import storageService from './storage.service.js';
 
-const parseJsonArray = (v) => (typeof v === 'string' ? JSON.parse(v) : (Array.isArray(v) ? v : []));
 const blocksToPlainText = (blocks, fallback) =>
   blocks
     .map((b) => (b.title ? `${b.title}\n${b.content || b.caption || b.desc || ''}` : (b.content || b.caption || b.desc || '')))
@@ -30,17 +29,15 @@ const POST_SELECT_FIELDS = `
 `;
 
 class NewsService {
-  getDefaultCover(_category = null, id = 1) {
-    const num = Number(id);
-    const idx = Number.isFinite(num) && num > 0 ? ((num - 1) % 200) + 1 : 1;
-    return storageService.getPublicUrl('event-images', `catalog/news/${String(idx).padStart(3, '0')}/cover.webp`);
+  getDefaultCover(id = 1) {
+    return storageService.getPublicUrl('event-images', `catalog/news/${padCatalogId(id)}/cover.webp`);
   }
 
   _formatPostRow(r, extra = {}) {
     const minPriceRaw = extra.event_min_price !== undefined ? extra.event_min_price : r.event_min_price;
     const eventMinPrice = minPriceRaw !== null && minPriceRaw !== undefined ? Number(minPriceRaw) : null;
     const resolvedEventCover = resolveImageUrl(r.event_cover) || null;
-    const resolvedCover = resolveImageUrl(r.cover_image) || resolvedEventCover || this.getDefaultCover(r.category, r.id);
+    const resolvedCover = resolveImageUrl(r.cover_image) || resolvedEventCover || this.getDefaultCover(r.id);
 
     return {
       ...r,
@@ -53,8 +50,8 @@ class NewsService {
       author_id: r.author_id ? Number(r.author_id) : null,
       views_count: Number(r.views_count || 0),
       is_pinned: Boolean(r.is_pinned),
-      blocks: parseJsonArray(r.blocks),
-      pdf_attachments: parseJsonArray(r.pdf_attachments),
+      blocks: parseJsonValue(r.blocks, []),
+      pdf_attachments: parseJsonValue(r.pdf_attachments, []),
       author_name: r.author_name || r.user_name || 'Ban Biên Tập TicketFlow',
     };
   }

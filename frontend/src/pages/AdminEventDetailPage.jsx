@@ -1,17 +1,16 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { api } from '../services/api';
-import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { Icon } from '../components/ui/Icon';
 import { StatusBadge } from '../components/common/StatusBadge';
 import { ConfirmModal } from '../components/common/ConfirmModal';
+import { SearchInput } from '../components/common/FormControls';
 import { money, formatDate, formatDateTime, formatRange } from '../utils/display';
 
 export const AdminEventDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { user } = useAuth();
   const toast = useToast();
 
   const [event, setEvent] = useState(null);
@@ -354,7 +353,7 @@ export const AdminEventDetailPage = () => {
             ].map((k) => (
               <div key={k.label} className="card p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs">
                 <div className="text-xs text-muted font-medium mb-1 flex items-center gap-1.5">
-                  <Icon name={k.icon} size="2xs" className={k.iconCls} ariaHidden />
+                  <Icon name={k.icon} size="xs" className={k.iconCls} ariaHidden />
                   <span>{k.label}</span>
                 </div>
                 <div className={`text-xl font-bold tabular-nums ${k.valCls}`} title={k.title}>{k.val}</div>
@@ -566,19 +565,17 @@ export const AdminEventDetailPage = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="search-input-wrapper relative w-full sm:w-64">
-              <input
-                type="text"
-                className="input input-sm w-full text-xs pr-8"
-                placeholder="Tìm tên, email, mã vé..."
-                value={attendeeSearch}
-                onChange={(e) => setAttendeeSearch(e.target.value)}
-                aria-label="Tìm kiếm người tham dự"
-              />
-              <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
-                <Icon name="search" size="xs" ariaHidden />
-              </span>
-            </div>
+            <SearchInput
+              id="admin-event-attendees-search"
+              value={attendeeSearch}
+              onChange={setAttendeeSearch}
+              placeholder="Tìm tên, email, mã vé..."
+              ariaLabel="Tìm kiếm người tham dự"
+              wrapperClassName="search-input-wrapper relative w-full sm:w-64"
+              inputClassName="input input-sm w-full text-xs pr-8"
+              iconClassName="hidden"
+              clearClassName="search-clear-btn"
+            />
 
             <button
               type="button"

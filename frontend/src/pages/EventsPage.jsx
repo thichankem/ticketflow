@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../services/api';
-import { eventStart, formatDate, money, plainText, startingPrice, toneClass, eventCoverImage, EVENT_CATEGORIES, SUPABASE_DEFAULT_EVENT_COVER } from '../utils/display';
-import { matchesSearchTokens, matchesEventProvince, eventProvinceLabel } from '../utils/location';
-import { HighlightText } from '../components/common/HighlightText';
+import { eventStart, plainText, startingPrice, EVENT_CATEGORIES } from '../utils/display';
+import { matchesSearchTokens, matchesEventProvince } from '../utils/location';
+import { EventCard } from '../components/common/EventCard';
 import { Icon } from '../components/ui/Icon';
 import { VectorSpinner } from '../components/ui/VectorAnimation';
 import { EmptyStateIllustration } from '../components/ui/EmptyStateIllustration';
@@ -30,16 +30,6 @@ export const EventsPage = () => {
   const [selectedProvinceFilter, setSelectedProvinceFilter] = useState(initialProvince);
   const [sortBy, setSortBy] = useState('date_asc'); // 'date_asc' | 'date_desc' | 'price_asc' | 'price_desc' | 'title_asc'
   const [visibleCount, setVisibleCount] = useState(12);
-
-  // Toast feedback
-  const [notificationState, setNotificationState] = useState(null);
-
-  const showToast = (message) => {
-    setNotificationState(message);
-    setTimeout(() => {
-      setNotificationState(null);
-    }, 2500);
-  };
 
   // UI-17: Sync state when URL params change from external navigation
   useEffect(() => {
@@ -182,13 +172,6 @@ export const EventsPage = () => {
 
   return (
     <div className="home-container pt-lg pb-4xl">
-      {/* Toast Notification (UI-24: Accessible toast) */}
-      {notificationState && (
-        <div className="toast-floating flex items-center gap-sm" role="status" aria-live="polite">
-          <span>{notificationState}</span>
-        </div>
-      )}
-
       {/* Breadcrumb Navigation */}
       <nav className="breadcrumb-nav">
         <Link to="/" className="text-muted no-underline">Trang chủ</Link>
@@ -335,69 +318,15 @@ export const EventsPage = () => {
       {/* Grid of Event Cards */}
       {!loading && displayedEvents.length > 0 && (
         <div className="grid-cards">
-          {displayedEvents.map((event) => {
-            const from = startingPrice(event.ticket_tiers || event.tiers);
-
-            return (
-              <article key={event.id} className="event-card">
-                <div className={`event-cover ${toneClass(event.category)}`}>
-                  <img
-                    src={eventCoverImage(event)}
-                    alt={event.title}
-                    loading="lazy"
-                    onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = SUPABASE_DEFAULT_EVENT_COVER; }}
-                  />
-                </div>
-
-                <div className="event-card-body">
-                  <div className="meta-row flex items-center gap-1.5 text-xs text-muted">
-                    <span className="font-semibold text-primary">
-                      <HighlightText text={getCategoryLabel(event.category)} query={search} />
-                    </span>
-                    <span>•</span>
-                    <span>{formatDate(eventStart(event))}</span>
-                    {eventProvinceLabel(event) && (
-                      <>
-                        <span>•</span>
-                        <span className="truncate">
-                          <HighlightText text={eventProvinceLabel(event)} query={search} />
-                        </span>
-                      </>
-                    )}
-                  </div>
-
-                  <h2 className="event-title">
-                    <Link to={`/events/${event.id}`}>
-                      <HighlightText text={event.title} query={search} />
-                    </Link>
-                  </h2>
-
-                  <p className="event-excerpt">
-                    <HighlightText
-                      text={
-                        plainText(event.description)
-                          ? (plainText(event.description).length > 185
-                              ? `${plainText(event.description).slice(0, 185).trim()}...`
-                              : plainText(event.description))
-                          : 'Khám phá thông tin chi tiết, lịch trình và hạng vé chính thức của sự kiện.'
-                      }
-                      query={search}
-                    />
-                  </p>
-
-                  <div className="card-actions flex items-center justify-between gap-2 mt-auto pt-2">
-                    <span className="font-bold text-sm text-primary whitespace-nowrap">
-                      {from === null ? 'Đang cập nhật' : from === 0 ? 'Miễn phí' : `Từ ${money(from)}`}
-                    </span>
-                    <Link to={`/events/${event.id}`} className="btn btn-primary btn-sm inline-flex items-center gap-1 whitespace-nowrap">
-                      <span>Xem vé & Chi tiết</span>
-                      <Icon name="arrow-right" size="xs" ariaHidden />
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+          {displayedEvents.map((event) => (
+            <EventCard
+              key={event.id}
+              event={event}
+              searchQuery={search}
+              categoryLabel={getCategoryLabel(event.category)}
+              HeadingTag="h2"
+            />
+          ))}
         </div>
       )}
 

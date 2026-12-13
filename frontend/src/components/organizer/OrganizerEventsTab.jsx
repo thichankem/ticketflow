@@ -4,7 +4,7 @@ import { formatDate, SUPABASE_DEFAULT_EVENT_COVER } from '../../utils/display';
 import { matchesSearchTokens } from '../../utils/location';
 import { HighlightText } from '../common/HighlightText';
 import { StatusBadge } from '../common/StatusBadge';
-import { SearchInput } from '../common/FormControls';
+import { SearchInput, PaginationBar } from '../common/FormControls';
 import { Icon } from '../ui/Icon';
 
 export const OrganizerEventsTab = ({
@@ -173,31 +173,14 @@ export const OrganizerEventsTab = ({
           </div>
 
           {/* Pagination */}
-          {totalPages > 1 && (
-            <div className="flex justify-between items-center mt-lg p-md">
-              <span className="text-sm muted">
-                Trang {page} / {totalPages}
-              </span>
-              <div className="flex gap-xs">
-                <button
-                  type="button"
-                  className="btn btn-sm btn-secondary"
-                  disabled={page <= 1}
-                  onClick={() => setPage((p) => p - 1)}
-                >
-                  Trang trước
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-secondary"
-                  disabled={page >= totalPages}
-                  onClick={() => setPage((p) => p + 1)}
-                >
-                  Trang sau
-                </button>
-              </div>
-            </div>
-          )}
+          <PaginationBar
+            currentPage={page}
+            totalPages={totalPages}
+            totalItems={filtered.length}
+            pageSize={itemsPerPage}
+            itemLabel="sự kiện"
+            onPageChange={setPage}
+          />
         </>
       )}
     </div>

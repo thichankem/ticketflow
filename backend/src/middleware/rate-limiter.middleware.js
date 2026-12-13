@@ -23,8 +23,3 @@ export const orderReservationRateLimiter = rateLimit({
   legacyHeaders: false,
   message: { error: 'Too Many Requests: Rate limit exceeded on reservations' },
 });
-
-export default {
-  authRateLimiter,
-  orderReservationRateLimiter,
-};

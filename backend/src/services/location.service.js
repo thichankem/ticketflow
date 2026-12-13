@@ -128,10 +128,6 @@ class LocationService {
     return null;
   }
 
-  matchProvince(query) {
-    return this.findProvince(query);
-  }
-
   getProvinceByCode(code) {
     if (!code) return null;
     return VIETNAM_PROVINCES.find(

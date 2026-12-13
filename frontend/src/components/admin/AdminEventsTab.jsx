@@ -15,7 +15,6 @@ export const AdminEventsTab = ({ events = [], onReload, notify }) => {
 
   // Modals
   const [deleteTarget, setDeleteTarget] = useState(null);
-  const [massRefundTarget, setMassRefundTarget] = useState(null);
   const [processing, setProcessing] = useState(false);
 
   const [currentPage, setCurrentPage] = useState(1);
@@ -91,21 +90,6 @@ export const AdminEventsTab = ({ events = [], onReload, notify }) => {
       onReload();
     } catch (err) {
       notify(`Lỗi xóa sự kiện: ${err.message}`, 'error');
-    } finally {
-      setProcessing(false);
-    }
-  };
-
-  const confirmMassRefund = async () => {
-    if (!massRefundTarget) return;
-    setProcessing(true);
-    try {
-      const res = await api.post(`/admin/events/${massRefundTarget.id}/mass-refund`);
-      notify(`Đã hoàn tiền cho ${res?.succeeded_count ?? res?.refunded_orders ?? 0} đơn hàng.`);
-      setMassRefundTarget(null);
-      onReload();
-    } catch (err) {
-      notify(`Lỗi thực hiện hoàn tiền hàng loạt: ${err.message}`, 'error');
     } finally {
       setProcessing(false);
     }
@@ -214,7 +198,7 @@ export const AdminEventsTab = ({ events = [], onReload, notify }) => {
                         </div>
                         {startTimeStr && (
                           <span className="text-2xs text-muted font-mono flex items-center gap-1 pl-4">
-                            <Icon name="clock" size="2xs" ariaHidden />
+                            <Icon name="clock" size="xs" ariaHidden />
                             <span>{startTimeStr}</span>
                           </span>
                         )}
@@ -284,18 +268,6 @@ export const AdminEventsTab = ({ events = [], onReload, notify }) => {
         isDanger={true}
         loading={processing}
         confirmText="Xóa Sự Kiện"
-      />
-
-      {/* Mass Refund Confirm Modal (UI trigger removed per user request) */}
-      <ConfirmModal
-        isOpen={Boolean(massRefundTarget)}
-        onClose={() => setMassRefundTarget(null)}
-        onConfirm={confirmMassRefund}
-        title="Xác nhận hoàn tiền 100%"
-        message={`Bạn có chắc chắn muốn hoàn tiền 100% cho tất cả người mua vé sự kiện "${massRefundTarget?.title}"? Tất cả vé sẽ chuyển sang trạng thái CANCELLED và không thể hoàn tác.`}
-        isDanger={true}
-        loading={processing}
-        confirmText="Xác nhận hoàn tiền 100%"
       />
     </section>
   );

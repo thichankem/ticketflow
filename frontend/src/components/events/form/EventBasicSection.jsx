@@ -9,14 +9,12 @@ import { SearchableProvinceSelect } from '../../common/SearchableProvinceSelect'
  * @param {Object} props
  * @param {Object} props.formData - Form state object
  * @param {Function} props.onChange - Form change handler
- * @param {Array} props.provinces - Available province options
  * @param {boolean} props.isEditing - Whether editing an existing event
  * @param {boolean} props.saving - Form submission pending state
  */
 export const EventBasicSection = ({
   formData,
   onChange,
-  provinces = [],
   isEditing = false,
   saving = false,
 }) => {

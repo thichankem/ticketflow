@@ -46,11 +46,8 @@ export const AdminPage = () => {
   const [tabErrors, setTabErrors] = useState({});
 
   // Toast feedback notice
-  const [notice, setNotice] = useState(null);
   const toast = useToast();
   const notify = (msg, type = 'success', title = 'Quản trị hệ thống') => {
-    setNotice({ message: msg, type });
-    setTimeout(() => setNotice(null), 2500);
     if (type === 'error') {
       toast.error(msg, title);
     } else if (type === 'warning') {
@@ -59,8 +56,6 @@ export const AdminPage = () => {
       toast.success(msg, title);
     }
   };
-
-  const [lastSyncTime, setLastSyncTime] = useState(new Date());
 
   // UI-15: Individual error tracking for each API endpoint
   const resourceConfigs = {
@@ -112,7 +107,6 @@ export const AdminPage = () => {
         else newErrors[key] = res.reason?.message || resourceConfigs[key].errMsg;
       });
       setTabErrors(newErrors);
-      setLastSyncTime(new Date());
       const failedCount = Object.keys(newErrors).length;
       if (failedCount > 0) {
         notify(`Có ${failedCount} nguồn dữ liệu tải không thành công. Bạn có thể nhấn thử lại.`, 'warning');
@@ -160,24 +154,6 @@ export const AdminPage = () => {
 
   return (
     <section className="container py-md">
-      {/* Notice Alert */}
-      {notice && (
-        <div className={`alert alert-${notice.type === 'error' ? 'error' : notice.type === 'warning' ? 'warning' : 'success'} mb-md flex justify-between items-center`}>
-          <div className="flex items-center gap-2">
-            <Icon name={notice.type === 'error' ? 'alert-triangle' : notice.type === 'warning' ? 'alert-circle' : 'check-circle'} size="sm" ariaHidden />
-            <span className="font-medium text-sm">{notice.message}</span>
-          </div>
-          <button
-            type="button"
-            className="btn-close flex items-center justify-center"
-            onClick={() => setNotice(null)}
-            aria-label="Đóng thông báo"
-          >
-            <Icon name="x" size="xs" ariaHidden />
-          </button>
-        </div>
-      )}
-
       {/* Standard TicketFlow Page Header */}
       <div className="flex justify-between items-center mb-md flex-wrap gap-sm">
         <div>
@@ -295,7 +271,6 @@ export const AdminPage = () => {
           orders={orders}
           users={users}
           reports={reports}
-          notify={notify}
         />
       )}
 
@@ -335,7 +310,6 @@ export const AdminPage = () => {
           reports={reports}
           loading={loading}
           onUpdateReport={handleUpdateReport}
-          onReload={loadData}
           notify={notify}
         />
       )}

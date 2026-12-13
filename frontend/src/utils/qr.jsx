@@ -76,11 +76,9 @@ export const QrCodeSvg = ({ value, size = 160, className = '' }) => {
 
   return (
     <div
-      className={`qr-code-container inline-block bg-white rounded-lg p-1.5 shadow-sm ${className}`}
+      className={`qr-code-container ${className}`}
       dangerouslySetInnerHTML={{ __html: svgMarkup }}
       aria-label={`QR Code for ${value}`}
     />
   );
 };
-
-export default QrCodeSvg;

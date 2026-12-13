@@ -1,3 +1,4 @@
+import './config/env.js';
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
@@ -14,7 +15,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const distPath = path.resolve(__dirname, '../../frontend/dist');
 const publicUploadsPath = path.resolve(__dirname, '../public/uploads');
-const publicDocsPath = path.resolve(__dirname, '../public/documents');
 
 const app = express();
 const isProduction = process.env.NODE_ENV === 'production';
@@ -98,20 +98,9 @@ app.use(sanitizerMiddleware);
 // Mount API routes (supports both /api/* and direct serverless rewrites)
 app.use('/api', apiRouter);
 
-// Serve local upload fallback & static documents when running locally without external object storage
-if (fs.existsSync(publicUploadsPath)) {
-  app.use('/uploads', express.static(publicUploadsPath));
-} else {
-  app.use('/uploads', (req, res, next) => {
-    if (fs.existsSync(publicUploadsPath)) {
-      return express.static(publicUploadsPath)(req, res, next);
-    }
-    return next();
-  });
-}
-if (fs.existsSync(publicDocsPath)) {
-  app.use('/documents', express.static(publicDocsPath));
-}
+// Serve local upload fallback when running locally without external object storage
+fs.mkdirSync(publicUploadsPath, { recursive: true });
+app.use('/uploads', express.static(publicUploadsPath));
 
 // Serve static compiled frontend assets if available locally
 if (fs.existsSync(distPath)) {

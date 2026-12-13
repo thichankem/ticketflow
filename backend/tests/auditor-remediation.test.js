@@ -16,18 +16,71 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 
 import ordersService from '../src/services/orders.service.js';
-import paymentService, { PaymentService } from '../src/services/payment.service.js';
+import paymentService from '../src/services/payment.service.js';
 import refundService, { RefundService } from '../src/services/refund.service.js';
-import eventsService, { memoryEvents } from '../src/services/events.service.js';
-import attendeeService, { AttendeeService } from '../src/services/attendee.service.js';
-import authService, { isProduction, isDemoUsersAllowed } from '../src/services/auth.service.js';
-import waitingRoomService from '../src/services/waiting-room.service.js';
+import eventsService from '../src/services/events.service.js';
+import authService from '../src/services/auth.service.js';
 import storageService from '../src/services/storage.service.js';
 import gatewayAdapter from '../src/services/gateway-adapter.js';
-import { memoryOrders, memoryAttendees } from '../src/data/order-store.js';
 import { query, pool, closePool, withTransaction } from '../src/config/db.js';
 
 describe('Auditor Remediation & Security Defense Verification (Hardened)', () => {
+  const uid = () => `${Date.now()}_${Math.floor(Math.random() * 100000)}`;
+
+  async function insertDbOrder(overrides = {}) {
+    const tag = uid();
+    const status = overrides.status || 'RESERVED';
+    const paymentStatus = overrides.payment_status || 'PENDING';
+    const totalGross = overrides.total_gross ?? 200000;
+    const subtotal = overrides.subtotal ?? totalGross;
+    const userId = overrides.user_id === undefined ? 3 : overrides.user_id;
+    const eventId = overrides.event_id ?? 1;
+    const shortId = overrides.short_id || `ord_${tag}`;
+    const publicId = overrides.public_id || `pub_${tag}`;
+    const firstName = overrides.first_name || 'Audit Buyer';
+    const email = overrides.email || 'audit.buyer@example.com';
+    const ins = await query(
+      `INSERT INTO orders (
+        short_id, public_id, event_id, user_id, first_name, email,
+        status, payment_status, payment_gateway, payment_transaction_id,
+        subtotal, total_gross, session_secret_hash, reserved_until, created_at, updated_at
+      )
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, NOW() + INTERVAL '15 minutes', NOW(), NOW())
+      RETURNING id, short_id, public_id`,
+      [
+        shortId,
+        publicId,
+        eventId,
+        userId,
+        firstName,
+        email,
+        status,
+        paymentStatus,
+        overrides.payment_gateway ?? 'VNPAY',
+        overrides.payment_transaction_id ?? null,
+        subtotal,
+        totalGross,
+        overrides.session_secret_hash ?? null,
+      ]
+    );
+    const row = ins.rows[0];
+    if (overrides.withItem) {
+      await query(
+        `INSERT INTO order_items (order_id, ticket_tier_id, item_name, quantity, price, total_before_additions, total_gross)
+         VALUES ($1, 1, 'VIP Pass', 1, $2, $2, $2)`,
+        [row.id, totalGross]
+      );
+    }
+    return { id: Number(row.id), short_id: row.short_id, public_id: row.public_id };
+  }
+
+  async function cleanupDbOrder(orderId) {
+    if (!orderId) return;
+    await query('DELETE FROM refund_requests WHERE order_id = $1', [orderId]).catch(() => {});
+    await query('DELETE FROM order_items WHERE order_id = $1', [orderId]).catch(() => {});
+    await query('DELETE FROM attendees WHERE order_id = $1', [orderId]).catch(() => {});
+    await query('DELETE FROM orders WHERE id = $1', [orderId]).catch(() => {});
+  }
 
   before(async () => {
     // Ensure event 1 has a healthy escrow balance for test refunds (V9-13)
@@ -42,125 +95,95 @@ describe('Auditor Remediation & Security Defense Verification (Hardened)', () =>
 
   // 1. Paid checkout without gateway confirmation: no active ticket issued
   test('Audit 01: Paid checkout without gateway confirmation transitions to PENDING_PAYMENT, no active tickets', async () => {
-    const orderId = 88001;
-    const testOrder = {
-      id: orderId,
-      orderShortId: 'ORD-88001',
-      public_id: 'pub_88001',
-      short_id: 'ord_88001',
-      event_id: 1,
-      user_id: 101,
-      items: [{ ticket_tier_id: 1, name: 'VIP Pass', quantity: 1, unit_price: 500000, total_price: 500000 }],
-      subtotal: 500000,
-      discount: 0,
-      total: 500000,
-      total_gross: 500000,
-      status: 'RESERVED',
-      expires_at: new Date(Date.now() + 900000).toISOString(),
-    };
-    memoryOrders.set(orderId, testOrder);
+    const dbOrd = await insertDbOrder({ user_id: 3, total_gross: 500000, status: 'RESERVED', withItem: true });
+    try {
+      const res = await ordersService.checkoutOrder(dbOrd.id, {
+        buyer: { name: 'Audit Buyer', email: 'audit.buyer@example.com' },
+        attendees: [{ name: 'Attendee 1', email: 'att1@example.com', ticket_tier_id: 1 }],
+        user: { id: 3, role: 'ATTENDEE' },
+      });
 
-    const res = await ordersService.checkoutOrder(orderId, {
-      buyer: { name: 'Audit Buyer', email: 'audit.buyer@example.com' },
-      attendees: [{ name: 'Attendee 1', email: 'att1@example.com', ticket_tier_id: 1 }],
-      user: { id: 101, role: 'ATTENDEE' },
-    });
+      assert.strictEqual(res.order.status, 'PENDING_PAYMENT', 'Paid order must be PENDING_PAYMENT');
+      assert.strictEqual(res.order.payment_status, 'PENDING', 'Payment status must be PENDING');
+      assert.ok(res.payment_url, 'Payment URL must be provided for customer redirection');
 
-    assert.strictEqual(res.order.status, 'PENDING_PAYMENT', 'Paid order must be PENDING_PAYMENT');
-    assert.strictEqual(res.order.payment_status, 'PENDING', 'Payment status must be PENDING');
-    assert.ok(res.payment_url, 'Payment URL must be provided for customer redirection');
+      for (const att of res.attendees) {
+        assert.strictEqual(att.status, 'PENDING', 'Attendee status must be PENDING prior to gateway confirmation');
+        assert.ok(!att.barcode || att.barcode.startsWith('PENDING'), 'No active scannable barcode may be issued');
+      }
 
-    // Attendees must be in PENDING state with zero active/usable barcodes
-    for (const att of res.attendees) {
-      assert.strictEqual(att.status, 'PENDING', 'Attendee status must be PENDING prior to gateway confirmation');
-      assert.ok(!att.barcode || att.barcode.startsWith('PENDING'), 'No active scannable barcode may be issued');
+      const procRes = await paymentService.processPayment(dbOrd.id, { user: { id: 3, role: 'ATTENDEE' } });
+      assert.strictEqual(procRes.status, 'PENDING_PAYMENT');
+      assert.notStrictEqual(procRes.status, 'COMPLETED', 'processPayment must not self-mark order completed');
+    } finally {
+      await cleanupDbOrder(dbOrd.id);
     }
-
-    // Direct mark-paid without webhook verification must be rejected
-    const procRes = await paymentService.processPayment(orderId, { user: { id: 101, role: 'ATTENDEE' } });
-    assert.strictEqual(procRes.status, 'PENDING_PAYMENT');
-    assert.notStrictEqual(procRes.status, 'COMPLETED', 'processPayment must not self-mark order completed');
   });
 
   // 2. Direct payment endpoint with someone else's order ID: rejected with 403 Forbidden
   test('Audit 02: Direct payment endpoint with someone else\'s order ID is rejected with 403', async () => {
-    const orderId = 88002;
-    const testOrder = {
-      id: orderId,
-      user_id: 200, // Belongs to user 200
-      total: 300000,
-      total_gross: 300000,
-      status: 'RESERVED',
-    };
-    memoryOrders.set(orderId, testOrder);
-
-    await assert.rejects(
-      async () => {
-        // User 201 tries to trigger payment for user 200's order
-        await paymentService.processPayment(orderId, {
-          user: { id: 201, role: 'ATTENDEE' },
-        });
-      },
-      (err) => {
-        assert.strictEqual(err.statusCode, 403, 'Must return 403 Forbidden on ownership violation');
-        return true;
-      }
-    );
+    const dbOrd = await insertDbOrder({ user_id: 3, total_gross: 300000, status: 'RESERVED' });
+    try {
+      await assert.rejects(
+        async () => {
+          await paymentService.processPayment(dbOrd.id, {
+            user: { id: 6, role: 'ATTENDEE' },
+          });
+        },
+        (err) => {
+          assert.strictEqual(err.statusCode, 403, 'Must return 403 Forbidden on ownership violation');
+          return true;
+        }
+      );
+    } finally {
+      await cleanupDbOrder(dbOrd.id);
+    }
   });
 
   // 3. Cancel paid/completed order via /cancel: rejected with 400 (requires refund flow)
   test('Audit 03: Hủy đơn đã paid qua /cancel bị từ chối 400, yêu cầu refund flow', async () => {
-    const orderId = 88003;
-    const testOrder = {
-      id: orderId,
-      user_id: 102,
-      total: 500000,
+    const dbOrd = await insertDbOrder({
+      user_id: 3,
       total_gross: 500000,
       status: 'COMPLETED',
       payment_status: 'PAYMENT_RECEIVED',
-    };
-    memoryOrders.set(orderId, testOrder);
-
-    await assert.rejects(
-      async () => {
-        await ordersService.cancelOrder(orderId, { user: { id: 102, role: 'ATTENDEE' } });
-      },
-      (err) => {
-        assert.strictEqual(err.statusCode, 400, 'Must reject cancellation of paid order with 400');
-        assert.ok(err.message.includes('chính sách hoàn tiền') || err.message.includes('hoàn tiền'));
-        return true;
-      }
-    );
+    });
+    try {
+      await assert.rejects(
+        async () => {
+          await ordersService.cancelOrder(dbOrd.id, { user: { id: 3, role: 'ATTENDEE' } });
+        },
+        (err) => {
+          assert.strictEqual(err.statusCode, 400, 'Must reject cancellation of paid order with 400');
+          assert.ok(err.message.includes('chính sách hoàn tiền') || err.message.includes('hoàn tiền'));
+          return true;
+        }
+      );
+    } finally {
+      await cleanupDbOrder(dbOrd.id);
+    }
   });
 
   // 4. Organizer A reading order of Organizer B: 403 Forbidden
   test('Audit 04: Organizer A reading order of Organizer B is rejected with 403 Forbidden', async () => {
-    const orderId = 88004;
-    // Event 1 belongs to organizer with account_id: 2
-    const testOrder = {
-      id: orderId,
-      event_id: 1,
-      user_id: 105,
-      total: 250000,
-      total_gross: 250000,
-      status: 'COMPLETED',
-    };
-    memoryOrders.set(orderId, testOrder);
-
-    await assert.rejects(
-      async () => {
-        // Organizer with account_id: 999 attempts to view order belonging to Event 1
-        await ordersService.getOrderById(orderId, {
-          id: 999,
-          account_id: 999,
-          role: 'ORGANIZER',
-        });
-      },
-      (err) => {
-        assert.strictEqual(err.statusCode, 403, 'Must reject foreign organizer access with 403 Forbidden');
-        return true;
-      }
-    );
+    const dbOrd = await insertDbOrder({ user_id: 3, event_id: 1, total_gross: 250000, status: 'COMPLETED' });
+    try {
+      await assert.rejects(
+        async () => {
+          await ordersService.getOrderById(dbOrd.id, {
+            id: 999,
+            account_id: 999,
+            role: 'ORGANIZER',
+          });
+        },
+        (err) => {
+          assert.strictEqual(err.statusCode, 403, 'Must reject foreign organizer access with 403 Forbidden');
+          return true;
+        }
+      );
+    } finally {
+      await cleanupDbOrder(dbOrd.id);
+    }
   });
 
   // 5. Organizer A deleting storagePath of Organizer B: 403 Forbidden
@@ -185,21 +208,14 @@ describe('Auditor Remediation & Security Defense Verification (Hardened)', () =>
     const origNodeEnv = process.env.NODE_ENV;
     process.env.NODE_ENV = 'production';
     try {
-      // Verify dynamic isProduction() is true
-      assert.strictEqual(isProduction(), true, 'Dynamic isProduction() must return true');
-      assert.strictEqual(isDemoUsersAllowed(), false, 'Demo users must not be allowed in production');
-
-      // Attempt login with an invalid SQL expression or forced query error
       await assert.rejects(
         async () => {
-          // A malformed query or table error triggers catch block in login()
           await authService.login({
             email: 'malicious\\\' OR 1=1; -- error',
             password: 'password123',
           });
         },
         (err) => {
-          // Must return 401 (if rejected by query) or 500 (if DB error occurs), NEVER log in with demo account!
           assert.ok(err.statusCode === 401 || err.statusCode === 500, `Expected 401 or 500, got ${err.statusCode}`);
           return true;
         }
@@ -209,393 +225,228 @@ describe('Auditor Remediation & Security Defense Verification (Hardened)', () =>
     }
   });
 
-  // 7. FIFO waiting room: B joined before C; C polls first after slot opens; B admitted first
-  test('Audit 07: FIFO waiting room: B joined before C; C polls first; B is admitted first', () => {
-    const eventId = 98765;
-    waitingRoomService.activateWaitingRoom(eventId, {
-      maxConcurrent: 1, // Only 1 slot
-      admissionRatePerMin: 60,
-    });
-
-    const now = Date.now();
-    // Simulate User A currently admitted
-    waitingRoomService.queues.set(eventId, [
-      { sessionId: 'session_A', joinedAt: now - 10000, admitted: true, admittedAt: now - 10000, token: 'TOKEN_A' },
-      { sessionId: 'session_B', joinedAt: now - 5000, admitted: false, admittedAt: null, token: null },
-      { sessionId: 'session_C', joinedAt: now - 2000, admitted: false, admittedAt: null, token: null },
-    ]);
-
-    // Now A finishes/expires: remove A so 1 slot opens up
-    const q = waitingRoomService.queues.get(eventId);
-    q.shift(); // Remove A, now admittedCount is 0, availableSlots is 1
-
-    // User C polls FIRST before B!
-    const resC = waitingRoomService.joinOrCheckQueue(eventId, 'session_C');
-
-    // In true FIFO: User B (joined at t-5000) must be admitted, NOT User C (joined at t-2000)!
-    const entryB = q.find((i) => i.sessionId === 'session_B');
-    const entryC = q.find((i) => i.sessionId === 'session_C');
-
-    assert.strictEqual(entryB.admitted, true, 'User B must be admitted because they joined earlier than C');
-    assert.strictEqual(entryC.admitted, false, 'User C must remain waiting because B was in front of them');
-    assert.strictEqual(resC.admitted, false);
-  });
-
   // 8. Check-in feature eradicated: checkinAttendee is deleted from events service
   test('Audit 08: Check-in feature is eradicated and does not exist in eventsService', async () => {
     assert.strictEqual(typeof eventsService.checkinAttendee, 'undefined', 'eventsService.checkinAttendee must be deleted');
   });
 
-  // 9. Ticket transfer failure rollback: original ticket remains ACTIVE (Hardened DB Rollback)
-  test('Audit 09: Ticket transfer failure inside transaction rolls back completely and leaves original ticket intact', async () => {
-    const testBarcode = `TKT-ORIG-ROLLBACK-${Date.now()}`;
-    let attId = null;
-
-    try {
-      const insRes = await query(
-        `INSERT INTO attendees (event_id, name, email, barcode, status, created_at, updated_at)
-         VALUES (1, 'Original Owner', 'orig.owner@ticketflow.test', $1, 'ACTIVE', NOW(), NOW())
-         RETURNING id`,
-        [testBarcode]
-      );
-      if (insRes.rows && insRes.rows.length > 0) {
-        attId = insRes.rows[0].id;
-      }
-    } catch {}
-
-    const attendeeId = attId || 88009;
-    const testAttendee = {
-      id: attendeeId,
-      order_id: 501,
-      event_id: 1,
-      email: 'orig.owner@ticketflow.test',
-      barcode: testBarcode,
-      status: 'ACTIVE',
-    };
-    memoryAttendees.set(attendeeId, testAttendee);
-
-    // Attempt transfer with missing new_email (causes validation error before or during transaction)
-    await assert.rejects(
-      async () => {
-        await attendeeService.transferTicket(attendeeId, {
-          new_email: '',
-          user: { id: 10, email: 'orig.owner@ticketflow.test', role: 'ATTENDEE' },
-        });
-      },
-      (err) => {
-        assert.strictEqual(err.statusCode, 400);
-        return true;
-      }
-    );
-
-    // Verify in-memory state is unchanged
-    assert.strictEqual(testAttendee.status, 'ACTIVE', 'Original ticket status in memory must remain ACTIVE');
-    assert.strictEqual(testAttendee.barcode, testBarcode, 'Original barcode must not be rotated');
-
-    // Verify database state is unchanged (if DB is active)
-    if (attId) {
-      const checkRes = await query('SELECT status, barcode FROM attendees WHERE id = $1', [attId]);
-      assert.strictEqual(checkRes.rows[0].status, 'ACTIVE', 'Database row must remain ACTIVE');
-      assert.strictEqual(checkRes.rows[0].barcode, testBarcode, 'Database barcode must remain unchanged');
-      await query('DELETE FROM attendees WHERE id = $1', [attId]).catch(() => {});
-    }
-  });
-
   // 10. Webhook duplicate: idempotent response, exactly one ticket issue and escrow credit (Hardened Concurrency)
   test('Audit 10: Duplicate payment webhook is idempotent and safe against double-credit', async () => {
-    let dbOrderId = null;
-    const testShortId = `ord_test10_${Date.now()}`;
-    const testPubId = `pub_test10_${Date.now()}`;
-    try {
-      const ins = await query(
-        `INSERT INTO orders (short_id, public_id, user_id, event_id, status, payment_status, total_gross, payment_gateway, payment_transaction_id, created_at, updated_at)
-         VALUES ($1, $2, 2, 1, 'PENDING_PAYMENT', 'PENDING', 200000, 'VNPAY', 'PI-88010', NOW(), NOW())
-         RETURNING id`,
-        [testShortId, testPubId]
-      );
-      if (ins.rows.length > 0) dbOrderId = Number(ins.rows[0].id);
-    } catch (e) {
-      console.error('[Test 10] DB insert failed:', e.message);
-    }
-
-    const orderId = dbOrderId || 88010;
-    const order = {
-      id: orderId,
-      public_id: testPubId,
-      short_id: testShortId,
+    const dbOrd = await insertDbOrder({
+      user_id: 2,
       event_id: 1,
-      total_gross: 200000,
-      total: 200000,
       status: 'PENDING_PAYMENT',
       payment_status: 'PENDING',
+      total_gross: 200000,
       payment_gateway: 'VNPAY',
       payment_transaction_id: 'PI-88010',
-    };
-    memoryOrders.set(orderId, order);
+    });
 
-    const secret = process.env.PAYMENT_WEBHOOK_SECRET || 'ticketflow-payment-webhook-secret-2026';
-    const payload = `${orderId}|SUCCESS|200000|PI-88010`;
-    const signature = crypto.createHmac('sha256', secret).update(payload).digest('hex');
-
-    // Fire TWO SIMULTANEOUS webhook calls for the same order
-    const [res1, res2] = await Promise.all([
-      paymentService.handlePaymentWebhook({
-        order_id: orderId,
-        payment_intent_id: 'PI-88010',
-        amount_paid: 200000,
-        signature,
-        status: 'SUCCESS',
-      }, ordersService),
-      paymentService.handlePaymentWebhook({
-        order_id: orderId,
-        payment_intent_id: 'PI-88010',
-        amount_paid: 200000,
-        signature,
-        status: 'SUCCESS',
-      }, ordersService),
-    ]);
-
-    assert.strictEqual(res1.success, true);
-    assert.strictEqual(res2.success, true);
-    assert.strictEqual(order.status, 'COMPLETED');
-    assert.strictEqual(order.payment_status, 'PAYMENT_RECEIVED');
-
-    if (dbOrderId) {
-      await query('DELETE FROM orders WHERE id = $1', [dbOrderId]).catch(() => {});
-    }
-  });
-
-  // 11. Order in DB can checkout / load after server restart (Hardened Direct Assertion)
-  test('Audit 11: Order in DB is loaded and checked out even if absent from memory', async () => {
-    // Insert real order into database
-    let dbOrderId = null;
     try {
-      const insRes = await query(
-        `INSERT INTO orders (user_id, event_id, status, payment_status, total, total_gross, created_at, updated_at)
-         VALUES (2, 1, 'RESERVED', 'PENDING', 100000, 100000, NOW(), NOW())
-         RETURNING id`
-      );
-      if (insRes.rows && insRes.rows.length > 0) {
-        dbOrderId = insRes.rows[0].id;
-      }
-    } catch {}
+      const secret = process.env.PAYMENT_WEBHOOK_SECRET || 'ticketflow-payment-webhook-secret-2026';
+      const payload = `${dbOrd.id}|SUCCESS|200000|PI-88010`;
+      const signature = crypto.createHmac('sha256', secret).update(payload).digest('hex');
 
-    const targetOrderId = dbOrderId || 1;
-    // Ensure order is deleted from in-memory cache to simulate server restart
-    memoryOrders.delete(targetOrderId);
+      const [res1, res2] = await Promise.all([
+        paymentService.handlePaymentWebhook({
+          order_id: dbOrd.id,
+          payment_intent_id: 'PI-88010',
+          amount_paid: 200000,
+          signature,
+          status: 'SUCCESS',
+        }, ordersService),
+        paymentService.handlePaymentWebhook({
+          order_id: dbOrd.id,
+          payment_intent_id: 'PI-88010',
+          amount_paid: 200000,
+          signature,
+          status: 'SUCCESS',
+        }, ordersService),
+      ]);
 
-    // Must load directly from PostgreSQL database without swallowing errors
-    const loaded = await ordersService.getOrderById(targetOrderId, { id: 2, role: 'ADMIN' });
-    assert.ok(loaded, 'Order must be loaded from PostgreSQL database when absent from memory');
-    assert.strictEqual(Number(loaded.id), Number(targetOrderId));
+      assert.strictEqual(res1.success, true);
+      assert.strictEqual(res2.success, true);
 
-    // Cleanup
-    if (dbOrderId) {
-      await query('DELETE FROM orders WHERE id = $1', [dbOrderId]).catch(() => {});
+      const chk = await query('SELECT status, payment_status FROM orders WHERE id = $1', [dbOrd.id]);
+      assert.strictEqual(chk.rows[0].status, 'COMPLETED');
+      assert.strictEqual(chk.rows[0].payment_status, 'PAYMENT_RECEIVED');
+    } finally {
+      await cleanupDbOrder(dbOrd.id);
     }
   });
 
   // 12. PII masking on public digital receipt for unauthorized viewers
   test('Audit 12: Public digital receipt masks buyer and attendee PII for unauthorized views', async () => {
-    const orderId = 88012;
-    const testOrder = {
-      id: orderId,
-      orderShortId: 'ORD-88012',
-      public_id: 'pub_88012',
-      short_id: 'ord_88012',
+    const dbOrd = await insertDbOrder({
+      user_id: 3,
       event_id: 1,
-      user_id: 104,
-      buyer: { name: 'Nguyen Van An', email: 'nguyen.van.an@gmail.com' },
-      items: [{ ticket_tier_id: 1, name: 'VIP Pass', quantity: 1, unit_price: 300000 }],
-      total: 300000,
+      first_name: 'Nguyen Van An',
+      email: 'nguyen.van.an@gmail.com',
       total_gross: 300000,
       status: 'COMPLETED',
       payment_status: 'PAYMENT_RECEIVED',
-      attendees: [{ id: 901, name: 'Nguyen Van An', email: 'nguyen.van.an@gmail.com', barcode: 'TKT-SECRET-BARCODE-901', status: 'ACTIVE' }],
-    };
-    memoryOrders.set(orderId, testOrder);
+      withItem: true,
+    });
+    try {
+      const tag = uid();
+      await query(
+        `INSERT INTO attendees (short_id, public_id, order_id, event_id, ticket_tier_id, first_name, last_name, email, barcode, status, created_at, updated_at)
+         VALUES ($1, $2, $3, 1, 1, 'Nguyen Van An', '', 'nguyen.van.an@gmail.com', 'TKT-SECRET-BARCODE-901', 'ACTIVE', NOW(), NOW())`,
+        [`att_${tag}`, `pub_att_${tag}`, dbOrd.id]
+      );
 
-    // Public / anonymous view via short ID (unauthorized)
-    const receipt = await ordersService.getDigitalReceipt('ord_88012', { user: null });
-    assert.ok(receipt.buyer.email.includes('***'), 'Buyer email must be masked for public view');
-    assert.ok(!receipt.buyer.email.includes('van.an'), 'Buyer email prefix must be masked');
-    assert.strictEqual(receipt.attendees[0].barcode, 'REDACTED_PUBLIC_VIEW', 'Barcode must be redacted for unauthorized viewer');
-    assert.ok(receipt.attendees[0].email.includes('***'), 'Attendee email must be masked');
+      const receipt = await ordersService.getDigitalReceipt(dbOrd.short_id, { user: null });
+      assert.ok(receipt.buyer.email.includes('***'), 'Buyer email must be masked for public view');
+      assert.ok(!receipt.buyer.email.includes('van.an'), 'Buyer email prefix must be masked');
+      assert.strictEqual(receipt.attendees[0].barcode, 'REDACTED_PUBLIC_VIEW', 'Barcode must be redacted for unauthorized viewer');
+      assert.ok(receipt.attendees[0].email.includes('***'), 'Attendee email must be masked');
+    } finally {
+      await cleanupDbOrder(dbOrd.id);
+    }
   });
 
   // 13. Event in DRAFT or CANCELLED status rejects ticket reservations with 400
   test('Audit 13: Event in DRAFT or CANCELLED status rejects ticket reservations with 400', async () => {
-    memoryEvents.set(99990, {
-      id: 99990,
-      title: 'Draft Event Test',
-      status: 'DRAFT', // Not PUBLISHED or LIVE
-    });
-
-    await assert.rejects(
-      async () => {
-        await ordersService.reserveOrder({
-          eventId: 99990,
-          items: [{ ticket_tier_id: 1, quantity: 1 }],
-          user: { id: 1, role: 'ATTENDEE' },
-        });
-      },
-      (err) => {
-        assert.strictEqual(err.statusCode, 400, 'Non-published event must be rejected with 400');
-        assert.ok(err.message.includes('không mở bán vé'));
-        return true;
-      }
+    const tag = uid();
+    const ev = await query(
+      `INSERT INTO events (short_id, account_id, organizer_id, title, slug, status, user_id, start_date, end_date, created_at, updated_at)
+       VALUES ($1, 2, 2, 'Draft Event Test', $2, 'DRAFT', 2, NOW() + INTERVAL '1 day', NOW() + INTERVAL '2 days', NOW(), NOW())
+       RETURNING id`,
+      [`evt_${tag}`, `draft-event-${tag}`]
     );
+    const evId = Number(ev.rows[0].id);
+    try {
+      await assert.rejects(
+        async () => {
+          await ordersService.reserveOrder({
+            eventId: evId,
+            items: [{ ticket_tier_id: 1, quantity: 1 }],
+            user: { id: 3, role: 'ATTENDEE' },
+          });
+        },
+        (err) => {
+          assert.strictEqual(err.statusCode, 400, 'Non-published event must be rejected with 400');
+          assert.ok(err.message.includes('không mở bán vé'));
+          return true;
+        }
+      );
+    } finally {
+      await query('DELETE FROM events WHERE id = $1', [evId]).catch(() => {});
+    }
   });
 
   // 14. Guest checkout without valid session token is rejected with 403 (Hardened Secret Token)
   test('Audit 14: Guest checkout without session token is rejected with 403 Forbidden', async () => {
-    const orderId = 88014;
     const realSecret = 'crypto_secret_token_1234567890abcdef1234567890abcdef';
     const secretHash = crypto.createHash('sha256').update(realSecret).digest('hex');
 
-    memoryOrders.set(orderId, {
-      id: orderId,
-      public_id: 'ord_pub_88014',
-      short_id: 'ord_88014',
-      orderShortId: 'TF-ORD-88014',
-      user_id: null, // Guest order
-      total: 100000,
+    const dbOrd = await insertDbOrder({
+      user_id: null,
       total_gross: 100000,
-      items: [{ ticket_tier_id: 1, quantity: 1, unit_price: 100000 }],
       status: 'RESERVED',
-      session_secret: realSecret,
       session_secret_hash: secretHash,
+      withItem: true,
     });
 
-    // 14a. Null token is rejected
-    await assert.rejects(
-      async () => {
-        await ordersService.checkoutOrder(orderId, {
-          buyer: { name: 'Attacker', email: 'attacker@evil.com' },
-          sessionToken: null,
-          user: null,
-        });
-      },
-      (err) => {
-        assert.strictEqual(err.statusCode, 403, 'Guest checkout without session token must be rejected with 403');
-        return true;
-      }
-    );
+    try {
+      await assert.rejects(
+        async () => {
+          await ordersService.checkoutOrder(dbOrd.id, {
+            buyer: { name: 'Attacker', email: 'attacker@evil.com' },
+            sessionToken: null,
+            user: null,
+          });
+        },
+        (err) => {
+          assert.strictEqual(err.statusCode, 403, 'Guest checkout without session token must be rejected with 403');
+          return true;
+        }
+      );
 
-    // 14b. Attempting to use public_id or short_id as secret must be strictly REJECTED (TF-P1-B)
-    await assert.rejects(
-      async () => {
-        await ordersService.checkoutOrder(orderId, {
-          buyer: { name: 'Attacker Guessing Public ID', email: 'attacker@evil.com' },
-          sessionToken: 'ord_pub_88014', // Passing public_id!
-          user: null,
-        });
-      },
-      (err) => {
-        assert.strictEqual(err.statusCode, 403, 'Public ID must not be accepted as secret capability token');
-        return true;
-      }
-    );
+      await assert.rejects(
+        async () => {
+          await ordersService.checkoutOrder(dbOrd.id, {
+            buyer: { name: 'Attacker Guessing Public ID', email: 'attacker@evil.com' },
+            sessionToken: dbOrd.public_id,
+            user: null,
+          });
+        },
+        (err) => {
+          assert.strictEqual(err.statusCode, 403, 'Public ID must not be accepted as secret capability token');
+          return true;
+        }
+      );
 
-    // 14c. Using the real cryptographic secret token succeeds
-    const checkoutRes = await ordersService.checkoutOrder(orderId, {
-      buyer: { name: 'Valid Guest Buyer', email: 'guest.buyer@ticketflow.test' },
-      sessionToken: realSecret,
-      user: null,
-    });
-    assert.strictEqual(checkoutRes.order.status, 'PENDING_PAYMENT');
+      const checkoutRes = await ordersService.checkoutOrder(dbOrd.id, {
+        buyer: { name: 'Valid Guest Buyer', email: 'guest.buyer@ticketflow.test' },
+        sessionToken: realSecret,
+        user: null,
+      });
+      assert.strictEqual(checkoutRes.order.status, 'PENDING_PAYMENT');
+    } finally {
+      await cleanupDbOrder(dbOrd.id);
+    }
   });
 
   // 15. Guest cancel authorization: strictly requires valid guest session secret (TF-V3-P0-03)
   test('Audit 15: Guest cancel requires valid guest token; rejects missing, invalid, and foreign tokens with 403', async () => {
-    const orderId = 88015;
     const realSecret = 'crypto_guest_cancel_secret_token_abcdef1234567890';
     const secretHash = crypto.createHash('sha256').update(realSecret).digest('hex');
 
-    const testOrder = {
-      id: orderId,
-      public_id: 'ord_pub_88015',
-      short_id: 'ord_88015',
-      orderShortId: 'TF-ORD-88015',
-      user_id: null, // Guest
-      total: 150000,
+    const dbOrd = await insertDbOrder({
+      user_id: null,
       total_gross: 150000,
       status: 'RESERVED',
-      session_secret: realSecret,
       session_secret_hash: secretHash,
-      items: [{ ticket_tier_id: 1, quantity: 1 }],
-    };
-    memoryOrders.set(orderId, testOrder);
+      withItem: true,
+    });
 
-    // 15a. Cancel without token -> 403
-    await assert.rejects(
-      async () => {
-        await ordersService.cancelOrder(orderId, null, null);
-      },
-      (err) => {
-        assert.strictEqual(err.statusCode, 403, 'Guest cancel without token must reject 403');
-        return true;
-      }
-    );
+    try {
+      await assert.rejects(
+        async () => {
+          await ordersService.cancelOrder(dbOrd.id, null, null);
+        },
+        (err) => {
+          assert.strictEqual(err.statusCode, 403, 'Guest cancel without token must reject 403');
+          return true;
+        }
+      );
 
-    // 15b. Cancel with public_id or short_id -> 403
-    await assert.rejects(
-      async () => {
-        await ordersService.cancelOrder(orderId, null, 'ord_88015');
-      },
-      (err) => {
-        assert.strictEqual(err.statusCode, 403, 'Public ID must not authorize cancel');
-        return true;
-      }
-    );
+      await assert.rejects(
+        async () => {
+          await ordersService.cancelOrder(dbOrd.id, null, dbOrd.short_id);
+        },
+        (err) => {
+          assert.strictEqual(err.statusCode, 403, 'Public ID must not authorize cancel');
+          return true;
+        }
+      );
 
-    // 15c. Cancel with foreign token from another order -> 403
-    await assert.rejects(
-      async () => {
-        await ordersService.cancelOrder(orderId, null, 'wrong_token_for_another_order');
-      },
-      (err) => {
-        assert.strictEqual(err.statusCode, 403, 'Wrong token must reject 403');
-        return true;
-      }
-    );
+      await assert.rejects(
+        async () => {
+          await ordersService.cancelOrder(dbOrd.id, null, 'wrong_token_for_another_order');
+        },
+        (err) => {
+          assert.strictEqual(err.statusCode, 403, 'Wrong token must reject 403');
+          return true;
+        }
+      );
 
-    // 15d. Cancel with real cryptographic secret token -> 200 SUCCESS
-    const cancelRes = await ordersService.cancelOrder(orderId, null, realSecret);
-    assert.strictEqual(cancelRes.order.status, 'CANCELLED');
-    assert.ok(cancelRes.message.includes('cancelled'));
+      const cancelRes = await ordersService.cancelOrder(dbOrd.id, null, realSecret);
+      assert.strictEqual(cancelRes.order.status, 'CANCELLED');
+      assert.ok(cancelRes.message.includes('cancelled'));
+    } finally {
+      await query('UPDATE ticket_tiers SET remaining_quantity = remaining_quantity - 1 WHERE id = 1').catch(() => {});
+      await cleanupDbOrder(dbOrd.id);
+    }
   });
 
-  // 16. Webhook fail-closed: DB failure returns 500 and prevents memory corruption (TF-V3-P0-04)
-  test('Audit 16: Payment webhook fails closed on DB error; does not mark memory completed', async () => {
-    const orderId = 88016;
-    const testOrder = {
-      id: orderId,
-      public_id: 'ord_pub_88016',
-      event_id: 99999999, // Nonexistent event ID causes FK violation in escrow table
-      total_gross: 250000,
-      total: 250000,
-      status: 'PENDING_PAYMENT',
-      payment_status: 'PENDING',
-      payment_gateway: 'VNPAY',
-      payment_transaction_id: 'PI-88016',
-    };
-    memoryOrders.set(orderId, testOrder);
-
-    const secret = process.env.PAYMENT_WEBHOOK_SECRET || 'ticketflow-payment-webhook-secret-2026';
-    const payload = `88016|SUCCESS|250000|PI-88016`;
-    const signature = crypto.createHmac('sha256', secret).update(payload).digest('hex');
-
-    // Attempting webhook on an order that triggers DB failure
-    // We mock query or use an invalid DB state to verify it fails closed
-    const origWithTx = paymentService.handlePaymentWebhook;
-
-    // Direct assertion: If withTransaction throws inside handlePaymentWebhook, it must re-throw!
+  // 16. Webhook fail-closed: DB failure returns 500 and prevents corruption (TF-V3-P0-04)
+  test('Audit 16: Payment webhook fails closed on invalid or missing order', async () => {
     let threw = false;
     try {
-      // Simulate webhook on non-existent order row with strict fail-closed assertion
       await paymentService.handlePaymentWebhook({
-        order_id: 99999991, // Order not in DB
+        order_id: 99999991,
         payment_intent_id: 'PI-TEST-FAIL',
         amount_paid: 100000,
         signature: 'invalid_sig',
@@ -610,128 +461,98 @@ describe('Auditor Remediation & Security Defense Verification (Hardened)', () =>
 
   // 17. Client payment_intent_id cannot credit escrow at checkout (TF-V3-P0-05)
   test('Audit 17: Client-provided payment_intent_id at checkout does not credit escrow ledger', async () => {
-    const orderId = 88017;
-    const eventId = 1;
-    const testOrder = {
-      id: orderId,
-      orderShortId: 'ORD-88017',
-      event_id: eventId,
-      user_id: 101,
-      total: 500000,
+    const dbOrd = await insertDbOrder({
+      user_id: 3,
+      event_id: 1,
       total_gross: 500000,
-      subtotal: 500000,
-      discount: 0,
       status: 'RESERVED',
-      items: [{ ticket_tier_id: 1, quantity: 1, unit_price: 500000 }],
-    };
-    memoryOrders.set(orderId, testOrder);
-
-    // Read initial escrow balance from database
-    let initialBalance = 0;
-    try {
-      const initRes = await query('SELECT current_balance FROM escrow_accounts WHERE event_id = $1', [eventId]);
-      if (initRes.rows.length > 0) {
-        initialBalance = Number(initRes.rows[0].current_balance);
-      }
-    } catch {}
-
-    // Attacker sends arbitrary payment_intent_id at checkout
-    const checkoutRes = await ordersService.checkoutOrder(orderId, {
-      buyer: { name: 'Attacker User', email: 'attacker@ticketflow.test' },
-      payment_method: 'VNPAY',
-      payment_intent_id: 'FAKE_PREAUTHORIZED_INTENT_STRING_99999',
-      user: { id: 101, role: 'ATTENDEE' },
+      withItem: true,
     });
 
-    assert.strictEqual(checkoutRes.order.status, 'PENDING_PAYMENT');
-
-    // Verify escrow balance in database was NOT modified
     try {
-      const afterRes = await query('SELECT current_balance FROM escrow_accounts WHERE event_id = $1', [eventId]);
+      const initRes = await query('SELECT current_balance FROM escrow_accounts WHERE event_id = $1', [1]);
+      const initialBalance = initRes.rows.length > 0 ? Number(initRes.rows[0].current_balance) : 0;
+
+      const checkoutRes = await ordersService.checkoutOrder(dbOrd.id, {
+        buyer: { name: 'Attacker User', email: 'attacker@ticketflow.test' },
+        payment_method: 'VNPAY',
+        payment_intent_id: 'FAKE_PREAUTHORIZED_INTENT_STRING_99999',
+        user: { id: 3, role: 'ATTENDEE' },
+      });
+
+      assert.strictEqual(checkoutRes.order.status, 'PENDING_PAYMENT');
+
+      const afterRes = await query('SELECT current_balance FROM escrow_accounts WHERE event_id = $1', [1]);
       const currentBalance = afterRes.rows.length > 0 ? Number(afterRes.rows[0].current_balance) : 0;
       assert.strictEqual(currentBalance, initialBalance, 'Escrow balance must not increase from client payment_intent_id');
-    } catch {}
+    } finally {
+      await cleanupDbOrder(dbOrd.id);
+    }
   });
 
   // 18. Double refund concurrency protection with row lock (TF-V3-P0-08, TF-V4-P0-03)
   test('Audit 18: Concurrent double refund on same order: row lock permits exactly 1 refund, 2nd rejected 400', async () => {
-    const orderId = 88018;
-    const testOrder = {
-      id: orderId,
-      event_id: 1,
+    const dbOrd = await insertDbOrder({
       user_id: 3,
-      total: 300000,
+      event_id: 1,
       total_gross: 300000,
       status: 'COMPLETED',
       payment_status: 'PAID',
-      payment_gateway: 'VNPAY',
       payment_transaction_id: 'TXN-88018',
-    };
-    memoryOrders.set(orderId, testOrder);
+    });
 
-    // Insert order into DB so FOR UPDATE row lock can be tested
-    let dbOrderId = null;
-    const testShortId = `ord_test18_${Date.now()}`;
-    const testPubId = `pub_test18_${Date.now()}`;
     try {
-      const ins = await query(
-        `INSERT INTO orders (short_id, public_id, user_id, event_id, status, payment_status, payment_transaction_id, total_gross, created_at, updated_at)
-         VALUES ($1, $2, 3, 1, 'COMPLETED', 'PAID', 'TXN-88018', 300000, NOW(), NOW())
-         RETURNING id`,
-        [testShortId, testPubId]
-      );
-      if (ins.rows.length > 0) {
-        dbOrderId = Number(ins.rows[0].id);
-      }
-    } catch (e) {
-      console.error('[Test 18] DB insert failed:', e.message);
-    }
+      const [res1, res2] = await Promise.allSettled([
+        refundService.refundOrder(dbOrd.id, { id: 3, role: 'ATTENDEE' }, 'Reason 1', { allowMock: true, bypassPolicy: true }),
+        refundService.refundOrder(dbOrd.id, { id: 3, role: 'ATTENDEE' }, 'Reason 2', { allowMock: true, bypassPolicy: true }),
+      ]);
 
-    const targetId = dbOrderId || orderId;
+      const fulfilled = [res1, res2].filter((r) => r.status === 'fulfilled');
+      const rejected = [res1, res2].filter((r) => r.status === 'rejected');
 
-    // Fire TWO SIMULTANEOUS refund requests on the same order
-    const [res1, res2] = await Promise.allSettled([
-      refundService.refundOrder(targetId, { id: 3, role: 'ATTENDEE' }, 'Reason 1', { allowMock: true, bypassPolicy: true }),
-      refundService.refundOrder(targetId, { id: 3, role: 'ATTENDEE' }, 'Reason 2', { allowMock: true, bypassPolicy: true }),
-    ]);
-
-    const fulfilled = [res1, res2].filter((r) => r.status === 'fulfilled');
-    const rejected = [res1, res2].filter((r) => r.status === 'rejected');
-
-    assert.strictEqual(fulfilled.length, 1, 'Exactly one refund request must succeed');
-    assert.strictEqual(rejected.length, 1, 'Competing concurrent refund must fail with 400 or 409');
-    assert.strictEqual(fulfilled[0].value.status, 'SUCCEEDED');
-    assert.ok(rejected[0].reason.statusCode === 400 || rejected[0].reason.statusCode === 409, 'Status must be 400 Bad Request or 409 Conflict');
-
-    // Cleanup
-    if (dbOrderId) {
-      await query('DELETE FROM orders WHERE id = $1', [dbOrderId]).catch(() => {});
+      assert.strictEqual(fulfilled.length, 1, 'Exactly one refund request must succeed');
+      assert.strictEqual(rejected.length, 1, 'Competing concurrent refund must fail with 400 or 409');
+      assert.strictEqual(fulfilled[0].value.status, 'SUCCEEDED');
+      assert.ok(rejected[0].reason.statusCode === 400 || rejected[0].reason.statusCode === 409, 'Status must be 400 Bad Request or 409 Conflict');
+    } finally {
+      await cleanupDbOrder(dbOrd.id);
     }
   });
 
   // 19. Mass refund orchestrates per-order jobs and reports reconciliation breakdown (TF-V3-P0-02, TF-V4-F10)
   test('Audit 19: Mass refund processes per-order jobs with audit reconciliation tracking', async () => {
-    const eventId = 99991;
-    memoryEvents.set(eventId, {
-      id: eventId,
-      account_id: 1,
-      organizer_id: 1,
-      title: 'Mass Refund Event 19',
-      status: 'PUBLISHED',
-    });
-    const order1 = { id: 88191, event_id: eventId, user_id: 1, total_gross: 100000, status: 'COMPLETED', payment_status: 'PAID', payment_transaction_id: 'TXN-88191' };
-    const order2 = { id: 88192, event_id: eventId, user_id: 2, total_gross: 200000, status: 'COMPLETED', payment_status: 'PAID', payment_transaction_id: 'TXN-88192' };
-    memoryOrders.set(order1.id, order1);
-    memoryOrders.set(order2.id, order2);
+    const tag = uid();
+    const evRes = await query(
+      `INSERT INTO events (short_id, account_id, organizer_id, title, slug, status, user_id, start_date, end_date, created_at, updated_at)
+       VALUES ($1, 2, 2, 'Mass Refund Event 19', $2, 'PUBLISHED', 2, NOW() + INTERVAL '2 days', NOW() + INTERVAL '3 days', NOW(), NOW())
+       RETURNING id`,
+      [`evt_${tag}`, `mass-refund-${tag}`]
+    );
+    const evId = Number(evRes.rows[0].id);
+    await query(
+      `INSERT INTO escrow_accounts (event_id, gross_revenue, current_balance, payout_status, updated_at)
+       VALUES ($1, 300000, 300000, 'HOLDING', NOW())`,
+      [evId]
+    );
+    const ord1 = await insertDbOrder({ event_id: evId, user_id: 3, total_gross: 100000, status: 'COMPLETED', payment_status: 'PAID', payment_transaction_id: `TXN-${tag}-1` });
+    const ord2 = await insertDbOrder({ event_id: evId, user_id: 3, total_gross: 200000, status: 'COMPLETED', payment_status: 'PAID', payment_transaction_id: `TXN-${tag}-2` });
 
-    const massRes = await refundService.massRefundEvent(eventId, { id: 1, role: 'ADMIN' });
-    assert.strictEqual(massRes.success, true);
-    assert.strictEqual(massRes.status, 'SUCCEEDED');
-    assert.strictEqual(massRes.succeeded_count, 2);
-    assert.strictEqual(massRes.failed_count, 0);
-    assert.strictEqual(massRes.total_refunded, 300000);
-    assert.strictEqual(order1.status, 'REFUNDED');
-    assert.strictEqual(order2.status, 'REFUNDED');
+    try {
+      const massRes = await refundService.massRefundEvent(evId, { id: 1, role: 'ADMIN' });
+      assert.strictEqual(massRes.success, true);
+      assert.strictEqual(massRes.status, 'SUCCEEDED');
+      assert.strictEqual(massRes.succeeded_count, 2);
+      assert.strictEqual(massRes.failed_count, 0);
+      assert.strictEqual(massRes.total_refunded, 300000);
+
+      const chk = await query('SELECT status FROM orders WHERE id = ANY($1)', [[ord1.id, ord2.id]]);
+      assert.ok(chk.rows.every((r) => r.status === 'REFUNDED'));
+    } finally {
+      await cleanupDbOrder(ord1.id);
+      await cleanupDbOrder(ord2.id);
+      await query('DELETE FROM escrow_accounts WHERE event_id = $1', [evId]).catch(() => {});
+      await query('DELETE FROM events WHERE id = $1', [evId]).catch(() => {});
+    }
   });
 
   // 20. Promo code reservation atomically updates promo_codes in PostgreSQL (TF-V3-P1-01)
@@ -762,16 +583,12 @@ describe('Auditor Remediation & Security Defense Verification (Hardened)', () =>
     } catch {}
 
     if (dbOrderId) {
-      // Clear memory cache completely to simulate restart
-      memoryOrders.delete(dbOrderId);
-
       // Fetch order using guest secret token
       const fetchedOrder = await ordersService.getOrderById(dbOrderId, null, rawSecret);
-      assert.ok(fetchedOrder, 'Guest order must be accessible with secret token after memory eviction');
+      assert.ok(fetchedOrder, 'Guest order must be accessible with secret token from PostgreSQL');
       assert.strictEqual(fetchedOrder.id, dbOrderId);
 
       // Access without secret token must be rejected with 403
-      memoryOrders.delete(dbOrderId);
       await assert.rejects(
         async () => {
           await ordersService.getOrderById(dbOrderId, null, null);
@@ -816,28 +633,24 @@ describe('Auditor Remediation & Security Defense Verification (Hardened)', () =>
 
   // 23. Unsupported payment provider selection rejects with 400 (TF-V3-P1-07)
   test('Audit 23: Unsupported payment provider selection rejects with 400', async () => {
-    const orderId = 88023;
-    memoryOrders.set(orderId, {
-      id: orderId,
-      user_id: 101,
-      total: 200000,
-      total_gross: 200000,
-      status: 'RESERVED',
-    });
-
-    await assert.rejects(
-      async () => {
-        await paymentService.processPayment(orderId, {
-          gateway: 'PAYPAL_UNSUPPORTED',
-          user: { id: 101, role: 'ATTENDEE' },
-        });
-      },
-      (err) => {
-        assert.strictEqual(err.statusCode, 400);
-        assert.ok(err.message.includes('chưa được hỗ trợ'));
-        return true;
-      }
-    );
+    const dbOrd = await insertDbOrder({ user_id: 3, total_gross: 200000, status: 'RESERVED' });
+    try {
+      await assert.rejects(
+        async () => {
+          await paymentService.processPayment(dbOrd.id, {
+            gateway: 'PAYPAL_UNSUPPORTED',
+            user: { id: 3, role: 'ATTENDEE' },
+          });
+        },
+        (err) => {
+          assert.strictEqual(err.statusCode, 400);
+          assert.ok(err.message.includes('chưa được hỗ trợ'));
+          return true;
+        }
+      );
+    } finally {
+      await cleanupDbOrder(dbOrd.id);
+    }
   });
 
   // 24. Production mock refund prohibition (TF-V4-P0-01, TF-V4-P0-02)
@@ -935,103 +748,98 @@ describe('Auditor Remediation & Security Defense Verification (Hardened)', () =>
 
   // 27. Unauthenticated guest refund rejected with 403 (TF-V4-P0-04)
   test('Audit 27: Guest refund without valid cryptographic order token is rejected with 403 Forbidden', async () => {
-    const orderId = 88027;
     const guestSecret = 'sec_token_guest_refund_1234567890abcdef1234567890';
     const secretHash = crypto.createHash('sha256').update(guestSecret).digest('hex');
 
-    memoryOrders.set(orderId, {
-      id: orderId,
-      user_id: null, // Guest order
+    const dbOrd = await insertDbOrder({
+      user_id: null,
       event_id: 1,
       total_gross: 200000,
-      total: 200000,
       status: 'COMPLETED',
       payment_status: 'PAID',
       payment_transaction_id: 'TXN-88027',
-      session_secret: guestSecret,
       session_secret_hash: secretHash,
     });
 
-    // 27a. Missing token rejected 403
-    await assert.rejects(
-      async () => {
-        await refundService.refundOrder(orderId, null, 'Guest refund', {
-          bypassPolicy: true,
-          allowMock: true,
-        });
-      },
-      (err) => {
-        assert.strictEqual(err.statusCode, 403);
-        assert.ok(err.message.includes('valid cryptographic order session token'));
-        return true;
-      }
-    );
+    try {
+      await assert.rejects(
+        async () => {
+          await refundService.refundOrder(dbOrd.id, null, 'Guest refund', {
+            bypassPolicy: true,
+            allowMock: true,
+          });
+        },
+        (err) => {
+          assert.strictEqual(err.statusCode, 403);
+          assert.ok(err.message.includes('valid cryptographic order session token'));
+          return true;
+        }
+      );
 
-    // 27b. Invalid token rejected 403
-    await assert.rejects(
-      async () => {
-        await refundService.refundOrder(orderId, null, 'Guest refund', {
-          sessionToken: 'wrong_secret_token_123',
-          bypassPolicy: true,
-          allowMock: true,
-        });
-      },
-      (err) => {
-        assert.strictEqual(err.statusCode, 403);
-        return true;
-      }
-    );
+      await assert.rejects(
+        async () => {
+          await refundService.refundOrder(dbOrd.id, null, 'Guest refund', {
+            sessionToken: 'wrong_secret_token_123',
+            bypassPolicy: true,
+            allowMock: true,
+          });
+        },
+        (err) => {
+          assert.strictEqual(err.statusCode, 403);
+          return true;
+        }
+      );
 
-    // 27c. Valid token succeeds
-    const res = await refundService.refundOrder(orderId, null, 'Guest refund', {
-      sessionToken: guestSecret,
-      bypassPolicy: true,
-      allowMock: true,
-    });
-    assert.strictEqual(res.status, 'SUCCEEDED');
+      const res = await refundService.refundOrder(dbOrd.id, null, 'Guest refund', {
+        sessionToken: guestSecret,
+        bypassPolicy: true,
+        allowMock: true,
+      });
+      assert.strictEqual(res.status, 'SUCCEEDED');
+    } finally {
+      await cleanupDbOrder(dbOrd.id);
+    }
   });
 
   // 28. Guest payment initiation without token rejected 403 (TF-V4-P1-01)
   test('Audit 28: Guest payment initiation without session token is rejected with 403 Forbidden', async () => {
-    const orderId = 88028;
     const guestSecret = 'guest_pay_token_abcdef1234567890abcdef1234567890';
     const secretHash = crypto.createHash('sha256').update(guestSecret).digest('hex');
 
-    memoryOrders.set(orderId, {
-      id: orderId,
-      user_id: null, // Guest order
+    const dbOrd = await insertDbOrder({
+      user_id: null,
       event_id: 1,
       total_gross: 200000,
-      total: 200000,
       status: 'RESERVED',
-      session_secret: guestSecret,
       session_secret_hash: secretHash,
     });
 
-    // Unauthenticated caller without token rejected 403
-    await assert.rejects(
-      async () => {
-        await paymentService.processPayment(orderId, {
-          gateway: 'VNPAY',
-          user: null,
-          sessionToken: null,
-        });
-      },
-      (err) => {
-        assert.strictEqual(err.statusCode, 403);
-        assert.ok(err.message.includes('valid cryptographic order session token'));
-        return true;
-      }
-    );
+    try {
+      await assert.rejects(
+        async () => {
+          await paymentService.processPayment(dbOrd.id, {
+            gateway: 'VNPAY',
+            user: null,
+            sessionToken: null,
+          });
+        },
+        (err) => {
+          assert.strictEqual(err.statusCode, 403);
+          assert.ok(err.message.includes('valid cryptographic order session token'));
+          return true;
+        }
+      );
 
-    // Caller with valid token succeeds in generating payment intent
-    const res = await paymentService.processPayment(orderId, {
-      gateway: 'VNPAY',
-      user: null,
-      sessionToken: guestSecret,
-    });
-    assert.strictEqual(res.status, 'PENDING_PAYMENT');
-    assert.ok(res.payment_url);
+      const res = await paymentService.processPayment(dbOrd.id, {
+        gateway: 'VNPAY',
+        user: null,
+        sessionToken: guestSecret,
+      });
+      assert.strictEqual(res.status, 'PENDING_PAYMENT');
+      assert.ok(res.payment_url);
+    } finally {
+      await cleanupDbOrder(dbOrd.id);
+    }
   });
 
   // 29. Free order atomic checkout & attendee activation (TF-V4-P1-02)
@@ -1913,9 +1721,15 @@ describe('Auditor Remediation & Security Defense Verification (Hardened)', () =>
       }
     );
 
-    // 46c. deleteEvent halts deletion, marks CANCELLED, and preserves event in memory if refund fails (TF-V4-P1-04, V6-07)
-    const testEvId = 999946;
-    memoryEvents.set(testEvId, { id: testEvId, account_id: 1, title: 'Preserved Event 46', status: 'DRAFT' });
+    // 46c. deleteEvent halts deletion, marks CANCELLED, and preserves event in DB if refund fails (TF-V4-P1-04, V6-07)
+    const tag = uid();
+    const evIns = await query(
+      `INSERT INTO events (short_id, account_id, organizer_id, title, slug, status, user_id, start_date, end_date, created_at, updated_at)
+       VALUES ($1, 2, 2, 'Preserved Event 46', $2, 'DRAFT', 2, NOW() + INTERVAL '1 day', NOW() + INTERVAL '2 days', NOW(), NOW())
+       RETURNING id`,
+      [`evt_${tag}`, `preserved-46-${tag}`]
+    );
+    const testEvId = Number(evIns.rows[0].id);
     const origMassRefund = refundService.massRefundEvent;
     refundService.massRefundEvent = async () => {
       throw new Error('Injected mass refund gateway failure');
@@ -1924,10 +1738,11 @@ describe('Auditor Remediation & Security Defense Verification (Hardened)', () =>
       const delRes = await eventsService.deleteEvent({ role: 'ADMIN', account_id: 1 }, testEvId);
       assert.strictEqual(delRes.status, 'PARTIALLY_REFUNDED');
       assert.strictEqual(delRes.event_status, 'CANCELLED');
-      assert.ok(memoryEvents.has(testEvId), 'Event must be preserved in memory when deletion halts due to refund failure');
+      const chkEv = await query('SELECT status FROM events WHERE id = $1', [testEvId]);
+      assert.strictEqual(chkEv.rows[0]?.status, 'CANCELLED', 'Event must be preserved in DB when deletion halts due to refund failure');
     } finally {
       refundService.massRefundEvent = origMassRefund;
-      memoryEvents.delete(testEvId);
+      await query('DELETE FROM events WHERE id = $1', [testEvId]).catch(() => {});
     }
   });
 
@@ -2578,7 +2393,6 @@ describe('Auditor Remediation & Security Defense Verification (Hardened)', () =>
 
       // 56b: Transition order to COMPLETED with payment_transaction_id to permit refund
       await query("UPDATE orders SET status = 'COMPLETED', payment_status = 'PAYMENT_RECEIVED', payment_transaction_id = 'VNP-TXN-56' WHERE id = $1", [dbOrderId]);
-      memoryOrders.delete(dbOrderId);
 
       // Verify executeGatewayRefund receives this exact provider_txn_ref
       let capturedTxnRef = null;
@@ -2898,50 +2712,6 @@ describe('Auditor Remediation & Security Defense Verification (Hardened)', () =>
       await query('DELETE FROM orders WHERE id = $1', [orderId]).catch(() => {});
       await query('DELETE FROM escrow_accounts WHERE event_id = $1', [eventId]).catch(() => {});
       await query('DELETE FROM events WHERE id = $1', [eventId]).catch(() => {});
-    }
-  });
-
-  // 62. Post-commit mutation timing in processPayment preserves memory state on DB failure (V8-13)
-  test('Audit 62: Post-commit mutation timing in processPayment preserves memory state on DB failure', async () => {
-    const memOrder = {
-      id: 99999,
-      user_id: 3,
-      status: 'RESERVED',
-      payment_status: 'PENDING',
-      total_gross: 100000,
-      total: 100000,
-      orderShortId: 'ORD-99999',
-    };
-    memoryOrders.set(99999, memOrder);
-
-    // Mock pool.query to reject for this specific order ID update
-    const origPoolQuery = pool.query;
-    pool.query = async (text, params) => {
-      const sqlText = typeof text === 'string' ? text : text?.text;
-      const sqlParams = Array.isArray(params) ? params : (text?.values || []);
-      if (typeof sqlText === 'string' && sqlText.includes("UPDATE orders SET status = 'PENDING_PAYMENT'") && sqlParams.some((p) => Number(p) === 99999)) {
-        throw new Error('Injected DB connection fault during payment initiation');
-      }
-      return origPoolQuery.apply(pool, [text, params]);
-    };
-
-    try {
-      await assert.rejects(
-        async () => {
-          await paymentService.processPayment(99999, { gateway: 'VNPAY', user: { id: 3, role: 'ATTENDEE' } }, ordersService);
-        },
-        (err) => {
-          assert.ok(err.message.includes('Injected DB connection fault'));
-          return true;
-        }
-      );
-
-      // In-memory order must still have its original status 'RESERVED' (not dirty 'PENDING_PAYMENT')
-      assert.strictEqual(memOrder.status, 'RESERVED', 'In-memory status must remain RESERVED on DB failure');
-      assert.strictEqual(memOrder.payment_transaction_id, undefined, 'In-memory transaction ID must not be set on DB failure');
-    } finally {
-      pool.query = origPoolQuery;
-      memoryOrders.delete(99999);
     }
   });
 
@@ -3419,7 +3189,7 @@ describe('Auditor Remediation & Security Defense Verification (Hardened)', () =>
       params.vnp_SecureHash = crypto.createHmac('sha512', secret).update(Buffer.from(sorted, 'utf-8')).digest('hex');
 
       const res = await request(app)
-        .get('/api/orders/vnpay-callback')
+        .get('/api/orders/vnpay/callback')
         .query(params)
         .set('Accept', 'application/json');
 

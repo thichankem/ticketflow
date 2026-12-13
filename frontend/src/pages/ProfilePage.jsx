@@ -5,9 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
 import { api } from '../services/api';
 import { isValidVnPhone } from '../utils/display';
-import AttendeeLayout from '../components/AttendeeLayout';
-import OrganizerLayout from '../components/OrganizerLayout';
-import AdminLayout from '../components/AdminLayout';
+import { RolePortalLayout } from '../components/common/RolePortalLayout';
 import { Icon } from '../components/ui/Icon';
 import { PasswordInput } from '../components/common/FormControls';
 import { validateImageFile } from '../utils/imageOptimizer';
@@ -93,11 +91,11 @@ export const ProfilePage = () => {
 
   if (authLoading || !user) {
     return (
-      <AttendeeLayout>
+      <RolePortalLayout>
         <div className="page-suspense-fallback" style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <div className="spinner" />
         </div>
-      </AttendeeLayout>
+      </RolePortalLayout>
     );
   }
 
@@ -270,11 +268,8 @@ export const ProfilePage = () => {
 
   const userInitial = (name || user.name || user.email || 'U').charAt(0).toUpperCase();
 
-  // Dynamic Layout selection based on user's active role
-  const Layout = user.role === 'ADMIN' ? AdminLayout : user.role === 'ORGANIZER' ? OrganizerLayout : AttendeeLayout;
-
   return (
-    <Layout>
+    <RolePortalLayout>
       <div className="profile-shell">
         {/* Profile Hero Header Banner - One Clean Horizontal Row */}
         <section className="profile-header-banner">
@@ -356,7 +351,7 @@ export const ProfilePage = () => {
                   href={`/stars/${organizerStar.slug || organizerStar.id}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-outline btn-sm flex items-center gap-1.5 font-semibold"
+                  className="btn btn-secondary btn-sm flex items-center gap-1.5 font-semibold"
                   title="Xem trang Stars công khai của Ban Tổ Chức trên sàn (giao diện khách tham dự)"
                 >
                   <Icon name="external-link" size="xs" ariaHidden />
@@ -763,7 +758,7 @@ export const ProfilePage = () => {
           </div>
         </div>
       </div>
-    </Layout>
+    </RolePortalLayout>
   );
 };
 

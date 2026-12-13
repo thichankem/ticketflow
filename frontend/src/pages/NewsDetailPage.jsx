@@ -167,7 +167,7 @@ export const NewsDetailPage = () => {
               {hasCompanionEvent && (
                 <Link
                   to={`/news?event_id=${post.event_id}`}
-                  className="btn btn-outline btn-sm inline-flex items-center gap-1.5 font-semibold"
+                  className="btn btn-secondary btn-sm inline-flex items-center gap-1.5 font-semibold"
                 >
                   <Icon name="newspaper" size="xs" ariaHidden />
                   <span>Tin khác về sự kiện này</span>

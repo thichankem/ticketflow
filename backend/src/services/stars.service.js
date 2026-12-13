@@ -7,7 +7,7 @@
  */
 
 import { query, withTransaction } from '../config/db.js';
-import { httpError } from '../utils/http.js';
+import { httpError, padCatalogId, parseJsonValue } from '../utils/http.js';
 import { resolveImageUrl } from './events.service.js';
 import storageService from './storage.service.js';
 
@@ -16,30 +16,14 @@ function parseStarLookup(idOrSlug) {
   const isNumeric = /^\d+$/.test(raw);
   return { raw, isNumeric, param: isNumeric ? Number(raw) : raw };
 }
-const padStarId = (id) => {
-  const num = Number(id);
-  const idx = Number.isFinite(num) && num > 0 ? ((num - 1) % 100) + 1 : 1;
-  return String(idx).padStart(3, '0');
-};
-
-function parseJsonField(val, fallback) {
-  if (val === null || val === undefined) return fallback;
-  if (typeof val === 'string') {
-    try {
-      return JSON.parse(val);
-    } catch {
-      return fallback;
-    }
-  }
-  return val;
-}
 
 function formatStarRow(row) {
   if (!row) return null;
-  const eventsList = parseJsonField(row.events, []);
+  const eventsList = parseJsonValue(row.events, []);
   const sortedEvents = Array.isArray(eventsList)
     ? [...eventsList].sort((a, b) => new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime())
     : [];
+  const paddedId = padCatalogId(row.id, 100);
 
   return {
     id: Number(row.id),
@@ -48,22 +32,22 @@ function formatStarRow(row) {
     role: row.role,
     role_type: row.role_type,
     verified: Boolean(row.verified),
-    avatar: resolveImageUrl(row.avatar) || storageService.getPublicUrl('event-images', `catalog/stars/avatars/avatar_${padStarId(row.id)}.webp`),
-    cover: resolveImageUrl(row.cover) || storageService.getPublicUrl('event-images', `catalog/stars/wallpapers/wallpaper_${padStarId(row.id)}.webp`),
+    avatar: resolveImageUrl(row.avatar) || storageService.getPublicUrl('event-images', `catalog/stars/avatars/avatar_${paddedId}.webp`),
+    cover: resolveImageUrl(row.cover) || storageService.getPublicUrl('event-images', `catalog/stars/wallpapers/wallpaper_${paddedId}.webp`),
     genre: row.genre || '',
     bio: row.bio || '',
     location: row.location || '',
     quote: row.quote || '',
     followers_count: Number(row.followers_count || 0),
-    highlights: parseJsonField(row.highlights, []),
-    gallery: parseJsonField(row.gallery, []),
-    top_tracks: parseJsonField(row.top_tracks, []),
-    stats: parseJsonField(row.stats, {}),
-    org_capacity: parseJsonField(row.org_capacity, null),
-    services: parseJsonField(row.services, null),
-    partners: parseJsonField(row.partners, null),
-    contact_info: parseJsonField(row.contact_info, null),
-    social_links: parseJsonField(row.social_links, {}),
+    highlights: parseJsonValue(row.highlights, []),
+    gallery: parseJsonValue(row.gallery, []),
+    top_tracks: parseJsonValue(row.top_tracks, []),
+    stats: parseJsonValue(row.stats, {}),
+    org_capacity: parseJsonValue(row.org_capacity, null),
+    services: parseJsonValue(row.services, null),
+    partners: parseJsonValue(row.partners, null),
+    contact_info: parseJsonValue(row.contact_info, null),
+    social_links: parseJsonValue(row.social_links, {}),
     events: sortedEvents,
     organizer_id: row.organizer_id ? Number(row.organizer_id) : null,
     organizer_account_id: row.organizer_account_id ? Number(row.organizer_account_id) : null,
@@ -128,17 +112,24 @@ class StarsService {
     };
   }
 
-  /**
-   * Get single Star profile by ID or Slug
-   */
-  async getStarById(idOrSlug) {
+  async _findStarRow(idOrSlug) {
     if (!idOrSlug) return null;
     const { isNumeric, param } = parseStarLookup(idOrSlug);
-    const sql = isNumeric
-      ? 'SELECT s.*, o.account_id AS organizer_account_id FROM stars s LEFT JOIN organizers o ON s.organizer_id = o.id WHERE s.id = $1 LIMIT 1'
-      : 'SELECT s.*, o.account_id AS organizer_account_id FROM stars s LEFT JOIN organizers o ON s.organizer_id = o.id WHERE LOWER(s.slug) = LOWER($1) LIMIT 1';
-    const res = await query(sql, [param]);
-    return res.rows?.[0] ? formatStarRow(res.rows[0]) : null;
+    const whereSql = isNumeric ? 's.id = $1' : 'LOWER(s.slug) = LOWER($1)';
+    const res = await query(
+      `SELECT s.*, o.account_id AS organizer_account_id
+       FROM stars s
+       LEFT JOIN organizers o ON s.organizer_id = o.id
+       WHERE ${whereSql}
+       LIMIT 1`,
+      [param]
+    );
+    return res.rows?.[0] || null;
+  }
+
+  async getStarById(idOrSlug) {
+    const row = await this._findStarRow(idOrSlug);
+    return row ? formatStarRow(row) : null;
   }
 
   /**
@@ -215,18 +206,10 @@ class StarsService {
    * Requires matching record and ownership authorization when actorUser is supplied.
    */
   async updateStar(idOrSlug, updateData = {}, actorUser = null) {
-    if (!idOrSlug) return null;
-    const { isNumeric, param } = parseStarLookup(idOrSlug);
+    const rawRow = await this._findStarRow(idOrSlug);
+    if (!rawRow) return null;
 
-    const findRes = await query(
-      isNumeric
-        ? 'SELECT s.*, o.account_id AS organizer_account_id FROM stars s LEFT JOIN organizers o ON s.organizer_id = o.id WHERE s.id = $1 LIMIT 1'
-        : 'SELECT s.*, o.account_id AS organizer_account_id FROM stars s LEFT JOIN organizers o ON s.organizer_id = o.id WHERE LOWER(s.slug) = LOWER($1) LIMIT 1',
-      [param]
-    );
-    if (!findRes.rows?.length) return null;
-
-    const current = formatStarRow(findRes.rows[0]);
+    const current = formatStarRow(rawRow);
     if (actorUser) {
       const role = String(actorUser.role || '').toUpperCase();
       const isAdmin = role === 'ADMIN';

@@ -3,7 +3,7 @@ import { useParams, Link, useSearchParams } from 'react-router-dom';
 import { api } from '../services/api';
 import { useLanguage } from '../context/LanguageContext';
 import { money, getStoredGuestToken } from '../utils/display';
-import { QrCodeSvg } from '../utils/qr';
+import { TicketQrCard } from '../components/common/TicketQrCard';
 import Icon from '../components/ui/Icon';
 
 export const ReceiptPage = () => {
@@ -145,32 +145,16 @@ export const ReceiptPage = () => {
             <h2 className="section-title text-lg font-semibold text-slate-900 dark:text-slate-100 mb-4">Vé điện tử</h2>
             <div className="tickets-grid">
               {receipt.attendees.map((att, idx) => (
-                <div key={att.id || idx} className="e-ticket-card">
-                  <div className="ticket-top-band">
-                    <span className="font-semibold text-slate-700 dark:text-slate-200">{receipt.event?.title || 'Vé tham dự'}</span>
-                    <span className="text-xs text-muted font-medium">{att.tier_name || 'Tiêu chuẩn'}</span>
-                  </div>
-                  <div className="ticket-main-body">
-                    <div className="ticket-info-col">
-                      <div className="ticket-field">
-                        <span className="field-label">Hình thức sử dụng</span>
-                        <span className="field-value font-medium">Vé QR độc lập (Chuyển nhượng qua mã QR)</span>
-                      </div>
-                      <div className="ticket-field">
-                        <span className="field-label">Quy chế chỗ ngồi</span>
-                        <span className="field-value text-slate-600 dark:text-slate-300">Ghế tự do (Open Seating)</span>
-                      </div>
-                      <div className="ticket-field">
-                        <span className="field-label">Mã vé</span>
-                        <span className="field-value font-mono font-semibold text-slate-900 dark:text-slate-100">{att.ticket_code || att.barcode}</span>
-                      </div>
-                    </div>
-                    <div className="ticket-qr-col">
-                      <QrCodeSvg value={att.qr_hash || att.ticket_code || att.barcode} size={110} />
-                      <div className="qr-caption text-2xs text-muted mt-1">Quét QR tại cổng</div>
-                    </div>
-                  </div>
-                </div>
+                <TicketQrCard
+                  key={att.id || idx}
+                  eventTitle={receipt.event?.title}
+                  tierName={att.tier_name}
+                  ticketCode={att.ticket_code || att.barcode}
+                  qrValue={att.qr_hash || att.ticket_code || att.barcode}
+                  usageNote="Vé QR độc lập (Chuyển nhượng qua mã QR)"
+                  seatingNote="Ghế tự do (Open Seating)"
+                  qrSize={110}
+                />
               ))}
             </div>
           </div>

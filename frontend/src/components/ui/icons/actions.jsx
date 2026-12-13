@@ -11,12 +11,6 @@ export const SearchIcon = () => (
   </>
 );
 
-export const FilterIcon = () => (
-  <>
-    <polygon points="3.5 4 20.5 4 14 12.5 14 19 10 21 10 12.5 3.5 4" />
-  </>
-);
-
 export const PlusIcon = () => (
   <>
     <line x1="12" y1="5" x2="12" y2="19" />

@@ -14,6 +14,7 @@ import {
 import { ImageUploader } from '../ImageUploader';
 import { EventBlocksSection } from '../events/form/EventBlocksSection';
 import { PdfPreviewModal } from '../common/RichBlocksRenderer';
+import { Modal } from '../Modal';
 import { NewsArticleView } from './NewsArticleView';
 import { Icon } from '../ui/Icon';
 
@@ -57,15 +58,6 @@ export const NewsPostForm = ({
   const [previewPdfDoc, setPreviewPdfDoc] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState(null);
-
-  useEffect(() => {
-    if (!showFullPreview) return undefined;
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') setShowFullPreview(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [showFullPreview]);
 
   useEffect(() => {
     setFormData({
@@ -531,7 +523,7 @@ export const NewsPostForm = ({
 
             <button
               type="button"
-              className="btn btn-outline btn-sm btn-block mt-3 inline-flex items-center justify-center gap-1.5 font-semibold"
+              className="btn btn-secondary btn-sm btn-block mt-3 inline-flex items-center justify-center gap-1.5 font-semibold"
               onClick={() => setShowFullPreview(true)}
             >
               <Icon name="eye" size="xs" ariaHidden />
@@ -554,7 +546,7 @@ export const NewsPostForm = ({
       <div className="flex justify-between items-center flex-wrap gap-sm mt-xl pt-md border-t">
         <button
           type="button"
-          className="btn btn-outline inline-flex items-center gap-1.5 font-semibold"
+          className="btn btn-secondary inline-flex items-center gap-1.5 font-semibold"
           onClick={() => setShowFullPreview(true)}
           disabled={submitting}
         >
@@ -589,62 +581,38 @@ export const NewsPostForm = ({
       </div>
 
       {/* Centered Full-Article Reader Preview Modal */}
-      {showFullPreview && (
-        <div
-          className="news-article-preview-backdrop"
-          onClick={() => setShowFullPreview(false)}
-        >
-          <div
-            className="news-article-preview-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="news-full-preview-heading"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="news-article-preview-topbar">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="badge badge-primary">Chế độ xem trước</span>
-                <span id="news-full-preview-heading" className="text-sm font-semibold text-main">
-                  Nội dung hiển thị thực tế với người đọc trên TicketFlow
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  onClick={() => setShowFullPreview(false)}
-                >
-                  Quay lại chỉnh sửa
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-primary btn-sm font-semibold"
-                  onClick={submitPostData}
-                  disabled={submitting}
-                >
-                  {submitting ? 'Đang lưu...' : isEditing ? 'Lưu thay đổi' : 'Đăng bài ngay'}
-                </button>
-                <button
-                  type="button"
-                  className="btn-modal-close"
-                  onClick={() => setShowFullPreview(false)}
-                  aria-label="Đóng xem trước"
-                >
-                  <Icon name="close" size="sm" ariaHidden />
-                </button>
-              </div>
-            </div>
-
-            <div className="news-article-preview-scroll">
-              <NewsArticleView
-                post={previewPost}
-                isPreview
-                onPreviewPdf={setPreviewPdfDoc}
-              />
-            </div>
+      <Modal
+        isOpen={showFullPreview}
+        onClose={() => setShowFullPreview(false)}
+        title="Chế độ xem trước bài viết"
+        subtitle="Nội dung hiển thị thực tế với người đọc trên TicketFlow"
+        size="xl"
+        footer={(
+          <div className="flex items-center justify-end gap-2 w-full">
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => setShowFullPreview(false)}
+            >
+              Quay lại chỉnh sửa
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary btn-sm font-semibold"
+              onClick={submitPostData}
+              disabled={submitting}
+            >
+              {submitting ? 'Đang lưu...' : isEditing ? 'Lưu thay đổi' : 'Đăng bài ngay'}
+            </button>
           </div>
-        </div>
-      )}
+        )}
+      >
+        <NewsArticleView
+          post={previewPost}
+          isPreview
+          onPreviewPdf={setPreviewPdfDoc}
+        />
+      </Modal>
 
       <PdfPreviewModal doc={previewPdfDoc} onClose={() => setPreviewPdfDoc(null)} defaultTitle="Tài liệu bài viết" />
     </form>

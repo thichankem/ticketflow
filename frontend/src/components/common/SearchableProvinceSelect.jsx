@@ -27,7 +27,6 @@ export const SearchableProvinceSelect = ({
   const [searchQuery, setSearchQuery] = useState('');
   const containerRef = useRef(null);
   const searchInputRef = useRef(null);
-  const listRef = useRef(null);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -115,17 +114,6 @@ export const SearchableProvinceSelect = ({
         aria-hidden="true"
         tabIndex={-1}
         className="sr-only"
-        style={{
-          position: 'absolute',
-          width: '1px',
-          height: '1px',
-          padding: 0,
-          margin: '-1px',
-          overflow: 'hidden',
-          clip: 'rect(0, 0, 0, 0)',
-          whiteSpace: 'nowrap',
-          border: 0,
-        }}
       >
         {allowAll && <option value={allValue}>{allLabel}</option>}
         {VIETNAM_PROVINCES.map((prov) => (
@@ -185,7 +173,6 @@ export const SearchableProvinceSelect = ({
           </div>
 
           <div
-            ref={listRef}
             className="province-list-wrapper"
             role="listbox"
             aria-label="Danh sách 34 tỉnh thành"

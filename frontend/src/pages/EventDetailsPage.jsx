@@ -58,7 +58,7 @@ export const EventDetailsPage = () => {
     const fetchEvent = async () => {
       try {
         setLoading(true);
-        const res = await api.get(`/events/${id}`);
+        const res = await api.events.getById(id);
         if (isMounted) {
           const ev = res.event || res;
           setEvent(ev);
@@ -210,13 +210,6 @@ export const EventDetailsPage = () => {
     return [];
   }, [event, contentBlocks]);
 
-  // Media / image blocks from blog content
-  const blogMediaBlocks = useMemo(() => {
-    return contentBlocks.filter(
-      (b) => b && (b.type === 'media' || b.type === 'image') && (b.media_url || b.url)
-    );
-  }, [contentBlocks]);
-
   // Unified & deduplicated PDF attachments from both `pdf_attachments` and `pdf` blocks
   const attachmentsList = useMemo(
     () => mergePdfAttachments(event?.pdf_attachments, contentBlocks),
@@ -310,56 +303,22 @@ export const EventDetailsPage = () => {
               defaultMediaAlt={event.title}
             />
           ) : (
-            <>
-              {/* Fallback Blog Media Gallery */}
-              {blogMediaBlocks && blogMediaBlocks.length > 0 && (
-                <section className="card blog-media-section">
-                  <h2 className="section-title">{t('event.gallery_title', 'Hình ảnh sự kiện')}</h2>
-                  <div className="grid grid-cols-2 gap-sm">
-                    {blogMediaBlocks.map((b, idx) => {
-                      const mediaSrc = b.media_url || b.url;
-                      return (
-                        <figure key={idx} className="blog-media-figure">
-                          <img
-                            src={mediaSrc}
-                            alt={b.caption || `${event.title} - ảnh ${idx + 1}`}
-                            className="blog-media-img"
-                            loading="lazy"
-                            onError={(e) => {
-                              e.currentTarget.onerror = null;
-                              e.currentTarget.src = SUPABASE_DEFAULT_EVENT_COVER;
-                            }}
-                          />
-                          {b.caption && (
-                            <figcaption className="p-sm text-sm text-center text-muted">
-                              {b.caption}
-                            </figcaption>
-                          )}
-                        </figure>
-                      );
-                    })}
-                  </div>
-                </section>
-              )}
-
-              {/* Fallback Schedule / Timeline Blocks */}
-              {scheduleTimeline && scheduleTimeline.length > 0 && (
-                <section className="card timeline-card">
-                  <h2 className="section-title">{t('event.agenda_title', 'Lịch trình chi tiết (Agenda)')}</h2>
-                  <div className="timeline-flow">
-                    {scheduleTimeline.map((item, idx) => (
-                      <div key={idx} className="timeline-item">
-                        <div className="timeline-time-badge">{item.time}</div>
-                        <div className="timeline-body">
-                          <h4>{item.title}</h4>
-                          <p>{item.desc || item.description}</p>
-                        </div>
+            scheduleTimeline && scheduleTimeline.length > 0 && (
+              <section className="card timeline-card">
+                <h2 className="section-title">{t('event.agenda_title', 'Lịch trình chi tiết (Agenda)')}</h2>
+                <div className="timeline-flow">
+                  {scheduleTimeline.map((item, idx) => (
+                    <div key={idx} className="timeline-item">
+                      <div className="timeline-time-badge">{item.time}</div>
+                      <div className="timeline-body">
+                        <h4>{item.title}</h4>
+                        <p>{item.desc || item.description}</p>
                       </div>
-                    ))}
-                  </div>
-                </section>
-              )}
-            </>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )
           )}
 
           {/* Unified Event PDF Attachments */}

@@ -11,16 +11,12 @@ export const ImageUploader = ({
   label = 'Tải ảnh lên',
   hint = '',
   value,
-  initialUrl = '',
   onChange,
-  onUploadComplete,
   eventId = null,
   mediaType = null,
-  targetType = null,
   aspect = 'banner', // 'banner' (16:9) | 'cover' (4:3) | 'square' (1:1)
   maxWidth = 1920,
   maxHeight = 1080,
-  quality = 0.82,
   required = false,
 }) => {
   const [isDragging, setIsDragging] = useState(false);
@@ -40,19 +36,10 @@ export const ImageUploader = ({
     };
   }, [localPreview]);
 
-  // Support both canonical and backward-compatible props
-  const effectiveValue = value !== undefined && value !== null ? value : (initialUrl || '');
-  const effectiveMediaType = mediaType || targetType || (aspect === 'banner' ? 'banner' : 'cover');
+  const effectiveValue = value || '';
+  const effectiveMediaType = mediaType || (aspect === 'banner' ? 'banner' : 'cover');
   const effectiveAspect = aspect !== 'banner' ? aspect : (effectiveMediaType === 'cover' ? 'cover' : aspect);
-
-  const triggerChange = (url, metadata = null) => {
-    if (typeof onChange === 'function') {
-      onChange(url, metadata);
-    }
-    if (typeof onUploadComplete === 'function') {
-      onUploadComplete(url, metadata);
-    }
-  };
+  const triggerChange = (url, metadata = null) => onChange?.(url, metadata);
 
   const handleProcessFile = async (file) => {
     if (!file) return;

@@ -8,7 +8,6 @@ export const AnalyticsKpiCards = ({
   users = [],
   orders = [],
   stats = {},
-  eventPurchasesList = [],
 }) => {
   const attendeeCount = users.filter((u) => u.role === 'ATTENDEE').length;
   const organizerCount = users.filter((u) => u.role === 'ORGANIZER').length;
@@ -20,7 +19,7 @@ export const AnalyticsKpiCards = ({
     stats?.total_revenue ??
     stats?.gross_sales ??
     stats?.grossRevenue ??
-    (eventPurchasesList.reduce((acc, curr) => acc + (curr.revenue || 0), 0) || completedOrdersSum);
+    completedOrdersSum;
 
   return (
     <KpiStatGrid

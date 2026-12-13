@@ -1,8 +1,6 @@
 import { query } from '../config/db.js';
 import { httpError, requireEventOwner } from '../utils/http.js';
 
-const stripHtml = (str) => (typeof str === 'string' ? str.replace(/<[^>]*>/g, '') : str);
-
 const mapPromoRow = (r, ev) => {
   const defaultExp = ev?.start_date || new Date(new Date(r.created_at || Date.now()).getTime() + 30 * 24 * 60 * 60 * 1000).toISOString();
   const finalExp = r.expiry || r.expiry_date || r.expires_at || defaultExp;
@@ -34,7 +32,7 @@ class PromosService {
     const { code, discount_type = 'PERCENTAGE', discount_amount = 10, max_uses = 100, expires_at = null, expiry = null, expiry_date = null } = data;
 
     if (!code) throw httpError(400, 'Code is required');
-    const cleanCode = stripHtml(code).toUpperCase().trim();
+    const cleanCode = String(code).toUpperCase().trim();
     if (discount_amount <= 0 || (discount_type === 'PERCENTAGE' && discount_amount > 100)) {
       throw httpError(400, 'Invalid discount amount');
     }
@@ -108,7 +106,7 @@ class PromosService {
     const existing = checkRes.rows[0];
 
     const { code, discount_type, discount_amount, discount, max_uses, expires_at, expiry } = data;
-    const newCode = code ? stripHtml(code).toUpperCase().trim() : existing.code;
+    const newCode = code ? String(code).toUpperCase().trim() : existing.code;
     const newType = discount_type || existing.discount_type;
     const newDiscount = Number(discount_amount ?? discount ?? existing.discount);
     if (newDiscount <= 0 || (newType === 'PERCENTAGE' && newDiscount > 100)) {

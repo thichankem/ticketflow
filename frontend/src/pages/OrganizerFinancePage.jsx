@@ -6,6 +6,7 @@ import { useToast } from '../context/ToastContext';
 import { money, formatDateTime } from '../utils/display';
 import { Icon } from '../components/ui/Icon';
 import { VectorSpinner } from '../components/ui/VectorAnimation';
+import { PaymentMethodsGrid, PAYMENT_PROVIDER_META } from '../components/common/PaymentMethodsGrid';
 
 const POPULAR_VN_BANKS = [
   { code: 'VCB', bin: '970436', name: 'Vietcombank (TMCP Ngoại thương Việt Nam)' },
@@ -19,12 +20,6 @@ const POPULAR_VN_BANKS = [
   { code: 'STB', bin: '970403', name: 'Sacombank (TMCP Sài Gòn Thương Tín)' },
   { code: 'VIB', bin: '970441', name: 'VIB (TMCP Quốc tế Việt Nam)' },
 ];
-
-const PROVIDER_LABELS = {
-  VIETQR: { label: 'Chuyển khoản VietQR', badgeClass: 'badge-primary' },
-  VNPAY: { label: 'Cổng VNPay', badgeClass: 'badge-info' },
-  FREE: { label: 'Vé miễn phí (0 ₫)', badgeClass: 'badge-secondary' },
-};
 
 const STATUS_BADGE = {
   COMPLETED: { label: 'Thành công', badgeClass: 'badge-success' },
@@ -140,7 +135,7 @@ export const OrganizerFinancePage = () => {
       <div className="flex justify-between items-center flex-wrap gap-md">
         <div>
           <h1 className="text-2xl font-bold m-0 flex items-center gap-xs">
-            <Icon name="dollar-sign" size="lg" ariaHidden className="text-primary" />
+            <Icon name="dollar" size="lg" ariaHidden className="text-primary" />
             <span>Doanh thu, Đối soát &amp; Lịch sử giao dịch</span>
           </h1>
           <p className="text-sm muted m-0 mt-1">
@@ -180,19 +175,7 @@ export const OrganizerFinancePage = () => {
       </div>
 
       {/* Payment Method Breakdown */}
-      <div className="org-finance-methods-grid">
-        {methods.map((m) => (
-          <div key={m.provider} className="card org-finance-method-card">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-sm font-bold text-main">{m.label}</span>
-              <span className={`badge ${PROVIDER_LABELS[m.provider]?.badgeClass || 'badge-secondary'}`}>
-                {m.count} đơn
-              </span>
-            </div>
-            <div className="org-finance-method-amount">{money(m.amount, 'VND')}</div>
-          </div>
-        ))}
-      </div>
+      <PaymentMethodsGrid methods={methods} />
 
       {/* Payout Bank Settings + Transaction Ledger */}
       <div className="org-finance-split">
@@ -339,7 +322,7 @@ export const OrganizerFinancePage = () => {
                 </thead>
                 <tbody>
                   {transactions.map((tx) => {
-                    const pMeta = PROVIDER_LABELS[tx.provider] || { label: tx.provider, badgeClass: 'badge-secondary' };
+                    const pMeta = PAYMENT_PROVIDER_META[tx.provider] || { label: tx.provider, badgeClass: 'badge-secondary' };
                     const stMeta = STATUS_BADGE[tx.order_status] || STATUS_BADGE[tx.tx_status] || { label: tx.order_status, badgeClass: 'badge-secondary' };
                     return (
                       <tr key={`${tx.order_id}-${tx.transaction_reference}`}>

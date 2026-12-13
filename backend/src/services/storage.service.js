@@ -11,17 +11,12 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const LOCAL_UPLOADS_DIR = path.resolve(__dirname, '../../public/uploads');
 
-export const ALLOWED_IMAGE_MIME_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
+const ALLOWED_IMAGE_MIME_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 
-export const ALLOWED_MIME_TYPES = {
-  'event-docs': ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'],
-  'event-images': ALLOWED_IMAGE_MIME_TYPES,
-};
+const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024; // 10MB
+const MAX_IMAGE_PIXELS = 50 * 1000 * 1000; // 50 Megapixels (Decompression bomb protection)
 
-export const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024; // 10MB
-export const MAX_IMAGE_PIXELS = 50 * 1000 * 1000; // 50 Megapixels (Decompression bomb protection)
-
-export const IMAGE_DIMENSION_LIMITS = {
+const IMAGE_DIMENSION_LIMITS = {
   cover: { maxWidth: 1600, maxHeight: 1600 },
   banner: { maxWidth: 1920, maxHeight: 1080 },
   blog: { maxWidth: 1400, maxHeight: 1400 },
@@ -539,24 +534,6 @@ class StorageService {
     return data.publicUrl;
   }
 
-  /**
-   * Generates a signed URL for private bucket objects.
-   */
-  async createSignedUrl(bucket, filePath, expiresIn = 3600) {
-    const cleanPath = this.extractStoragePath(filePath);
-    if (!isSupabaseConfigured || !supabase) {
-      return `/uploads/${bucket}/${cleanPath}`;
-    }
-    const { data, error } = await supabase.storage.from(bucket).createSignedUrl(cleanPath, expiresIn);
-    if (error) {
-      throw new Error(`Failed to create signed URL: ${error.message}`);
-    }
-    return data.signedUrl;
-  }
-
-  /**
-   * Deletes a file from bucket.
-   */
   async deleteFile(bucket, filePath) {
     if (!filePath) return false;
     const cleanPath = this.extractStoragePath(filePath).replace(new RegExp(`^uploads/${bucket}/`), '');
@@ -572,71 +549,6 @@ class StorageService {
       return false;
     }
     return true;
-  }
-
-  /**
-   * Generic file upload (used for PDF brochures and attachments).
-   * Supports both (bucket, filePath, fileData, mimeType) and (bucket, fileBuffer, fileName, mimeType, user).
-   */
-  async uploadFile(bucket, p2, p3, p4 = 'application/pdf') {
-    if (!bucket) {
-      throw new Error('Bucket is required');
-    }
-
-    let filePath;
-    let buffer;
-    let mimeType = (p4 || 'application/pdf').toLowerCase();
-
-    if (Buffer.isBuffer(p2)) {
-      buffer = p2;
-      const safeName = (p3 || 'document.pdf').replace(/[^a-zA-Z0-9._-]/g, '_');
-      filePath = `docs/${Date.now()}-${safeName}`;
-    } else {
-      filePath = p2;
-      if (Buffer.isBuffer(p3)) {
-        buffer = p3;
-      } else if (typeof p3 === 'string') {
-        const cleanBase64 = p3.includes(';base64,') ? p3.split(';base64,')[1] : p3;
-        buffer = Buffer.from(cleanBase64, 'base64');
-      } else {
-        buffer = Buffer.from(p3 || '');
-      }
-    }
-
-    if (mimeType.startsWith('video/')) {
-      throw httpError(400, 'Video upload not allowed. System only supports PDF documents and images (PNG, JPEG, WebP).');
-    }
-
-    const allowed = ALLOWED_MIME_TYPES[bucket] || ALLOWED_MIME_TYPES['event-images'];
-    if (!allowed.includes(mimeType)) {
-      throw httpError(400, `File type ${mimeType} is not permitted in bucket ${bucket}. Allowed types: ${allowed.join(', ')}.`);
-    }
-
-    if (buffer.length > MAX_FILE_SIZE_BYTES) {
-      throw httpError(400, `File size (${Math.round(buffer.length / 1024 / 1024)}MB) exceeds max allowed limit (10MB)`);
-    }
-
-    // Magic bytes verification for PDF
-    if (mimeType === 'application/pdf') {
-      const isPdfMagic = buffer.length >= 5 && buffer.slice(0, 5).toString('ascii') === '%PDF-';
-      if (!isPdfMagic) throw httpError(400, 'File content is not valid PDF format');
-    }
-
-    const stored = await this._storeObject({
-      bucket,
-      storagePath: filePath,
-      buffer,
-      contentType: mimeType,
-      upsert: true,
-    });
-
-    return {
-      key: stored.path,
-      path: stored.path,
-      url: stored.publicUrl,
-      publicUrl: stored.publicUrl,
-      status: 'UPLOADED',
-    };
   }
 }
 

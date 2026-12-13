@@ -4,9 +4,10 @@ import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
-import { money, formatDateTime, eventCoverImage, SUPABASE_DEFAULT_EVENT_COVER, getStoredGuestToken, isWithinDateRange } from '../utils/display';
+import { money, formatDateTime, eventCoverImage, SUPABASE_DEFAULT_EVENT_COVER, getStoredGuestToken, isWithinDateRange, readLocalOrders, updateLocalOrder } from '../utils/display';
 import { matchesSearchTokens } from '../utils/location';
 import { HighlightText } from '../components/common/HighlightText';
+import { SearchInput } from '../components/common/FormControls';
 import { useWindowReturn } from '../utils/blocks';
 import { QrCodeSvg } from '../utils/qr';
 import { Modal } from '../components/Modal';
@@ -89,7 +90,6 @@ export const MyTicketsPage = () => {
   const [refunding, setRefunding] = useState(false);
   const [refundNotice, setRefundNotice] = useState(null);
   const [refundError, setRefundError] = useState(null);
-  const [actionError, setActionError] = useState(null);
 
   // Resume payment states for pending orders
   const [resumingOrderId, setResumingOrderId] = useState(null);
@@ -143,15 +143,8 @@ export const MyTicketsPage = () => {
         payment_method: simPaymentTarget.paymentMethod || 'VIETQR',
       });
       if (user?.id) {
-        try {
-          const storageKey = `tf_my_orders_${user.id}`;
-          const local = JSON.parse(localStorage.getItem(storageKey) || '[]');
-          const nextSt = status === 'FAILED' ? 'CANCELLED' : 'PAID';
-          localStorage.setItem(
-            storageKey,
-            JSON.stringify(local.map((o) => (String(o.id || o.order?.id) === String(targetOrder.id) ? { ...o, status: nextSt } : o)))
-          );
-        } catch {}
+        const nextSt = status === 'FAILED' ? 'CANCELLED' : 'PAID';
+        updateLocalOrder(user.id, targetOrder.id, (o) => ({ ...o, status: nextSt }));
       }
       setSimPaymentTarget(null);
       if (status === 'FAILED' || res?.cancelled) {
@@ -192,7 +185,7 @@ export const MyTicketsPage = () => {
     try {
       let fetched = [];
       try {
-        const res = await (api.orders.getMyOrders ? api.orders.getMyOrders() : api.get('/orders/my'));
+        const res = await api.orders.getMyOrders();
         fetched = Array.isArray(res) ? res : res?.orders || [];
       } catch (err) {
         if (err.status === 401 || err.message?.includes('Unauthorized') || err.message?.toLowerCase().includes('token')) {
@@ -206,8 +199,7 @@ export const MyTicketsPage = () => {
 
       // UI-22: Merge with user-scoped local orders stored from checkout
       try {
-        const storageKey = user?.id ? `tf_my_orders_${user.id}` : null;
-        const local = storageKey ? JSON.parse(localStorage.getItem(storageKey) || '[]') : [];
+        const local = user?.id ? readLocalOrders(user.id) : [];
         const existingIds = new Set(fetched.map((o) => String(o.id)));
         const unverifiedLocal = local.filter(
           (it) => (!it.user_id || Number(it.user_id) === Number(user?.id)) && !existingIds.has(String(it.id || it.order?.id))
@@ -324,8 +316,6 @@ export const MyTicketsPage = () => {
     [filteredHistoryOrders]
   );
 
-  const filteredPastOrders = filteredHistoryOrders; // Alias for tests
-
   const targetOrders =
     activeTab === 'ACTIVE'
       ? filteredActiveOrders
@@ -338,9 +328,7 @@ export const MyTicketsPage = () => {
     setRefunding(true);
     setRefundError(null);
     try {
-      const res = await (api.orders.refund
-        ? api.orders.refund(refundTargetOrder.id, { reason: refundReason })
-        : api.post(`/orders/${refundTargetOrder.id}/cancel`, { reason: refundReason }));
+      const res = await api.orders.refund(refundTargetOrder.id, { reason: refundReason });
 
       const returnedStatus = res?.status || res?.order?.status || res?.data?.status || 'REFUNDED';
       const refundTimestamp = returnedStatus === 'REFUNDED' ? (res?.refunded_at || new Date().toISOString()) : null;
@@ -356,15 +344,11 @@ export const MyTicketsPage = () => {
 
       // Update user-scoped localStorage with authoritative server status
       if (user?.id) {
-        const storageKey = `tf_my_orders_${user.id}`;
-        const local = JSON.parse(localStorage.getItem(storageKey) || '[]');
-        const updatedLocal = local.map((it) => {
-          if (String(it.order?.id || it.id) === String(refundTargetOrder.id)) {
-            return { ...it, status: returnedStatus, refundReason };
-          }
-          return it;
-        });
-        localStorage.setItem(storageKey, JSON.stringify(updatedLocal));
+        updateLocalOrder(user.id, refundTargetOrder.id, (it) => ({
+          ...it,
+          status: returnedStatus,
+          refundReason,
+        }));
       }
 
       if (returnedStatus === 'REFUNDED') {
@@ -377,7 +361,6 @@ export const MyTicketsPage = () => {
         toast.info(msg, 'Yêu cầu hoàn vé');
       }
       setRefundTargetOrder(null);
-      setActionError(null);
     } catch (err) {
       const errMsg = err.message || 'Chính sách sự kiện không cho phép hoàn hủy vé vào thời điểm này.';
       setRefundError(errMsg);
@@ -413,7 +396,7 @@ export const MyTicketsPage = () => {
           </span>
           <button
             type="button"
-            className="btn btn-outline btn-xs"
+            className="btn btn-secondary btn-xs"
             onClick={loadOrders}
           >
             Thử lại
@@ -424,18 +407,6 @@ export const MyTicketsPage = () => {
       {refundNotice && (
         <div className="alert alert-success">
           {refundNotice}
-        </div>
-      )}
-
-      {actionError && (
-        <div className="alert alert-error mb-125 flex items-center justify-between">
-          <span className="flex items-center gap-1.5">
-            <Icon name="alert-circle" size="xs" ariaHidden />
-            {actionError}
-          </span>
-          <button type="button" className="btn-close-alert flex items-center justify-center" onClick={() => setActionError(null)} aria-label="Đóng thông báo">
-            <Icon name="x" size="xs" ariaHidden />
-          </button>
         </div>
       )}
 
@@ -489,32 +460,17 @@ export const MyTicketsPage = () => {
           </div>
 
           {/* Search Box */}
-          <div className="search-box-compact min-w-240">
-            <span className="search-input-icon">
-              <Icon name="search" size="xs" ariaHidden />
-            </span>
-            <label htmlFor="mytickets-search-input" className="sr-only">Tìm kiếm vé và đơn hàng</label>
-            <input
-              id="mytickets-search-input"
-              type="search"
-              className="input input-sm"
-              placeholder={t('mytickets.search_placeholder', 'Tìm theo mã đơn, sự kiện, người tham dự...')}
-              aria-label={t('mytickets.search_placeholder', 'Tìm theo mã đơn, sự kiện, người tham dự...')}
-              value={orderSearch}
-              onChange={(e) => setOrderSearch(e.target.value)}
-            />
-            {orderSearch && (
-              <button
-                type="button"
-                className="search-clear-btn"
-                onClick={() => setOrderSearch('')}
-                title="Xóa tìm kiếm"
-                aria-label="Xóa tìm kiếm"
-              >
-                <Icon name="x" size="xs" ariaHidden />
-              </button>
-            )}
-          </div>
+          <SearchInput
+            id="mytickets-search-input"
+            value={orderSearch}
+            onChange={setOrderSearch}
+            placeholder={t('mytickets.search_placeholder', 'Tìm theo mã đơn, sự kiện, người tham dự...')}
+            ariaLabel={t('mytickets.search_placeholder', 'Tìm theo mã đơn, sự kiện, người tham dự...')}
+            wrapperClassName="search-box-compact min-w-240"
+            inputClassName="input input-sm"
+            clearClassName="search-clear-btn"
+            iconClassName="search-input-icon"
+          />
         </div>
       </div>
 

@@ -89,11 +89,6 @@ export default {
     return res.status(200).json(await ordersService.deleteAttendee(req.params.id, req.params.attendeeId, req.user));
   }),
 
-  checkInAttendee: asyncHandler(async (req, res) => {
-    const { barcode, ticket_code } = req.body;
-    return res.status(200).json(await ordersService.checkInAttendee(req.params.id, { barcode, ticket_code }, req.user));
-  }),
-
   getOrdersByEvent: asyncHandler(async (req, res) => {
     return res.status(200).json({ orders: await ordersService.getOrdersByEvent(req.params.id, req.user) });
   }),
@@ -117,18 +112,6 @@ export default {
       ipAddr: req.ip || req.connection?.remoteAddress || '127.0.0.1',
     });
     return res.status(200).json(result);
-  }),
-
-  getPaymentStatus: asyncHandler(async (req, res) => {
-    const order = await ordersService.getOrderById(req.params.id, req.user, extractSessionToken(req));
-    if (!order) return res.status(404).json({ error: 'Order not found' });
-    return res.status(200).json({
-      id: order.id,
-      status: order.status,
-      payment_status: order.payment_status,
-      payment_gateway: order.payment_gateway,
-      total: order.total_gross || order.total,
-    });
   }),
 
   simulatePayment: asyncHandler(async (req, res) => {
@@ -244,9 +227,5 @@ export default {
 
   getMyOrders: asyncHandler(async (req, res) => {
     return res.status(200).json({ orders: await ordersService.getUserOrders(req.user) });
-  }),
-
-  massRefund: asyncHandler(async (req, res) => {
-    return res.status(200).json(await ordersService.massRefundEvent(req.params.id, req.user));
   }),
 };

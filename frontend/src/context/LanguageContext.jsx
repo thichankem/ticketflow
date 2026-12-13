@@ -1,7 +1,6 @@
 import React, { createContext, useContext, useEffect } from 'react';
 
-export const DICTIONARY = {
-  // Navigation & Common Layouts
+const DICTIONARY = {
   'nav.explore': 'Khám phá',
   'nav.stars': 'Stars',
   'nav.my_tickets': 'Vé của tôi',
@@ -18,24 +17,16 @@ export const DICTIONARY = {
   'nav.notifications': 'Thông báo hộp thư',
   'nav.no_notifications': 'Chưa có thông báo mới nào',
   'role.attendee': 'Khách mua vé',
-
-  // Common Actions
   'action.apply': 'Áp dụng',
   'action.print': 'In biên lai / Lưu PDF',
-
-  // Home Page
   'home.search_placeholder': 'Tìm kiếm sự kiện theo tên, nghệ sĩ, địa điểm...',
   'home.featured_heading': 'Sự Kiện Nổi Bật',
   'home.upcoming_heading': 'Sự Kiện Sắp Diễn Ra',
   'home.view_all': 'Xem tất cả',
-
-  // Stars & Artists Discovery
   'stars.page_title': 'Khám Phá Stars & Nghệ Sĩ',
   'stars.search_placeholder': 'Tìm kiếm nghệ sĩ, ban nhạc, ca sĩ hoặc thể loại...',
   'stars.activity_schedule': 'Lịch hoạt động',
   'stars.empty_search': 'Không tìm thấy nghệ sĩ nào khớp với từ khóa tìm kiếm.',
-
-  // Event Details
   'event.about_title': 'Giới thiệu sự kiện',
   'event.agenda_title': 'Lịch trình sự kiện',
   'event.seatmap_title': 'Sơ đồ chỗ ngồi',
@@ -53,8 +44,6 @@ export const DICTIONARY = {
   'event.reserve_btn_empty': 'Vui lòng chọn vé',
   'event.reserve_btn_submitting': 'Đang xử lý đặt vé...',
   'event.recommended_title': 'Có thể bạn sẽ thích',
-
-  // Checkout Page
   'checkout.buyer_name': 'Họ và tên *',
   'checkout.buyer_email': 'Email nhận vé *',
   'checkout.buyer_phone': 'Số điện thoại *',
@@ -70,11 +59,7 @@ export const DICTIONARY = {
   'checkout.empty_title': 'Chưa chọn vé thanh toán',
   'checkout.empty_desc': 'Bạn chưa chọn vé hoặc phiên đặt vé đã hết hạn.',
   'checkout.empty_btn': 'Khám phá sự kiện',
-
-  // News
   'news.search_placeholder': 'Tìm kiếm bài viết theo tiêu đề, ban tổ chức, sự kiện...',
-
-  // Receipt Page
   'receipt.header_badge': 'Biên lai thanh toán',
   'receipt.headline': 'Biên lai thanh toán',
   'receipt.code_label': 'Mã biên lai:',
@@ -82,21 +67,9 @@ export const DICTIONARY = {
   'receipt.meta_event': 'SỰ KIỆN',
   'receipt.meta_buyer': 'NGƯỜI MUA VÉ',
   'receipt.meta_payment': 'THANH TOÁN',
-
-  // My Tickets Page
-  'tickets.tab_active': 'Vé Sắp Diễn Ra',
-  'tickets.tab_history': 'Lịch Sử Mua Hàng',
   'mytickets.tab_history': 'Lịch Sử Mua Hàng',
-  'tickets.search_placeholder': 'Tìm theo mã đơn, sự kiện, người tham dự...',
-
-  // Auth Pages
   'auth.login_title': 'Đăng Nhập',
   'auth.register_title': 'Đăng Ký Tài Khoản',
-  'auth.register_sub': '',
-  'auth.email': 'Địa Chỉ Email',
-  'auth.password': 'Mật Khẩu',
-
-  // Profile Page
   'profile.personal_info': 'Thông tin cá nhân',
   'profile.security_info': 'Đổi mật khẩu',
   'profile.name': 'Họ và tên *',
@@ -112,8 +85,6 @@ export const DICTIONARY = {
   'profile.changing_password_btn': 'Đang cập nhật...',
   'profile.update_success': 'Cập nhật thông tin hồ sơ thành công!',
   'profile.password_success': 'Đổi mật khẩu thành công!',
-
-  // Organizer & Admin
   'organizer.title': 'Studio Ban Tổ Chức',
   'organizer.tab_tiers': 'Hạng Vé',
   'organizer.tab_promos': 'Mã Giảm Giá',
@@ -124,14 +95,8 @@ export const DICTIONARY = {
   'admin.tab_reports': 'Báo cáo vi phạm',
 };
 
-const LanguageContext = createContext({
-  lang: 'vi',
-  isVi: true,
-  isEn: false,
-  setLang: () => {},
-  toggleLang: () => {},
-  t: (key, fallback = '') => DICTIONARY[key] || fallback || key,
-});
+const t = (key, fallback = '') => DICTIONARY[key] ?? (fallback || key);
+const LanguageContext = createContext({ t });
 
 export const LanguageProvider = ({ children }) => {
   useEffect(() => {
@@ -141,29 +106,7 @@ export const LanguageProvider = ({ children }) => {
     } catch {}
   }, []);
 
-  const t = (key, fallback = '') => {
-    if (DICTIONARY[key] !== undefined) {
-      return DICTIONARY[key];
-    }
-    return fallback || key;
-  };
-
-  return (
-    <LanguageContext.Provider
-      value={{
-        lang: 'vi',
-        isVi: true,
-        isEn: false,
-        setLang: () => {},
-        toggleLang: () => {},
-        t,
-      }}
-    >
-      {children}
-    </LanguageContext.Provider>
-  );
+  return <LanguageContext.Provider value={{ t }}>{children}</LanguageContext.Provider>;
 };
 
 export const useLanguage = () => useContext(LanguageContext);
-
-export default LanguageContext;

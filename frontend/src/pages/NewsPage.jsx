@@ -15,6 +15,7 @@ import {
 } from '../utils/display';
 import { Icon } from '../components/ui/Icon';
 import { VectorSpinner } from '../components/ui/VectorAnimation';
+import { Modal } from '../components/Modal';
 import { NewsPostForm } from '../components/news/NewsPostForm';
 import { HighlightText } from '../components/common/HighlightText';
 import { matchesSearchTokens } from '../utils/location';
@@ -36,7 +37,6 @@ export const NewsPage = () => {
   const [activeCategory, setActiveCategory] = useState(initialCategory);
   const [activeEventId, setActiveEventId] = useState(initialEventId);
   const [searchQuery, setSearchQuery] = useState(initialSearch);
-  const [submittedSearch, setSubmittedSearch] = useState(initialSearch);
 
   // Create Modal State
   const [showEditorModal, setShowEditorModal] = useState(false);
@@ -47,20 +47,8 @@ export const NewsPage = () => {
   useEffect(() => {
     setActiveCategory(searchParams.get('category') || 'ALL');
     setActiveEventId(searchParams.get('event_id') || '');
-    const q = searchParams.get('search') || '';
-    setSearchQuery(q);
-    setSubmittedSearch(q);
+    setSearchQuery(searchParams.get('search') || '');
   }, [searchParams]);
-
-  // Close editor modal on Escape
-  useEffect(() => {
-    if (!showEditorModal) return undefined;
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') setShowEditorModal(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [showEditorModal]);
 
   const fetchPosts = async () => {
     try {
@@ -107,14 +95,11 @@ export const NewsPage = () => {
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
-    const trimmed = searchQuery.trim();
-    setSubmittedSearch(trimmed);
-    updateUrlParams({ search: trimmed });
+    updateUrlParams({ search: searchQuery.trim() });
   };
 
   const handleClearSearch = () => {
     setSearchQuery('');
-    setSubmittedSearch('');
     updateUrlParams({ search: '' });
   };
 
@@ -125,7 +110,6 @@ export const NewsPage = () => {
 
   const handleResetAll = () => {
     setSearchQuery('');
-    setSubmittedSearch('');
     setActiveCategory('ALL');
     setActiveEventId('');
     setSearchParams({}, { replace: true });
@@ -136,7 +120,7 @@ export const NewsPage = () => {
     return posts.find((p) => String(p.event_id) === String(activeEventId))?.event_title || `Sự kiện #${activeEventId}`;
   }, [activeEventId, posts]);
 
-  const activeQuery = searchQuery.trim() || submittedSearch.trim();
+  const activeQuery = searchQuery.trim();
   const showFeaturedHero = filteredPosts.length > 1 && !activeQuery && activeCategory === 'ALL' && !activeEventId;
   const featuredPost = showFeaturedHero ? filteredPosts[0] : null;
   const gridPosts = showFeaturedHero ? filteredPosts.slice(1) : filteredPosts;
@@ -234,7 +218,7 @@ export const NewsPage = () => {
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <Link to={`/events/${activeEventId}`} className="btn btn-outline btn-xs">
+              <Link to={`/events/${activeEventId}`} className="btn btn-secondary btn-xs">
                 Xem sự kiện
               </Link>
               <button type="button" className="btn btn-secondary btn-xs" onClick={handleClearEventFilter}>
@@ -447,48 +431,26 @@ export const NewsPage = () => {
       )}
 
       {/* CREATE POST MODAL */}
-      {showEditorModal && (
-        <div className="news-editor-backdrop" onClick={() => setShowEditorModal(false)}>
-          <div
-            className="news-editor-modal news-editor-modal-wide card"
-            onClick={(e) => e.stopPropagation()}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="editor-modal-title"
-          >
-            <div className="modal-header flex items-center justify-between pb-3 border-b">
-              <h2 id="editor-modal-title" className="text-lg font-bold m-0 flex items-center gap-2">
-                <Icon name="newspaper" size="sm" className="text-primary" ariaHidden />
-                <span>Đăng Bài Viết Tin Tức Mới</span>
-              </h2>
-              <button
-                type="button"
-                className="btn-modal-close"
-                onClick={() => setShowEditorModal(false)}
-                aria-label="Đóng hộp thoại"
-              >
-                <Icon name="close" size="sm" ariaHidden />
-              </button>
-            </div>
-
-            <div className="news-editor-modal-scroll">
-              <NewsPostForm
-                compact
-                onCancel={() => setShowEditorModal(false)}
-                onSuccess={(createdPost) => {
-                  setShowEditorModal(false);
-                  toast.success('Đã đăng bài viết mới thành công!', 'Tin tức');
-                  if (createdPost?.id) {
-                    navigate(`/news/${createdPost.id}`);
-                  } else {
-                    fetchPosts();
-                  }
-                }}
-              />
-            </div>
-          </div>
-        </div>
-      )}
+      <Modal
+        isOpen={showEditorModal}
+        onClose={() => setShowEditorModal(false)}
+        title="Đăng Bài Viết Tin Tức Mới"
+        size="xl"
+      >
+        <NewsPostForm
+          compact
+          onCancel={() => setShowEditorModal(false)}
+          onSuccess={(createdPost) => {
+            setShowEditorModal(false);
+            toast.success('Đã đăng bài viết mới thành công!', 'Tin tức');
+            if (createdPost?.id) {
+              navigate(`/news/${createdPost.id}`);
+            } else {
+              fetchPosts();
+            }
+          }}
+        />
+      </Modal>
     </div>
   );
 };

@@ -5,6 +5,7 @@ import { useAuth } from './context/AuthContext';
 import AttendeeLayout from './components/AttendeeLayout';
 import OrganizerLayout from './components/OrganizerLayout';
 import AdminLayout from './components/AdminLayout';
+import { RolePortalLayout } from './components/common/RolePortalLayout';
 
 const HomePage = lazy(() => import('./pages/HomePage'));
 const EventsPage = lazy(() => import('./pages/EventsPage'));
@@ -120,29 +121,6 @@ const RoleGate = ({ allowedRoles, title, children }) => {
   );
 };
 
-/**
- * Role-aware layout for /news and /news/:id:
- * Keeps the active role's header (Organizer / Admin) unless ?public=1 is explicitly requested
- * to preview the unauthenticated public guest view.
- */
-const NewsPortalLayout = ({ children }) => {
-  const { user } = useAuth();
-  const location = useLocation();
-  const params = new URLSearchParams(location.search);
-  const isPublicGuestPreview = params.get('public') === '1';
-
-  if (isPublicGuestPreview) {
-    return <AttendeeLayout forceGuest>{children}</AttendeeLayout>;
-  }
-  if (user?.role === 'ORGANIZER') {
-    return <OrganizerLayout>{children}</OrganizerLayout>;
-  }
-  if (user?.role === 'ADMIN') {
-    return <AdminLayout>{children}</AdminLayout>;
-  }
-  return <AttendeeLayout>{children}</AttendeeLayout>;
-};
-
 export function App() {
   return (
     <>
@@ -194,17 +172,17 @@ export function App() {
         <Route
           path="/news"
           element={
-            <NewsPortalLayout>
+            <RolePortalLayout allowPublicPreview>
               <NewsPage />
-            </NewsPortalLayout>
+            </RolePortalLayout>
           }
         />
         <Route
           path="/news/:id"
           element={
-            <NewsPortalLayout>
+            <RolePortalLayout allowPublicPreview>
               <NewsDetailPage />
-            </NewsPortalLayout>
+            </RolePortalLayout>
           }
         />
         <Route
@@ -226,10 +204,6 @@ export function App() {
               </AttendeeLayout>
             </RoleGate>
           }
-        />
-        <Route
-          path="/orders"
-          element={<Navigate to="/my-tickets" replace />}
         />
         <Route
           path="/receipt/:id"
@@ -332,10 +306,6 @@ export function App() {
               </RoleGate>
             </OrganizerLayout>
           }
-        />
-        <Route
-          path="/organizer/create"
-          element={<Navigate to="/organizer/events/new" replace />}
         />
 
         {/* ============================================================== */}
