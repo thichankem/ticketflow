@@ -121,8 +121,8 @@ if (!isServerlessRuntime) {
   app.use('/uploads', express.static(publicUploadsPath));
 }
 
-// Serve static compiled frontend assets if available locally
-if (fs.existsSync(distPath)) {
+// Serve static compiled frontend assets when running locally outside serverless
+if (!isServerlessRuntime && fs.existsSync(distPath)) {
   app.use(express.static(distPath));
 
   app.get('*', (req, res, next) => {

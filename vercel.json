@@ -1,6 +1,22 @@
 {
-  "version": 2,
-  "outputDirectory": "frontend/dist",
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": "frontend",
+      "framework": "vite",
+      "rewrites": [
+        {
+          "source": "/(.*)",
+          "destination": "/index.html"
+        }
+      ]
+    },
+    "backend": {
+      "root": "backend",
+      "framework": "express",
+      "entrypoint": "src/app.js"
+    }
+  },
   "headers": [
     {
       "source": "/(.*)",
@@ -17,20 +33,21 @@
       ]
     }
   ],
-  "crons": [
-    {
+  "schedules": {
+    "reconcile-refunds": {
+      "schedule": "0 0 * * *",
       "path": "/api/cron/reconcile-refunds",
-      "schedule": "0 0 * * *"
+      "requestMethod": "GET"
     }
-  ],
+  },
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "/api/index.js"
+      "destination": { "service": "backend" }
     },
     {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
+      "source": "/(.*)",
+      "destination": { "service": "frontend" }
     }
   ]
 }
