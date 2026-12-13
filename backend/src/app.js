@@ -54,8 +54,8 @@ app.use(
 );
 
 // CORS configuration with strict domain allowlist (SEC-03 remediation)
-const allowedOrigins = process.env.CORS_ALLOWED_ORIGINS
-  ? process.env.CORS_ALLOWED_ORIGINS.split(',').map((o) => o.trim())
+const envAllowedOrigins = process.env.CORS_ALLOWED_ORIGINS
+  ? process.env.CORS_ALLOWED_ORIGINS.split(',').map((o) => o.trim()).filter(Boolean)
   : [
       'http://localhost:3000',
       'http://localhost:5173',
@@ -66,6 +66,18 @@ const allowedOrigins = process.env.CORS_ALLOWED_ORIGINS
       'http://127.0.0.1:5174',
       'http://127.0.0.1:5175',
     ];
+
+const vercelOrigins = [
+  process.env.FRONTEND_URL,
+  process.env.APP_URL,
+  process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null,
+  process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL}` : null,
+  process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : null,
+].filter(Boolean);
+
+const allowedOrigins = Array.from(new Set([...envAllowedOrigins, ...vercelOrigins]));
 
 app.use(cors({
   origin: (origin, callback) => {
@@ -99,8 +111,15 @@ app.use(sanitizerMiddleware);
 app.use('/api', apiRouter);
 
 // Serve local upload fallback when running locally without external object storage
-fs.mkdirSync(publicUploadsPath, { recursive: true });
-app.use('/uploads', express.static(publicUploadsPath));
+const isServerlessRuntime = Boolean(
+  process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME
+);
+if (!isServerlessRuntime) {
+  fs.mkdirSync(publicUploadsPath, { recursive: true });
+  app.use('/uploads', express.static(publicUploadsPath));
+} else if (fs.existsSync(publicUploadsPath)) {
+  app.use('/uploads', express.static(publicUploadsPath));
+}
 
 // Serve static compiled frontend assets if available locally
 if (fs.existsSync(distPath)) {
