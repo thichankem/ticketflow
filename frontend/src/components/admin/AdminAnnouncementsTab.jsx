@@ -1,6 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { api } from '../../services/api';
 import { formatDate } from '../../utils/display';
+import { matchesSearchTokens } from '../../utils/location';
+import { HighlightText } from '../common/HighlightText';
 import { Modal } from '../Modal';
 import { ConfirmModal } from '../common/ConfirmModal';
 import { SearchInput } from '../common/FormControls';
@@ -30,9 +32,8 @@ export const AdminAnnouncementsTab = ({ announcements = [], onReload, notify }) 
   const [submitting, setSubmitting] = useState(false);
 
   const filteredAnnouncements = useMemo(() => {
-    const q = search.toLowerCase();
     return announcements.filter((a) => {
-      const matchesSearch = !q || (a.title || '').toLowerCase().includes(q) || (a.message || '').toLowerCase().includes(q);
+      const matchesSearch = matchesSearchTokens(search, [a.title, a.message, a.id != null ? String(a.id) : '']);
       const matchesType = typeFilter === 'ALL' || a.type === typeFilter;
       const matchesRole = roleFilter === 'ALL' || (a.target_role || 'ALL') === roleFilter;
       return matchesSearch && matchesType && matchesRole;
@@ -164,9 +165,11 @@ export const AdminAnnouncementsTab = ({ announcements = [], onReload, notify }) 
                     <td><span className="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">#{a.id}</span></td>
                     <td><span className={`badge ${typeInfo.cls} text-xs font-medium`}>{typeInfo.label}</span></td>
                     <td>
-                      <div className="font-semibold text-sm text-slate-900 dark:text-slate-100">{a.title}</div>
+                      <div className="font-semibold text-sm text-slate-900 dark:text-slate-100">
+                        <HighlightText text={a.title} query={search} />
+                      </div>
                       <div className="text-xs text-slate-600 dark:text-slate-400 mt-1 line-clamp-2" style={{ maxWidth: '520px', lineHeight: '1.4' }}>
-                        {a.message}
+                        <HighlightText text={a.message} query={search} />
                       </div>
                     </td>
                     <td><span className={`badge ${roleInfo.cls} text-xs font-medium`}>{roleInfo.label}</span></td>

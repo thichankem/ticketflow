@@ -6,6 +6,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
 import { money, formatDateTime, formatFollowers, starAvatarImage, starCoverImage, eventCoverImage, SUPABASE_DEFAULT_STAR_COVER, SUPABASE_DEFAULT_STAR_AVATAR, SUPABASE_DEFAULT_EVENT_COVER } from '../utils/display';
 import { Icon } from '../components/ui/Icon';
+import { eventProvinceLabel } from '../utils/location';
 import { VectorSpinner } from '../components/ui/VectorAnimation';
 
 export const StarDetailPage = () => {
@@ -415,12 +416,18 @@ export const StarDetailPage = () => {
                           <Link to={`/events/${ev.id || 1}`}>{ev.title}</Link>
                         </h3>
 
-                        {ev.location && (
+                        {(ev.location || ev.province || ev.province_code) && (
                           <div className="organizer-event-location">
                             <Icon name="location" size={13} className="organizer-event-location-icon" ariaHidden />
-                            <span className="organizer-event-location-text">{ev.location}</span>
+                            <span className="organizer-event-location-text">{eventProvinceLabel(ev)}</span>
                           </div>
                         )}
+
+                        <p className="organizer-event-excerpt">
+                          {ev.summary || ev.description
+                            ? (ev.summary || ev.description).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 150)
+                            : 'Xem thông tin chương trình, thời gian check-in và các hạng vé đang mở bán.'}
+                        </p>
 
                         <div className="organizer-event-card-footer">
                           <div className="organizer-event-price-col">

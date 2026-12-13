@@ -6,8 +6,8 @@ import { useAuth } from '../context/AuthContext';
 import { useBooking } from '../context/BookingContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
-import { formatRange, money, toneClass, eventCoverImage, mergePdfAttachments, EVENT_CATEGORIES, SUPABASE_DEFAULT_EVENT_COVER } from '../utils/display';
-import { getDistanceInfo } from '../utils/location';
+import { formatRange, money, toneClass, eventCoverImage, mergePdfAttachments, EVENT_CATEGORIES, SUPABASE_DEFAULT_EVENT_COVER, getNewsCategoryMeta, newsCoverImage, getNewsFallbackCover, formatRelativeTime } from '../utils/display';
+import { getDistanceInfo, eventProvinceLabel } from '../utils/location';
 import { Icon } from '../components/ui/Icon';
 import { VectorSpinner } from '../components/ui/VectorAnimation';
 import SliderSection, { EventSliderCard } from '../components/SliderSection';
@@ -19,9 +19,21 @@ export const EventDetailsPage = () => {
   const { t } = useLanguage();
   const toast = useToast();
   const { user, isAuthenticated } = useAuth();
-  const { selectedTickets, updateQuantity, applyPromoCode, reserveTickets, promoCode, discountAmount, total } = useBooking();
+  const {
+    selectedEventId,
+    selectedTickets,
+    updateQuantity,
+    applyPromoCode,
+    reserveTickets,
+    promoCode,
+    discountAmount,
+    total,
+    activeOrder,
+    remainingSeconds,
+  } = useBooking();
 
   const [event, setEvent] = useState(null);
+  const [eventNews, setEventNews] = useState([]);
   const [recommendations, setRecommendations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -32,7 +44,8 @@ export const EventDetailsPage = () => {
   const [previewDoc, setPreviewDoc] = useState(null);
   const [seatMapImgError, setSeatMapImgError] = useState(false);
 
-  const userProvince = localStorage.getItem('tf_user_province') || 'Hà Nội';
+  const userProvince = localStorage.getItem('tf_user_province');
+  const distanceOriginProvince = userProvince && userProvince !== 'ALL' ? userProvince : 'Hà Nội';
 
   useEffect(() => {
     let isMounted = true;
@@ -49,6 +62,15 @@ export const EventDetailsPage = () => {
         if (isMounted) {
           const ev = res.event || res;
           setEvent(ev);
+
+          // Fetch organizer news & updates linked to this event
+          api.news.list({ event_id: id, limit: 4 })
+            .then((newsRes) => {
+              if (isMounted) setEventNews(Array.isArray(newsRes?.posts) ? newsRes.posts : []);
+            })
+            .catch(() => {
+              if (isMounted) setEventNews([]);
+            });
 
           // Fetch recommended events (Có thể bạn sẽ thích)
           try {
@@ -115,7 +137,15 @@ export const EventDetailsPage = () => {
     }
   };
 
-  const totalTicketsSelected = selectedTickets.reduce((sum, item) => sum + item.quantity, 0);
+  const isCurrentEventSelection =
+    selectedEventId === null || Number(selectedEventId) === Number(id);
+  const eventSelectedTickets = isCurrentEventSelection ? selectedTickets : [];
+  const totalTicketsSelected = eventSelectedTickets.reduce((sum, item) => sum + item.quantity, 0);
+  const effectiveDiscount = isCurrentEventSelection ? discountAmount : 0;
+  const effectiveTotal = isCurrentEventSelection ? total : 0;
+  const isEventEnded = Boolean(
+    event?.end_date && !isNaN(new Date(event.end_date).getTime()) && new Date(event.end_date).getTime() <= Date.now()
+  );
 
   const handleReserve = async () => {
     if (user?.role === 'ORGANIZER') {
@@ -127,11 +157,19 @@ export const EventDetailsPage = () => {
       navigate(`/login?redirect=${encodeURIComponent(`/events/${id}`)}`);
       return;
     }
+    if (isEventEnded) {
+      toast.info('Sự kiện này đã kết thúc mở bán vé.', 'Sự kiện đã kết thúc');
+      return;
+    }
     if (totalTicketsSelected === 0) return;
     try {
       setReserving(true);
       setError(null);
-      await reserveTickets(id);
+      await reserveTickets(id, {
+        title: event?.title,
+        location: event?.location,
+        starts_at: event?.starts_at || event?.start_date,
+      });
       toast.success('Đã giữ vé thành công! Chuyển sang thanh toán...', 'Giữ chỗ vé');
       navigate('/checkout');
     } catch (err) {
@@ -145,9 +183,10 @@ export const EventDetailsPage = () => {
 
   // Distance computation
   const distInfo = useMemo(() => {
-    if (!event?.location) return null;
-    return getDistanceInfo(userProvince, event.location);
-  }, [event?.location, userProvince]);
+    const locForDist = event?.province || event?.province_code || event?.location;
+    if (!locForDist) return null;
+    return getDistanceInfo(distanceOriginProvince, locForDist);
+  }, [event?.province, event?.province_code, event?.location, distanceOriginProvince]);
 
   // Dynamic content blocks from payload
   const contentBlocks = useMemo(() => {
@@ -244,7 +283,7 @@ export const EventDetailsPage = () => {
               </span>
             )}
             <span>{formatRange(event)}</span>
-            {event.location && <span>{event.location}</span>}
+            <span>{eventProvinceLabel(event)}</span>
           </div>
         </div>
       </header>
@@ -330,6 +369,109 @@ export const EventDetailsPage = () => {
             onPreview={setPreviewDoc}
           />
 
+          {/* Event-linked News & Updates from Organizer */}
+          {eventNews.length > 0 && (
+            <section className="card event-news-updates-card" aria-label="Cập nhật và tin tức từ Ban tổ chức">
+              <div className="event-news-updates-header">
+                <div>
+                  <h2 className="section-title m-0">Cập nhật &amp; Tin tức từ Ban tổ chức</h2>
+                  <p className="text-xs text-muted m-0 mt-1">
+                    Thông báo mới nhất, lịch trình và cẩm nang dành cho người tham dự sự kiện này.
+                  </p>
+                </div>
+                <Link to={`/news?event_id=${id}`} className="tkb-view-all-link flex items-center gap-1">
+                  <span>Xem tất cả</span>
+                  <Icon name="arrow-right" size="xs" ariaHidden />
+                </Link>
+              </div>
+
+              <div className="event-news-updates-list">
+                {eventNews.slice(0, 3).map((post) => {
+                  const catMeta = getNewsCategoryMeta(post.category);
+                  return (
+                    <Link key={post.id} to={`/news/${post.id}`} className="event-news-update-item">
+                      <div className="event-news-update-thumb-wrap">
+                        <img
+                          src={newsCoverImage(post)}
+                          alt={post.title}
+                          className="event-news-update-thumb"
+                          loading="lazy"
+                          onError={(e) => {
+                            e.currentTarget.onerror = null;
+                            e.currentTarget.src = getNewsFallbackCover(post);
+                          }}
+                        />
+                      </div>
+                      <div className="event-news-update-copy">
+                        <div className="event-news-update-meta">
+                          <span className={`badge ${catMeta.tone || 'badge-primary'}`}>{catMeta.label}</span>
+                          <span>{formatRelativeTime(post.created_at, true)}</span>
+                        </div>
+                        <h3 className="event-news-update-title">{post.title}</h3>
+                        {(post.summary || post.content) && (
+                          <p className="event-news-update-summary">{post.summary || post.content}</p>
+                        )}
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          {/* Venue & Directions Card */}
+          <section className="card event-venue-detail-card" aria-label="Địa điểm tổ chức và chỉ đường">
+            <div className="event-venue-header">
+              <div>
+                <h2 className="section-title m-0">Địa điểm tổ chức</h2>
+                <p className="event-venue-name">
+                  {event.venue_name || event.location_name || event.location || 'Đang cập nhật địa điểm'}
+                </p>
+              </div>
+              {event.location && (
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.map_query || event.location)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary btn-sm inline-flex items-center gap-1.5"
+                >
+                  <Icon name="map-pin" size="xs" ariaHidden />
+                  <span>Mở Google Maps</span>
+                </a>
+              )}
+            </div>
+
+            <div className="event-venue-meta-grid">
+              <div className="event-venue-row">
+                <Icon name="location" size="sm" className="text-primary shrink-0" ariaHidden />
+                <div>
+                  <span className="event-venue-label">Địa chỉ đầy đủ</span>
+                  <div className="event-venue-val">{event.location || 'Đang cập nhật'}</div>
+                </div>
+              </div>
+
+              {event.checkin_note && (
+                <div className="event-venue-row">
+                  <Icon name="info" size="sm" className="text-primary shrink-0" ariaHidden />
+                  <div>
+                    <span className="event-venue-label">Lưu ý cổng vào &amp; Gửi xe</span>
+                    <div className="event-venue-val">{event.checkin_note}</div>
+                  </div>
+                </div>
+              )}
+
+              {distInfo?.label && (
+                <div className="event-venue-row">
+                  <Icon name="compass" size="sm" className="text-primary shrink-0" ariaHidden />
+                  <div>
+                    <span className="event-venue-label">Ước tính từ vị trí của bạn ({distanceOriginProvince})</span>
+                    <div className="event-venue-val">{distInfo.label}</div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </section>
+
           {/* Open Seating & Venue Layout */}
           <section className="card seatmap-card">
             <h2 className="section-title">{t('event.seatmap_title', 'Sơ đồ phân khu & Không gian')}</h2>
@@ -391,13 +533,22 @@ export const EventDetailsPage = () => {
               <h2 className="panel-title">{t('event.sidebar_title', 'Chọn hạng vé & Số lượng')}</h2>
             </div>
 
+            {activeOrder?.id && remainingSeconds > 0 && Number(activeOrder.event_id) !== Number(id) && (
+              <div className="alert alert-info mb-3" style={{ fontSize: '0.84rem' }}>
+                Bạn đang có một phiên giữ vé chưa thanh toán cho sự kiện khác.{' '}
+                <Link to="/checkout" style={{ fontWeight: 700, color: 'var(--primary)' }}>
+                  Tiếp tục thanh toán →
+                </Link>
+              </div>
+            )}
+
             <div className="tier-selection-stack">
               {(!event.ticket_tiers || event.ticket_tiers.length === 0) && (
                 <p className="muted">{t('event.no_tiers', 'Hiện chưa có hạng vé nào được mở bán.')}</p>
               )}
 
               {event.ticket_tiers?.map((tier) => {
-                const selectedItem = selectedTickets.find((it) => it.tier.id === tier.id);
+                const selectedItem = eventSelectedTickets.find((it) => it.tier.id === tier.id);
                 const currentQty = selectedItem ? selectedItem.quantity : 0;
                 const isSoldOut = tier.remaining_quantity <= 0;
 
@@ -422,7 +573,7 @@ export const EventDetailsPage = () => {
                       </div>
                     </div>
 
-                    {!isSoldOut && (
+                    {!isSoldOut && !isEventEnded && (
                       <div className="tier-qty-controls">
                         <label className="qty-label" htmlFor={`tier-select-${tier.id}`}>
                           Số lượng vé:
@@ -432,7 +583,7 @@ export const EventDetailsPage = () => {
                           className="select select-compact"
                           value={currentQty}
                           aria-label={`Số lượng vé cho hạng vé ${tier.name || tier.title}`}
-                          onChange={(e) => updateQuantity(tier, e.target.value)}
+                          onChange={(e) => updateQuantity(tier, e.target.value, event.id)}
                         >
                           <option value="0">0 vé</option>
                           {Array.from(
@@ -476,16 +627,16 @@ export const EventDetailsPage = () => {
 
             {/* Real-time Order Summary */}
             <div className="order-summary-block">
-              {discountAmount > 0 && (
+              {effectiveDiscount > 0 && (
                 <div className="summary-line discount-line">
                   <span>Mã giảm giá ({promoCode}):</span>
-                  <strong>−{money(discountAmount)}</strong>
+                  <strong>−{money(effectiveDiscount)}</strong>
                 </div>
               )}
               <div className="summary-line total-line">
                 <span>{t('event.total_label', 'Tổng cộng')} ({totalTicketsSelected} vé):</span>
                 <span className={`grand-total ${totalTicketsSelected === 0 ? 'is-empty' : ''}`}>
-                  {totalTicketsSelected === 0 ? '0 ₫' : money(total)}
+                  {totalTicketsSelected === 0 ? '0 ₫' : money(effectiveTotal)}
                 </span>
               </div>
             </div>
@@ -493,10 +644,12 @@ export const EventDetailsPage = () => {
             <button
               type="button"
               className="btn btn-primary btn-block btn-lg"
-              disabled={totalTicketsSelected === 0 || reserving}
+              disabled={totalTicketsSelected === 0 || reserving || isEventEnded}
               onClick={handleReserve}
             >
-              {reserving ? (
+              {isEventEnded ? (
+                <span>Sự kiện đã kết thúc</span>
+              ) : reserving ? (
                 <span>{t('event.reserve_btn_submitting', 'Đang xử lý...')}</span>
               ) : !isAuthenticated ? (
                 <span>

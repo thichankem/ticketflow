@@ -10,6 +10,25 @@ const blocksToPlainText = (blocks, fallback) =>
     .filter(Boolean)
     .join('\n\n') || fallback;
 
+const POST_SELECT_FIELDS = `
+  p.*,
+  e.title AS event_title,
+  e.category AS event_category,
+  e.location AS event_location,
+  e.start_date AS event_date,
+  e.end_date AS event_end_date,
+  e.status AS event_status,
+  e.cover AS event_cover,
+  (
+    SELECT MIN(t.price)
+    FROM ticket_tiers t
+    WHERE t.event_id = e.id AND COALESCE(t.is_hidden, false) = false
+  ) AS event_min_price,
+  TRIM(CONCAT(COALESCE(u.first_name, ''), ' ', COALESCE(u.last_name, ''))) AS user_name,
+  u.email AS user_email,
+  u.role AS author_role
+`;
+
 class NewsService {
   getDefaultCover(_category = null, id = 1) {
     const num = Number(id);
@@ -18,12 +37,19 @@ class NewsService {
   }
 
   _formatPostRow(r, extra = {}) {
+    const minPriceRaw = extra.event_min_price !== undefined ? extra.event_min_price : r.event_min_price;
+    const eventMinPrice = minPriceRaw !== null && minPriceRaw !== undefined ? Number(minPriceRaw) : null;
+    const resolvedEventCover = resolveImageUrl(r.event_cover) || null;
+    const resolvedCover = resolveImageUrl(r.cover_image) || resolvedEventCover || this.getDefaultCover(r.category, r.id);
+
     return {
       ...r,
       ...extra,
       id: Number(r.id),
-      cover_image: resolveImageUrl(r.cover_image) || this.getDefaultCover(r.category, r.id),
+      cover_image: resolvedCover,
       event_id: r.event_id ? Number(r.event_id) : null,
+      event_cover: resolvedEventCover,
+      event_min_price: Number.isFinite(eventMinPrice) ? eventMinPrice : null,
       author_id: r.author_id ? Number(r.author_id) : null,
       views_count: Number(r.views_count || 0),
       is_pinned: Boolean(r.is_pinned),
@@ -33,13 +59,45 @@ class NewsService {
     };
   }
 
+  async _fetchPostRowById(numId) {
+    const res = await query(
+      `SELECT ${POST_SELECT_FIELDS}
+       FROM news_posts p
+       LEFT JOIN events e ON p.event_id = e.id AND e.deleted_at IS NULL
+       LEFT JOIN users u ON p.author_id = u.id
+       WHERE p.id = $1`,
+      [numId]
+    );
+    if (!res?.rows?.length) throw httpError(404, 'Bài viết không tồn tại hoặc đã bị xóa');
+    return this._formatPostRow(res.rows[0]);
+  }
+
+  async _assertLinkedEventAccess(eventId, currentUser) {
+    if (!eventId) return null;
+    const numEventId = Number(eventId);
+    if (!numEventId) throw httpError(400, 'ID sự kiện liên kết không hợp lệ');
+    const evRes = await query(
+      'SELECT id, title, account_id FROM events WHERE id = $1 AND deleted_at IS NULL',
+      [numEventId]
+    );
+    if (!evRes?.rows?.length) {
+      throw httpError(404, 'Sự kiện liên kết không tồn tại');
+    }
+    const ev = evRes.rows[0];
+    if (
+      currentUser?.role !== 'ADMIN' &&
+      Number(ev.account_id) !== Number(currentUser?.account_id || 1)
+    ) {
+      throw httpError(403, 'Bạn chỉ có thể gắn tin tức với sự kiện do mình tổ chức');
+    }
+    return ev;
+  }
+
   async getPosts({ category, search, eventId, authorId, limit = 20, page = 1 } = {}) {
     let sql = `
-      SELECT p.*, e.title AS event_title, e.category AS event_category, e.location AS event_location,
-        TRIM(CONCAT(COALESCE(u.first_name, ''), ' ', COALESCE(u.last_name, ''))) AS user_name,
-        u.email AS user_email, u.role AS author_role
+      SELECT ${POST_SELECT_FIELDS}
       FROM news_posts p
-      LEFT JOIN events e ON p.event_id = e.id
+      LEFT JOIN events e ON p.event_id = e.id AND e.deleted_at IS NULL
       LEFT JOIN users u ON p.author_id = u.id
       WHERE 1=1
     `;
@@ -59,7 +117,7 @@ class NewsService {
       params.push(Number(authorId));
     }
     if (search && search.trim()) {
-      sql += ` AND (p.title ILIKE $${idx} OR p.summary ILIKE $${idx} OR p.content ILIKE $${idx} OR p.author_name ILIKE $${idx})`;
+      sql += ` AND (p.title ILIKE $${idx} OR p.summary ILIKE $${idx} OR p.content ILIKE $${idx} OR p.author_name ILIKE $${idx} OR e.title ILIKE $${idx})`;
       params.push(`%${search.trim()}%`);
       idx++;
     }
@@ -78,22 +136,21 @@ class NewsService {
     if (!numId) throw httpError(400, 'ID bài viết không hợp lệ');
 
     await query('UPDATE news_posts SET views_count = views_count + 1 WHERE id = $1', [numId]).catch(() => {});
-    const res = await query(
-      `SELECT p.*, e.title AS event_title, e.category AS event_category, e.location AS event_location, e.start_date AS event_date,
-         TRIM(CONCAT(COALESCE(u.first_name, ''), ' ', COALESCE(u.last_name, ''))) AS user_name,
-         u.email AS user_email, u.role AS author_role
-       FROM news_posts p
-       LEFT JOIN events e ON p.event_id = e.id
-       LEFT JOIN users u ON p.author_id = u.id
-       WHERE p.id = $1`,
-      [numId]
-    );
-    if (!res?.rows?.length) throw httpError(404, 'Bài viết không tồn tại hoặc đã bị xóa');
-    return this._formatPostRow(res.rows[0]);
+    return this._fetchPostRowById(numId);
   }
 
   async createPost(payload, currentUser) {
-    const { title, summary, content, category = 'ANNOUNCEMENT', cover_image, event_id, is_pinned, blocks = [], pdf_attachments = [] } = payload;
+    const {
+      title,
+      summary,
+      content,
+      category = 'ANNOUNCEMENT',
+      cover_image,
+      event_id,
+      is_pinned,
+      blocks = [],
+      pdf_attachments = [],
+    } = payload;
     if (!title?.trim()) throw httpError(400, 'Vui lòng nhập tiêu đề bài viết');
 
     const cleanBlocks = Array.isArray(blocks) ? blocks : [];
@@ -101,22 +158,21 @@ class NewsService {
     const cleanContent = (content || '').trim() || (cleanBlocks.length > 0 ? blocksToPlainText(cleanBlocks, title.trim()) : '');
     if (!cleanContent) throw httpError(400, 'Nội dung bài viết không được để trống');
 
-    const numEventId = event_id ? Number(event_id) : null;
-    const evRes = numEventId ? await query('SELECT title FROM events WHERE id = $1', [numEventId]).catch(() => null) : null;
-    const eventTitle = evRes?.rows?.[0]?.title || null;
+    const linkedEvent = await this._assertLinkedEventAccess(event_id, currentUser);
+    const numEventId = linkedEvent ? Number(linkedEvent.id) : null;
 
     const res = await query(
       `INSERT INTO news_posts (
          title, summary, content, category, cover_image, event_id,
          author_id, author_name, views_count, is_pinned, blocks, pdf_attachments, created_at, updated_at
        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 0, $9, $10, $11, NOW(), NOW())
-       RETURNING *`,
+       RETURNING id`,
       [
         title.trim(),
         summary ? summary.trim() : `${cleanContent.slice(0, 180)}...`,
         cleanContent,
         (category || 'ANNOUNCEMENT').toUpperCase(),
-        cover_image || null,
+        cover_image ? cover_image.trim() : null,
         numEventId,
         currentUser ? Number(currentUser.id) : null,
         currentUser?.name || currentUser?.email?.split('@')[0] || 'Ban Tổ Chức',
@@ -125,14 +181,24 @@ class NewsService {
         JSON.stringify(cleanAttachments),
       ]
     );
-    return this._formatPostRow(res.rows[0], { event_title: eventTitle });
+    return this._fetchPostRowById(Number(res.rows[0].id));
   }
 
   async updatePost(id, updates, currentUser) {
     const numId = Number(id);
-    const existing = await this.getPostById(numId);
+    const existing = await this._fetchPostRowById(numId);
     if (currentUser.role !== 'ADMIN' && Number(existing.author_id) !== Number(currentUser.id)) {
       throw httpError(403, 'Bạn không có quyền chỉnh sửa bài viết này');
+    }
+
+    let nextEventId = existing.event_id;
+    if (updates.event_id !== undefined) {
+      if (updates.event_id) {
+        const linkedEvent = await this._assertLinkedEventAccess(updates.event_id, currentUser);
+        nextEventId = Number(linkedEvent.id);
+      } else {
+        nextEventId = null;
+      }
     }
 
     const newBlocks = updates.blocks !== undefined ? (Array.isArray(updates.blocks) ? updates.blocks : []) : (existing.blocks || []);
@@ -140,31 +206,30 @@ class NewsService {
     let newContent = updates.content !== undefined ? updates.content.trim() : existing.content;
     if (!newContent && newBlocks.length > 0) newContent = blocksToPlainText(newBlocks, existing.title);
 
-    const res = await query(
+    await query(
       `UPDATE news_posts
        SET title = $1, summary = $2, content = $3, category = $4, cover_image = $5, event_id = $6,
            is_pinned = $7, blocks = $8, pdf_attachments = $9, updated_at = NOW()
-       WHERE id = $10
-       RETURNING *`,
+       WHERE id = $10`,
       [
         updates.title !== undefined ? updates.title.trim() : existing.title,
         updates.summary !== undefined ? updates.summary.trim() : existing.summary,
         newContent,
         updates.category ? updates.category.toUpperCase() : existing.category,
-        updates.cover_image !== undefined ? updates.cover_image : existing.cover_image,
-        updates.event_id !== undefined ? (updates.event_id ? Number(updates.event_id) : null) : existing.event_id,
+        updates.cover_image !== undefined ? (updates.cover_image ? updates.cover_image.trim() : null) : existing.cover_image,
+        nextEventId,
         currentUser.role === 'ADMIN' && updates.is_pinned !== undefined ? Boolean(updates.is_pinned) : existing.is_pinned,
         JSON.stringify(newBlocks),
         JSON.stringify(newPdfAttachments),
         numId,
       ]
     );
-    return this._formatPostRow({ ...existing, ...res.rows[0] });
+    return this._fetchPostRowById(numId);
   }
 
   async deletePost(id, currentUser) {
     const numId = Number(id);
-    const existing = await this.getPostById(numId);
+    const existing = await this._fetchPostRowById(numId);
     if (currentUser.role !== 'ADMIN' && Number(existing.author_id) !== Number(currentUser.id)) {
       throw httpError(403, 'Bạn không có quyền xóa bài viết này');
     }

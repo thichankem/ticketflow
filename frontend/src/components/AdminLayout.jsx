@@ -27,7 +27,12 @@ export const AdminLayout = ({ children }) => {
       logoTo="/admin"
       logoAriaLabel="Ticketflow Quản Trị Sàn"
       navAriaLabel="Admin Navigation"
-      headerLeftExtra={<span className="health-pill status-live-dot sr-only" style={{ display: 'none' }} aria-hidden="true" />}
+      headerLeftExtra={(
+        <>
+          <span className="portal-role-badge portal-role-admin">Admin</span>
+          <span className="health-pill status-live-dot sr-only" style={{ display: 'none' }} aria-hidden="true" />
+        </>
+      )}
       drawerAriaLabel="Menu Quản trị viên"
       drawerLinks={drawerLinks}
       footerBrandText="Ticketflow · Admin"

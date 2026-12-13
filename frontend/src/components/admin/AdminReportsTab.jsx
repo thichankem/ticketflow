@@ -1,5 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { formatDate, getInitials } from '../../utils/display';
+import { matchesSearchTokens } from '../../utils/location';
+import { HighlightText } from '../common/HighlightText';
 import { Modal } from '../Modal';
 import { SearchInput } from '../common/FormControls';
 import { KpiStatGrid } from '../common/PageHeader';
@@ -61,14 +63,14 @@ export const AdminReportsTab = ({
   // Filtered reports
   const filteredReports = useMemo(() => {
     return reports.filter((r) => {
-      const q = search.trim().toLowerCase();
-      const matchesSearch =
-        !q ||
-        (r.target_title || '').toLowerCase().includes(q) ||
-        (r.reporter_name || '').toLowerCase().includes(q) ||
-        (r.reporter_email || '').toLowerCase().includes(q) ||
-        (r.description || '').toLowerCase().includes(q) ||
-        String(r.id).includes(q);
+      const matchesSearch = matchesSearchTokens(search, [
+        r.target_title,
+        r.reporter_name,
+        r.reporter_email,
+        r.description,
+        renderReasonLabel(r.reason),
+        r.id != null ? String(r.id) : '',
+      ]);
 
       const matchesStatus =
         statusFilter === 'ALL' || (r.status || 'PENDING').toUpperCase() === statusFilter.toUpperCase();
@@ -210,10 +212,12 @@ export const AdminReportsTab = ({
                       </span>
                       <div className="min-w-0">
                         <div className="font-semibold text-sm text-slate-900 dark:text-slate-100 truncate">
-                          {rep.reporter_name || 'Khách ẩn danh'}
+                          <HighlightText text={rep.reporter_name || 'Khách ẩn danh'} query={search} />
                         </div>
                         {rep.reporter_email && (
-                          <div className="text-xs text-slate-500 dark:text-slate-400 truncate">{rep.reporter_email}</div>
+                          <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                            <HighlightText text={rep.reporter_email} query={search} />
+                          </div>
                         )}
                         <span
                           className={`badge text-2xs mt-0.5 ${
@@ -233,7 +237,7 @@ export const AdminReportsTab = ({
                         </span>
                       </div>
                       <div className="font-medium text-slate-800 dark:text-slate-200 truncate" title={rep.target_title || `#${rep.target_id || ''}`}>
-                        {rep.target_title || `Đối tượng #${rep.target_id || ''}`}
+                        <HighlightText text={rep.target_title || `Đối tượng #${rep.target_id || ''}`} query={search} />
                       </div>
                       {rep.target_id && (
                         <div className="text-2xs text-slate-400 font-mono mt-0.5">Mã: #{rep.target_id}</div>
@@ -242,12 +246,12 @@ export const AdminReportsTab = ({
                   </td>
                   <td>
                     <span className="text-xs text-slate-700 dark:text-slate-300 font-medium whitespace-nowrap">
-                      {renderReasonLabel(rep.reason)}
+                      <HighlightText text={renderReasonLabel(rep.reason)} query={search} />
                     </span>
                   </td>
                   <td style={{ maxWidth: '280px' }}>
                     <p className="text-xs text-foreground line-clamp-2 m-0" title={rep.description}>
-                      {rep.description}
+                      <HighlightText text={rep.description} query={search} />
                     </p>
                     {rep.admin_notes && (
                       <p className="text-2xs text-info mt-1 m-0 bg-subtle p-1 rounded" title={rep.admin_notes}>

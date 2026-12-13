@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useSearchParams } from 'react-router-dom';
 import { api } from '../services/api';
 import { useLanguage } from '../context/LanguageContext';
-import { money } from '../utils/display';
+import { money, getStoredGuestToken } from '../utils/display';
 import { QrCodeSvg } from '../utils/qr';
 import Icon from '../components/ui/Icon';
 
 export const ReceiptPage = () => {
   const { id } = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { t } = useLanguage();
   const [receipt, setReceipt] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -17,7 +18,17 @@ export const ReceiptPage = () => {
     let isMounted = true;
     const fetchReceipt = async () => {
       try {
-        const res = await api.orders.getReceipt(id);
+        // Verify real VNPay Sandbox return params if user redirected back from VNPay gateway
+        const hasVnpayParams = Boolean(searchParams.get('vnp_TxnRef') && searchParams.get('vnp_SecureHash'));
+        if (hasVnpayParams) {
+          const paramsCopy = new URLSearchParams(searchParams);
+          paramsCopy.set('response_mode', 'json');
+          await api.orders.vnpayCallback(paramsCopy.toString()).catch(() => null);
+          if (isMounted) setSearchParams({}, { replace: true });
+        }
+
+        const token = getStoredGuestToken(id);
+        const res = await api.orders.getReceipt(id, token);
         if (isMounted) setReceipt(res.receipt || res);
       } catch (err) {
         if (isMounted) setError(err.message || 'Không thể tải biên lai điện tử');
@@ -142,8 +153,8 @@ export const ReceiptPage = () => {
                   <div className="ticket-main-body">
                     <div className="ticket-info-col">
                       <div className="ticket-field">
-                        <span className="field-label">Người tham dự</span>
-                        <span className="field-value font-medium">{att.name || receipt.buyer?.name}</span>
+                        <span className="field-label">Hình thức sử dụng</span>
+                        <span className="field-value font-medium">Vé QR độc lập (Chuyển nhượng qua mã QR)</span>
                       </div>
                       <div className="ticket-field">
                         <span className="field-label">Quy chế chỗ ngồi</span>

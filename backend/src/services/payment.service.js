@@ -3,6 +3,7 @@ import { query, withTransaction, releaseTickets } from '../config/db.js';
 import { memoryOrders, memoryAttendees } from '../data/order-store.js';
 import promosService from './promos.service.js';
 import gatewayAdapter, { PaymentGatewayService, formatVnpDate } from './gateway-adapter.js';
+import mailService from './mail.service.js';
 import { httpError } from '../utils/http.js';
 
 export { gatewayAdapter, PaymentGatewayService };
@@ -127,13 +128,15 @@ export class PaymentService {
       };
     }
 
-    const selectedGateway = (gateway || payment_method || 'VNPAY').toUpperCase();
+    let selectedGateway = (gateway || payment_method || 'VNPAY').toUpperCase();
     if (selectedGateway === 'OFFLINE' || selectedGateway === 'CASH') {
-      throw httpError(400, 'Only online payments are accepted (VNPay, Card). Post-paid or cash methods are not supported.');
+      throw httpError(400, 'Only online payments are accepted (VietQR, VNPay, Card). Post-paid or cash methods are not supported.');
     }
 
-    if (selectedGateway !== 'VNPAY' && selectedGateway !== 'FREE') {
-      throw httpError(400, `Phương thức thanh toán ${selectedGateway} chưa được hỗ trợ (Payment method is not supported). Please select VNPay.`);
+    if (selectedGateway === 'PAYOS') selectedGateway = 'VIETQR';
+
+    if (!['VNPAY', 'VIETQR', 'FREE'].includes(selectedGateway)) {
+      throw httpError(400, `Phương thức thanh toán ${selectedGateway} chưa được hỗ trợ (Payment method is not supported).`);
     }
 
     const orderTotal = Number(order.total_gross || order.total || 0);
@@ -144,7 +147,7 @@ export class PaymentService {
 
       await withTransaction(async (client) => {
         await client.query(
-          "UPDATE orders SET status = 'COMPLETED', payment_status = 'NO_PAYMENT_REQUIRED', payment_gateway = 'FREE', payment_transaction_id = $1, paid_at = NOW(), updated_at = NOW() WHERE id = $2",
+          "UPDATE orders SET status = 'COMPLETED', payment_status = 'NO_PAYMENT_REQUIRED', payment_gateway = 'FREE', payment_transaction_id = $1, updated_at = NOW() WHERE id = $2",
           [txnId, numId]
         );
         const attRes = await client.query('SELECT id, barcode FROM attendees WHERE order_id = $1', [numId]);
@@ -163,19 +166,82 @@ export class PaymentService {
       order.paid_at = new Date().toISOString();
       _activateMemoryAttendees(order);
 
+      mailService.sendOrderConfirmationEmail(order.id).catch(() => {});
+
       return {
         success: true,
         status: 'COMPLETED',
         message: 'Free tickets confirmed successfully.',
         transaction_id: txnId,
         receipt_url: `/api/orders/${order.id}/receipt`,
+        email_configured: mailService.isConfigured(),
         order,
       };
     }
 
-    // Paid order branch: Generate signed payment intent and URL
+    // Paid order branch: Generate signed payment intent + gateway payload (VIETQR or VNPAY)
     const intentId = `PI-${order.id}-${Date.now()}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
     const providerTxnRef = order.provider_txn_ref || order.orderShortId || order.short_id || `TF-ORD-${order.id}`;
+
+    if (selectedGateway === 'VIETQR') {
+      const baseVietQr = gatewayAdapter.buildVietQRPayload({
+        orderId: order.id,
+        orderCode: providerTxnRef,
+        amount: orderTotal,
+      });
+
+      let paymentUrl = null;
+      let gatewayMode = 'VIETQR_SIMULATOR';
+      let vietqrPayload = baseVietQr;
+
+      if (gatewayAdapter.isPayOSConfigured()) {
+        try {
+          const payosRes = await gatewayAdapter.createPayOSPaymentLink({
+            orderId: order.id,
+            orderCode: providerTxnRef,
+            amount: orderTotal,
+            description: baseVietQr.addInfo,
+          });
+          paymentUrl = payosRes.checkoutUrl;
+          gatewayMode = 'PAYOS_LIVE';
+          vietqrPayload = {
+            ...baseVietQr,
+            bankBin: payosRes.bin || baseVietQr.bankBin,
+            accountNo: payosRes.accountNumber || baseVietQr.accountNo,
+            accountName: payosRes.accountName || baseVietQr.accountName,
+            addInfo: payosRes.description || baseVietQr.addInfo,
+            qrString: payosRes.qrCode || null,
+            payosOrderCode: payosRes.payosOrderCode,
+          };
+        } catch (payosErr) {
+          console.warn('[processPayment] PayOS initialization failed, using VietQR fallback:', payosErr.message);
+        }
+      }
+
+      await query(
+        "UPDATE orders SET status = 'PENDING_PAYMENT', payment_status = 'PENDING', payment_gateway = 'VIETQR', payment_transaction_id = $1, provider_txn_ref = $2, updated_at = NOW() WHERE id = $3",
+        [intentId, vietqrPayload.addInfo || providerTxnRef, numId]
+      );
+
+      order.status = 'PENDING_PAYMENT';
+      order.payment_status = 'PENDING';
+      order.payment_gateway = 'VIETQR';
+      order.payment_transaction_id = intentId;
+      order.provider_txn_ref = vietqrPayload.addInfo || providerTxnRef;
+
+      return {
+        success: true,
+        status: 'PENDING_PAYMENT',
+        message: 'VietQR dynamic invoice generated.',
+        payment_url: paymentUrl,
+        payment_intent_id: intentId,
+        gateway_mode: gatewayMode,
+        vietqr: vietqrPayload,
+        email_configured: mailService.isConfigured(),
+        order,
+      };
+    }
+
     const vnpayUrl = gatewayAdapter.createVNPayUrl({
       orderId: order.id,
       orderCode: providerTxnRef,
@@ -200,12 +266,18 @@ export class PaymentService {
     order.payment_transaction_id = intentId;
     order.provider_txn_ref = providerTxnRef;
 
+    const gatewayMode = gatewayAdapter.isRealSandboxConfigured()
+      ? 'VNPAY_SANDBOX'
+      : 'LOCAL_GATEWAY_SIMULATOR';
+
     return {
       success: true,
       status: 'PENDING_PAYMENT',
       message: 'Payment request initialized. Please redirect to payment gateway.',
       payment_url: vnpayUrl,
       payment_intent_id: intentId,
+      gateway_mode: gatewayMode,
+      email_configured: mailService.isConfigured(),
       order,
     };
   }
@@ -465,9 +537,12 @@ export class PaymentService {
     order.verification_source = 'AUTHENTICATED_GATEWAY_WEBHOOK';
     _activateMemoryAttendees(order);
 
+    mailService.sendOrderConfirmationEmail(order.id).catch(() => {});
+
     return {
       success: true,
       message: 'Payment verified and order completed via webhook',
+      email_configured: mailService.isConfigured(),
       order,
     };
   }
@@ -476,23 +551,26 @@ export class PaymentService {
    * Helper for automated test suites or development simulation to sign and process
    * a webhook completion with valid HMAC-SHA256 signature.
    */
-  async simulateGatewayPayment(orderId, { status = 'SUCCESS', amount = null } = {}, ordersService = null) {
+  async simulateGatewayPayment(orderId, { status = 'SUCCESS', amount = null, bankCode = 'NCB', paymentMethod = null } = {}, ordersService = null) {
     const order = await _loadOrder(Number(orderId));
     if (!order) throw httpError(404, 'Order not found');
 
+    const normalizedStatus = String(status || 'SUCCESS').toUpperCase() === 'FAILED' ? 'FAILED' : 'SUCCESS';
+    const resolvedMethod = (paymentMethod || order.payment_gateway || 'VNPAY').toUpperCase();
     const finalAmount = amount !== null ? amount : Number(order.total_gross || order.total || 0);
     const txnId = order.payment_transaction_id || `PI-${order.id}-${Date.now()}`;
-    const payload = `${order.id}|${status}|${finalAmount}|${txnId}`;
+    const payload = `${order.id}|${normalizedStatus}|${finalAmount}|${txnId}`;
     const signature = gatewayAdapter.signWebhookPayload(payload);
 
     return this.handlePaymentWebhook(
       {
         order_id: order.id,
         payment_intent_id: txnId,
-        payment_method: 'VNPAY',
+        payment_method: resolvedMethod,
         amount_paid: finalAmount,
         signature,
-        status,
+        status: normalizedStatus,
+        vnp_bank_code: resolvedMethod === 'VIETQR' ? (bankCode || gatewayAdapter.getPlatformBankConfig().bankCode) : bankCode,
       },
       ordersService
     );

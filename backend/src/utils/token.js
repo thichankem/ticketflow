@@ -16,11 +16,15 @@ export const JWT_ACCESS_SECRET = process.env.JWT_ACCESS_SECRET || process.env.JW
 export const JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET || 'ticketflow-refresh-secret-key-2026';
 
 export const generateAccessToken = (payload = {}) => {
-  return jwt.sign({ ...payload, type: 'access' }, JWT_ACCESS_SECRET, { expiresIn: '15m' });
+  return jwt.sign({ ...payload, type: 'access' }, JWT_ACCESS_SECRET, {
+    expiresIn: process.env.JWT_ACCESS_EXPIRES_IN || '7d',
+  });
 };
 
 export const generateRefreshToken = (payload = {}) => {
-  return jwt.sign({ ...payload, type: 'refresh' }, JWT_REFRESH_SECRET, { expiresIn: '7d' });
+  return jwt.sign({ ...payload, type: 'refresh' }, JWT_REFRESH_SECRET, {
+    expiresIn: process.env.JWT_REFRESH_EXPIRES_IN || '30d',
+  });
 };
 
 /**

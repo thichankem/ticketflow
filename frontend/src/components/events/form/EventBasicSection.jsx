@@ -85,7 +85,7 @@ export const EventBasicSection = ({
 
         <div className="form-group">
           <label htmlFor="event-province-select" className="form-label required">
-            Tỉnh / Thành phố tổ chức
+            1. Tỉnh / Thành phố tổ chức
           </label>
           <SearchableProvinceSelect
             id="event-province-select"
@@ -99,22 +99,63 @@ export const EventBasicSection = ({
             includeIcon={true}
             className="w-full"
           />
+          <span className="text-xs text-muted mt-1 block">
+            Hiển thị gọn tên thành phố ở trang chủ &amp; hỗ trợ lọc tìm kiếm theo khu vực.
+          </span>
         </div>
 
         <div className="form-group col-span-2">
-          <label htmlFor="event-location-input" className="form-label">
-            Địa điểm cụ thể
-          </label>
-          <input
-            id="event-location-input"
-            type="text"
-            name="location"
-            className="input"
-            value={formData.location}
-            onChange={onChange}
-            placeholder="Nhập địa điểm cụ thể"
-            disabled={saving}
-          />
+          <div className="grid grid-2 gap-md">
+            <div className="form-group">
+              <label htmlFor="event-venue-input" className="form-label required">
+                2. Tên địa điểm / Trung tâm / Nhà hát
+              </label>
+              <input
+                id="event-venue-input"
+                type="text"
+                name="venue_name"
+                className="input"
+                value={formData.venue_name || ''}
+                onChange={onChange}
+                placeholder="VD: Nhà hát Thành phố, SECC Quận 7, NCC Mỹ Đình..."
+                required={!formData.is_online}
+                disabled={saving}
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="event-location-input" className="form-label required">
+                Địa chỉ chi tiết (Số nhà, Đường, Quận/Huyện)
+              </label>
+              <input
+                id="event-location-input"
+                type="text"
+                name="location"
+                className="input"
+                value={formData.location}
+                onChange={onChange}
+                placeholder="VD: 799 Nguyễn Văn Linh, Tân Phú, Quận 7"
+                required={!formData.is_online}
+                disabled={saving}
+              />
+            </div>
+          </div>
+
+          <div className="form-group mt-sm">
+            <label htmlFor="event-checkin-note-input" className="form-label">
+              Hướng dẫn cổng check-in / Gửi xe (chỉ hiển thị trong trang chi tiết)
+            </label>
+            <input
+              id="event-checkin-note-input"
+              type="text"
+              name="checkin_note"
+              className="input"
+              value={formData.checkin_note || ''}
+              onChange={onChange}
+              placeholder="VD: Vào cổng A, gửi xe hầm B1, mở cửa check-in trước giờ diễn 45 phút..."
+              disabled={saving}
+            />
+          </div>
         </div>
 
         <div className="form-group">

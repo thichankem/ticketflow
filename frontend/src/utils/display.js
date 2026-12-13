@@ -68,8 +68,32 @@ export function supabasePublicUrl(bucket, storagePath) {
   return `${SUPABASE_BASE}/storage/v1/object/public/${bucket}/${String(storagePath).replace(/^\/+/, '')}`;
 }
 
-export const SUPABASE_DEFAULT_EVENT_COVER = supabasePublicUrl('event-images', 'catalog/events/001/cover.webp');
-export const SUPABASE_DEFAULT_NEWS_COVER = supabasePublicUrl('event-images', 'catalog/news/001/cover.webp');
+const CATEGORY_COVER_PALETTES = {
+  ANNOUNCEMENT: ['#0f766e', '#115e59', 'THÔNG BÁO'],
+  SCHEDULE: ['#1d4ed8', '#1e3a8a', 'LỊCH TRÌNH'],
+  PROMO: ['#d97706', '#92400e', 'ƯU ĐÃI & VÉ'],
+  GUIDE: ['#047857', '#064e3b', 'CẨM NANG'],
+  GENERAL: ['#334155', '#0f172a', 'BẢN TIN'],
+  TECH: ['#0f766e', '#134e4a', 'TECH'],
+  MUSIC: ['#4f46e5', '#312e81', 'MUSIC'],
+  SPORTS: ['#059669', '#064e3b', 'SPORTS'],
+  FILM: ['#be123c', '#881337', 'FILM'],
+  COMMUNITY: ['#0284c7', '#0c4a6e', 'COMMUNITY'],
+  BUSINESS: ['#b45309', '#78350f', 'BUSINESS'],
+  DESIGN: ['#7c3aed', '#4c1d95', 'DESIGN'],
+};
+
+function buildSvgCover(key = 'GENERAL', subtitle = 'TICKETFLOW') {
+  const [c1, c2, badge] = CATEGORY_COVER_PALETTES[String(key || '').toUpperCase()] || CATEGORY_COVER_PALETTES.GENERAL;
+  const safeSub = String(subtitle || 'TICKETFLOW').slice(0, 32).replace(/[<>&'"]/g, '');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="960" height="540" fill="url(#g)"/><circle cx="820" cy="95" r="170" fill="rgba(255,255,255,0.08)"/><circle cx="140" cy="460" r="210" fill="rgba(255,255,255,0.06)"/><rect x="64" y="64" width="160" height="34" rx="17" fill="rgba(255,255,255,0.18)"/><text x="144" y="86" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#ffffff">${badge}</text><text x="64" y="455" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="rgba(255,255,255,0.88)">${safeSub}</text></svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
+
+export const SUPABASE_DEFAULT_EVENT_COVER =
+  supabasePublicUrl('event-images', 'catalog/events/001/cover.webp') || buildSvgCover('TECH', 'TICKETFLOW EVENT');
+export const SUPABASE_DEFAULT_NEWS_COVER =
+  supabasePublicUrl('event-images', 'catalog/news/001/cover.webp') || buildSvgCover('ANNOUNCEMENT', 'TICKETFLOW NEWS');
 export const SUPABASE_DEFAULT_STAR_AVATAR = supabasePublicUrl('event-images', 'catalog/stars/avatars/avatar_001.webp');
 export const SUPABASE_DEFAULT_STAR_COVER = supabasePublicUrl('event-images', 'catalog/stars/wallpapers/wallpaper_001.webp');
 
@@ -80,6 +104,7 @@ function isValidRemoteOrPreviewUrl(url) {
   return (
     trimmed.startsWith('https://') ||
     trimmed.startsWith('http://') ||
+    trimmed.startsWith('/uploads/') ||
     trimmed.startsWith('data:') ||
     trimmed.startsWith('blob:')
   );
@@ -89,25 +114,36 @@ export function eventCoverImage(event) {
   if (isValidRemoteOrPreviewUrl(event?.cover)) return event.cover;
   if (isValidRemoteOrPreviewUrl(event?.image_url)) return event.image_url;
   if (isValidRemoteOrPreviewUrl(event?.banner)) return event.banner;
-  if (event?.id && Number(event.id) > 0) {
+  if (SUPABASE_BASE && event?.id && Number(event.id) > 0) {
     const idx = String(((Number(event.id) - 1) % 200) + 1).padStart(3, '0');
     return supabasePublicUrl('event-images', `catalog/events/${idx}/cover.webp`);
   }
-  const cat = String(event?.category || '').toLowerCase();
-  if (cat.includes('music')) return supabasePublicUrl('event-images', 'catalog/events/002/cover.webp');
-  if (cat.includes('sport')) return supabasePublicUrl('event-images', 'catalog/events/003/cover.webp');
-  if (cat.includes('film') || cat.includes('cinema')) return supabasePublicUrl('event-images', 'catalog/events/004/cover.webp');
-  if (cat.includes('community')) return supabasePublicUrl('event-images', 'catalog/events/005/cover.webp');
-  if (cat.includes('edm') || cat.includes('night') || cat.includes('party')) return supabasePublicUrl('event-images', 'catalog/events/006/cover.webp');
-  if (cat.includes('business') || cat.includes('pitch') || cat.includes('startup')) return supabasePublicUrl('event-images', 'catalog/events/007/cover.webp');
-  if (cat.includes('design') || cat.includes('workshop') || cat.includes('ux')) return supabasePublicUrl('event-images', 'catalog/events/008/cover.webp');
-  return SUPABASE_DEFAULT_EVENT_COVER;
+  const cat = String(event?.category || '').toUpperCase();
+  if (SUPABASE_BASE) {
+    if (cat.includes('MUSIC')) return supabasePublicUrl('event-images', 'catalog/events/002/cover.webp');
+    if (cat.includes('SPORT')) return supabasePublicUrl('event-images', 'catalog/events/003/cover.webp');
+    if (cat.includes('FILM') || cat.includes('CINEMA')) return supabasePublicUrl('event-images', 'catalog/events/004/cover.webp');
+    if (cat.includes('COMMUNITY')) return supabasePublicUrl('event-images', 'catalog/events/005/cover.webp');
+    if (cat.includes('EDM') || cat.includes('NIGHT') || cat.includes('PARTY')) return supabasePublicUrl('event-images', 'catalog/events/006/cover.webp');
+    if (cat.includes('BUSINESS') || cat.includes('PITCH') || cat.includes('STARTUP')) return supabasePublicUrl('event-images', 'catalog/events/007/cover.webp');
+    if (cat.includes('DESIGN') || cat.includes('WORKSHOP') || cat.includes('UX')) return supabasePublicUrl('event-images', 'catalog/events/008/cover.webp');
+    return SUPABASE_DEFAULT_EVENT_COVER;
+  }
+  return buildSvgCover(cat || 'TECH', event?.title || 'TICKETFLOW EVENT');
+}
+
+export function getNewsFallbackCover(post) {
+  return buildSvgCover(post?.category || 'ANNOUNCEMENT', post?.event_title || 'TICKETFLOW NEWS');
 }
 
 export function newsCoverImage(post) {
   if (isValidRemoteOrPreviewUrl(post?.cover_image)) return post.cover_image;
-  const idx = post?.id && Number(post.id) > 0 ? String(((Number(post.id) - 1) % 200) + 1).padStart(3, '0') : '001';
-  return supabasePublicUrl('event-images', `catalog/news/${idx}/cover.webp`);
+  if (isValidRemoteOrPreviewUrl(post?.event_cover)) return post.event_cover;
+  if (SUPABASE_BASE) {
+    const idx = post?.id && Number(post.id) > 0 ? String(((Number(post.id) - 1) % 200) + 1).padStart(3, '0') : '001';
+    return supabasePublicUrl('event-images', `catalog/news/${idx}/cover.webp`);
+  }
+  return getNewsFallbackCover(post);
 }
 
 export function starAvatarImage(star) {
@@ -282,7 +318,137 @@ export const NEWS_CATEGORIES = [
 ];
 
 export const getNewsCategoryMeta = (catId) =>
-  NEWS_CATEGORIES.find((c) => c.id === catId) || { label: catId, tone: 'badge-secondary' };
+  NEWS_CATEGORIES.find((c) => c.id === catId) || { id: catId, label: catId || 'Tin tức', icon: 'newspaper', tone: 'badge-secondary' };
+
+export const estimateReadingTime = (post) => {
+  if (!post) return 1;
+  const blockText = Array.isArray(post.blocks)
+    ? post.blocks
+        .map((b) => [b?.title, b?.content, b?.text, b?.caption, ...(Array.isArray(b?.items) ? b.items.map((it) => `${it.title || ''} ${it.desc || ''}`) : [])].filter(Boolean).join(' '))
+        .join(' ')
+    : '';
+  const combined = `${post.title || ''} ${post.summary || ''} ${post.content || ''} ${blockText}`;
+  const words = plainText(combined).split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 180));
+};
+
+export const NEWS_TEMPLATES = [
+  {
+    id: 'lineup',
+    label: 'Công bố Line-up / Mở bán',
+    icon: 'zap',
+    desc: 'Công bố nghệ sĩ, diễn giả hoặc đợt mở bán vé mới',
+    category: 'ANNOUNCEMENT',
+    title: 'Công bố dàn khách mời đặc biệt & thời gian mở bán vé chính thức',
+    summary: 'Cập nhật danh sách nghệ sĩ/diễn giả tham gia cùng những quyền lợi nổi bật dành cho khán giả đặt vé sớm.',
+    content: 'Ban tổ chức trân trọng thông báo những gương mặt sẽ góp mặt trong chương trình sắp tới.\n\nVé chính thức hiện đã mở bán trên TicketFlow với số lượng giới hạn cho từng phân khu.',
+    blocks: [
+      {
+        id: 'tpl_lineup_1',
+        type: 'paragraph',
+        title: 'Điểm nhấn chương trình',
+        content: '• Sân khấu được dàn dựng chuyên biệt với hệ thống âm thanh – ánh sáng tiêu chuẩn quốc tế.\n• Quyền lợi ưu tiên check-in sớm dành cho hạng vé VIP.',
+      },
+      {
+        id: 'tpl_lineup_2',
+        type: 'schedule',
+        title: 'Mốc thời gian mở bán & sự kiện',
+        items: [
+          { time: '18:30', title: 'Mở cổng đón khách & Check-in QR', desc: 'Vui lòng chuẩn bị sẵn mã QR trong mục Vé của tôi.' },
+          { time: '19:30', title: 'Khai mạc chương trình chính', desc: 'Biểu diễn mở màn.' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'schedule-update',
+    label: 'Cập nhật lịch trình',
+    icon: 'clock',
+    desc: 'Thông báo giờ đón khách, khung giờ diễn hoặc agenda',
+    category: 'SCHEDULE',
+    title: 'Cập nhật lịch trình chi tiết & khung giờ các hoạt động chính thức',
+    summary: 'Ban tổ chức gửi tới khán giả lịch trình cập nhật mới nhất để thuận tiện sắp xếp thời gian tham dự.',
+    content: 'Nhằm mang lại trải nghiệm trọn vẹn hơn cho người tham dự, Ban tổ chức xin thông báo khung thời gian chính thức của từng hoạt động trong sự kiện.',
+    blocks: [
+      {
+        id: 'tpl_sched_1',
+        type: 'schedule',
+        title: 'Lịch trình chi tiết',
+        items: [
+          { time: '08:00', title: 'Đón khách & Check-in tại sảnh chính', desc: 'Nhận thẻ tham dự và tài liệu.' },
+          { time: '09:00', title: 'Phiên khai mạc', desc: 'Hội trường trung tâm.' },
+          { time: '14:00', title: 'Phiên thảo luận / Hoạt động buổi chiều', desc: 'Chi tiết theo sơ đồ phân khu.' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'promo-offer',
+    label: 'Ưu đãi & Mở bán vé',
+    icon: 'tag',
+    desc: 'Giới thiệu mã giảm giá, vé Early Bird hoặc combo nhóm',
+    category: 'PROMO',
+    title: 'Ưu đãi đặc biệt dành cho vé đặt sớm & nhóm tham dự',
+    summary: 'Nhận ngay ưu đãi giảm giá trực tiếp khi nhập mã khuyến mãi ở bước chọn vé trước khi chương trình đóng ưu đãi.',
+    content: 'Nhằm tri ân khán giả đồng hành sớm, Ban tổ chức mở đợt vé ưu đãi với số lượng giới hạn dành cho cá nhân và nhóm bạn.\n\nKhán giả có thể nhập mã ưu đãi trực tiếp trên trang chi tiết sự kiện trước khi tiến hành thanh toán.',
+    blocks: [
+      {
+        id: 'tpl_promo_1',
+        type: 'paragraph',
+        title: 'Chi tiết chương trình ưu đãi',
+        content: '• Thời gian áp dụng: Từ hôm nay đến khi hết lượt sử dụng.\n• Điều kiện: Áp dụng cho các hạng vé tiêu chuẩn trên TicketFlow.\n• Lưu ý: Số lượng mã có hạn và tự động kết thúc khi đạt giới hạn.',
+      },
+      {
+        id: 'tpl_promo_2',
+        type: 'paragraph',
+        title: 'Hướng dẫn áp dụng mã nhanh',
+        content: 'Mở trang sự kiện → chọn số lượng vé → nhập mã ưu đãi vào ô "Mã giảm giá ưu đãi" → bấm Áp dụng và hoàn tất thanh toán.',
+      },
+    ],
+  },
+  {
+    id: 'checkin-guide',
+    label: 'Cẩm nang Check-in',
+    icon: 'file-text',
+    desc: 'Hướng dẫn đường đi, gửi xe, giờ mở cổng & quy định',
+    category: 'GUIDE',
+    title: 'Cẩm nang tham dự: Giờ mở cổng, hướng dẫn check-in QR và lưu ý an ninh',
+    summary: 'Tất cả thông tin cần chuẩn bị trước khi đến địa điểm tổ chức để vào cổng nhanh chóng và thuận tiện nhất.',
+    content: 'Để quá trình soát vé diễn ra suôn sẻ và tránh ùn tắc trước giờ diễn, khán giả vui lòng lưu lại các hướng dẫn dưới đây.',
+    blocks: [
+      {
+        id: 'tpl_guide_1',
+        type: 'paragraph',
+        title: '1. Chuẩn bị vé điện tử QR',
+        content: 'Đăng nhập TicketFlow → vào mục Vé của tôi → chọn đúng vé và tăng độ sáng màn hình trước khi đến cửa soát vé.',
+      },
+      {
+        id: 'tpl_guide_2',
+        type: 'paragraph',
+        title: '2. Di chuyển, gửi xe & vật dụng mang theo',
+        content: 'Khán giả nên có mặt trước giờ diễn 30–45 phút. Không mang chai thủy tinh, vật sắc nhọn hoặc đồ ăn thức uống từ bên ngoài.',
+      },
+    ],
+  },
+  {
+    id: 'general-story',
+    label: 'Tin tổng hợp / Chia sẻ',
+    icon: 'newspaper',
+    desc: 'Câu chuyện hậu trường, tổng kết hoặc thông báo chung',
+    category: 'GENERAL',
+    title: 'Nhìn lại hành trình chuẩn bị & những điểm đáng chú ý trước thềm sự kiện',
+    summary: 'Chia sẻ từ đội ngũ tổ chức về câu chuyện hậu trường, thông điệp chương trình và những điều đang chờ đón khán giả.',
+    content: 'Bên cạnh các thông tin về vé và lịch trình, Ban tổ chức muốn gửi tới bạn câu chuyện phía sau quá trình xây dựng chương trình lần này.\n\nMỗi chi tiết từ sân khấu, âm thanh đến trải nghiệm đón tiếp đều được đội ngũ chuẩn bị kỹ lưỡng để mang lại kỷ niệm đáng nhớ nhất.',
+    blocks: [
+      {
+        id: 'tpl_general_1',
+        type: 'paragraph',
+        title: 'Thông điệp từ Ban tổ chức',
+        content: 'Cảm ơn khán giả đã luôn đồng hành và tin tưởng lựa chọn các sự kiện do chúng tôi thực hiện trên TicketFlow. Hẹn gặp bạn tại chương trình sắp tới!',
+      },
+    ],
+  },
+];
 
 export const formatRelativeTime = (timestamp, compact = false) => {
   if (!timestamp) return '';

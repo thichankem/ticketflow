@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { api } from '../../services/api';
 import { useLanguage } from '../../context/LanguageContext';
 import { matchesSearchTokens } from '../../utils/location';
+import { HighlightText } from '../common/HighlightText';
 import { StatusBadge } from '../common/StatusBadge';
 import { ConfirmModal } from '../common/ConfirmModal';
 import { SearchInput, EventSelectorBar } from '../common/FormControls';
@@ -162,18 +163,28 @@ export const OrganizerAttendeesTab = ({ selectedEventId, events = [], onSelectEv
                     <tr key={a.id}>
                       <td>
                         <code className="font-mono text-xs text-slate-700 dark:text-slate-300">
-                          {a.barcode || a.ticket_code || `#${a.id}`}
+                          <HighlightText text={a.barcode || a.ticket_code || `#${a.id}`} query={search} />
                         </code>
                       </td>
                       <td>
-                        <strong>{displayName}</strong>
+                        <strong>
+                          <HighlightText text={displayName} query={search} />
+                        </strong>
                         {a.is_guest && <span className="badge badge-primary text-xs ml-xs">Khách mời</span>}
                       </td>
                       <td>
-                        <div>{a.email || '—'}</div>
-                        {a.phone && <div className="text-xs muted">{a.phone}</div>}
+                        <div>
+                          <HighlightText text={a.email || '—'} query={search} />
+                        </div>
+                        {a.phone && (
+                          <div className="text-xs muted">
+                            <HighlightText text={a.phone} query={search} />
+                          </div>
+                        )}
                       </td>
-                      <td>{tierName}</td>
+                      <td>
+                        <HighlightText text={tierName} query={search} />
+                      </td>
                       <td>
                         <StatusBadge status={a.status || 'ACTIVE'} />
                       </td>

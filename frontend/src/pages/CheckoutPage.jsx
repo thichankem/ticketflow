@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useBooking } from '../context/BookingContext';
 import { useAuth } from '../context/AuthContext';
@@ -12,6 +12,7 @@ import { Icon } from '../components/ui/Icon';
 import { SuccessVectorAnimation, PendingPaymentAnimation, VectorSpinner } from '../components/ui/VectorAnimation';
 import { EmptyStateIllustration } from '../components/ui/EmptyStateIllustration';
 import { ConfirmModal } from '../components/common/ConfirmModal';
+import { PaymentGatewayModal } from '../components/common/PaymentGatewayModal';
 
 export const CheckoutPage = () => {
   const navigate = useNavigate();
@@ -37,8 +38,8 @@ export const CheckoutPage = () => {
   const [buyerPhone, setBuyerPhone] = useState(user?.phone || '');
   const [phoneError, setPhoneError] = useState(null);
   const [phoneTouched, setPhoneTouched] = useState(false);
-  // UI-01: Only offer supported gateways (VNPAY, and FREE for zero-total orders)
-  const [paymentMethod, setPaymentMethod] = useState(total === 0 ? 'FREE' : 'VNPAY');
+  // Supported online gateways: VIETQR (Dynamic QR per invoice), VNPAY, FREE
+  const [paymentMethod, setPaymentMethod] = useState(total === 0 ? 'FREE' : 'VIETQR');
   const [submitting, setSubmitting] = useState(false);
   const processing = submitting;
   const [error, setError] = useState(null);
@@ -47,6 +48,8 @@ export const CheckoutPage = () => {
   const [pendingTimer, setPendingTimer] = useState(15 * 60);
   const [isAwaitingGateway, setIsAwaitingGateway] = useState(false);
   const [isAutoConfirming, setIsAutoConfirming] = useState(false);
+  const [gatewayModalOpen, setGatewayModalOpen] = useState(false);
+  const [paymentCancelledInfo, setPaymentCancelledInfo] = useState(null);
 
   useEffect(() => {
     if (completedResult) {
@@ -86,7 +89,7 @@ export const CheckoutPage = () => {
     if (total === 0) {
       setPaymentMethod('FREE');
     } else if (paymentMethod === 'FREE') {
-      setPaymentMethod('VNPAY');
+      setPaymentMethod('VIETQR');
     }
   }, [total]);
 
@@ -116,66 +119,23 @@ export const CheckoutPage = () => {
     validatePhone(buyerPhone);
   };
 
-  // Dynamic individual attendee information list
-  const [attendeeForms, setAttendeeForms] = useState([]);
-
-  // Initialize attendee forms based on selectedTickets (UI-23 & V12-14: Key by stable {tierId, unitIndex})
-  useEffect(() => {
-    setAttendeeForms((prev) => {
-      const existingByKey = new Map();
-      const countByTier = new Map();
-      prev.forEach((att) => {
-        const tierId = att.ticket_tier_id;
-        const currentCount = countByTier.get(tierId) || 0;
-        existingByKey.set(`${tierId}_${currentCount}`, att);
-        countByTier.set(tierId, currentCount + 1);
-      });
-
-      const list = [];
-      let globalIndex = 0;
-      selectedTickets.forEach((item) => {
-        const tierId = item.tier.id;
-        for (let i = 0; i < item.quantity; i++) {
-          const key = `${tierId}_${i}`;
-          const existing = existingByKey.get(key);
-          const defaultName = globalIndex === 0 ? (buyerName || '') : '';
-          const defaultEmail = globalIndex === 0 ? (buyerEmail || '') : '';
-          list.push({
-            slot_id: key,
-            unit_index: i,
-            ticket_tier_id: tierId,
-            tier_name: item.tier.name || item.tier.title || 'Vé tiêu chuẩn',
-            price: item.tier.price,
-            name: existing && existing.name ? existing.name : defaultName,
-            email: existing && existing.email ? existing.email : defaultEmail,
-          });
-          globalIndex++;
-        }
-      });
-      return list;
+  // Expand selected ticket quantities into individual QR ticket slots
+  const ticketSlots = useMemo(() => {
+    const list = [];
+    selectedTickets.forEach((item) => {
+      const tierId = item.tier.id;
+      for (let i = 0; i < item.quantity; i++) {
+        list.push({
+          slot_id: `${tierId}_${i}`,
+          unit_index: i,
+          ticket_tier_id: tierId,
+          tier_name: item.tier.name || item.tier.title || 'Vé tiêu chuẩn',
+          price: item.tier.price,
+        });
+      }
     });
+    return list;
   }, [selectedTickets]);
-
-  // Keep first attendee synced with buyer
-  const handleBuyerNameChange = (val) => {
-    setBuyerName(val);
-    setAttendeeForms((prev) =>
-      prev.map((att, idx) => (idx === 0 ? { ...att, name: val } : att))
-    );
-  };
-
-  const handleBuyerEmailChange = (val) => {
-    setBuyerEmail(val);
-    setAttendeeForms((prev) =>
-      prev.map((att, idx) => (idx === 0 ? { ...att, email: val } : att))
-    );
-  };
-
-  const handleAttendeeFieldChange = (index, field, value) => {
-    setAttendeeForms((prev) =>
-      prev.map((att, i) => (i === index ? { ...att, [field]: value } : att))
-    );
-  };
 
   const formatTimer = (seconds) => {
     const mins = Math.floor(seconds / 60);
@@ -203,95 +163,176 @@ export const CheckoutPage = () => {
     clearBooking?.();
   };
 
-  const confirmOrderPayment = async (orderId, silent = false) => {
+  const confirmOrderPayment = async (orderId, { status = 'SUCCESS', bankCode = 'NCB', silent = false } = {}) => {
     if (!orderId || isAutoConfirming) return;
     setIsAutoConfirming(true);
-    if (!silent) {
-      toast.info('Hệ thống đang tự động kích hoạt vé điện tử...', 'Xác nhận thanh toán');
-    }
     try {
       const token = getStoredGuestToken(orderId, completedResult?.session_token || guestToken);
+      const activeMethod = completedResult?.paymentMethod || paymentMethod || 'VNPAY';
+      const simRes = await api.orders.simulatePayment(orderId, token, {
+        status,
+        bank_code: bankCode,
+        payment_method: activeMethod,
+      });
 
-      const simRes = await api.orders.simulatePayment(orderId, token);
+      if (status === 'FAILED' || simRes?.cancelled) {
+        sessionStorage.removeItem(`tf_awaiting_payment_${orderId}`);
+        setIsAwaitingGateway(false);
+        setGatewayModalOpen(false);
+        try {
+          if (user?.id) {
+            const storageKey = `tf_my_orders_${user.id}`;
+            const local = JSON.parse(localStorage.getItem(storageKey) || '[]');
+            localStorage.setItem(
+              storageKey,
+              JSON.stringify(local.map((o) => (String(o.id || o.order?.id) === String(orderId) ? { ...o, status: 'CANCELLED' } : o)))
+            );
+          }
+        } catch {}
+        clearBooking?.();
+        setPaymentCancelledInfo({
+          orderId,
+          orderCode: completedResult?.order?.orderShortId || `TF-ORD-${orderId}`,
+          eventId: completedResult?.order?.event_id || activeOrder?.event_id,
+          message: simRes?.message || 'Giao dịch thanh toán đã bị hủy. Hệ thống đã giải phóng toàn bộ vé đang giữ.',
+        });
+        toast.info('Giao dịch đã hủy. Vé đang giữ đã được hoàn lại kho sự kiện.', 'Thanh toán thất bại');
+        return;
+      }
+
       if (simRes?.success || simRes?.order?.status === 'PAID' || simRes?.order?.status === 'COMPLETED') {
         sessionStorage.removeItem(`tf_awaiting_payment_${orderId}`);
         setIsAwaitingGateway(false);
-        toast.success('Thanh toán VNPay thành công! Vé điện tử của bạn đã được kích hoạt.', 'Thanh toán hoàn tất');
+        setGatewayModalOpen(false);
+        try {
+          if (user?.id) {
+            const storageKey = `tf_my_orders_${user.id}`;
+            const local = JSON.parse(localStorage.getItem(storageKey) || '[]');
+            localStorage.setItem(
+              storageKey,
+              JSON.stringify(local.map((o) => (String(o.id || o.order?.id) === String(orderId) ? { ...o, status: 'PAID', attendees: simRes.attendees || o.attendees } : o)))
+            );
+          }
+        } catch {}
+        if (!silent) {
+          toast.success('Thanh toán VNPay thành công! Vé điện tử của bạn đã được kích hoạt.', 'Thanh toán hoàn tất');
+        }
         applyPaidResult(simRes.order || completedResult?.order, simRes.attendees);
       }
     } catch (err) {
       console.warn('[CheckoutPage] confirmOrderPayment error:', err);
+      toast.error(err.message || 'Không thể xác thực thanh toán. Vui lòng thử lại.', 'Lỗi giao dịch');
     } finally {
       setIsAutoConfirming(false);
     }
   };
 
+  const checkLiveGatewayStatus = async (orderId, showPendingNotice = true) => {
+    if (!orderId) return;
+    try {
+      const token = getStoredGuestToken(orderId, completedResult?.session_token || guestToken);
+      const orderRes = await api.orders.getById(orderId, token);
+      const st = (orderRes?.status || orderRes?.order?.status || '').toUpperCase();
+      if (st === 'PAID' || st === 'COMPLETED' || st === 'CONFIRMED') {
+        sessionStorage.removeItem(`tf_awaiting_payment_${orderId}`);
+        setIsAwaitingGateway(false);
+        toast.success('Đã xác nhận thanh toán thành công từ cổng VNPay!', 'Thanh toán hoàn tất');
+        applyPaidResult(orderRes.order || orderRes, orderRes.attendees);
+        return true;
+      }
+      if (st === 'CANCELLED' || st === 'EXPIRED') {
+        clearBooking?.();
+        setPaymentCancelledInfo({
+          orderId,
+          orderCode: orderRes?.orderShortId || `TF-ORD-${orderId}`,
+          eventId: orderRes?.event_id,
+          message: 'Đơn hàng đã hết hạn hoặc bị hủy trên cổng thanh toán.',
+        });
+        return true;
+      }
+      if (showPendingNotice) {
+        toast.info('Đơn hàng vẫn đang chờ cổng VNPay xác nhận giao dịch.', 'Chưa ghi nhận thanh toán');
+      }
+      return false;
+    } catch {
+      return false;
+    }
+  };
+
   const handleOpenVNPayGateway = async () => {
     const orderId = completedResult?.order?.id;
+    const method = completedResult?.paymentMethod || paymentMethod || 'VIETQR';
     try {
       let targetUrl = completedResult?.payment_url;
-      if (!targetUrl) {
-        const payRes = await initiatePayment(orderId, completedResult?.paymentMethod || 'VNPAY');
-        if (payRes?.payment_url) {
-          targetUrl = payRes.payment_url;
-          setCompletedResult((prev) => ({ ...prev, payment_url: targetUrl }));
-        }
+      let gatewayMode = completedResult?.gateway_mode;
+      let vietqrData = completedResult?.vietqr;
+      if (!gatewayMode || (method === 'VIETQR' && !vietqrData)) {
+        const payRes = await initiatePayment(orderId, method);
+        if (payRes?.payment_url) targetUrl = payRes.payment_url;
+        if (payRes?.gateway_mode) gatewayMode = payRes.gateway_mode;
+        if (payRes?.vietqr) vietqrData = payRes.vietqr;
+        setCompletedResult((prev) => ({
+          ...prev,
+          payment_url: targetUrl || prev?.payment_url,
+          gateway_mode: gatewayMode || prev?.gateway_mode,
+          vietqr: vietqrData || prev?.vietqr,
+        }));
       }
-      if (targetUrl) {
+
+      if (gatewayMode === 'VNPAY_SANDBOX' && targetUrl) {
         setIsAwaitingGateway(true);
         if (orderId) {
           sessionStorage.setItem(`tf_awaiting_payment_${orderId}`, 'true');
         }
         window.open(targetUrl, '_blank', 'noopener,noreferrer');
-        toast.info('Đã mở cổng thanh toán VNPay. Khi quay lại trang này, vé sẽ được tự động kích hoạt!', 'Thanh toán VNPay');
+        toast.info('Đã mở cổng VNPay Sandbox. Sau khi hoàn tất trên VNPay, hãy quay lại hoặc bấm Kiểm tra trạng thái.', 'Thanh toán VNPay');
+        return;
       }
+
+      if (gatewayMode === 'PAYOS_LIVE') {
+        setIsAwaitingGateway(true);
+      }
+
+      setGatewayModalOpen(true);
     } catch (err) {
       setError('Không thể mở cổng thanh toán: ' + (err.message || 'Lỗi kết nối'));
     }
   };
 
-  // Auto-confirm upon returning to this tab after opening payment gateway
+  // Check real backend status when returning from external VNPay Sandbox tab
   useWindowReturn(() => {
     const orderId = completedResult?.order?.id;
     if (!orderId) return;
-    const awaiting = isAwaitingGateway || sessionStorage.getItem(`tf_awaiting_payment_${orderId}`) === 'true';
-    if (awaiting && !isAutoConfirming) confirmOrderPayment(orderId);
-  }, Boolean(completedResult?.isPendingPayment && completedResult?.order?.id));
+    if ((completedResult?.gateway_mode === 'VNPAY_SANDBOX' || completedResult?.gateway_mode === 'PAYOS_LIVE') && isAwaitingGateway) {
+      checkLiveGatewayStatus(orderId, false);
+    }
+  }, Boolean(completedResult?.isPendingPayment && completedResult?.order?.id && (completedResult?.gateway_mode === 'VNPAY_SANDBOX' || completedResult?.gateway_mode === 'PAYOS_LIVE')));
 
-  // Auto-polling for pending payments (UI-11)
+  // Passive status polling ONLY (no forced fake auto-complete) for live PayOS / VNPay Sandbox
   useEffect(() => {
-    if (!completedResult?.isPendingPayment || !completedResult?.order?.id) return;
+    if (
+      !completedResult?.isPendingPayment ||
+      !completedResult?.order?.id ||
+      (completedResult?.gateway_mode !== 'VNPAY_SANDBOX' && completedResult?.gateway_mode !== 'PAYOS_LIVE') ||
+      !isAwaitingGateway
+    ) {
+      return;
+    }
     const orderId = completedResult.order.id;
     let pollCount = 0;
-    const maxPolls = 15; // 45 seconds total
+    const maxPolls = 40; // 2 minutes polling
     const interval = setInterval(async () => {
       pollCount++;
       if (pollCount > maxPolls) {
         clearInterval(interval);
         return;
       }
-      try {
-        const awaiting = isAwaitingGateway || sessionStorage.getItem(`tf_awaiting_payment_${orderId}`) === 'true';
-        if (awaiting && pollCount >= 2 && !isAutoConfirming) {
-          clearInterval(interval);
-          confirmOrderPayment(orderId);
-          return;
-        }
-
-        const token = getStoredGuestToken(orderId, completedResult?.session_token || guestToken);
-        const orderRes = await api.orders.getById(orderId, token);
-        const st = orderRes?.status || orderRes?.order?.status;
-        if (st === 'PAID' || st === 'COMPLETED' || st === 'CONFIRMED') {
-          clearInterval(interval);
-          applyPaidResult(orderRes.order || orderRes, orderRes.attendees);
-        }
-      } catch {
-        // ignore poll errors
-      }
+      const settled = await checkLiveGatewayStatus(orderId, false);
+      if (settled) clearInterval(interval);
     }, 3000);
 
     return () => clearInterval(interval);
-  }, [completedResult?.isPendingPayment, completedResult?.order?.id, isAwaitingGateway, isAutoConfirming, completedResult?.session_token, guestToken]);
+  }, [completedResult?.isPendingPayment, completedResult?.order?.id, completedResult?.gateway_mode, isAwaitingGateway]);
 
   const handleSubmitCheckout = async (e) => {
     e.preventDefault();
@@ -318,12 +359,10 @@ export const CheckoutPage = () => {
       setSubmitting(true);
       setError(null);
 
-      const attendees = attendeeForms.map((att, i) => ({
-        name: att.name?.trim() || `${buyerName} (Người tham dự ${i + 1})`,
-        email: att.email?.trim() || buyerEmail,
-        ticket_tier_id: att.ticket_tier_id,
-        ticket_code: att.ticket_code || att.barcode,
-        barcode: att.barcode || att.ticket_code,
+      const attendees = ticketSlots.map((slot) => ({
+        name: buyerName.trim(),
+        email: buyerEmail.trim(),
+        ticket_tier_id: slot.ticket_tier_id,
       }));
 
       const res = await finalizeCheckout(
@@ -335,43 +374,51 @@ export const CheckoutPage = () => {
 
       const sessionToken = res.session_token || res.order?.session_token || guestToken || null;
       let paymentUrl = null;
+      let vietqrData = null;
+      let emailConfigured = Boolean(res?.email_configured);
+      let gatewayMode = paymentMethod === 'VIETQR' ? 'VIETQR_SIMULATOR' : 'LOCAL_GATEWAY_SIMULATOR';
 
       const isPending = res.status === 'PENDING_PAYMENT' || res.order?.status === 'PENDING_PAYMENT' || (total > 0 && paymentMethod !== 'FREE');
       if (isPending && paymentMethod !== 'FREE') {
         try {
           const payRes = await initiatePayment(activeOrder.id, paymentMethod);
-          if (payRes?.payment_url) {
-            paymentUrl = payRes.payment_url;
-          }
+          if (payRes?.payment_url) paymentUrl = payRes.payment_url;
+          if (payRes?.gateway_mode) gatewayMode = payRes.gateway_mode;
+          if (payRes?.vietqr) vietqrData = payRes.vietqr;
+          if (payRes?.email_configured !== undefined) emailConfigured = Boolean(payRes.email_configured);
         } catch (payErr) {
           console.warn('[CheckoutPage] initiatePayment error:', payErr.message);
         }
       }
 
-      // Save order to localStorage for My Tickets view (UI-22)
+      // Save order to user-scoped localStorage for My Tickets view (UI-22)
       try {
-        const orderStatus = res.order?.status === 'COMPLETED' ? 'PAID' : (res.status || res.order?.status || (isPending ? 'PENDING_PAYMENT' : 'PAID'));
-        const orderRecord = {
-          id: activeOrder.id,
-          orderShortId: res.orderShortId || res.order?.orderShortId || `TF-ORD-${activeOrder.id}`,
-          event_id: activeOrder.event_id || activeOrder.eventId,
-          event_title: activeOrder.event_title || activeOrder.title || 'Sự kiện Ticketflow',
-          event_location: activeOrder.event_location || activeOrder.location || '',
-          event_date: activeOrder.event_date || activeOrder.starts_at || null,
-          subtotal: activeOrder.subtotal || total,
-          discount: activeOrder.discount || 0,
-          total: total,
-          attendees: res.attendees || attendees,
-          paymentMethod: paymentMethod || 'VNPAY',
-          payment_method: paymentMethod || 'VNPAY',
-          created_at: new Date().toISOString(),
-          status: orderStatus,
-          session_token: sessionToken,
-          order: res.order || { id: activeOrder.id, orderShortId: res.orderShortId || `TF-ORD-${activeOrder.id}`, total },
-        };
-        const existing = JSON.parse(localStorage.getItem('tf_my_orders') || '[]');
-        const filtered = existing.filter((it) => String(it.id || it.order?.id) !== String(activeOrder.id));
-        localStorage.setItem('tf_my_orders', JSON.stringify([orderRecord, ...filtered]));
+        if (user?.id) {
+          const storageKey = `tf_my_orders_${user.id}`;
+          const orderStatus = res.order?.status === 'COMPLETED' ? 'PAID' : (res.status || res.order?.status || (isPending ? 'PENDING_PAYMENT' : 'PAID'));
+          const orderRecord = {
+            id: activeOrder.id,
+            user_id: user.id,
+            orderShortId: res.orderShortId || res.order?.orderShortId || `TF-ORD-${activeOrder.id}`,
+            event_id: activeOrder.event_id || activeOrder.eventId,
+            event_title: activeOrder.event_title || activeOrder.title || 'Sự kiện Ticketflow',
+            event_location: activeOrder.event_location || activeOrder.location || '',
+            event_date: activeOrder.event_date || activeOrder.starts_at || null,
+            subtotal: activeOrder.subtotal || total,
+            discount: activeOrder.discount || 0,
+            total: total,
+            attendees: res.attendees || attendees,
+            paymentMethod: paymentMethod || 'VNPAY',
+            payment_method: paymentMethod || 'VNPAY',
+            created_at: new Date().toISOString(),
+            status: orderStatus,
+            session_token: sessionToken,
+            order: res.order || { id: activeOrder.id, orderShortId: res.orderShortId || `TF-ORD-${activeOrder.id}`, total },
+          };
+          const existing = JSON.parse(localStorage.getItem(storageKey) || '[]');
+          const filtered = existing.filter((it) => String(it.id || it.order?.id) !== String(activeOrder.id));
+          localStorage.setItem(storageKey, JSON.stringify([orderRecord, ...filtered]));
+        }
       } catch {
         // Ignore storage errors
       }
@@ -379,6 +426,9 @@ export const CheckoutPage = () => {
       setCompletedResult({
         ...res,
         payment_url: paymentUrl,
+        vietqr: vietqrData,
+        gateway_mode: gatewayMode,
+        email_configured: emailConfigured,
         session_token: sessionToken,
         attendees: res.attendees || attendees,
         paymentMethod,
@@ -386,9 +436,13 @@ export const CheckoutPage = () => {
       });
 
       if (!isPending || paymentMethod === 'FREE' || res.status === 'COMPLETED') {
-        toast.success('Thanh toán thành công! Vé điện tử đã được phát hành.', 'Đặt vé thành công');
+        clearBooking?.();
+        toast.success('Đặt vé thành công! Vé điện tử đã được phát hành.', 'Đặt vé thành công');
+      } else if (gatewayMode === 'LOCAL_GATEWAY_SIMULATOR' || gatewayMode === 'VIETQR_SIMULATOR' || gatewayMode === 'PAYOS_LIVE') {
+        if (gatewayMode === 'PAYOS_LIVE') setIsAwaitingGateway(true);
+        setGatewayModalOpen(true);
       } else {
-        toast.info('Đơn hàng đã được khởi tạo. Vui lòng thanh toán trực tuyến.', 'Khởi tạo thanh toán');
+        toast.info('Đơn hàng đã được khởi tạo. Vui lòng hoàn tất thanh toán trực tuyến.', 'Khởi tạo thanh toán');
       }
     } catch (err) {
       const errMsg = err.message || 'Thanh toán trực tuyến thất bại. Vui lòng kiểm tra lại thông tin.';
@@ -409,6 +463,33 @@ export const CheckoutPage = () => {
     toast.info('Đã hủy phiên đặt vé.', 'Hủy giữ chỗ');
     navigate('/');
   };
+
+  // PAYMENT CANCELLED / FAILED VIEW
+  if (paymentCancelledInfo) {
+    return (
+      <section className="card empty-state empty-state-card text-center p-8">
+        <EmptyStateIllustration type="empty-tickets" size={110} />
+        <h1>Giao dịch thanh toán chưa hoàn tất</h1>
+        <p className="muted">
+          {paymentCancelledInfo.message} (Mã đơn: <strong className="font-mono">{paymentCancelledInfo.orderCode}</strong>)
+        </p>
+        <div className="receipt-actions mt-4">
+          {paymentCancelledInfo.eventId ? (
+            <Link to={`/events/${paymentCancelledInfo.eventId}`} className="btn btn-primary">
+              Quay lại chọn vé sự kiện
+            </Link>
+          ) : (
+            <Link to="/events" className="btn btn-primary">
+              Khám phá sự kiện
+            </Link>
+          )}
+          <Link to="/my-tickets" className="btn btn-secondary">
+            Xem lịch sử đơn hàng
+          </Link>
+        </div>
+      </section>
+    );
+  }
 
   // SUCCESS / DIGITAL RECEIPT VIEW
   if (completedResult) {
@@ -551,18 +632,25 @@ export const CheckoutPage = () => {
                   </table>
                 </div>
 
-                {/* VNPay Gateway Action Card */}
+                {/* Payment Gateway Action Card */}
                 <div className="checkout-payment-box">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs text-muted">Cổng thanh toán điện tử an toàn:</span>
-                    <span className="vnpay-logo-badge">
-                      <span className="font-black text-sm tracking-tight text-[#005baa]">VN</span>
-                      <span className="font-black text-sm tracking-tight text-[#ed1c24]">PAY</span>
-                    </span>
+                    <span className="text-xs text-muted">Phương thức đã chọn:</span>
+                    {completedResult?.paymentMethod === 'VIETQR' ? (
+                      <span className="vnpay-logo-badge">
+                        <span className="font-black text-sm tracking-tight text-[#005baa]">Viet</span>
+                        <span className="font-black text-sm tracking-tight text-[#e11d48]">QR</span>
+                      </span>
+                    ) : (
+                      <span className="vnpay-logo-badge">
+                        <span className="font-black text-sm tracking-tight text-[#005baa]">VN</span>
+                        <span className="font-black text-sm tracking-tight text-[#ed1c24]">PAY</span>
+                      </span>
+                    )}
                   </div>
 
                   <p className="text-xs text-muted max-w-md m-0">
-                    Vé điện tử chính thức và mã QR vé sẽ được kích hoạt ngay khi cổng VNPay xác nhận thanh toán thành công.
+                    Vé điện tử và mã QR check-in sẽ được kích hoạt ngay khi giao dịch hoàn tất.
                   </p>
 
                   <div className="flex flex-col sm:flex-row gap-3 w-full justify-center mt-2">
@@ -572,18 +660,26 @@ export const CheckoutPage = () => {
                       onClick={handleOpenVNPayGateway}
                       disabled={isAutoConfirming}
                     >
-                      <Icon name="external-link" size="sm" ariaHidden />
-                      <span>{isAutoConfirming ? 'Đang kích hoạt vé...' : 'Mở cổng thanh toán VNPay'}</span>
+                      <Icon name={completedResult?.paymentMethod === 'VIETQR' ? 'qr-code' : 'external-link'} size="sm" ariaHidden />
+                      <span>
+                        {isAutoConfirming
+                          ? 'Đang xác thực giao dịch...'
+                          : completedResult?.paymentMethod === 'VIETQR'
+                          ? 'Hiển thị mã VietQR thanh toán'
+                          : completedResult?.gateway_mode === 'VNPAY_SANDBOX'
+                          ? 'Mở cổng thanh toán VNPay Sandbox'
+                          : 'Thanh toán qua cổng VNPay'}
+                      </span>
                     </button>
-                  </div>
-
-                  <div className="flex items-center justify-center gap-2 text-xs text-emerald-600 dark:text-emerald-400 mt-1 text-center">
-                    <span className="pulse-dot-green" />
-                    <span>
-                      {isAwaitingGateway
-                        ? 'Đang chờ xác nhận từ cổng VNPay · Vé sẽ tự động kích hoạt khi hoàn tất thanh toán'
-                        : 'Hệ thống sẽ tự động ghi nhận giao dịch khi bạn hoàn tất thanh toán trên VNPay và quay lại.'}
-                    </span>
+                    {(completedResult?.gateway_mode === 'VNPAY_SANDBOX' || completedResult?.gateway_mode === 'PAYOS_LIVE') && isAwaitingGateway && (
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-lg"
+                        onClick={() => checkLiveGatewayStatus(order?.id, true)}
+                      >
+                        Kiểm tra trạng thái
+                      </button>
+                    )}
                   </div>
                 </div>
 
@@ -611,7 +707,11 @@ export const CheckoutPage = () => {
                 </p>
               </div>
               <div className="receipt-notice-bar">
-                <span>Vé đã được gửi đến email: <strong>{buyerEmail}</strong></span>
+                <span>
+                  {completedResult?.email_configured
+                    ? <>Vé điện tử và mã QR check-in đã được lưu tại mục <strong>Vé của tôi</strong> và gửi tới email <strong>{buyerEmail}</strong>.</>
+                    : <>Vé điện tử và mã QR check-in đã được lưu trực tiếp vào tài khoản <strong>{buyerEmail}</strong> tại mục <strong>Vé của tôi</strong>.</>}
+                </span>
               </div>
 
               <div className="tickets-issued-section">
@@ -628,8 +728,8 @@ export const CheckoutPage = () => {
                       <div className="ticket-main-body">
                         <div className="ticket-info-col">
                           <div className="ticket-field">
-                            <span className="field-label">Người tham dự</span>
-                            <span className="field-value font-medium">{att.name || buyerName}</span>
+                            <span className="field-label">Hình thức sử dụng</span>
+                            <span className="field-value font-medium">Vé QR độc lập (Chuyển nhượng tự do qua QR)</span>
                           </div>
                           <div className="ticket-field">
                             <span className="field-label">Quy chế chỗ ngồi</span>
@@ -661,6 +761,11 @@ export const CheckoutPage = () => {
                 <Link to="/my-tickets" className="btn btn-primary btn-lg">
                   Vé của tôi
                 </Link>
+                {order?.id && (
+                  <Link to={`/orders/${order.id}/receipt`} className="btn btn-secondary">
+                    Xem biên lai điện tử
+                  </Link>
+                )}
                 <Link to="/" className="btn btn-secondary">
                   Quay lại trang sự kiện
                 </Link>
@@ -668,6 +773,21 @@ export const CheckoutPage = () => {
             </>
           )}
         </div>
+        <PaymentGatewayModal
+          isOpen={gatewayModalOpen}
+          onClose={() => setGatewayModalOpen(false)}
+          orderCode={orderCode}
+          amount={finalTotal}
+          eventTitle={eventTitle}
+          paymentMethod={completedResult?.paymentMethod || paymentMethod}
+          gatewayMode={completedResult?.gateway_mode}
+          vietqr={completedResult?.vietqr}
+          paymentUrl={completedResult?.payment_url}
+          submitting={isAutoConfirming}
+          onConfirmSuccess={(bankCode) => confirmOrderPayment(order?.id, { status: 'SUCCESS', bankCode })}
+          onConfirmFailure={(bankCode) => confirmOrderPayment(order?.id, { status: 'FAILED', bankCode })}
+          onCheckStatus={() => checkLiveGatewayStatus(order?.id, true)}
+        />
       </section>
     );
   }
@@ -746,7 +866,7 @@ export const CheckoutPage = () => {
                   required
                   autoComplete="name"
                   value={buyerName}
-                  onChange={(e) => handleBuyerNameChange(e.target.value)}
+                  onChange={(e) => setBuyerName(e.target.value)}
                   placeholder="Ví dụ: Nguyễn Văn A"
                 />
               </div>
@@ -763,7 +883,7 @@ export const CheckoutPage = () => {
                   autoCapitalize="none"
                   spellCheck="false"
                   value={buyerEmail}
-                  onChange={(e) => handleBuyerEmailChange(e.target.value)}
+                  onChange={(e) => setBuyerEmail(e.target.value)}
                   placeholder="nguyenvana@gmail.com"
                 />
               </div>
@@ -792,65 +912,10 @@ export const CheckoutPage = () => {
             </div>
           </fieldset>
 
-          {/* Individual Attendee Details */}
-          <fieldset className="form-fieldset">
-            <legend className="fieldset-legend">
-              {t('checkout.step_attendees', '2. Danh sách người tham dự')} ({attendeeForms.length} vé)
-            </legend>
-
-            <div className="attendee-subforms-stack">
-              {attendeeForms.map((att, idx) => (
-                <div key={idx} className="attendee-subcard">
-                  <div className="attendee-subcard-header flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <span className="font-semibold text-xs text-slate-800 dark:text-slate-200">Người tham dự #{idx + 1}</span>
-                      <span className="text-xs text-muted">({att.tier_name})</span>
-                    </div>
-                    <span className="text-xs text-muted">
-                      Ghế tự do
-                    </span>
-                  </div>
-
-                  <div className="form-row-2">
-                    <div className="form-group">
-                      <label htmlFor={`att-name-${idx}`}>Họ và tên người đi:</label>
-                      <input
-                        id={`att-name-${idx}`}
-                        type="text"
-                        className="input input-sm"
-                        required
-                        autoComplete="name"
-                        value={att.name}
-                        onChange={(e) => handleAttendeeFieldChange(idx, 'name', e.target.value)}
-                        placeholder="Họ và tên"
-                      />
-                    </div>
-                    <div className="form-group">
-                      <label htmlFor={`att-email-${idx}`}>Email người đi:</label>
-                      <input
-                        id={`att-email-${idx}`}
-                        type="email"
-                        className="input input-sm"
-                        required
-                        autoComplete="email"
-                        autoCorrect="off"
-                        autoCapitalize="none"
-                        spellCheck="false"
-                        value={att.email}
-                        onChange={(e) => handleAttendeeFieldChange(idx, 'email', e.target.value)}
-                        placeholder="email@example.com"
-                      />
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </fieldset>
-
           {/* Payment Method Selection (UI-01: Supported online gateways only) */}
           <fieldset className="form-fieldset">
             <legend className="fieldset-legend">
-              {t('checkout.step_payment', '3. Phương thức thanh toán')}
+              2. Phương thức thanh toán
             </legend>
 
             {total === 0 ? (
@@ -859,7 +924,25 @@ export const CheckoutPage = () => {
               </div>
             ) : (
               <div className="payment-options-grid">
-                <label className="payment-method-card selected">
+                <label className={`payment-method-card ${paymentMethod === 'VIETQR' ? 'selected' : ''}`}>
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="VIETQR"
+                    checked={paymentMethod === 'VIETQR'}
+                    onChange={() => setPaymentMethod('VIETQR')}
+                  />
+                  <div className="payment-method-body">
+                    <div className="payment-title font-bold flex items-center gap-2">
+                      <span>Chuyển khoản nhanh VietQR 24/7</span>
+                    </div>
+                    <div className="payment-desc text-sm text-muted mt-1">
+                      Tự động tạo mã QR theo hóa đơn (điền sẵn số tài khoản, đúng số tiền và nội dung giao dịch). Quét bằng ứng dụng ngân hàng bất kỳ.
+                    </div>
+                  </div>
+                </label>
+
+                <label className={`payment-method-card ${paymentMethod === 'VNPAY' ? 'selected' : ''}`}>
                   <input
                     type="radio"
                     name="paymentMethod"
@@ -899,32 +982,65 @@ export const CheckoutPage = () => {
           </button>
         </form>
 
-        {/* Sidebar Summary */}
+        {/* Sidebar Summary (Invoice Format) */}
         <aside className="checkout-summary-sidebar">
           <div className="card ticket-stub">
-            <h2 className="panel-title">{t('checkout.summary_title', 'Tóm tắt đơn hàng')}</h2>
-            <div className="stub-ticket-lines">
-              {selectedTickets.map((it) => (
-                <div key={it.tier.id} className="stub-line">
-                  <span>{it.quantity}x {it.tier.name || it.tier.title}</span>
-                  <strong>{money(it.tier.price * it.quantity)}</strong>
-                </div>
-              ))}
+            <div className="stub-invoice-header">
+              <h2 className="panel-title m-0">{t('checkout.summary_title', 'Tóm tắt đơn hàng')}</h2>
+              {activeOrder?.event_title && (
+                <p className="stub-event-name">{activeOrder.event_title}</p>
+              )}
+            </div>
+
+            <div className="stub-invoice-table-wrap">
+              <table className="stub-invoice-table">
+                <thead>
+                  <tr>
+                    <th>Hạng vé</th>
+                    <th className="is-num">SL × Đơn giá</th>
+                    <th className="is-num">Thành tiền</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {selectedTickets.map((it) => {
+                    const unitPrice = Number(it.tier.price || 0);
+                    const lineTotal = unitPrice * Number(it.quantity || 0);
+                    return (
+                      <tr key={it.tier.id}>
+                        <td className="stub-inv-name">{it.tier.name || it.tier.title}</td>
+                        <td className="stub-inv-unit">
+                          {it.quantity} × {unitPrice === 0 ? '0 ₫' : money(unitPrice)}
+                        </td>
+                        <td className="stub-inv-total">
+                          {lineTotal === 0 ? 'Miễn phí' : money(lineTotal)}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
 
             <div className="stub-rule" />
 
-            <div className="stub-line">
-              <span className="muted">{t('checkout.subtotal', 'Tạm tính:')}</span>
-              <span>{money(subtotal)}</span>
-            </div>
-
-            {discountAmount > 0 && (
-              <div className="stub-line note good">
-                <span>{t('event.summary_discount', 'Mã giảm giá')}:</span>
-                <span>−{money(discountAmount)}</span>
+            <div className="stub-summary-rows">
+              <div className="stub-line">
+                <span className="muted">Tổng số vé:</span>
+                <span>{ticketSlots.length} vé</span>
               </div>
-            )}
+
+              <div className="stub-line">
+                <span className="muted">{t('checkout.subtotal', 'Tạm tính:')}</span>
+                <span>{money(subtotal)}</span>
+              </div>
+
+              {discountAmount > 0 && (
+                <div className="stub-line note good">
+                  <span>{t('event.summary_discount', 'Mã giảm giá')}:</span>
+                  <span>−{money(discountAmount)}</span>
+                </div>
+              )}
+            </div>
 
             <div className="total-due-row">
               <div className="total-label">{t('checkout.total_due', 'Tổng thanh toán:')}</div>

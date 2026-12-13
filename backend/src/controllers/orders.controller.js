@@ -137,14 +137,54 @@ export default {
     const order = await ordersService.getOrderById(id, req.user, sessionToken);
     if (!order) return res.status(404).json({ success: false, message: 'Order not found' });
 
-    const result = await paymentService.simulateGatewayPayment(id, { status: 'SUCCESS' }, ordersService);
+    const requestedStatus = String(req.body?.status || 'SUCCESS').toUpperCase() === 'FAILED' ? 'FAILED' : 'SUCCESS';
+    const paymentMethod = req.body?.payment_method || order.payment_gateway || 'VNPAY';
+    const bankCode = req.body?.bank_code || (paymentMethod === 'VIETQR' ? 'MB' : 'NCB');
+    const result = await paymentService.simulateGatewayPayment(
+      id,
+      { status: requestedStatus, bankCode, paymentMethod },
+      ordersService
+    );
     const freshOrder = await ordersService.getOrderById(id, req.user, sessionToken).catch(() => result.order || order);
     return res.status(200).json({
-      success: true,
-      message: 'Demo payment confirmed successfully',
+      success: requestedStatus === 'SUCCESS',
+      cancelled: requestedStatus === 'FAILED',
+      message: requestedStatus === 'FAILED'
+        ? 'Giao dịch đã bị hủy và vé đã được hoàn trả về hệ thống.'
+        : 'Thanh toán thành công! Vé điện tử đã được kích hoạt.',
+      email_configured: result.email_configured,
       order: freshOrder || result.order,
       attendees: freshOrder?.attendees || result.attendees || result.order?.attendees,
     });
+  }),
+
+  payosWebhook: asyncHandler(async (req, res) => {
+    if (!gatewayAdapter.verifyPayOSWebhook(req.body)) {
+      return res.status(400).json({ success: false, message: 'Invalid PayOS webhook signature' });
+    }
+    const { data } = req.body;
+    const descriptionCode = String(data.description || '').trim();
+    const orderMatch = descriptionCode.match(/TF(\d+)/i);
+    const resolvedOrderId = orderMatch ? Number(orderMatch[1]) : null;
+    const status = String(data.code || '') === '00' ? 'SUCCESS' : 'FAILED';
+    const txnNo = data.reference || `PAYOS-${data.orderCode}`;
+    const amountPaid = Number(data.amount || 0);
+    const sig = gatewayAdapter.signWebhookPayload(`${resolvedOrderId || descriptionCode}|${status}|${amountPaid}|${txnNo}`);
+
+    const result = await ordersService.handlePaymentWebhook(buildWebhookPayload({
+      order_id: resolvedOrderId,
+      order_public_id: descriptionCode,
+      payment_intent_id: txnNo,
+      payment_method: 'VIETQR',
+      amount_paid: amountPaid,
+      signature: sig,
+      status,
+      vnp_bank_code: data.counterAccountBankId || 'VIETQR',
+      vnp_txn_ref: descriptionCode,
+      vnp_response_code: status === 'SUCCESS' ? '00' : '99',
+      vnp_transaction_status: status === 'SUCCESS' ? '00' : '02',
+    }));
+    return res.status(200).json(result);
   }),
 
   vnpayCallback: asyncHandler(async (req, res) => {
@@ -186,7 +226,8 @@ export default {
       vnp_transaction_status: transactionStatus,
     }));
 
-    if (req.accepts('html')) return res.redirect(`/orders/${orderRef}/receipt?payment_status=${status}`);
+    const wantsJson = req.headers.accept?.includes('application/json') || req.query?.response_mode === 'json';
+    if (!wantsJson && req.accepts('html')) return res.redirect(`/orders/${orderRef}/receipt?payment_status=${status}`);
     return res.status(200).json(result);
   }),
 

@@ -55,6 +55,14 @@ export default defineConfig({
         changeOrigin: true,
         credentials: true,
       },
+      '/uploads': {
+        target: 'http://localhost:3000',
+        changeOrigin: true,
+      },
+      '/documents': {
+        target: 'http://localhost:3000',
+        changeOrigin: true,
+      },
     },
   },
   preview: {
@@ -64,6 +72,14 @@ export default defineConfig({
         target: 'http://localhost:3000',
         changeOrigin: true,
         credentials: true,
+      },
+      '/uploads': {
+        target: 'http://localhost:3000',
+        changeOrigin: true,
+      },
+      '/documents': {
+        target: 'http://localhost:3000',
+        changeOrigin: true,
       },
     },
   },

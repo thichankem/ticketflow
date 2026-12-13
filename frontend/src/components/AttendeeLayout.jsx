@@ -5,8 +5,9 @@ import { useLanguage } from '../context/LanguageContext';
 import { PortalLayout } from './common/PortalLayout';
 import { Icon } from './ui/Icon';
 
-export const AttendeeLayout = ({ children }) => {
-  const { user, isAuthenticated } = useAuth();
+export const AttendeeLayout = ({ children, forceGuest = false }) => {
+  const { user, isAuthenticated: rawAuth } = useAuth();
+  const isAuthenticated = forceGuest ? false : rawAuth;
   const { t } = useLanguage();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -33,7 +34,7 @@ export const AttendeeLayout = ({ children }) => {
         <Icon name="star" size="sm" ariaHidden />
         <span>{t('nav.stars', 'Stars')}</span>
       </NavLink>
-      {isAuthenticated && (
+      {isAuthenticated && user?.role === 'ATTENDEE' && (
         <NavLink to="/my-tickets" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
           <Icon name="ticket" size="sm" ariaHidden />
           <span>{t('nav.my_tickets', 'Vé Của Tôi')}</span>
@@ -44,10 +45,16 @@ export const AttendeeLayout = ({ children }) => {
         <span>{t('nav.news', 'Tin Tức')}</span>
       </NavLink>
       {isAuthenticated && user?.role === 'ORGANIZER' && (
-        <NavLink to="/organizer" className={({ isActive }) => `nav-link nav-link-role ${isActive ? 'active' : ''}`} title="Studio Ban Tổ Chức">
-          <Icon name="studio" size="sm" ariaHidden />
-          <span>{t('nav.organizer_studio_short', 'Studio')}</span>
-        </NavLink>
+        <>
+          <NavLink to="/organizer" className={({ isActive }) => `nav-link nav-link-role ${isActive ? 'active' : ''}`} title="Studio Ban Tổ Chức">
+            <Icon name="studio" size="sm" ariaHidden />
+            <span>{t('nav.organizer_studio_short', 'Studio')}</span>
+          </NavLink>
+          <NavLink to="/organizer/events/new" className={({ isActive }) => `nav-link nav-link-role ${isActive ? 'active' : ''}`} title="Tạo sự kiện mới">
+            <Icon name="plus" size="sm" ariaHidden />
+            <span>{t('nav.create_event_short', 'Tạo sự kiện')}</span>
+          </NavLink>
+        </>
       )}
       {isAuthenticated && user?.role === 'ADMIN' && (
         <NavLink to="/admin" className={({ isActive }) => `nav-link nav-link-role ${isActive ? 'active' : ''}`} title="Quản Trị Hệ Thống">
@@ -68,7 +75,7 @@ export const AttendeeLayout = ({ children }) => {
         <Icon name="star" size="sm" ariaHidden className="mr-2" />
         {t('nav.stars', 'Stars')}
       </NavLink>
-      {isAuthenticated && (
+      {isAuthenticated && user?.role === 'ATTENDEE' && (
         <NavLink to="/my-tickets" className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}>
           <Icon name="ticket" size="sm" ariaHidden className="mr-2" />
           {t('nav.my_tickets', 'Vé Của Tôi')}
@@ -105,6 +112,7 @@ export const AttendeeLayout = ({ children }) => {
   return (
     <PortalLayout
       portalKey="attendee"
+      forceGuest={forceGuest}
       logoTo="/"
       logoAriaLabel="Ticketflow Trang chủ"
       navAriaLabel="Chính"
