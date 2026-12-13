@@ -318,13 +318,13 @@ describe('Tier 1: Feature Coverage (>=5 per feature area)', () => {
 
   // --- Feature 8: Mobile Drawer Links & Active States (PROJECT §8) ---
   describe('8. Mobile Drawer Links & Active States', () => {
-    test('8.1: OrganizerLayout specification declares Studio navigation without navbar event-creation shortcut', () => {
+    test('8.1: OrganizerLayout specification declares Studio navigation without finance or event-creation shortcuts', () => {
       const orgLayoutFile = path.join(rootDir, 'frontend', 'src', 'components', 'OrganizerLayout.jsx');
       assert.ok(fs.existsSync(orgLayoutFile));
       const content = fs.readFileSync(orgLayoutFile, 'utf-8');
       assert.ok(content.includes('/organizer'));
       assert.ok(content.includes('/organizer/news'));
-      assert.ok(content.includes('/organizer/finance'));
+      assert.ok(!content.includes('/organizer/finance'), 'Organizer taskbar should not expose /organizer/finance link');
       assert.ok(!content.includes('/organizer/events/new'), 'Organizer taskbar should not expose /organizer/events/new link');
     });
 
@@ -2251,7 +2251,7 @@ describe('Tier 4: Real-World Application Scenarios (5 Workloads)', () => {
 
     // UI Contract: Organizer Layout and navigation contains Studio workspace links
     const orgLayoutSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'OrganizerLayout.jsx'), 'utf-8');
-    assert.ok(orgLayoutSrc.includes('/organizer') && orgLayoutSrc.includes('/organizer/finance'), 'OrganizerLayout must contain studio and finance routes');
+    assert.ok(orgLayoutSrc.includes('/organizer') && orgLayoutSrc.includes('/organizer/news'), 'OrganizerLayout must contain studio and news routes');
 
     // Step 3: Organizer inspects roster
     const clientOrg = await createTestClient();

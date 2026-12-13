@@ -218,8 +218,6 @@ export const api = {
     uploadImage: (payload) => uploadMediaPayload('/events/upload-image', payload, ['eventId', 'mediaType']),
     deleteImage: (data) => apiFetch(data?.eventId ? `/events/${data.eventId}/images` : '/events/images', { method: 'DELETE', body: data }),
     getOrganizerDashboard: () => apiFetch('/events/organizer/dashboard'),
-    getOrganizerFinance: (params = {}) => apiFetch(`/events/organizer/finance${buildQuery(params, ['event_id', 'provider'])}`),
-    updateOrganizerPayoutSettings: (data) => apiFetch('/events/organizer/payout-settings', { method: 'PUT', body: data }),
     exportAttendees: (id) => downloadBinary(`${API_BASE}/events/${id}/export/attendees`, `danh_sach_nguoi_tham_du_su_kien_${id}.xlsx`, 'Không thể tải file'),
     exportSales: (id) => downloadBinary(`${API_BASE}/events/${id}/export/sales`, `bao_cao_doanh_thu_su_kien_${id}.xlsx`, 'Không thể tải file'),
     getTiers: (id) => apiFetch(`/events/${id}/tiers`),

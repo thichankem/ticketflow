@@ -10817,7 +10817,7 @@ button:hover:not(:disabled) .tf-vector-icon {
   line-height: 1.5;
 }
 
-/* Organizer Finance & Payout Page */
+/* Organizer Payment Methods Grid */
 .org-finance-methods-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -10843,44 +10843,4 @@ button:hover:not(:disabled) .tf-vector-icon {
   font-weight: 800;
   color: var(--primary);
   font-variant-numeric: tabular-nums;
-}
-
-.org-finance-split {
-  display: grid;
-  grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: start;
-}
-
-@media (max-width: 1024px) {
-  .org-finance-split {
-    grid-template-columns: 1fr;
-  }
-}
-
-.org-payout-card,
-.org-tx-card {
-  padding: 1.35rem;
-}
-
-.org-payout-qr-preview {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.7rem;
-  border-radius: 12px;
-  border: 1px dashed var(--border-default);
-  background: var(--bg-canvas);
-}
-
-.org-payout-qr-preview img {
-  width: 72px;
-  height: auto;
-  border-radius: 8px;
-  background: #ffffff;
-  flex-shrink: 0;
-}
-
-.org-tx-table td {
-  vertical-align: middle;
 }

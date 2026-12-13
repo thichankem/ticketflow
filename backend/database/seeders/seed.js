@@ -65,8 +65,7 @@ export async function seedDatabase() {
       TRUNCATE TABLE
         star_follows, stars, news_posts, audit_logs, payment_transactions,
         refund_requests, escrow_deficit_ledger, event_media_assets, reports,
-        seat_reservations, event_favorites, announcements, notifications,
-        payouts, escrow_accounts, attendees, order_items, orders,
+        announcements, notifications, escrow_accounts, attendees, order_items, orders,
         promo_codes, ticket_tiers, event_settings, events,
         account_users, organizers, users, accounts
       RESTART IDENTITY CASCADE;
@@ -79,25 +78,25 @@ export async function seedDatabase() {
     // 2. Accounts (3 primary accounts)
     console.log('[SEED] Populating accounts...');
     await client.query(`
-      INSERT INTO accounts (id, name, email, currency_code, timezone, short_id, stripe_account_id, stripe_connect_setup_complete, is_suspended, account_verified_at, created_at, updated_at)
+      INSERT INTO accounts (id, name, email, currency_code, timezone, short_id, is_suspended, created_at, updated_at)
       VALUES
-        (1, 'Ticketflow Platform Org', 'admin@ticketflow.local', 'VND', 'Asia/Ho_Chi_Minh', 'acc_admin', 'acct_mock_admin', true, false, NOW(), NOW(), NOW()),
-        (2, 'Global Events Producer Org', 'organizer@ticketflow.local', 'VND', 'Asia/Ho_Chi_Minh', 'acc_organizer', 'acct_mock_org', true, false, NOW(), NOW(), NOW()),
-        (3, 'Community Attendee Org', 'attendee@ticketflow.local', 'VND', 'Asia/Ho_Chi_Minh', 'acc_attendee', 'acct_mock_att', true, false, NOW(), NOW(), NOW());
+        (1, 'Ticketflow Platform Org', 'admin@ticketflow.local', 'VND', 'Asia/Ho_Chi_Minh', 'acc_admin', false, NOW(), NOW()),
+        (2, 'Global Events Producer Org', 'organizer@ticketflow.local', 'VND', 'Asia/Ho_Chi_Minh', 'acc_organizer', false, NOW(), NOW()),
+        (3, 'Community Attendee Org', 'attendee@ticketflow.local', 'VND', 'Asia/Ho_Chi_Minh', 'acc_attendee', false, NOW(), NOW());
     `);
 
     // 3. Users (Seed 56 users: 1..6 canonical + 50 extra production users)
     console.log('[SEED] Populating 56 users (Admin, Organizers, Attendees)...');
     await client.query(`
-      INSERT INTO users (id, first_name, last_name, email, password, role, account_id, email_verified_at, created_at, updated_at)
+      INSERT INTO users (id, first_name, last_name, email, password, role, account_id, created_at, updated_at)
       VALUES 
-        (1, 'Super', 'Admin', 'admin@ticketflow.local', $1, 'ADMIN', 1, NOW(), NOW(), NOW()),
-        (2, 'Demo', 'Organizer', 'organizer@ticketflow.local', $1, 'ORGANIZER', 2, NOW(), NOW(), NOW()),
-        (3, 'John', 'Attendee', 'attendee@ticketflow.local', $1, 'ATTENDEE', 3, NOW(), NOW(), NOW()),
-        (4, 'Dev', 'Admin', 'admin@ticketflow.test', $2, 'ADMIN', 1, NOW(), NOW(), NOW()),
-        (5, 'Dev', 'Organizer', 'organizer@ticketflow.test', $2, 'ORGANIZER', 2, NOW(), NOW(), NOW()),
-        (6, 'Dev', 'Attendee', 'attendee@ticketflow.test', $2, 'ATTENDEE', 3, NOW(), NOW(), NOW()),
-        (7, 'Gate', 'Staff', 'scanner@ticketflow.local', $1, 'ATTENDEE', 2, NOW(), NOW(), NOW());
+        (1, 'Super', 'Admin', 'admin@ticketflow.local', $1, 'ADMIN', 1, NOW(), NOW()),
+        (2, 'Demo', 'Organizer', 'organizer@ticketflow.local', $1, 'ORGANIZER', 2, NOW(), NOW()),
+        (3, 'John', 'Attendee', 'attendee@ticketflow.local', $1, 'ATTENDEE', 3, NOW(), NOW()),
+        (4, 'Dev', 'Admin', 'admin@ticketflow.test', $2, 'ADMIN', 1, NOW(), NOW()),
+        (5, 'Dev', 'Organizer', 'organizer@ticketflow.test', $2, 'ORGANIZER', 2, NOW(), NOW()),
+        (6, 'Dev', 'Attendee', 'attendee@ticketflow.test', $2, 'ATTENDEE', 3, NOW(), NOW()),
+        (7, 'Gate', 'Staff', 'scanner@ticketflow.local', $1, 'ATTENDEE', 2, NOW(), NOW());
     `, [passLocalHash, passBootstrapHash]);
 
     // Insert additional users 8 through 56
@@ -107,8 +106,8 @@ export async function seedDatabase() {
       const role = uId <= 10 ? 'ORGANIZER' : 'ATTENDEE';
       const email = `user${uId}@ticketflow.local`;
       await client.query(`
-        INSERT INTO users (id, first_name, last_name, email, password, role, account_id, email_verified_at, created_at, updated_at)
-        VALUES ($1, $2, $3, $4, $5, $6, $7, NOW(), NOW(), NOW());
+        INSERT INTO users (id, first_name, last_name, email, password, role, account_id, created_at, updated_at)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, NOW(), NOW());
       `, [uId, fName, lName, email, passLocalHash, role, role === 'ORGANIZER' ? 2 : 3]);
     }
 
@@ -166,8 +165,7 @@ export async function seedDatabase() {
         pdf_attachments: [
           { id: `att_${ev.id}_1`, title: 'Cẩm nang tham dự sự kiện (PDF)', filename: `document_${String(ev.id).padStart(3, '0')}.pdf`, size: '1.4 MB', url: sbEventDoc(ev.id), uploaded_at: new Date().toISOString() }
         ],
-        refund_policy: { allow_refund: true, max_days_after_order: 7, min_days_before_event: 3, refund_percentage: 100 },
-        seat_map_url: null
+        refund_policy: { allow_refund: true, max_days_after_order: 7, min_days_before_event: 3, refund_percentage: 100 }
       });
 
       await client.query(`
@@ -203,24 +201,8 @@ export async function seedDatabase() {
 
       await client.query(`
         INSERT INTO event_settings (
-          event_id, pre_checkout_message, post_checkout_message, ticket_page_message,
-          continue_button_text, email_footer_message, support_email,
-          require_attendee_details, attendee_details_collection_method,
-          order_timeout_in_minutes, price_display_mode, payment_providers,
-          offline_payment_instructions, is_online_event, created_at, updated_at
-        ) VALUES (
-          $1,
-          'Vui lòng kiểm tra kỹ vé trước khi thanh toán. Bạn có 15 phút để hoàn tất.',
-          'Đơn hàng của bạn đã được xác nhận! Mã QR vào cửa đã sẵn sàng.',
-          'Số lượng ghế có hạn. Tự động xếp chỗ liền kề.',
-          'Tiếp tục điền thông tin',
-          'Ticketflow Hỗ trợ: support@ticketflow.local',
-          'support@ticketflow.local',
-          true, 'PER_TICKET',
-          15, 'INCLUSIVE', '["STRIPE", "OFFLINE"]'::jsonb,
-          'Thanh toán trực tuyến 100% qua VNPay, Momo, Thẻ quốc tế.',
-          false, NOW(), NOW()
-        );
+          event_id, require_attendee_details, order_timeout_in_minutes, created_at, updated_at
+        ) VALUES ($1, true, 15, NOW(), NOW());
       `, [ev.id]);
     }
 
@@ -241,23 +223,8 @@ export async function seedDatabase() {
       );
 
       INSERT INTO event_settings (
-        event_id, pre_checkout_message, post_checkout_message, ticket_page_message,
-        continue_button_text, email_footer_message, support_email,
-        require_attendee_details, attendee_details_collection_method,
-        order_timeout_in_minutes, price_display_mode, payment_providers,
-        offline_payment_instructions, is_online_event, created_at, updated_at
-      ) VALUES (
-        9,
-        'Please review your ticket selection. You have 15 minutes to complete checkout.',
-        'Your registration is confirmed!',
-        'Seats available.',
-        'Continue to Attendee Information',
-        'support@ticketflow.local',
-        'support@ticketflow.local',
-        true, 'PER_TICKET',
-        15, 'INCLUSIVE', '["STRIPE", "OFFLINE"]'::jsonb,
-        'Online payment only', false, NOW(), NOW()
-      );
+        event_id, require_attendee_details, order_timeout_in_minutes, created_at, updated_at
+      ) VALUES (9, true, 15, NOW(), NOW());
 
       INSERT INTO ticket_tiers (
         id, event_id, title, description, price, type,
@@ -270,10 +237,10 @@ export async function seedDatabase() {
 
       INSERT INTO promo_codes (
         id, event_id, code, discount_type, discount, discount_applies_to,
-        max_allowed_usages, order_usage_count, attendee_usage_count, created_at, updated_at
+        max_allowed_usages, order_usage_count, created_at, updated_at
       ) VALUES 
-        (101, 9, 'bootstrap10', 'PERCENTAGE', 10.00, 'ORDER', 100, 0, 0, NOW(), NOW()),
-        (102, 9, 'SAVE5', 'FIXED', 5.00, 'ORDER', 100, 0, 0, NOW(), NOW());
+        (101, 9, 'bootstrap10', 'PERCENTAGE', 10.00, 'ORDER', 100, 0, NOW(), NOW()),
+        (102, 9, 'SAVE5', 'FIXED', 5.00, 'ORDER', 100, 0, NOW(), NOW());
     `);
 
     // 8. Canonical Ticket Tiers for Events 1..8
@@ -310,10 +277,10 @@ export async function seedDatabase() {
       await client.query(`
         INSERT INTO promo_codes (
           id, event_id, code, discount_type, discount, discount_applies_to,
-          max_allowed_usages, order_usage_count, attendee_usage_count, expiry_date, created_at, updated_at
+          max_allowed_usages, order_usage_count, expiry_date, created_at, updated_at
         ) VALUES (
           $1, $2, $3, $4, $5, 'ORDER',
-          $6, 0, 0, $7, NOW(), NOW()
+          $6, 0, $7, NOW(), NOW()
         );
       `, [
         p.id,
@@ -392,8 +359,7 @@ export async function seedDatabase() {
           max_days_after_order: 5,
           min_days_before_event: 3,
           refund_percentage: 100
-        },
-        seat_map_url: null
+        }
       });
 
       await client.query(`
@@ -427,24 +393,8 @@ export async function seedDatabase() {
 
       await client.query(`
         INSERT INTO event_settings (
-          event_id, pre_checkout_message, post_checkout_message, ticket_page_message,
-          continue_button_text, email_footer_message, support_email,
-          require_attendee_details, attendee_details_collection_method,
-          order_timeout_in_minutes, price_display_mode, payment_providers,
-          offline_payment_instructions, is_online_event, created_at, updated_at
-        ) VALUES (
-          $1,
-          'Vui lòng xem lại thông tin vé đã chọn của bạn. Thời gian giữ chỗ là 15 phút.',
-          'Chúc mừng bạn đã đặt vé thành công! Biên lai điện tử và mã QR đã sẵn sàng.',
-          'Tự động xếp chỗ liền kề cho đơn hàng nhóm.',
-          'Tiếp tục đặt vé',
-          'Hỗ trợ khách hàng: support@ticketflow.local',
-          'support@ticketflow.local',
-          true, 'PER_TICKET',
-          15, 'INCLUSIVE', '["STRIPE", "OFFLINE"]'::jsonb,
-          'Thanh toán trực tuyến 100% qua cổng điện tử.',
-          false, NOW(), NOW()
-        );
+          event_id, require_attendee_details, order_timeout_in_minutes, created_at, updated_at
+        ) VALUES ($1, true, 15, NOW(), NOW());
       `, [evId]);
 
       // Seed 2-3 Ticket Tiers for this event
@@ -492,9 +442,9 @@ export async function seedDatabase() {
       await client.query(`
         INSERT INTO promo_codes (
           id, event_id, code, discount_type, discount, discount_applies_to,
-          max_allowed_usages, order_usage_count, attendee_usage_count, created_at, updated_at
+          max_allowed_usages, order_usage_count, created_at, updated_at
         ) VALUES (
-          $1, $2, $3, 'PERCENTAGE', 15.00, 'ORDER', 50, 0, 0, NOW(), NOW()
+          $1, $2, $3, 'PERCENTAGE', 15.00, 'ORDER', 50, 0, NOW(), NOW()
         );
       `, [promoId, evId, promoCode]);
     }
@@ -502,8 +452,7 @@ export async function seedDatabase() {
     // 11. Massive Orders & Attendees Generation (85+ Orders, 170+ Attendees)
     console.log('[SEED] Generating 85+ Orders and 170+ Attendees with barcodes, seats, and valid statuses...');
     const orderStatuses = ['COMPLETED', 'COMPLETED', 'COMPLETED', 'REFUNDED', 'COMPLETED', 'RESERVED', 'CANCELLED'];
-    const paymentGateways = ['VNPAY', 'MOMO', 'CREDIT_CARD', 'STRIPE'];
-    const rows = ['A', 'B', 'C', 'D', 'E', 'F'];
+    const paymentGateways = ['VNPAY', 'VIETQR'];
 
     let attendeeCount = 0;
 
@@ -563,16 +512,13 @@ export async function seedDatabase() {
         );
       `, [ordId, tierId, qty, unitPrice, subtotal, total]);
 
-      // Generate attendees with contiguous seats
-      const rowName = rows[(ordId % rows.length)];
+      // Generate attendees
       for (let attIdx = 1; attIdx <= qty; attIdx++) {
         attendeeCount++;
         const attId = attendeeCount;
         const attShortId = `att_${2000 + attId}`;
         const attPublicId = `att_pub_${Date.now()}_${attId}_${Math.random().toString(36).substring(2, 6)}`;
         const barcode = `TKT-${ordId}-${attId}-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
-        const seatNumber = ((ordId * 2 + attIdx) % 10) + 1;
-        const seatAssignment = `${rowName}-${seatNumber}`;
 
         let attStatus = 'ACTIVE';
         let checkedInAt = null;
@@ -626,20 +572,6 @@ export async function seedDatabase() {
         (2, 3, 2, 'SCHEDULE_CHANGE', 'Thông báo đổi lịch: Indie Music Fest 2026', 'Ban tổ chức vừa cập nhật thời gian biểu diễn mới. Vui lòng kiểm tra chi tiết vé.', true, NOW() - INTERVAL '1 day'),
         (3, 2, 1, 'SYSTEM', 'Cập nhật hệ thống', 'Dữ liệu bán vé sự kiện đã được đồng bộ chính xác.', false, NOW() - INTERVAL '1 day'),
         (4, 3, 1, 'REFUND', 'Xác nhận hoàn tiền đơn hàng', 'Đơn hàng của bạn đã được hoàn lại thành công theo chính sách sự kiện.', false, NOW() - INTERVAL '5 hours');
-    `);
-
-    // 17. Populate Persistent Seat Reservations
-    console.log('[SEED] Populating persistent seat reservations...');
-    await client.query(`
-      INSERT INTO seat_reservations (event_id, order_id, seat_key, status, expires_at, created_at)
-      VALUES
-        (1, NULL, 'A-1', 'RESERVED_VIP', NULL, NOW()),
-        (1, NULL, 'A-2', 'RESERVED_VIP', NULL, NOW()),
-        (1, NULL, 'B-1', 'RESERVED_VIP', NULL, NOW()),
-        (1, 1, 'C-1', 'OCCUPIED', NULL, NOW() - INTERVAL '3 days'),
-        (1, 1, 'C-2', 'OCCUPIED', NULL, NOW() - INTERVAL '3 days'),
-        (2, 2, 'A-1', 'OCCUPIED', NULL, NOW() - INTERVAL '2 days')
-      ON CONFLICT (event_id, seat_key) DO NOTHING;
     `);
 
     // 18. Populate Platform Broadcast Announcements
@@ -1116,7 +1048,7 @@ export async function seedDatabase() {
           e.id AS event_id,
           COALESCE(SUM(o.total_gross) FILTER (WHERE o.status IN ('COMPLETED', 'REFUNDED')), 0) AS gross_rev,
           COALESCE(SUM(o.total_refunded), 0) AS ref_amt,
-          COALESCE(e.commission_rate, 0.05) AS comm_rate
+          COALESCE(e.commission_rate, 5.00) AS comm_rate
         FROM events e
         LEFT JOIN orders o ON e.id = o.event_id
         WHERE e.deleted_at IS NULL
@@ -1130,8 +1062,8 @@ export async function seedDatabase() {
         event_id,
         gross_rev,
         ref_amt,
-        GREATEST(0, gross_rev - ref_amt) AS current_balance,
-        ROUND(gross_rev * comm_rate, 2) AS commission_held,
+        GREATEST(0, gross_rev - ref_amt - ROUND(gross_rev * (comm_rate / 100.0), 2)) AS current_balance,
+        ROUND(gross_rev * (comm_rate / 100.0), 2) AS commission_held,
         CASE WHEN gross_rev < ref_amt THEN 'DEFICIT_RECOVERY' ELSE 'HOLDING' END AS payout_status,
         GREATEST(0, ref_amt - gross_rev) AS deficit_amount,
         NOW()
@@ -1158,10 +1090,8 @@ export async function seedDatabase() {
       SELECT setval('orders_id_seq', (SELECT COALESCE(MAX(id), 1) FROM orders));
       SELECT setval('order_items_id_seq', (SELECT COALESCE(MAX(id), 1) FROM order_items));
       SELECT setval('attendees_id_seq', (SELECT COALESCE(MAX(id), 1) FROM attendees));
-      SELECT setval('payouts_id_seq', (SELECT COALESCE(MAX(id), 1) FROM payouts));
       SELECT setval('announcements_id_seq', (SELECT COALESCE(MAX(id), 1) FROM announcements));
       SELECT setval('notifications_id_seq', (SELECT COALESCE(MAX(id), 1) FROM notifications));
-      SELECT setval('seat_reservations_id_seq', (SELECT COALESCE(MAX(id), 1) FROM seat_reservations));
       SELECT setval('stars_id_seq', (SELECT COALESCE(MAX(id), 1) FROM stars));
       SELECT setval('star_follows_id_seq', (SELECT COALESCE(MAX(id), 1) FROM star_follows));
       SELECT setval('news_posts_id_seq', (SELECT COALESCE(MAX(id), 1) FROM news_posts));

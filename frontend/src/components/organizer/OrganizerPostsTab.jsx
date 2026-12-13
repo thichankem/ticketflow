@@ -199,29 +199,37 @@ export const OrganizerPostsTab = ({ selectedEventId = null, notify = () => {} })
   }
 
   // View 3: Main Posts Management List
+  const countBadge = (
+    <span className="badge badge-primary text-xs font-semibold">
+      {filteredPosts.length} bài viết
+    </span>
+  );
+  const createButton = (
+    <button
+      type="button"
+      className="btn btn-primary btn-sm flex items-center gap-1.5 font-semibold"
+      onClick={handleOpenCreate}
+    >
+      <Icon name="plus" size="xs" ariaHidden />
+      <span>Đăng Tin Mới</span>
+    </button>
+  );
+
   return (
     <div className="organizer-posts-tab stack">
       <section className="card p-0 overflow-hidden shadow-sm border border-border">
-        <div className="p-md border-b flex justify-between items-center flex-wrap gap-sm bg-card">
-          <div className="flex items-center gap-2">
-            <h2 className="panel-title m-0 font-bold text-lg text-foreground flex items-center gap-2">
-              <Icon name="newspaper" size="md" className="text-primary" ariaHidden />
-              <span>{selectedEventId ? 'Tin Tức & Cập Nhật Của Sự Kiện' : 'Quản Lý Tin Tức Ban Tổ Chức'}</span>
-            </h2>
-            <span className="badge badge-primary text-xs font-semibold">
-              {filteredPosts.length} bài viết
-            </span>
+        {selectedEventId && (
+          <div className="p-md border-b flex justify-between items-center flex-wrap gap-sm bg-card">
+            <div className="flex items-center gap-2">
+              <h2 className="panel-title m-0 font-bold text-lg text-foreground flex items-center gap-2">
+                <Icon name="newspaper" size="md" className="text-primary" ariaHidden />
+                <span>Tin Tức &amp; Cập Nhật Của Sự Kiện</span>
+              </h2>
+              {countBadge}
+            </div>
+            {createButton}
           </div>
-
-          <button
-            type="button"
-            className="btn btn-primary btn-sm flex items-center gap-1.5 font-semibold"
-            onClick={handleOpenCreate}
-          >
-            <Icon name="plus" size="xs" ariaHidden />
-            <span>Đăng Tin Mới</span>
-          </button>
-        </div>
+        )}
 
         {/* Filter & Search Bar */}
         <div className="p-md border-b flex items-center justify-between flex-wrap gap-sm bg-card">
@@ -253,6 +261,13 @@ export const OrganizerPostsTab = ({ selectedEventId = null, notify = () => {} })
               ))}
             </select>
           </div>
+
+          {!selectedEventId && (
+            <div className="flex items-center gap-sm flex-wrap">
+              {countBadge}
+              {createButton}
+            </div>
+          )}
         </div>
 
         {loading ? (

@@ -17,10 +17,6 @@ export const OrganizerLayout = ({ children }) => {
         <Icon name="newspaper" size="sm" ariaHidden />
         <span>{t('nav.organizer_news', 'Quản lý tin tức')}</span>
       </NavLink>
-      <NavLink to="/organizer/finance" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-        <Icon name="dollar" size="sm" ariaHidden />
-        <span>Đối soát &amp; Dòng tiền</span>
-      </NavLink>
     </>
   );
 
@@ -33,10 +29,6 @@ export const OrganizerLayout = ({ children }) => {
       <NavLink to="/organizer/news" className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}>
         <Icon name="newspaper" size="sm" ariaHidden className="mr-2" />
         {t('nav.organizer_news', 'Quản lý tin tức')}
-      </NavLink>
-      <NavLink to="/organizer/finance" className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}>
-        <Icon name="dollar" size="sm" ariaHidden className="mr-2" />
-        Đối soát &amp; Dòng tiền
       </NavLink>
       <button type="button" className="drawer-link" onClick={openReport}>
         <Icon name="shield" size="sm" ariaHidden className="mr-2" />

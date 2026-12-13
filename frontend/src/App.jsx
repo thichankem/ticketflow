@@ -17,7 +17,6 @@ const AdminPage = lazy(() => import('./pages/AdminPage'));
 const AdminEventDetailPage = lazy(() => import('./pages/AdminEventDetailPage'));
 const OrganizerPage = lazy(() => import('./pages/OrganizerPage'));
 const OrganizerNewsPage = lazy(() => import('./pages/OrganizerNewsPage'));
-const OrganizerFinancePage = lazy(() => import('./pages/OrganizerFinancePage'));
 const CreateEventPage = lazy(() => import('./pages/CreateEventPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 const RegisterPage = lazy(() => import('./pages/RegisterPage'));
@@ -273,16 +272,6 @@ export function App() {
             <OrganizerLayout>
               <RoleGate allowedRoles={['ORGANIZER']} title="Quản Lý Tin Tức Ban Tổ Chức">
                 <OrganizerNewsPage />
-              </RoleGate>
-            </OrganizerLayout>
-          }
-        />
-        <Route
-          path="/organizer/finance"
-          element={
-            <OrganizerLayout>
-              <RoleGate allowedRoles={['ORGANIZER']} title="Doanh Thu & Đối Soát">
-                <OrganizerFinancePage />
               </RoleGate>
             </OrganizerLayout>
           }

@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { useToast } from '../context/ToastContext';
 import { OrganizerPostsTab } from '../components/organizer/OrganizerPostsTab';
 import { Icon } from '../components/ui/Icon';
@@ -29,16 +28,6 @@ export const OrganizerNewsPage = () => {
             Soạn bài công bố line-up, lịch trình và cẩm nang check-in. Bài viết gắn sự kiện sẽ tự động đồng bộ lên trang sự kiện và vé của khán giả.
           </p>
         </div>
-
-        <Link
-          to="/news"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-secondary btn-sm inline-flex items-center gap-1.5 font-semibold"
-        >
-          <Icon name="external-link" size="xs" ariaHidden />
-          <span>Xem bảng tin công khai</span>
-        </Link>
       </div>
 
       <OrganizerPostsTab notify={notify} />
