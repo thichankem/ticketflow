@@ -12,7 +12,6 @@ const EventsPage = lazy(() => import('./pages/EventsPage'));
 const EventDetailsPage = lazy(() => import('./pages/EventDetailsPage'));
 const CheckoutPage = lazy(() => import('./pages/CheckoutPage'));
 const MyTicketsPage = lazy(() => import('./pages/MyTicketsPage'));
-const ReceiptPage = lazy(() => import('./pages/ReceiptPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
 const AdminEventDetailPage = lazy(() => import('./pages/AdminEventDetailPage'));
 const OrganizerPage = lazy(() => import('./pages/OrganizerPage'));
@@ -202,22 +201,6 @@ export function App() {
                 <MyTicketsPage />
               </AttendeeLayout>
             </RoleGate>
-          }
-        />
-        <Route
-          path="/receipt/:id"
-          element={
-            <AttendeeLayout>
-              <ReceiptPage />
-            </AttendeeLayout>
-          }
-        />
-        <Route
-          path="/orders/:id/receipt"
-          element={
-            <AttendeeLayout>
-              <ReceiptPage />
-            </AttendeeLayout>
           }
         />
         <Route

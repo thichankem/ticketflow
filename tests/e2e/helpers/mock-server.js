@@ -204,7 +204,6 @@ export function createMockServer() {
         path === '/' ||
         path.startsWith('/events') ||
         path.startsWith('/checkout') ||
-        path.startsWith('/receipt') ||
         path.startsWith('/orders') ||
         path.startsWith('/my-tickets') ||
         path.startsWith('/organizer') ||

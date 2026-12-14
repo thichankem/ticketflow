@@ -1,39 +1,99 @@
 import React, { useState } from 'react';
 import { Icon } from '../ui/Icon';
 
+const SEARCH_VARIANTS = {
+  admin: {
+    wrapper: 'admin-search-wrapper',
+    input: 'admin-search-input',
+    icon: 'admin-search-icon',
+    clear: 'admin-search-clear',
+  },
+  compact: {
+    wrapper: 'search-box-compact',
+    input: 'input input-sm',
+    icon: 'search-input-icon',
+    clear: 'search-clear-btn',
+  },
+  inline: {
+    wrapper: 'search-box-wrap',
+    input: 'input input-sm',
+    icon: 'search-icon',
+    clear: 'search-clear',
+  },
+  notif: {
+    wrapper: 'notif-search-box flex items-center',
+    input: 'notif-search-input',
+    icon: 'notif-search-icon',
+    clear: 'notif-search-clear flex items-center justify-center',
+  },
+};
+
 export const SearchInput = ({
   id,
   value,
   onChange,
   placeholder = 'Tìm kiếm...',
-  wrapperClassName = 'admin-search-wrapper',
-  inputClassName = 'admin-search-input',
-  clearClassName = 'admin-search-clear',
-  iconClassName = 'admin-search-icon',
+  variant = 'admin',
+  className = '',
+  wrapperClassName,
+  inputClassName,
+  clearClassName,
+  iconClassName,
   ariaLabel,
   'aria-label': ariaLabelAttr,
+}) => {
+  const styles = SEARCH_VARIANTS[variant] || SEARCH_VARIANTS.admin;
+  const resolvedLabel = ariaLabelAttr || ariaLabel || placeholder;
+
+  return (
+    <div className={`${wrapperClassName || styles.wrapper} ${className}`.trim()}>
+      <Icon name="search" size="xs" className={iconClassName || styles.icon} ariaHidden />
+      <input
+        id={id}
+        type="search"
+        className={inputClassName || styles.input}
+        placeholder={placeholder}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        aria-label={resolvedLabel}
+        autoCorrect="off"
+        autoCapitalize="none"
+        spellCheck={false}
+      />
+      {value ? (
+        <button
+          type="button"
+          className={clearClassName || styles.clear}
+          onClick={() => onChange('')}
+          aria-label="Xóa tìm kiếm"
+        >
+          <Icon name="close" size="xs" ariaHidden />
+        </button>
+      ) : null}
+    </div>
+  );
+};
+
+export const FilterPills = ({
+  options = [],
+  value,
+  onChange,
+  label = null,
+  ariaLabel = 'Bộ lọc',
 }) => (
-  <div className={wrapperClassName}>
-    <Icon name="search" size="xs" className={iconClassName} ariaHidden />
-    <input
-      id={id}
-      type="text"
-      className={inputClassName}
-      placeholder={placeholder}
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      aria-label={ariaLabelAttr || ariaLabel || placeholder}
-    />
-    {value ? (
+  <div className="filter-pills flex items-center gap-xs flex-wrap" role="group" aria-label={ariaLabel}>
+    {label && <span className="muted text-xs mr-xs font-semibold">{label}</span>}
+    {options.map((opt) => (
       <button
+        key={opt.key}
         type="button"
-        className={clearClassName}
-        onClick={() => onChange('')}
-        aria-label="Xóa tìm kiếm"
+        className={`filter-pill ${value === opt.key ? 'active' : ''}`}
+        onClick={() => onChange(opt.key)}
       >
-        <Icon name="close" size="xs" ariaHidden />
+        {opt.label}
+        {opt.count !== undefined ? ` (${opt.count})` : ''}
       </button>
-    ) : null}
+    ))}
   </div>
 );
 

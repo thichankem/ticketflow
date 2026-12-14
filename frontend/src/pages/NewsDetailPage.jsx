@@ -37,8 +37,9 @@ export const NewsDetailPage = () => {
             const loadedPost = res.post;
             setPost(loadedPost);
 
-            api.news.list({ limit: 12 })
-              .then((relRes) => {
+            const loadFallbackRelated = async () => {
+              try {
+                const relRes = await api.news.list({ limit: 12 });
                 if (!isMounted) return;
                 const others = (relRes.posts || []).filter((p) => String(p.id) !== String(id));
                 const scored = others.sort((a, b) => {
@@ -47,8 +48,20 @@ export const NewsDetailPage = () => {
                   return scoreB - scoreA;
                 });
                 setRelatedPosts(scored.slice(0, 4));
-              })
-              .catch(() => {});
+              } catch {}
+            };
+
+            try {
+              const relRes = await api.news.getRelated(id, { limit: 4 });
+              if (!isMounted) return;
+              if (Array.isArray(relRes?.posts) && relRes.posts.length > 0) {
+                setRelatedPosts(relRes.posts);
+              } else {
+                await loadFallbackRelated();
+              }
+            } catch {
+              await loadFallbackRelated();
+            }
           } else {
             setError('Không tìm thấy thông tin bài viết.');
           }
@@ -80,7 +93,7 @@ export const NewsDetailPage = () => {
     return (
       <div className="home-container pt-xl pb-4xl flex flex-col items-center justify-center min-h-[50vh]">
         <VectorSpinner size={44} />
-        <p className="muted mt-4 font-medium">Đang tải bài viết chi tiết...</p>
+        <p className="muted mt-4 font-medium">Đang tải...</p>
       </div>
     );
   }
@@ -92,10 +105,8 @@ export const NewsDetailPage = () => {
           <div className="empty-state-icon mx-auto mb-3 text-muted">
             <Icon name="newspaper" size="xl" ariaHidden />
           </div>
-          <h2 className="text-xl font-bold mb-2">Không tìm thấy bài viết</h2>
-          <p className="text-sm muted mb-6">
-            {error || 'Bài viết bạn đang tìm kiếm không tồn tại hoặc đã bị xóa.'}
-          </p>
+          <h2 className="text-xl font-bold mb-4">Không tìm thấy bài viết</h2>
+          {error && <p className="text-sm muted mb-6">{error}</p>}
           <Link to="/news" className="btn btn-primary inline-flex items-center gap-2">
             <Icon name="arrow-left" size="xs" ariaHidden />
             <span>Quay lại trang Tin Tức</span>
@@ -113,7 +124,7 @@ export const NewsDetailPage = () => {
         <div className="news-public-guest-banner mb-4">
           <div className="flex items-center gap-2">
             <Icon name="eye" size="xs" ariaHidden />
-            <span>Đang hiển thị theo giao diện trang công khai dành cho khách chưa đăng nhập.</span>
+            <span>Chế độ xem công khai</span>
           </div>
           {user?.role === 'ORGANIZER' && (
             <Link to="/organizer/news" className="font-bold underline">

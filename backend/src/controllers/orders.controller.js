@@ -210,7 +210,7 @@ export default {
     }));
 
     const wantsJson = req.headers.accept?.includes('application/json') || req.query?.response_mode === 'json';
-    if (!wantsJson && req.accepts('html')) return res.redirect(`/orders/${orderRef}/receipt?payment_status=${status}`);
+    if (!wantsJson && req.accepts('html')) return res.redirect(`/my-tickets?payment_status=${status}`);
     return res.status(200).json(result);
   }),
 
@@ -218,11 +218,6 @@ export default {
     const signature = req.headers['x-signature'] || req.body.signature;
     const result = await ordersService.handlePaymentWebhook(buildWebhookPayload({ ...req.body, signature }));
     return res.status(200).json(result);
-  }),
-
-  getReceipt: asyncHandler(async (req, res) => {
-    const receipt = await ordersService.getDigitalReceipt(req.params.id, { user: req.user, sessionSecret: extractSessionToken(req) });
-    return res.status(200).json({ receipt, order: receipt.order || receipt });
   }),
 
   getMyOrders: asyncHandler(async (req, res) => {

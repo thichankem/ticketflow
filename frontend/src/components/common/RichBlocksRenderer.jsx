@@ -27,9 +27,7 @@ export const RichBlocksRenderer = ({
       return (
         <section key={b.id || idx} className="card blog-article-card mb-md">
           {(b.title || fallbackTitle) && (
-            <h2 className="section-title blog-section-heading">
-              {b.title || fallbackTitle}
-            </h2>
+            <h2 className="section-title blog-section-heading">{b.title || fallbackTitle}</h2>
           )}
           {hasHtml ? (
             <div className="prose blog-body" dangerouslySetInnerHTML={{ __html: sanitizeHtml(textContent) }} />
@@ -51,8 +49,8 @@ export const RichBlocksRenderer = ({
       if (items.length === 0) return null;
       return (
         <section key={b.id || idx} className="card timeline-card mb-md p-lg">
-          <h2 className="section-title text-xl font-bold mb-md text-slate-900 dark:text-white flex items-center gap-2">
-            <Icon name="clock" size="sm" className="text-teal-600 dark:text-teal-400" ariaHidden />
+          <h2 className="section-title text-xl font-bold mb-md text-main flex items-center gap-2">
+            <Icon name="clock" size="sm" className="text-primary" ariaHidden />
             <span>{b.title || 'Lịch trình sự kiện (Agenda)'}</span>
           </h2>
           <div className="timeline-flow">
@@ -76,17 +74,17 @@ export const RichBlocksRenderer = ({
       return (
         <section key={b.id || idx} className="card blog-media-section mb-md p-lg">
           {(b.title || defaultMediaAlt) && (
-            <h2 className="section-title text-xl font-bold mb-md text-slate-900 dark:text-white flex items-center gap-2">
-              <Icon name="image" size="sm" className="text-teal-600 dark:text-teal-400" ariaHidden />
+            <h2 className="section-title text-xl font-bold mb-md text-main flex items-center gap-2">
+              <Icon name="image" size="sm" className="text-primary" ariaHidden />
               <span>{b.title || 'Sơ đồ & Hình ảnh sự kiện'}</span>
             </h2>
           )}
           {mediaSrc && (
-            <figure className="blog-media-figure blog-media-item m-0 rounded-xl overflow-hidden border mb-3">
+            <figure className="blog-media-figure blog-media-item m-0 rounded-xl overflow-hidden border mb-sm">
               <img
                 src={mediaSrc}
                 alt={b.caption || b.title || `${defaultMediaAlt} ${idx + 1}`}
-                className="blog-media-img w-full object-cover rounded-xl"
+                className="blog-media-img w-full rounded-xl"
                 style={{ maxHeight: '480px', width: '100%', objectFit: 'cover' }}
                 loading="lazy"
                 onError={(e) => {
@@ -97,8 +95,8 @@ export const RichBlocksRenderer = ({
             </figure>
           )}
           {b.caption && (
-            <div className="blog-media-caption p-3 border rounded-xl bg-slate-50 dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 text-sm flex items-start gap-2.5">
-              <Icon name="info" size="sm" className="open-seating-alert-icon text-teal-600 dark:text-teal-400 mt-0.5 flex-shrink-0" ariaHidden />
+            <div className="tf-media-caption">
+              <Icon name="info" size="sm" className="open-seating-alert-icon text-primary shrink-0" ariaHidden />
               <div className="flex-1 leading-relaxed">{b.caption}</div>
             </div>
           )}
@@ -118,53 +116,41 @@ export const RichBlocksRenderer = ({
       };
       if (renderPdfExtra) return renderPdfExtra(docObj, onPreviewPdf, idx);
       return (
-        <section key={b.id || idx} className="card attachments-card mb-md p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between gap-3 mb-2 flex-wrap">
-            <h2 className="section-title text-xl font-bold flex items-center gap-2 m-0 text-slate-900 dark:text-white">
-              <div className="p-2 rounded-lg bg-teal-500/10 text-teal-600 dark:text-teal-400">
+        <section key={b.id || idx} className="card attachments-card mb-md p-md">
+          <div className="flex items-center justify-between gap-sm mb-xs flex-wrap">
+            <h2 className="section-title text-xl font-bold flex items-center gap-2 m-0 text-main">
+              <span className="attachments-card-icon-badge" aria-hidden="true">
                 <Icon name="file" size="sm" ariaHidden />
-              </div>
+              </span>
               <span>{docObj.title}</span>
             </h2>
           </div>
-          <div className="group flex items-center justify-between p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 hover:bg-white dark:hover:bg-slate-900 hover:border-teal-500/40 hover:shadow-sm transition-all gap-4 flex-wrap sm:flex-nowrap">
+          <div className="tf-rich-pdf-row">
             <div
-              className="flex items-center gap-3.5 cursor-pointer flex-1 min-w-[220px]"
+              className="flex items-center gap-3 flex-1 min-w-0"
+              style={{ cursor: pdfUrl ? 'pointer' : 'default' }}
               onClick={() => pdfUrl && onPreviewPdf(docObj)}
               title="Nhấp để xem tài liệu trực tiếp"
             >
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500/10 via-rose-500/15 to-rose-600/20 border border-rose-500/30 text-rose-600 dark:text-rose-400 flex flex-col items-center justify-center flex-shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+              <div className="tf-rich-pdf-badge">
                 <Icon name="file" size={20} ariaHidden />
-                <span className="text-[9px] font-black uppercase tracking-wider leading-none mt-0.5">PDF</span>
+                <span className="text-2xs font-bold uppercase">PDF</span>
               </div>
               <div className="flex-1 min-w-0">
-                <div className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors truncate">
-                  {docObj.title}
+                <div className="font-semibold text-sm text-main truncate">{docObj.title}</div>
+                <div className="flex items-center gap-2 mt-02 text-xs text-muted flex-wrap">
+                  <span className="tf-cell-code">{docObj.filename}</span>
+                  {docObj.size && <span className="font-medium">• {docObj.size}</span>}
                 </div>
-                <div className="flex items-center gap-2 mt-1 text-xs text-muted flex-wrap">
-                  <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                    {docObj.filename}
-                  </span>
-                  {docObj.size && (
-                    <span className="font-medium text-slate-500 dark:text-slate-400">
-                      • {docObj.size}
-                    </span>
-                  )}
-                  <span className="text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1">
-                    • <Icon name="check" size={12} ariaHidden /> Đã xác thực
-                  </span>
-                </div>
-                {docObj.description && (
-                  <div className="text-xs text-muted mt-1 line-clamp-1">{docObj.description}</div>
-                )}
+                {docObj.description && <div className="text-xs text-muted mt-02 line-clamp-1">{docObj.description}</div>}
               </div>
             </div>
             {pdfUrl && (
-              <div className="flex items-center gap-2 flex-shrink-0 w-full sm:w-auto justify-end">
+              <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => onPreviewPdf(docObj)}
-                  className="btn btn-sm btn-primary flex items-center gap-1.5 px-3.5 py-2 font-medium shadow-sm hover:shadow transition-all"
+                  className="btn btn-sm btn-primary flex items-center gap-1.5 font-medium"
                   title="Xem trực tiếp tài liệu"
                 >
                   <Icon name="eye" size="xs" ariaHidden />
@@ -175,7 +161,7 @@ export const RichBlocksRenderer = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   download={docObj.filename}
-                  className="btn btn-sm btn-secondary flex items-center gap-1.5 px-3 py-2 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                  className="btn btn-sm btn-secondary flex items-center gap-1.5"
                   title="Tải về máy"
                 >
                   <Icon name="download" size="xs" ariaHidden />
@@ -195,7 +181,6 @@ export const RichBlocksRenderer = ({
 export const AttachmentsSection = ({
   attachments = [],
   title = 'Tài liệu & Tệp đính kèm',
-  subtitle = 'Tài liệu hướng dẫn và thông tin chính thức từ Ban tổ chức sự kiện.',
   onPreview,
 }) => {
   if (!attachments?.length) return null;
@@ -210,7 +195,6 @@ export const AttachmentsSection = ({
         </h2>
         <span className="attachments-count-badge">{attachments.length} tài liệu</span>
       </div>
-      {subtitle && <p className="attachments-card-subtitle">{subtitle}</p>}
       <div className="attachments-list">
         {attachments.map((docObj, idx) => (
           <div
@@ -229,9 +213,6 @@ export const AttachmentsSection = ({
                 <div className="attachment-meta-badges">
                   <span className="attachment-filename-chip">{docObj.filename}</span>
                   {docObj.size && <span>• {docObj.size}</span>}
-                  <span className="attachment-verified-tag">
-                    • <Icon name="check" size={12} ariaHidden /> Đã xác thực
-                  </span>
                 </div>
                 {docObj.description && <div className="text-2xs text-muted mt-xs">{docObj.description}</div>}
               </div>
@@ -345,11 +326,10 @@ export const PostArticleBody = ({
   return (
     <>
       {post.cover_image && (
-        <figure className="news-detail-hero-cover mb-8 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-xl bg-slate-900">
+        <figure className="tf-news-hero-figure">
           <img
             src={coverSrc || post.cover_image}
             alt={post.title}
-            className="w-full h-auto max-h-[500px] object-cover object-center block"
             onError={(e) => {
               e.currentTarget.onerror = null;
               e.currentTarget.src = fallbackCover;
@@ -358,30 +338,26 @@ export const PostArticleBody = ({
         </figure>
       )}
 
-      {post.summary && (
-        <div className="news-detail-lead-summary mb-8">
-          {post.summary}
-        </div>
-      )}
+      {post.summary && <div className="news-detail-lead-summary mb-lg">{post.summary}</div>}
 
       {showInlineEventCard && post.event_title && (
-        <section className="card news-linked-event-card mb-8 p-5 rounded-2xl bg-gradient-to-r from-teal-500/10 via-emerald-500/5 to-transparent border border-teal-500/30 flex items-center justify-between flex-wrap gap-4 shadow-sm">
-          <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-xl bg-teal-500/20 text-teal-700 dark:text-teal-300 flex items-center justify-center flex-shrink-0">
+        <section className="tf-news-linked-card">
+          <div className="flex items-center gap-3">
+            <div className="tf-news-linked-icon">
               <Icon name="calendar" size="md" ariaHidden />
             </div>
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400 block mb-0.5">
-                Sự kiện liên kết chính thức
+              <span className="text-xs font-bold uppercase tracking-wider text-primary d-block mb-0">
+                Sự kiện liên kết
               </span>
-              <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white m-0">{post.event_title}</h3>
+              <h3 className="text-lg font-bold text-main m-0">{post.event_title}</h3>
             </div>
           </div>
           {eventAction}
         </section>
       )}
 
-      <section className="news-detail-body space-y-6">
+      <section className="news-detail-body stack gap-lg">
         {showOpeningProse && (
           <div className="news-editorial-lead-prose">
             {trimmedContent.split(/\n{2,}/).map((para, pIdx) => (

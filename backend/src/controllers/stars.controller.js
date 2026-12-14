@@ -19,6 +19,12 @@ export default {
     return res.status(200).json({ star });
   }),
 
+  related: asyncHandler(async (req, res) => {
+    const result = await starsService.getRelatedStars(req.params.id, { limit: req.query.limit });
+    if (!result) return res.status(404).json({ error: 'Nghệ sĩ hoặc ban tổ chức không tồn tại' });
+    return res.status(200).json({ stars: result.stars, algorithm: result.meta.algorithm, meta: result.meta });
+  }),
+
   toggleFollow: asyncHandler(async (req, res) => {
     const userIdOrSession = req.user ? req.user.id : (req.headers['x-session-id'] || req.ip);
     const result = await starsService.toggleFollow(req.params.id, userIdOrSession, req.user?.id || null);

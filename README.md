@@ -1,88 +1,91 @@
 # TicketFlow
 
-Nền tảng phân phối và quản lý vé sự kiện trực tuyến (React + Vite frontend, Node.js/Express backend, PostgreSQL).
+> Nền tảng phân phối và quản lý vé sự kiện trực tuyến — **React + Vite**, **Node.js / Express** và **PostgreSQL**.
 
-## Mở nhanh Local Database
+![React](https://img.shields.io/badge/React-18-149eca?style=flat-square&logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-5-646cff?style=flat-square&logo=vite&logoColor=white)
+![Express](https://img.shields.io/badge/Express-4-111827?style=flat-square&logo=express&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169e1?style=flat-square&logo=postgresql&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
-Dự án đi kèm cả cụm dữ liệu PostgreSQL local (`backend/database/.pgdata/`, PostgreSQL 17 trên Windows) **và** bản sao lưu SQL chuẩn (`backend/database/local_dump.sql`) để người khác có thể mở database bằng nhiều cách:
+## Tính năng chính
 
-### Cách 1: Chạy trực tiếp cụm PostgreSQL local có sẵn (Windows + PostgreSQL 17)
+- **Người tham dự:** Tìm kiếm sự kiện, giữ chỗ & đặt vé QR, thanh toán (VietQR / PayOS / VNPay), quản lý vé (`/my-tickets`), xem tin tức và theo dõi nghệ sĩ (`/stars`).
+- **Ban tổ chức (`/organizer`):** Tạo và quản lý sự kiện, hạng vé, mã giảm giá, danh sách người tham dự, xuất báo cáo Excel, đăng tin tức & hồ sơ nghệ sĩ.
+- **Quản trị sàn (`/admin`):** Kiểm duyệt sự kiện, quản lý người dùng, thống kê & kiểm toán tài chính, xử lý báo cáo, phát thông báo toàn sàn và hoàn tiền hàng loạt.
 
-1. Cài dependencies:
-   ```bash
-   npm install
-   ```
-2. (Tùy chọn) Tạo `backend/.env` từ `backend/.env.example` — nếu chưa tạo `.env`, backend tự dùng cấu hình local mặc định (`127.0.0.1:5432`, DB `ticketflow`, user/password `postgres`/`postgres`).
-3. Khởi động local PostgreSQL từ `backend/database/.pgdata/`:
-   ```bash
-   npm run db:local:start
-   ```
-4. Dừng local PostgreSQL khi xong:
-   ```bash
-   npm run db:local:stop
-   ```
+## Khởi chạy nhanh (Local)
 
-> **Lưu ý:** Vì `backend/database/.pgdata/` được track trong Git, hãy chạy `npm run db:local:stop` trước khi `git commit` nếu bạn có chạy DB ở máy cá nhân.
+**Yêu cầu:** Node.js `>= 18` và PostgreSQL `15+` *(cụm local đi kèm dùng PostgreSQL 17 trên Windows)*.
 
-### Cách 2: Nạp từ file SQL dump (Mọi hệ điều hành & mọi phiên bản PostgreSQL 15+)
+### 1. Cài đặt & Khởi động Database
 
-Nếu máy bạn dùng macOS, Linux, Docker, pgAdmin/DBeaver hoặc phiên bản PostgreSQL khác 17:
+```bash
+npm install
+npm run db:local:start
+```
+
+<details>
+<summary>Tùy chọn: Nạp từ SQL dump (macOS / Linux / Docker / pgAdmin / DBeaver)</summary>
 
 1. Tạo database `ticketflow` trên PostgreSQL của bạn.
-2. Nạp toàn bộ schema + dữ liệu mẫu từ `backend/database/local_dump.sql`:
-   ```bash
-   psql -h 127.0.0.1 -p 5432 -U postgres -d ticketflow -f backend/database/local_dump.sql
-   ```
-   *(Hoặc xóa thư mục `backend/database/.pgdata` rồi chạy `npm run db:local:setup` để tự khởi tạo cluster mới, chạy toàn bộ migrations và seeder).*
+2. Nạp schema và dữ liệu mẫu từ `backend/database/local_dump.sql`:
 
-### Thông tin kết nối Local Database (pgAdmin / DBeaver / TablePlus)
+```bash
+psql -h 127.0.0.1 -p 5432 -U postgres -d ticketflow -f backend/database/local_dump.sql
+```
 
-- **Host:** `127.0.0.1` (hoặc `localhost`)
-- **Port:** `5432`
-- **Database:** `ticketflow`
-- **Username:** `postgres`
-- **Password:** `postgres`
+*(Hoặc xóa `backend/database/.pgdata` rồi chạy `npm run db:local:setup` để khởi tạo cluster mới, chạy migrations và seed lại).*
 
-### Tài khoản mẫu trong dữ liệu local
+</details>
 
-Đăng nhập tại `http://localhost:5173/login` (dữ liệu seed từ `backend/database/seeders/seed.js`):
+- **Kết nối mặc định:** `127.0.0.1:5432` · DB `ticketflow` · `postgres` / `postgres`. Không bắt buộc tạo `backend/.env` khi chạy local; copy từ [backend/.env.example](backend/.env.example) khi cấu hình Supabase, SMTP hoặc PayOS.
+- **Lưu ý Git:** Chạy `npm run db:local:stop` trước khi `git commit` nếu có khởi chạy cụm DB từ `backend/database/.pgdata/`.
 
-| Vai trò | Email | Mật khẩu | Trang sau đăng nhập |
+### 2. Chạy Backend & Frontend
+
+Mở 2 terminal riêng biệt:
+
+```bash
+# Terminal 1 — Backend API (http://localhost:3000/api)
+npm start
+# Hoặc chế độ hot-reload: npm run dev --workspace=backend
+
+# Terminal 2 — Frontend Vite (http://localhost:5173, proxy /api -> :3000)
+npm run dev --workspace=frontend
+```
+
+> Kiểm tra trạng thái local DB: `npm run db:local:status --workspace=backend` *(hoặc giữ DB chạy foreground bằng `node backend/database/scripts/local-db.js run`)*.
+
+## Tài khoản mẫu
+
+Đăng nhập tại `http://localhost:5173/login`:
+
+| Vai trò | Email | Mật khẩu | Trang đích |
 | --- | --- | --- | --- |
-| **Ban tổ chức (`ORGANIZER`)** | `organizer@ticketflow.local` | `password123` | `/organizer` (Studio Ban Tổ Chức) |
-| **Ban tổ chức (`ORGANIZER` - Dev)** | `organizer@ticketflow.test` | `BootstrapPass123!` | `/organizer` (Studio Ban Tổ Chức) |
-| **Quản trị viên (`ADMIN`)** | `admin@ticketflow.local` | `password123` | `/admin` (Quản trị sàn) |
-| **Quản trị viên (`ADMIN` - Dev)** | `admin@ticketflow.test` | `BootstrapPass123!` | `/admin` (Quản trị sàn) |
-| **Khách / Người tham dự (`ATTENDEE`)** | `attendee@ticketflow.local` | `password123` | `/` (Trang chủ đặt vé) |
-| **Khách / Người tham dự (`ATTENDEE` - Dev)** | `attendee@ticketflow.test` | `BootstrapPass123!` | `/` (Trang chủ đặt vé) |
-| **Nhân viên soát vé (`ATTENDEE`)** | `scanner@ticketflow.local` | `password123` | `/` |
+| **Quản trị viên** (`ADMIN`) | `admin@ticketflow.local` | `password123` | `/admin` |
+| **Ban tổ chức** (`ORGANIZER`) | `organizer@ticketflow.local` | `password123` | `/organizer` |
+| **Người tham dự** (`ATTENDEE`) | `attendee@ticketflow.local` | `password123` | `/` |
+| **Soát vé** (`ATTENDEE`) | `scanner@ticketflow.local` | `password123` | `/` |
 
-## Chạy ứng dụng (Backend + Frontend)
+> Các tài khoản dev `admin@ticketflow.test`, `organizer@ticketflow.test`, `attendee@ticketflow.test` dùng mật khẩu `BootstrapPass123!`.
 
-1. Kiểm tra trạng thái local PostgreSQL (cần `ONLINE` trước khi đăng nhập/gọi API):
-   ```bash
-   npm run db:local:status --workspace=backend
-   ```
-   *(Nếu chạy trong môi trường tự đóng tiến trình nền sau khi lệnh kết thúc, có thể giữ DB chạy trực tiếp bằng `node backend/database/scripts/local-db.js run`.)*
+## Cấu trúc & Scripts
 
-2. Chạy Backend và Frontend ở 2 terminal:
-   ```bash
-   # Terminal 1: Backend API (http://localhost:3000, API tại http://localhost:3000/api)
-   npm start
-   # Hoặc chạy chế độ hot-reload khi phát triển:
-   # npm run dev --workspace=backend
+```text
+ticketflow/
+├── frontend/          # React 18 + Vite 5 SPA
+├── backend/           # Express API, controllers, services & tests
+│   └── database/      # Migrations, seeders, local_dump.sql & .pgdata/
+├── assets/            # Tài nguyên tĩnh (SVG banner, illustration, news, stars & PDF)
+├── tests/             # Bộ kiểm thử E2E (tests/run-e2e.js)
+└── vercel.json        # Cấu hình deploy Frontend + Backend Serverless & Cron
+```
 
-   # Terminal 2: Frontend dev server (http://localhost:5173, tự proxy /api -> http://localhost:3000)
-   npm run dev --workspace=frontend
-   ```
-
-3. Mở trình duyệt tại:
-   - Trang chủ: `http://localhost:5173/`
-   - Đăng nhập: `http://localhost:5173/login`
-
-## Tài nguyên hình ảnh & tài liệu
-
-- `generated_assets/`: Toàn bộ 800 ảnh SVG (banner sự kiện, cover sự kiện, ảnh tin tức, avatar & wallpaper nghệ sĩ) + 201 tài liệu PDF + `stars/stars_asset_catalog.json`.
-- `database/scripts/generate_star_assets.py`: Script sinh tài nguyên ảnh nghệ sĩ/ngôi sao.
-- `backend/public/documents/handbook.pdf` & `backend/generated_assets/handbook.pdf`: Tài liệu cẩm nang tĩnh.
-- `backend/database/scripts/deploy-full-supabase.js`: Script chuyển đổi SVG sang WebP và đồng bộ lên Supabase Storage khi triển khai cloud.
+| Lệnh | Mô tả |
+| --- | --- |
+| `npm run build` | Build production cho frontend (`frontend/dist`) |
+| `npm run db:local:start` / `stop` | Khởi động / dừng cụm PostgreSQL local |
+| `npm run db:local:setup` | Khởi tạo DB, chạy toàn bộ migrations và seed dữ liệu |
+| `npm test` | Chạy bộ kiểm thử E2E (`tests/run-e2e.js`) |
+| `npm test --workspace=backend` | Chạy kiểm thử backend (`backend/tests/*.test.js`) |

@@ -12,6 +12,22 @@ class ApiError extends Error {
 
 let authToken = localStorage.getItem('token') || null;
 
+const getVisitorId = () => {
+  if (typeof window === 'undefined' || typeof localStorage === 'undefined') return null;
+  try {
+    let vid = localStorage.getItem('tf_visitor_id');
+    if (!vid) {
+      vid = typeof crypto !== 'undefined' && crypto.randomUUID
+        ? `v_${crypto.randomUUID()}`
+        : `v_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+      localStorage.setItem('tf_visitor_id', vid);
+    }
+    return vid;
+  } catch {
+    return null;
+  }
+};
+
 export const setAuthToken = (token) => {
   authToken = token;
   if (token) localStorage.setItem('token', token);
@@ -67,6 +83,8 @@ const apiFetch = async (endpoint, options = {}) => {
   const requestHeaders = { ...headers };
   if (!isFormData && !requestHeaders['Content-Type']) requestHeaders['Content-Type'] = 'application/json';
   if (authToken && !requestHeaders['Authorization']) requestHeaders['Authorization'] = `Bearer ${authToken}`;
+  const visitorId = getVisitorId();
+  if (visitorId && !requestHeaders['x-visitor-id']) requestHeaders['x-visitor-id'] = visitorId;
 
   try {
     const response = await fetch(url, {
@@ -247,7 +265,6 @@ export const api = {
       const qs = queryString ? (queryString.startsWith('?') ? queryString : `?${queryString}`) : '';
       return apiFetch(`/orders/vnpay/callback${qs}`);
     },
-    getReceipt: (id, token = null) => orderReq(`/orders/${id}/receipt`, { token, appendQuery: true }),
   },
 
   reports: {
@@ -258,6 +275,7 @@ export const api = {
     list: (params = {}) => apiFetch(`/news${buildQuery(params, ['category', 'search', 'event_id', 'author_id', 'limit', 'page'])}`),
     getMyPosts: (params = {}) => apiFetch(`/news/my${buildQuery(params, ['category', 'search', 'event_id'])}`),
     getById: (id) => apiFetch(`/news/${id}`),
+    getRelated: (id, params = {}) => apiFetch(`/news/${id}/related${buildQuery(params, ['limit'])}`),
     create: (data) => apiFetch('/news', { method: 'POST', body: data }),
     update: (id, data) => apiFetch(`/news/${id}`, { method: 'PUT', body: data }),
     delete: (id) => apiFetch(`/news/${id}`, { method: 'DELETE' }),
@@ -267,6 +285,7 @@ export const api = {
     list: (params = {}) => apiFetch(`/stars${buildQuery(params, ['search', 'genre', 'role', 'limit', 'page'])}`),
     getMy: () => apiFetch('/stars/my'),
     getById: (id) => apiFetch(`/stars/${id}`),
+    getRelated: (id, params = {}) => apiFetch(`/stars/${id}/related${buildQuery(params, ['limit'])}`),
     update: (id, data) => apiFetch(`/stars/${id}`, { method: 'PUT', body: data }),
     toggleFollow: (id) => apiFetch(`/stars/${id}/follow`, { method: 'POST' }),
   },

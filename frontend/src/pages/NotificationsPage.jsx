@@ -174,19 +174,16 @@ export const NotificationsPage = () => {
           <div className="card notif-stat-card">
             <span className="notif-stat-label">Tổng số thông báo</span>
             <strong className="notif-stat-value">{totalCount}</strong>
-            <span className="notif-stat-hint">Tất cả thông báo đã nhận</span>
           </div>
 
           <div className="card notif-stat-card">
             <span className="notif-stat-label">Tin chưa đọc</span>
             <strong className="notif-stat-value text-primary">{unreadCount}</strong>
-            <span className="notif-stat-hint">Cần xem hoặc xử lý</span>
           </div>
 
           <div className="card notif-stat-card">
             <span className="notif-stat-label">Đã đọc</span>
             <strong className="notif-stat-value text-muted">{readCount}</strong>
-            <span className="notif-stat-hint">Lịch sử thông báo cũ</span>
           </div>
         </div>
 
@@ -211,14 +208,11 @@ export const NotificationsPage = () => {
 
           <SearchInput
             id="notif-search-input"
+            variant="notif"
             value={searchQuery}
             onChange={setSearchQuery}
             placeholder="Tìm kiếm theo tiêu đề hoặc nội dung..."
             ariaLabel="Tìm kiếm thông báo"
-            wrapperClassName="notif-search-box flex items-center"
-            inputClassName="notif-search-input"
-            clearClassName="notif-search-clear flex items-center justify-center"
-            iconClassName="notif-search-icon"
           />
         </div>
 
@@ -245,13 +239,8 @@ export const NotificationsPage = () => {
                 ? 'Không tìm thấy thông báo phù hợp'
                 : activeFilter === 'unread'
                 ? 'Không có thông báo chưa đọc'
-                : 'Hộp thư của bạn hiện đang trống'}
+                : 'Chưa có thông báo nào'}
             </h2>
-            <p className="notif-empty-desc">
-              {searchQuery.trim()
-                ? `Không có kết quả nào cho "${searchQuery}". Hãy thử tìm kiếm với từ khóa khác.`
-                : 'Mọi thông báo về restock vé, xác nhận đơn hàng, thay đổi sự kiện và thông báo từ ban quản trị sẽ hiển thị tại đây.'}
-            </p>
             {searchQuery && (
               <button
                 type="button"

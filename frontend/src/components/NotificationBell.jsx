@@ -150,7 +150,6 @@ export const NotificationBell = ({ className = '' }) => {
             <div className="notif-dropdown-empty">
               <EmptyStateIllustration type="empty-notifications" size={88} />
               <p className="notif-empty-title">{t('nav.no_notifications', 'Chưa có thông báo mới nào')}</p>
-              <p className="notif-empty-desc">Bạn sẽ nhận thông báo khi có vé mới, restock hoặc tin từ sàn.</p>
             </div>
           ) : (
             <div className="notif-preview-list">

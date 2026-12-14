@@ -275,36 +275,6 @@ describe('Auditor Remediation & Security Defense Verification (Hardened)', () =>
     }
   });
 
-  // 12. PII masking on public digital receipt for unauthorized viewers
-  test('Audit 12: Public digital receipt masks buyer and attendee PII for unauthorized views', async () => {
-    const dbOrd = await insertDbOrder({
-      user_id: 3,
-      event_id: 1,
-      first_name: 'Nguyen Van An',
-      email: 'nguyen.van.an@gmail.com',
-      total_gross: 300000,
-      status: 'COMPLETED',
-      payment_status: 'PAYMENT_RECEIVED',
-      withItem: true,
-    });
-    try {
-      const tag = uid();
-      await query(
-        `INSERT INTO attendees (short_id, public_id, order_id, event_id, ticket_tier_id, first_name, last_name, email, barcode, status, created_at, updated_at)
-         VALUES ($1, $2, $3, 1, 1, 'Nguyen Van An', '', 'nguyen.van.an@gmail.com', 'TKT-SECRET-BARCODE-901', 'ACTIVE', NOW(), NOW())`,
-        [`att_${tag}`, `pub_att_${tag}`, dbOrd.id]
-      );
-
-      const receipt = await ordersService.getDigitalReceipt(dbOrd.short_id, { user: null });
-      assert.ok(receipt.buyer.email.includes('***'), 'Buyer email must be masked for public view');
-      assert.ok(!receipt.buyer.email.includes('van.an'), 'Buyer email prefix must be masked');
-      assert.strictEqual(receipt.attendees[0].barcode, 'REDACTED_PUBLIC_VIEW', 'Barcode must be redacted for unauthorized viewer');
-      assert.ok(receipt.attendees[0].email.includes('***'), 'Attendee email must be masked');
-    } finally {
-      await cleanupDbOrder(dbOrd.id);
-    }
-  });
-
   // 13. Event in DRAFT or CANCELLED status rejects ticket reservations with 400
   test('Audit 13: Event in DRAFT or CANCELLED status rejects ticket reservations with 400', async () => {
     const tag = uid();
@@ -3068,7 +3038,7 @@ describe('Auditor Remediation & Security Defense Verification (Hardened)', () =>
     process.env.VNP_HASH_SECRET = 'RAOEXHYVSDDIIENYWSLDIIZTANXUXZFJ';
     process.env.PAYMENT_WEBHOOK_SECRET = 'webhook_secret_prod_test';
     process.env.VNP_REFUND_URL = 'https://sandbox.vnpayment.vn/merchant_webapi/api/transaction';
-    process.env.VNP_RETURN_URL = 'https://ticketflow.vn/orders/receipt';
+    process.env.VNP_RETURN_URL = 'https://ticketflow.vn/my-tickets';
     process.env.VNP_URL = 'http://insecure.vnpayment.vn/paymentv2/vpcpay.html';
 
     try {

@@ -64,16 +64,14 @@ export const EventCard = ({
           </Link>
         </HeadingTag>
 
-        <p className="event-excerpt">
-          <HighlightText
-            text={
-              snippet
-                ? (snippet.length > 185 ? `${snippet.slice(0, 185).trim()}...` : snippet)
-                : 'Khám phá thông tin chi tiết, lịch trình và hạng vé chính thức của sự kiện.'
-            }
-            query={searchQuery}
-          />
-        </p>
+        {snippet && (
+          <p className="event-excerpt">
+            <HighlightText
+              text={snippet.length > 185 ? `${snippet.slice(0, 185).trim()}...` : snippet}
+              query={searchQuery}
+            />
+          </p>
+        )}
 
         <div className="card-actions flex items-center justify-between gap-2 mt-auto pt-2">
           <span className="font-bold text-sm text-primary whitespace-nowrap">

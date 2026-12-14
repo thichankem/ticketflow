@@ -219,9 +219,6 @@ export const SearchableProvinceSelect = ({
               })
             )}
           </div>
-          <div className="province-popover-footer">
-            <span>34 tỉnh thành chuẩn hóa toàn quốc</span>
-          </div>
         </div>
       )}
     </div>

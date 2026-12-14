@@ -20,7 +20,7 @@ export const EventSliderCard = ({ event, ctaTo, ctaLabel = 'Xem vé & Chi tiết
     ? rawDesc.length > 165
       ? `${rawDesc.slice(0, 165).trim()}...`
       : rawDesc
-    : 'Khám phá thông tin chi tiết, lịch trình và các hạng vé đang mở bán cho sự kiện này.';
+    : '';
   return (
     <article className="tkb-card">
       <div className={`tkb-card-cover ${toneClass(event.category)}`}>
@@ -45,7 +45,7 @@ export const EventSliderCard = ({ event, ctaTo, ctaLabel = 'Xem vé & Chi tiết
           <span className="tkb-meta-item">{formatDate(eventStart(event))}</span>
           <span className="tkb-meta-item">{eventProvinceLabel(event)}</span>
         </div>
-        <p className="tkb-card-excerpt">{excerpt}</p>
+        {excerpt && <p className="tkb-card-excerpt">{excerpt}</p>}
         <div className="tkb-card-action">
           <Link to={ctaTo || `/events/${event.id}`} className="tkb-btn-book">
             {ctaLabel}

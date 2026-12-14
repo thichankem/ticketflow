@@ -137,11 +137,7 @@ export const NewsPage = () => {
       {/* Editorial Header */}
       <header className="news-hub-header">
         <div className="news-hub-header-copy">
-          <span className="news-hub-eyebrow">Bản tin TicketFlow</span>
-          <h1 className="news-hub-title">Tin tức, Lịch trình &amp; Cẩm nang Sự kiện</h1>
-          <p className="news-hub-subtitle">
-            Cập nhật thông báo chính thức từ Ban tổ chức, dàn nghệ sĩ khách mời, ưu đãi vé và hướng dẫn check-in nhanh.
-          </p>
+          <h1 className="news-hub-title">Tin tức &amp; Sự kiện</h1>
         </div>
 
         {canPost && (
@@ -244,7 +240,7 @@ export const NewsPage = () => {
       {loading ? (
         <div className="loading-state card p-12 text-center flex flex-col items-center justify-center">
           <VectorSpinner size={40} />
-          <p className="muted mt-4">Đang tải bảng tin và thông báo mới nhất...</p>
+          <p className="muted mt-4">Đang tải...</p>
         </div>
       ) : error ? (
         <div className="alert alert-error mb-lg">
@@ -255,12 +251,11 @@ export const NewsPage = () => {
           <div className="empty-state-icon mx-auto mb-3 text-muted">
             <Icon name="newspaper" size="xl" ariaHidden />
           </div>
-          <h2 className="text-xl font-bold mb-2">Không tìm thấy bài viết phù hợp</h2>
-          <p className="text-sm muted max-w-md mx-auto mb-4">
+          <h2 className="text-xl font-bold mb-4">
             {activeQuery || activeCategory !== 'ALL' || activeEventId
-              ? 'Không có bài viết nào khớp với bộ lọc hiện tại. Hãy thử từ khóa khác hoặc xem toàn bộ bản tin.'
-              : 'Hiện chưa có bài viết nào. Hãy quay lại sau để cập nhật thông báo mới nhất từ Ban tổ chức!'}
-          </p>
+              ? 'Không tìm thấy bài viết phù hợp'
+              : 'Chưa có bài viết nào'}
+          </h2>
           {(activeQuery || activeCategory !== 'ALL' || activeEventId) && (
             <button type="button" className="btn btn-secondary btn-sm" onClick={handleResetAll}>
               Xem tất cả bài viết

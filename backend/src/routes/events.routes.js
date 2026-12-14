@@ -24,7 +24,7 @@ router.delete('/notifications/:id', authenticateToken, eventsController.deleteNo
 router.get('/announcements', eventsController.getAnnouncements);
 
 // Recommendations (Must be before /:id)
-router.get('/recommendations', eventsController.recommendations);
+router.get('/recommendations', optionalAuthenticateToken, eventsController.recommendations);
 
 // Image Upload with Auto-Formatting & Size Compression
 router.post('/upload-image', authenticateToken, requireRole('ORGANIZER', 'ADMIN'), handleUploadMiddleware, eventsController.uploadImage);

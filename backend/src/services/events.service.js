@@ -49,6 +49,13 @@ function formatEvent(r) {
   const fallbackBlocks = r.description ? [{ type: 'paragraph', text: r.description }] : [];
   const resolvedBlocks = r.blocks || r.blog_blocks || locDetails.blog_blocks || fallbackBlocks;
 
+  const resolvedTags =
+    Array.isArray(r.tags) && r.tags.length > 0
+      ? r.tags
+      : (Array.isArray(locDetails.tags) && locDetails.tags.length > 0
+          ? locDetails.tags
+          : ['Event', r.category || 'Tech']);
+
   return {
     ...r,
     id: Number(r.id),
@@ -65,7 +72,7 @@ function formatEvent(r) {
     image_url: coverImg,
     banner: bannerImg,
     banner_url: bannerImg,
-    tags: r.tags || locDetails.tags || ['Event', r.category || 'Tech'],
+    tags: resolvedTags,
     blog_blocks: r.blog_blocks || locDetails.blog_blocks || fallbackBlocks,
     blocks: resolvedBlocks,
     pdf_attachments: Array.isArray(r.pdf_attachments) && r.pdf_attachments.length > 0

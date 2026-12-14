@@ -137,7 +137,6 @@ export const NewsArticleView = ({
             <AttachmentsSection
               attachments={attachmentsList}
               title="Tài Liệu Đính Kèm"
-              subtitle="Tài liệu và tệp đính kèm chính thức đi kèm bài viết."
               onPreview={onPreviewPdf}
             />
           </section>

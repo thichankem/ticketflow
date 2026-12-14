@@ -3,6 +3,7 @@ import { query, withTransaction, releaseTickets } from '../config/db.js';
 import promosService from './promos.service.js';
 import gatewayAdapter, { formatVnpDate } from './gateway-adapter.js';
 import mailService from './mail.service.js';
+import recommendationService from './recommendation.service.js';
 import { generateTicketBarcode, httpError } from '../utils/http.js';
 
 export { gatewayAdapter };
@@ -92,7 +93,6 @@ class PaymentService {
         status: 'COMPLETED',
         message: 'Online payment completed successfully',
         transaction_id: order.payment_transaction_id || `TXN-ALREADY-PAID-${order.id}`,
-        receipt_url: `/api/orders/${order.id}/receipt`,
         order,
       };
     }
@@ -125,6 +125,11 @@ class PaymentService {
         payment_transaction_id: txnId,
         paid_at: new Date().toISOString(),
       });
+
+      if (order.user_id && order.event_id) {
+        await recommendationService.trackPurchase({ userId: order.user_id, eventId: order.event_id }).catch(() => {});
+      }
+
       mailService.sendOrderConfirmationEmail(order.id).catch(() => {});
 
       return {
@@ -132,7 +137,6 @@ class PaymentService {
         status: 'COMPLETED',
         message: 'Free tickets confirmed successfully.',
         transaction_id: txnId,
-        receipt_url: `/api/orders/${order.id}/receipt`,
         email_configured: mailService.isConfigured(),
         order,
       };
@@ -453,6 +457,10 @@ class PaymentService {
       provider_ref_verified: true,
       verification_source: 'AUTHENTICATED_GATEWAY_WEBHOOK',
     });
+
+    if (order.user_id && order.event_id) {
+      await recommendationService.trackPurchase({ userId: order.user_id, eventId: order.event_id }).catch(() => {});
+    }
 
     mailService.sendOrderConfirmationEmail(order.id).catch(() => {});
 

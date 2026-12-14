@@ -68,13 +68,6 @@ export const LoginPage = () => {
           <h1 className="panel-title">{t('auth.login_title', 'Đăng Nhập')}</h1>
         </div>
 
-        {redirectParam && (
-          <div className="alert alert-info mb-3 flex items-center gap-2">
-            <Icon name="info" size="xs" ariaHidden />
-            <span>Vui lòng đăng nhập tài khoản để tiếp tục.</span>
-          </div>
-        )}
-
         {error && (
           <div className="alert alert-error">
             <Icon name="alert-circle" size="sm" ariaHidden />

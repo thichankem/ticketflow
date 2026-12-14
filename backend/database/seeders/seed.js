@@ -22,7 +22,6 @@ import dotenv from 'dotenv';
 import bcrypt from 'bcryptjs';
 import { getClient, pool } from '../../src/config/db.js';
 import { demoEvents, demoTiers, demoPromos } from '../../src/data/demo-catalog.js';
-import recommendationService from '../../src/services/recommendation.service.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -64,7 +63,7 @@ export async function seedDatabase() {
     await client.query(`
       TRUNCATE TABLE
         star_follows, stars, news_posts, audit_logs, payment_transactions,
-        refund_requests, escrow_deficit_ledger, event_media_assets, reports,
+        refund_requests, escrow_deficit_ledger, event_media_assets, event_interactions, reports,
         announcements, notifications, escrow_accounts, attendees, order_items, orders,
         promo_codes, ticket_tiers, event_settings, events,
         account_users, organizers, users, accounts
@@ -554,12 +553,56 @@ export async function seedDatabase() {
       }
     }
 
-    // 12. Recommendation Engine Interaction Signals
-    console.log('[SEED] Populating 100+ user interaction signals (views)...');
-    for (let u = 1; u <= 20; u++) {
-      for (let e = 1; e <= 8; e++) {
-        const evId = ((u * 3 + e) % 50) + 1;
-        recommendationService.trackView(u, evId);
+    // 12. Recommendation Engine Interaction Signals (Persistent in PostgreSQL for Collaborative Filtering)
+    console.log('[SEED] Populating persistent user interaction signals in event_interactions...');
+    await client.query(`
+      INSERT INTO event_interactions (
+        actor_key, user_id, event_id, interaction_type, interaction_count, last_interacted_at, created_at
+      )
+      SELECT
+        'user:' || o.user_id::text,
+        o.user_id,
+        o.event_id,
+        CASE WHEN o.status IN ('COMPLETED', 'PAID') THEN 'PURCHASE' ELSE 'RESERVE' END,
+        COUNT(*)::integer,
+        MAX(COALESCE(o.updated_at, o.created_at, NOW())),
+        MIN(COALESCE(o.created_at, NOW()))
+      FROM orders o
+      WHERE o.user_id IS NOT NULL
+        AND o.event_id IS NOT NULL
+        AND o.status IN ('COMPLETED', 'PAID', 'RESERVED')
+      GROUP BY o.user_id, o.event_id, 4
+      ON CONFLICT (actor_key, event_id, interaction_type) DO NOTHING;
+    `);
+
+    // Seed overlapping interest clusters so User-User / Item-Item CF has dense co-occurrence
+    const interestClusters = [
+      [1, 9, 10, 14, 24, 32, 43, 44, 54], // Tech & AI
+      [2, 6, 11, 15, 16, 21, 26, 28, 33, 46, 51], // Music & Concerts
+      [3, 12, 17, 23, 35, 37, 48], // Sports & Outdoor
+      [4, 8, 13, 27, 30, 38, 42, 47], // Film, Design & Arts
+      [5, 7, 19, 20, 22, 29, 34, 41, 45, 50], // Business, Food & Community
+    ];
+    for (let u = 3; u <= 48; u++) {
+      const primaryCluster = interestClusters[u % interestClusters.length];
+      const secondaryCluster = interestClusters[(u + 1) % interestClusters.length];
+      const viewEvIds = new Set([
+        primaryCluster[u % primaryCluster.length],
+        primaryCluster[(u + 1) % primaryCluster.length],
+        primaryCluster[(u + 2) % primaryCluster.length],
+        primaryCluster[(u + 3) % primaryCluster.length],
+        secondaryCluster[u % secondaryCluster.length],
+      ]);
+      for (const evId of viewEvIds) {
+        const viewCount = (u + evId) % 3 === 0 ? 2 : 1;
+        await client.query(`
+          INSERT INTO event_interactions (
+            actor_key, user_id, event_id, interaction_type, interaction_count, last_interacted_at, created_at
+          ) VALUES ($1, $2, $3, 'VIEW', $4, NOW() - ($5 || ' hours')::interval, NOW())
+          ON CONFLICT (actor_key, event_id, interaction_type) DO UPDATE SET
+            interaction_count = public.event_interactions.interaction_count + EXCLUDED.interaction_count,
+            last_interacted_at = GREATEST(public.event_interactions.last_interacted_at, EXCLUDED.last_interacted_at);
+        `, [`user:${u}`, u, evId, viewCount, String((u + evId) % 48)]);
       }
     }
 
@@ -1099,6 +1142,7 @@ export async function seedDatabase() {
       SELECT setval('refund_requests_id_seq', (SELECT COALESCE(MAX(id), 1) FROM refund_requests));
       SELECT setval('audit_logs_id_seq', (SELECT COALESCE(MAX(id), 1) FROM audit_logs));
       SELECT setval('payment_transactions_id_seq', (SELECT COALESCE(MAX(id), 1) FROM payment_transactions));
+      SELECT setval('event_interactions_id_seq', (SELECT COALESCE(MAX(id), 1) FROM event_interactions));
     `);
 
     await client.query('COMMIT');

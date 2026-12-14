@@ -6,13 +6,20 @@ import notificationsService from '../services/notifications.service.js';
 import announcementsService from '../services/announcements.service.js';
 import { asyncHandler, extractUploadPayload, sendXlsx } from '../utils/http.js';
 
+function extractVisitorKey(req) {
+  const raw = req.headers['x-visitor-id'] || req.headers['x-session-id'] || req.query?.visitor_id || req.ip || null;
+  return raw ? String(raw).trim() : null;
+}
+
 export default {
   list: asyncHandler(async (_req, res) => res.status(200).json({ events: await eventsService.listEvents() })),
 
   getById: asyncHandler(async (req, res) => {
     const event = await eventsService.getEventById(req.params.id, req.user);
     if (!event) return res.status(404).json({ error: 'Event not found' });
-    recommendationService.trackView(req.user?.id || req.ip, req.params.id);
+    await recommendationService
+      .trackView({ userId: req.user?.id || null, visitorKey: extractVisitorKey(req), eventId: req.params.id })
+      .catch(() => {});
     return res.status(200).json({ event });
   }),
 
@@ -34,17 +41,21 @@ export default {
   organizerDashboard: asyncHandler(async (req, res) => res.status(200).json({ events: await eventsService.getOrganizerDashboard(req.user) })),
 
   recommendations: asyncHandler(async (req, res) => {
-    const { current_id, category, tags, province, limit } = req.query;
-    const parsedTags = typeof tags === 'string' ? tags.split(',') : (Array.isArray(tags) ? tags : []);
-    const recommendations = await recommendationService.getRecommendations({
-      userId: req.user ? req.user.id : (req.query.user_id || req.ip),
+    const { current_id, category, tags, province, limit, mode, user_id, visitor_id } = req.query;
+    const parsedTags = typeof tags === 'string'
+      ? tags.split(',').map((t) => t.trim()).filter(Boolean)
+      : (Array.isArray(tags) ? tags : []);
+    const { recommendations, meta } = await recommendationService.recommendWithMeta({
+      userId: req.user ? req.user.id : (user_id || null),
+      visitorKey: visitor_id || extractVisitorKey(req),
+      mode,
       currentEventId: current_id,
       category,
       tags: parsedTags,
       userProvince: province,
-      limit: limit ? parseInt(limit, 10) : 6,
+      limit: limit ? parseInt(limit, 10) : undefined,
     });
-    return res.status(200).json({ recommendations });
+    return res.status(200).json({ recommendations, algorithm: meta.algorithm, meta });
   }),
 
   uploadImage: asyncHandler(async (req, res) => {

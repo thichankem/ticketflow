@@ -111,7 +111,6 @@ class MailService {
       const orderCode = claimedRow.short_id || `TF-ORD-${numId}`;
       const buyerName = claimedRow.first_name || 'Quý khách';
       const frontendBase = (process.env.FRONTEND_URL || 'http://localhost:5173').replace(/\/$/, '');
-      const receiptUrl = `${frontendBase}/orders/${numId}/receipt`;
       const myTicketsUrl = `${frontendBase}/my-tickets`;
       const mapUrl = eventRow.location
         ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(eventRow.location)}`
@@ -201,10 +200,7 @@ class MailService {
               ${ticketCardsHtml.join('')}
 
               <div style="margin-top:22px;text-align:center;">
-                <a href="${receiptUrl}" style="display:inline-block;background:#0f766e;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:11px 22px;border-radius:10px;margin:4px;">
-                  Xem biên lai điện tử
-                </a>
-                <a href="${myTicketsUrl}" style="display:inline-block;background:#f1f5f9;color:#0f172a;text-decoration:none;font-weight:600;font-size:14px;padding:11px 20px;border-radius:10px;border:1px solid #cbd5e1;margin:4px;">
+                <a href="${myTicketsUrl}" style="display:inline-block;background:#0f766e;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:11px 22px;border-radius:10px;margin:4px;">
                   Mở mục Vé của tôi
                 </a>
               </div>

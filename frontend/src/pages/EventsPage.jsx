@@ -274,7 +274,7 @@ export const EventsPage = () => {
       {loading && (
         <div className="card loading-state flex flex-col items-center justify-center p-6 text-center">
           <VectorSpinner size={36} />
-          <p className="muted mt-3">Đang tải danh sách sự kiện...</p>
+          <p className="muted mt-3">Đang tải...</p>
         </div>
       )}
 
@@ -292,11 +292,6 @@ export const EventsPage = () => {
           <h2 className="empty-state-card-heading">
             {events.length === 0 ? 'Chưa có sự kiện nào' : 'Không tìm thấy sự kiện phù hợp'}
           </h2>
-          <p className="muted empty-state-card-desc">
-            {events.length === 0
-              ? 'Hệ thống hiện tại chưa có sự kiện nào đang mở bán.'
-              : 'Hãy thử thay đổi từ khóa tìm kiếm hoặc chọn thể loại khác.'}
-          </p>
           <div className="flex gap-sm justify-center flex-wrap mt-3">
             {events.length === 0 ? (
               <Link to="/organizer" className="btn btn-primary btn-pill">
@@ -334,7 +329,7 @@ export const EventsPage = () => {
       {!loading && visibleCount < filteredEvents.length && (
         <div className="pagination-bar text-center mt-2xl">
           <p className="muted text-sm mb-085">
-            Đang hiển thị {displayedEvents.length} trên tổng số {filteredEvents.length} sự kiện
+            {displayedEvents.length} / {filteredEvents.length} sự kiện
           </p>
           <div className="flex justify-center gap-sm flex-wrap">
             <button

@@ -15,6 +15,7 @@ router.get('/my', authenticateToken, requireRole('ORGANIZER', 'ADMIN'), newsCont
 
 // Public routes for attendees and visitors
 router.get('/', newsController.list);
+router.get('/:id/related', newsController.related);
 router.get('/:id', newsController.getById);
 
 // Protected routes for Organizers and Platform Admins

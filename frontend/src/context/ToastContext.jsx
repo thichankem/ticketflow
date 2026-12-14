@@ -186,16 +186,17 @@ export const ToastProvider = ({ children }) => {
   const error = useCallback((msg, title, duration = TOAST_DEFAULT_DURATION) => show({ type: 'error', message: msg, title, duration }), [show]);
   const info = useCallback((msg, title, duration = TOAST_DEFAULT_DURATION) => show({ type: 'info', message: msg, title, duration }), [show]);
   const warning = useCallback((msg, title, duration = TOAST_DEFAULT_DURATION) => show({ type: 'warning', message: msg, title, duration }), [show]);
+  const notify = useCallback((message, type = 'success', title) => show({ type, message, title }), [show]);
 
   useEffect(() => {
-    globalToastInstance = { show, success, error, info, warning, removeToast };
+    globalToastInstance = { show, success, error, info, warning, notify, removeToast };
     return () => {
       globalToastInstance = null;
     };
-  }, [show, success, error, info, warning, removeToast]);
+  }, [show, success, error, info, warning, notify, removeToast]);
 
   return (
-    <ToastContext.Provider value={{ show, success, error, info, warning, removeToast, toasts }}>
+    <ToastContext.Provider value={{ show, success, error, info, warning, notify, removeToast, toasts }}>
       {children}
       <ToastContainer toasts={toasts} onRemove={removeToast} />
     </ToastContext.Provider>
@@ -203,3 +204,11 @@ export const ToastProvider = ({ children }) => {
 };
 
 export const useToast = () => useContext(ToastContext) || toast;
+
+export const useNotify = (defaultTitle) => {
+  const ctx = useToast();
+  return useCallback(
+    (message, type = 'success', title = defaultTitle) => ctx.show({ type, message, title }),
+    [ctx, defaultTitle]
+  );
+};

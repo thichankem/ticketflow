@@ -432,37 +432,32 @@ describe('Tier 1: Feature Coverage (>=5 per feature area)', () => {
     });
   });
 
-  // --- Feature 11: Receipt Table Responsive Containment (PROJECT §11) ---
-  describe('11. Receipt Table Responsive Containment', () => {
-    test('11.1: ReceiptPage renders itemized order summary table with structured columns', () => {
-      const receiptFile = path.join(rootDir, 'frontend', 'src', 'pages', 'ReceiptPage.jsx');
-      assert.ok(fs.existsSync(receiptFile));
-      const content = fs.readFileSync(receiptFile, 'utf-8');
-      assert.ok(content.includes('table') || content.includes('receipt-summary'));
+  // --- Feature 11: Receipt & Ticket Report Eradication ---
+  describe('11. Receipt Feature Eradication', () => {
+    test('11.1: ReceiptPage.jsx is completely removed from frontend', () => {
+      assert.strictEqual(fs.existsSync(path.join(rootDir, 'frontend', 'src', 'pages', 'ReceiptPage.jsx')), false);
     });
 
-    test('11.2: Itemized receipt table is enclosed in a responsive scroll container (.receipt-table-wrapper)', () => {
-      const receiptFile = path.join(rootDir, 'frontend', 'src', 'pages', 'ReceiptPage.jsx');
-      const content = fs.readFileSync(receiptFile, 'utf-8');
-      assert.ok(content.includes('receipt-table-wrapper') || content.includes('table-container') || content.includes('overflow-x'));
+    test('11.2: App.jsx removes /receipt routes and ReceiptPage import', () => {
+      const appSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'App.jsx'), 'utf-8');
+      assert.ok(!appSrc.includes('ReceiptPage') && !appSrc.includes('/receipt'));
     });
 
-    test('11.3: ReceiptPage renders digital tickets with attendee information and QR codes', () => {
-      const receiptFile = path.join(rootDir, 'frontend', 'src', 'pages', 'ReceiptPage.jsx');
-      const content = fs.readFileSync(receiptFile, 'utf-8');
-      assert.ok(content.includes('QrCodeSvg') || content.includes('barcode') || content.includes('ticket_code'));
+    test('11.3: OrderCard.jsx removes receipt and ticket report actions', () => {
+      const cardSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'tickets', 'OrderCard.jsx'), 'utf-8');
+      assert.ok(!cardSrc.includes('Biên lai') && !cardSrc.includes('/receipt'));
+      assert.ok(!cardSrc.includes('onReport') && !cardSrc.includes('>Báo cáo<'));
     });
 
-    test('11.4: ReceiptPage provides print CTA invoking window.print()', () => {
-      const receiptFile = path.join(rootDir, 'frontend', 'src', 'pages', 'ReceiptPage.jsx');
-      const content = fs.readFileSync(receiptFile, 'utf-8');
-      assert.ok(content.includes('window.print()'));
+    test('11.4: CheckoutSuccessView renders digital tickets with QR codes and my-tickets CTA', () => {
+      const successSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'checkout', 'CheckoutSuccessView.jsx'), 'utf-8');
+      assert.ok(successSrc.includes('TicketQrCard') && successSrc.includes('/my-tickets'));
+      assert.ok(!successSrc.includes('/receipt'));
     });
 
-    test('11.5: Print action button contract invokes window.print() for e-ticket and receipt generation', () => {
-      const receiptFile = path.join(rootDir, 'frontend', 'src', 'pages', 'ReceiptPage.jsx');
-      const content = fs.readFileSync(receiptFile, 'utf-8');
-      assert.ok(content.includes('window.print()') || content.includes('receipt-print-btn'));
+    test('11.5: CheckoutPage renders cancel/success action bar without receipt link', () => {
+      const checkoutSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'pages', 'CheckoutPage.jsx'), 'utf-8');
+      assert.ok(!checkoutSrc.includes('/receipt'));
     });
   });
 
@@ -1127,27 +1122,24 @@ describe('Tier 2: Boundary & Corner Cases (>=5 per feature area)', () => {
     });
   });
 
-  // --- Feature 11 Boundary: Receipt Table ---
-  describe('11. Receipt Table Boundary', () => {
-    test('11.b1: Narrow viewport scrolls table horizontally within overflow container (.receipt-table-wrapper)', () => {
-      assert.ok(cssContent.includes('.receipt-table-wrapper'), 'index.css must define .receipt-table-wrapper');
-      assert.match(cssContent, /\.receipt-table-wrapper\s*\{[^}]*overflow-x:\s*auto/);
-      assert.match(cssContent, /\.receipt-table-wrapper\s*\{[^}]*-webkit-overflow-scrolling:\s*touch/);
+  // --- Feature 11 Boundary: Order Pass & QR Rendering ---
+  describe('11. Order Pass Boundary', () => {
+    test('11.b1: Generic table container scrolls horizontally within overflow wrapper (.table-container)', () => {
+      assert.ok(cssContent.includes('.table-container') || cssContent.includes('.table-responsive'), 'index.css must define responsive table container');
     });
 
     test('11.b2: Extended event title wraps cleanly without text clipping', () => {
       assert.ok(cssContent.includes('overflow-wrap: break-word') || cssContent.includes('word-break: break-word'), 'CSS must define break-word text wrapping');
-      assert.ok(cssContent.includes('.receipt-meta-grid'), 'index.css must define .receipt-meta-grid');
     });
 
-    test('11.b3: Zero-dollar receipt line items render MIỄN PHÍ via display utility without errors', () => {
+    test('11.b3: Zero-dollar order line items render MIỄN PHÍ via display utility without errors', () => {
       assert.strictEqual(money(0), 'MIỄN PHÍ');
       assert.strictEqual(money(50000, 'VND'), '50.000 ₫');
     });
 
-    test('11.b4: Invalid receipt ID renders user-friendly error card rather than runtime crash', () => {
-      const receiptSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'pages', 'ReceiptPage.jsx'), 'utf-8');
-      assert.ok(receiptSrc.includes('alert alert-error') || receiptSrc.includes('alert-error'), 'ReceiptPage must render error alert box when order is missing');
+    test('11.b4: MyTicketsPage renders user-friendly error alert when orders fail to load', () => {
+      const myTicketsSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'pages', 'MyTicketsPage.jsx'), 'utf-8');
+      assert.ok(myTicketsSrc.includes('alert alert-error') || myTicketsSrc.includes('alert-error'), 'MyTicketsPage must render error alert box on load failure');
     });
 
     test('11.b5: SVG QR codes maintain vector sharpness across arbitrary pixel ratios', () => {
@@ -1596,10 +1588,10 @@ describe('Tier 3: Pairwise Combinations (Cross-Feature Interactions)', () => {
     assert.strictEqual(checkoutRes.body.order.status, 'COMPLETED');
     assert.ok(checkoutRes.body.attendees[0].barcode);
 
-    // UI/UX Layer Integration: ReceiptPage offline bank instructions and responsive wrapper
-    const receiptSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'pages', 'ReceiptPage.jsx'), 'utf-8');
-    assert.ok(receiptSrc.includes('receipt-table-wrapper') || receiptSrc.includes('receipt-meta-grid'), 'ReceiptPage must wrap order in responsive layout');
-    assert.ok(cssContent.includes('.receipt-table-wrapper'), 'index.css must declare .receipt-table-wrapper');
+    // UI/UX Layer Integration: CheckoutSuccessView and CheckoutPage layout
+    const successSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'checkout', 'CheckoutSuccessView.jsx'), 'utf-8');
+    assert.ok(successSrc.includes('TicketQrCard') && successSrc.includes('/my-tickets'), 'CheckoutSuccessView must display issued passes and link to /my-tickets');
+    assert.ok(cssContent.includes('.receipt-container'), 'index.css must declare .receipt-container');
   });
 
   test('3.4: Event Creation + Multi-Tier Configuration + Promo Code Application', async () => {
@@ -1731,9 +1723,9 @@ describe('Tier 3: Pairwise Combinations (Cross-Feature Interactions)', () => {
     assertStatus(checkoutRes, 200);
     assert.strictEqual(checkoutRes.body.order.status, 'COMPLETED');
 
-    // UI/UX Layer Integration: RoleGate and ReceiptPage security state
-    const receiptSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'pages', 'ReceiptPage.jsx'), 'utf-8');
-    assert.ok(receiptSrc.includes('alert alert-error') || receiptSrc.includes('alert-error'), 'ReceiptPage must display access denied alert on unauthorized access');
+    // UI/UX Layer Integration: MyTicketsPage error boundary state
+    const myTicketsSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'pages', 'MyTicketsPage.jsx'), 'utf-8');
+    assert.ok(myTicketsSrc.includes('alert alert-error') || myTicketsSrc.includes('alert-error'), 'MyTicketsPage must display error alert cleanly');
   });
 
   test('3.7: Donation Tier Combined with Free Pass', async () => {
@@ -1775,10 +1767,9 @@ describe('Tier 3: Pairwise Combinations (Cross-Feature Interactions)', () => {
     assertStatus(checkoutRes, 200);
     assert.strictEqual(checkoutRes.body.attendees.length, 2);
 
-    // UI/UX Layer Integration: EventDetailsPage donation representation & receipt wrapper
+    // UI/UX Layer Integration: EventDetailsPage donation representation
     const eventDetailsSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'pages', 'EventDetailsPage.jsx'), 'utf-8');
     assert.ok(eventDetailsSrc.includes('DONATION') || eventDetailsSrc.includes('tier-card'), 'EventDetailsPage must render donation tier cards');
-    assert.ok(cssContent.includes('.receipt-table-wrapper'), 'index.css must define .receipt-table-wrapper');
   });
 
   test('3.8: SuperAdmin Account Suspension Blocks Subsequent Actions with 401', async () => {
@@ -1907,10 +1898,9 @@ describe('Tier 3: Pairwise Combinations (Cross-Feature Interactions)', () => {
     const attendeeName = checkoutRes.body.attendees[0].name;
     assert.ok(!attendeeName.includes('<script>'));
 
-    // UI/UX Layer Integration: ReceiptPage and MyTicketsPage safe rendering
-    const receiptSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'pages', 'ReceiptPage.jsx'), 'utf-8');
-    assert.ok(receiptSrc.includes('attendee.name') || receiptSrc.includes('attendees'), 'ReceiptPage must safely interpolate attendee data via JSX');
-    assert.ok(!receiptSrc.includes('dangerouslySetInnerHTML'), 'ReceiptPage must not dangerously inject unescaped attendee data');
+    // UI/UX Layer Integration: OrderCard safe JSX rendering
+    const orderCardSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'tickets', 'OrderCard.jsx'), 'utf-8');
+    assert.ok(orderCardSrc.includes('attendees') && !orderCardSrc.includes('dangerouslySetInnerHTML'), 'OrderCard must safely interpolate attendee data via JSX');
   });
 
   test('3.12: Order Cancellation Restores Promo Code Usage Count', async () => {
@@ -2114,11 +2104,10 @@ describe('Tier 4: Real-World Application Scenarios (5 Workloads)', () => {
     const attendee1 = checkoutRes.body.attendees[0];
     assert.ok(attendee1.barcode, 'Attendee pass must contain scannable barcode');
 
-    // Step 6: Electronic Receipt UI with Responsive Containment
-    const receiptPageSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'pages', 'ReceiptPage.jsx'), 'utf-8');
-    assert.ok(receiptPageSrc.includes('table-container') || receiptPageSrc.includes('receipt-table-wrapper'), 'ReceiptPage must wrap itemized table in responsive containment');
-    assert.ok(receiptPageSrc.includes('receipt-meta-grid'), 'ReceiptPage must render order metadata grid');
-    assert.ok(cssContent.includes('.receipt-meta-grid') || cssContent.includes('.table-container'), 'CSS tokens for receipt must be defined');
+    // Step 6: Issued QR Digital Passes View
+    const successViewSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'components', 'checkout', 'CheckoutSuccessView.jsx'), 'utf-8');
+    assert.ok(successViewSrc.includes('TicketQrCard') && successViewSrc.includes('/my-tickets'), 'CheckoutSuccessView must render digital QR cards');
+    assert.ok(cssContent.includes('.receipt-container'), 'CSS tokens for checkout completion must be defined');
   });
 
   test('4.2: Free Community Meetup Registration & Self-Service Cancellation Lifecycle', async () => {
@@ -2322,9 +2311,9 @@ describe('Tier 4: Real-World Application Scenarios (5 Workloads)', () => {
     const cancelAttempt = await clientAttacker.post(`/orders/${victimOrderId}/cancel`, {});
     assertError(cancelAttempt, 403, 'Forbidden');
 
-    // UI Defense Contract: ReceiptPage renders access denied error banner on unauthorized access
-    const receiptPageSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'pages', 'ReceiptPage.jsx'), 'utf-8');
-    assert.ok(receiptPageSrc.includes('alert alert-error') || receiptPageSrc.includes('alert-error'), 'ReceiptPage must render error alert banner on unauthenticated/unauthorized access');
+    // UI Defense Contract: CheckoutPage redirects/protects unauthorized/missing state cleanly
+    const myTicketsSrc = fs.readFileSync(path.join(rootDir, 'frontend', 'src', 'pages', 'MyTicketsPage.jsx'), 'utf-8');
+    assert.ok(myTicketsSrc.includes('alert alert-error') || myTicketsSrc.includes('alert-error'), 'MyTicketsPage must render error banner cleanly');
 
     // Victim verifies order is safe
     const verifyRes = await clientVictim.get(`/orders/${victimOrderId}`);

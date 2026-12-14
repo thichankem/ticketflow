@@ -97,10 +97,6 @@ export const RegisterPage = () => {
               autoComplete="new-password"
               placeholder="Tối thiểu 8 ký tự"
             />
-            <p className="auth-password-hint">
-              <Icon name="info" size="xs" ariaHidden />
-              <span>Mật khẩu tối thiểu 8 ký tự, khuyến nghị có cả chữ cái và số</span>
-            </p>
           </div>
 
           <button type="submit" className="btn btn-primary btn-block auth-submit-btn" disabled={loading}>

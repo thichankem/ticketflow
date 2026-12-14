@@ -5,6 +5,7 @@ import { formatDate } from '../../utils/display';
 import { Modal } from '../Modal';
 import { ConfirmModal } from '../common/ConfirmModal';
 import { EventSelectorBar } from '../common/FormControls';
+import { DataTable } from '../common/DataTable';
 
 const getDefaultExpiryDate = () => {
   const d = new Date();
@@ -29,25 +30,20 @@ export const OrganizerPromosTab = ({ selectedEventId, events = [], onSelectEvent
     expires_at: getDefaultExpiryDate(),
   });
 
-  const loadPromos = async (eventId) => {
-    if (!eventId) return;
-    setLoadingPromos(true);
-    try {
-      const res = await api.events.getPromos(eventId);
-      const list = Array.isArray(res) ? res : res?.promos || [];
-      setPromos(list);
-    } catch (err) {
-      console.warn('Could not load promos:', err.message);
-      setPromos([]);
-    } finally {
-      setLoadingPromos(false);
-    }
-  };
-
   useEffect(() => {
-    if (selectedEventId) {
-      loadPromos(selectedEventId);
-    }
+    if (!selectedEventId) return;
+    let active = true;
+    setLoadingPromos(true);
+    api.events.getPromos(selectedEventId)
+      .then((res) => {
+        if (active) setPromos(Array.isArray(res) ? res : res?.promos || []);
+      })
+      .catch((err) => {
+        console.warn('Could not load promos:', err.message);
+        if (active) setPromos([]);
+      })
+      .finally(() => { if (active) setLoadingPromos(false); });
+    return () => { active = false; };
   }, [selectedEventId]);
 
   const handleOpenCreate = () => {
@@ -98,16 +94,13 @@ export const OrganizerPromosTab = ({ selectedEventId, events = [], onSelectEvent
       if (promoEditId) {
         const res = await api.events.updatePromo(selectedEventId, promoEditId, payload);
         notify(`Mã giảm giá "${payload.code}" đã được cập nhật!`);
-        setPromos((prev) =>
-          prev.map((p) => (p.id === promoEditId ? { ...p, ...payload, ...(res?.promo || {}) } : p))
-        );
+        setPromos((prev) => prev.map((p) => (p.id === promoEditId ? { ...p, ...payload, ...(res?.promo || {}) } : p)));
       } else {
         const res = await api.events.createPromo(selectedEventId, payload);
         const created = res?.promo || { id: Date.now(), ...payload };
         notify(`Đã tạo mã giảm giá "${created.code}"!`);
         setPromos((prev) => [...prev, created]);
       }
-
       setShowModal(false);
     } catch (err) {
       notify(`Lỗi lưu mã giảm giá: ${err.message}`, 'error');
@@ -128,9 +121,49 @@ export const OrganizerPromosTab = ({ selectedEventId, events = [], onSelectEvent
     }
   };
 
+  const columns = [
+    { key: 'code', label: 'Mã Voucher', render: (p) => <code className="font-mono font-semibold text-sm">{p.code}</code> },
+    {
+      key: 'type',
+      label: 'Loại chiết khấu',
+      render: (p) => <span className="text-sm text-muted">{p.discount_type === 'FIXED' ? 'Số tiền cố định' : 'Phần trăm (%)'}</span>,
+    },
+    {
+      key: 'discount',
+      label: 'Mức giảm',
+      render: (p) => (
+        <strong className="tabular-nums">
+          {p.discount_type === 'FIXED'
+            ? `${Number(p.discount || p.discount_amount || 0).toLocaleString()} VNĐ`
+            : `${p.discount || p.discount_amount || 0}%`}
+        </strong>
+      ),
+    },
+    { key: 'usage', label: 'Lượt sử dụng', render: (p) => `${p.used_count || 0} / ${p.max_uses || '∞'}` },
+    {
+      key: 'expiry',
+      label: 'Hạn dùng',
+      render: (p) => <span className="text-sm font-semibold">{formatDate(p.expires_at || p.expiry || getDefaultExpiryDate())}</span>,
+    },
+    {
+      key: 'actions',
+      label: 'Thao tác',
+      align: 'right',
+      render: (p) => (
+        <div className="table-actions justify-end">
+          <button type="button" className="btn btn-xs btn-secondary" onClick={() => handleEditPromo(p)}>
+            Sửa
+          </button>
+          <button type="button" className="btn btn-xs btn-danger" onClick={() => setDeleteTarget(p)}>
+            Xóa
+          </button>
+        </div>
+      ),
+    },
+  ];
+
   return (
     <div className="stack">
-      {/* Event Selector Toolbar (when rendered standalone) */}
       <EventSelectorBar
         id="promoEvSelect"
         selectedEventId={selectedEventId}
@@ -139,96 +172,29 @@ export const OrganizerPromosTab = ({ selectedEventId, events = [], onSelectEvent
         hide={hideEventSelector}
       />
 
-      {/* Promos List */}
-      <section className="card">
-        <div className="flex justify-between items-center mb-md flex-wrap gap-sm">
-          <div>
-            <h2 className="panel-title mb-0">{t('organizer.tab_promos', 'Mã Giảm Giá & Voucher')} ({promos.length})</h2>
-          </div>
+      <DataTable
+        title={`${t('organizer.tab_promos', 'Mã Giảm Giá & Voucher')} (${promos.length})`}
+        icon="tag"
+        headerActions={
           <button type="button" className="btn btn-primary btn-sm" onClick={handleOpenCreate}>
             + Thêm Mã Giảm Giá
           </button>
-        </div>
-
-        {loadingPromos ? (
-          <div className="loading-state p-lg text-center text-muted">Đang tải danh sách mã giảm giá...</div>
-        ) : promos.length === 0 ? (
-          <div className="empty-state p-xl text-center">
-            <p className="muted mb-sm">{t('organizer.no_promos', 'Chưa có mã giảm giá nào cho sự kiện này.')}</p>
+        }
+        columns={columns}
+        rows={promos}
+        loading={loadingPromos}
+        loadingMessage="Đang tải danh sách mã giảm giá..."
+        minWidth="620px"
+        emptyState={
+          <div className="stack items-center gap-sm">
+            <p className="muted m-0">{t('organizer.no_promos', 'Chưa có mã giảm giá nào cho sự kiện này.')}</p>
             <button type="button" className="btn btn-primary btn-sm" onClick={handleOpenCreate}>
               + Tạo Mã Đầu Tiên
             </button>
           </div>
-        ) : (
-          <div className="table-responsive">
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>Mã Voucher</th>
-                  <th>Loại chiết khấu</th>
-                  <th>Mức giảm</th>
-                  <th>Lượt sử dụng</th>
-                  <th>Hạn dùng</th>
-                  <th className="text-right">Thao tác</th>
-                </tr>
-              </thead>
-              <tbody>
-                {promos.map((p) => {
-                  const used = p.used_count || 0;
-                  const max = p.max_uses || '∞';
-                  return (
-                    <tr key={p.id}>
-                      <td>
-                        <code className="font-mono font-semibold text-sm">{p.code}</code>
-                      </td>
-                      <td>
-                        <span className="text-sm text-slate-600 dark:text-slate-400">
-                          {p.discount_type === 'FIXED' ? 'Số tiền cố định' : 'Phần trăm (%)'}
-                        </span>
-                      </td>
-                      <td>
-                        <strong>
-                          {p.discount_type === 'FIXED'
-                            ? `${Number(p.discount || p.discount_amount || 0).toLocaleString()} VNĐ`
-                            : `${p.discount || p.discount_amount || 0}%`}
-                        </strong>
-                      </td>
-                      <td>
-                        {used} / {max}
-                      </td>
-                      <td className="text-sm">
-                        <span className="font-semibold text-foreground">
-                          {formatDate(p.expires_at || p.expiry || getDefaultExpiryDate())}
-                        </span>
-                      </td>
-                      <td>
-                        <div className="table-actions justify-end">
-                          <button
-                            type="button"
-                            className="btn btn-xs btn-secondary"
-                            onClick={() => handleEditPromo(p)}
-                          >
-                            Sửa
-                          </button>
-                          <button
-                            type="button"
-                            className="btn btn-xs btn-danger"
-                            onClick={() => setDeleteTarget(p)}
-                          >
-                            Xóa
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
+        }
+      />
 
-      {/* Promo Create/Edit Modal */}
       <Modal
         isOpen={showModal}
         onClose={() => { if (!submitting) setShowModal(false); }}
@@ -312,26 +278,14 @@ export const OrganizerPromosTab = ({ selectedEventId, events = [], onSelectEvent
                 required
                 disabled={submitting}
               />
-              <span className="text-xs text-muted mt-1 block">
-                Mã giảm giá bắt buộc phải có ngày hết hạn để đảm bảo kiểm soát chiến dịch.
-              </span>
             </div>
           </div>
 
           <div className="flex justify-end gap-sm mt-md">
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={() => setShowModal(false)}
-              disabled={submitting}
-            >
+            <button type="button" className="btn btn-secondary" onClick={() => setShowModal(false)} disabled={submitting}>
               Hủy
             </button>
-            <button
-              type="submit"
-              className="btn btn-primary"
-              disabled={submitting || loadingPromos}
-            >
+            <button type="submit" className="btn btn-primary" disabled={submitting || loadingPromos}>
               {submitting ? (
                 <span className="flex items-center gap-2">
                   <span className="spinner spinner-sm" aria-hidden="true" />
@@ -347,7 +301,6 @@ export const OrganizerPromosTab = ({ selectedEventId, events = [], onSelectEvent
         </form>
       </Modal>
 
-      {/* Delete Confirmation Modal */}
       <ConfirmModal
         isOpen={Boolean(deleteTarget)}
         onClose={() => setDeleteTarget(null)}

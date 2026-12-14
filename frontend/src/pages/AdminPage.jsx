@@ -3,39 +3,40 @@ import { useSearchParams } from 'react-router-dom';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
-import { useToast } from '../context/ToastContext';
+import { useNotify } from '../context/ToastContext';
 import { AdminAnalyticsDashboard } from '../components/AdminAnalyticsDashboard';
 import { AdminUsersTab } from '../components/admin/AdminUsersTab';
 import { AdminEventsTab } from '../components/admin/AdminEventsTab';
 import { AdminOrdersTab } from '../components/admin/AdminOrdersTab';
 import { AdminAnnouncementsTab } from '../components/admin/AdminAnnouncementsTab';
 import { AdminReportsTab } from '../components/admin/AdminReportsTab';
+import { PageHeader } from '../components/common/PageHeader';
 import { Icon } from '../components/ui/Icon';
+
+const VALID_TABS = ['overview', 'users', 'events', 'orders', 'announcements', 'reports'];
 
 export const AdminPage = () => {
   const { user: currentUser } = useAuth();
   const { t } = useLanguage();
+  const notify = useNotify('Quản trị hệ thống');
 
-  // Active tab: 'overview' | 'users' | 'events' | 'orders' | 'announcements' | 'reports'
   const [searchParams, setSearchParams] = useSearchParams();
   const tabFromUrl = searchParams.get('tab');
-  const validTabs = useMemo(() => ['overview', 'users', 'events', 'orders', 'announcements', 'reports'], []);
   const [activeTab, setActiveTab] = useState(
-    validTabs.includes(tabFromUrl) ? tabFromUrl : 'overview'
+    VALID_TABS.includes(tabFromUrl) ? tabFromUrl : 'overview'
   );
 
   useEffect(() => {
-    if (tabFromUrl && validTabs.includes(tabFromUrl) && tabFromUrl !== activeTab) {
+    if (tabFromUrl && VALID_TABS.includes(tabFromUrl) && tabFromUrl !== activeTab) {
       setActiveTab(tabFromUrl);
     }
-  }, [tabFromUrl, validTabs, activeTab]);
+  }, [tabFromUrl, activeTab]);
 
   const handleTabChange = (tab) => {
     setActiveTab(tab);
     setSearchParams({ tab }, { replace: true });
   };
 
-  // Shared platform data
   const [stats, setStats] = useState(null);
   const [users, setUsers] = useState([]);
   const [events, setEvents] = useState([]);
@@ -45,20 +46,7 @@ export const AdminPage = () => {
   const [loading, setLoading] = useState(true);
   const [tabErrors, setTabErrors] = useState({});
 
-  // Toast feedback notice
-  const toast = useToast();
-  const notify = (msg, type = 'success', title = 'Quản trị hệ thống') => {
-    if (type === 'error') {
-      toast.error(msg, title);
-    } else if (type === 'warning') {
-      toast.warning(msg, title);
-    } else {
-      toast.success(msg, title);
-    }
-  };
-
-  // UI-15: Individual error tracking for each API endpoint
-  const resourceConfigs = {
+  const resourceConfigs = useMemo(() => ({
     overview: {
       fetch: () => api.admin.getStats(),
       apply: (v) => setStats(v?.stats || v),
@@ -73,7 +61,6 @@ export const AdminPage = () => {
       fetch: () => api.admin.getEvents(),
       apply: (v) => {
         const raw = Array.isArray(v) ? v : v?.events || [];
-        // Admin does not view DRAFT events (DRAFT belongs exclusively to Organizer)
         setEvents(raw.filter((ev) => (ev.status || '').toUpperCase() !== 'DRAFT'));
       },
       errMsg: 'Không thể tải danh sách sự kiện',
@@ -93,7 +80,7 @@ export const AdminPage = () => {
       apply: (v) => setReports(Array.isArray(v) ? v : v?.reports || []),
       errMsg: 'Không thể tải báo cáo vi phạm',
     },
-  };
+  }), []);
 
   const loadData = async () => {
     setLoading(true);
@@ -118,7 +105,6 @@ export const AdminPage = () => {
     }
   };
 
-  // Isolated tab retry to avoid reloading all 5 endpoints when one tab fails (V12-18)
   const retryTab = async (tab) => {
     const target = tab || activeTab;
     const cfg = resourceConfigs[target];
@@ -152,108 +138,52 @@ export const AdminPage = () => {
     loadData();
   }, []);
 
+  const pendingReportsCount = reports.filter((r) => r.status === 'PENDING').length;
+  const tabItems = [
+    { key: 'overview', icon: 'chart', label: t('admin.tab_overview', 'Tổng quan') },
+    { key: 'users', icon: 'user', label: t('admin.tab_users', 'Người dùng'), count: users.length },
+    { key: 'events', icon: 'calendar', label: t('admin.tab_events', 'Sự kiện'), count: events.length },
+    { key: 'orders', icon: 'receipt', label: t('admin.tab_orders', 'Lịch sử'), count: orders.length },
+    { key: 'announcements', icon: 'bell', label: t('admin.tab_announcements', 'Thông báo toàn sàn'), count: announcements.length },
+    { key: 'reports', icon: 'shield', label: t('admin.tab_reports', 'Báo cáo vi phạm'), count: pendingReportsCount > 0 ? pendingReportsCount : reports.length },
+  ];
+
   return (
     <section className="container py-md">
-      {/* Standard TicketFlow Page Header */}
-      <div className="flex justify-between items-center mb-md flex-wrap gap-sm">
-        <div>
-          <h1 className="text-2xl font-bold m-0 flex items-center gap-xs">
-            <Icon name="shield" size="lg" ariaHidden className="text-primary mr-1" />
-            <span>{t('admin.title', 'Bảng Điều Hành Quản Trị Sàn')}</span>
-          </h1>
-        </div>
+      <PageHeader
+        icon="shield"
+        title={t('admin.title', 'Bảng Điều Hành Quản Trị Sàn')}
+        actions={
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm flex items-center gap-1.5"
+            onClick={loadData}
+            disabled={loading}
+            title="Tải lại dữ liệu"
+          >
+            <Icon name="refresh" size="xs" className={loading ? 'animate-spin' : ''} ariaHidden />
+            <span>{loading ? 'Đang đồng bộ...' : 'Tải lại dữ liệu'}</span>
+          </button>
+        }
+      />
 
-        <button
-          type="button"
-          className="btn btn-secondary btn-sm flex items-center gap-1.5"
-          onClick={loadData}
-          disabled={loading}
-          title="Tải lại dữ liệu"
-        >
-          <Icon name="refresh" size="xs" className={loading ? 'animate-spin' : ''} ariaHidden />
-          <span>{loading ? 'Đang đồng bộ...' : 'Tải lại dữ liệu'}</span>
-        </button>
-      </div>
-
-      {/* Standard Tab Navigation */}
       <div className="tabs-nav mb-lg border-b overflow-x-auto whitespace-nowrap" role="tablist" aria-label="Khu vực quản trị sàn">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'overview'}
-          className={`tab-btn ${activeTab === 'overview' ? 'active' : ''}`}
-          onClick={() => handleTabChange('overview')}
-        >
-          <Icon name="chart" size="xs" ariaHidden />
-          <span>{t('admin.tab_overview', 'Tổng quan')}</span>
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'users'}
-          className={`tab-btn ${activeTab === 'users' ? 'active' : ''}`}
-          onClick={() => handleTabChange('users')}
-        >
-          <Icon name="user" size="xs" ariaHidden />
-          <span>{t('admin.tab_users', 'Người dùng')}</span>
-          <span className="tab-count">{users.length}</span>
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'events'}
-          className={`tab-btn ${activeTab === 'events' ? 'active' : ''}`}
-          onClick={() => handleTabChange('events')}
-        >
-          <Icon name="calendar" size="xs" ariaHidden />
-          <span>{t('admin.tab_events', 'Sự kiện')}</span>
-          <span className="tab-count">{events.length}</span>
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'orders'}
-          className={`tab-btn ${activeTab === 'orders' ? 'active' : ''}`}
-          onClick={() => handleTabChange('orders')}
-        >
-          <Icon name="receipt" size="xs" ariaHidden />
-          <span>{t('admin.tab_orders', 'Lịch sử')}</span>
-          <span className="tab-count">{orders.length}</span>
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'announcements'}
-          className={`tab-btn ${activeTab === 'announcements' ? 'active' : ''}`}
-          onClick={() => handleTabChange('announcements')}
-        >
-          <Icon name="bell" size="xs" ariaHidden />
-          <span>{t('admin.tab_announcements', 'Thông báo toàn sàn')}</span>
-          <span className="tab-count">{announcements.length}</span>
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'reports'}
-          className={`tab-btn ${activeTab === 'reports' ? 'active' : ''}`}
-          onClick={() => handleTabChange('reports')}
-        >
-          <Icon name="shield" size="xs" ariaHidden />
-          <span>{t('admin.tab_reports', 'Báo cáo vi phạm')}</span>
-          <span className="tab-count">
-            {reports.filter((r) => r.status === 'PENDING').length > 0
-              ? reports.filter((r) => r.status === 'PENDING').length
-              : reports.length}
-          </span>
-        </button>
+        {tabItems.map((tab) => (
+          <button
+            key={tab.key}
+            type="button"
+            role="tab"
+            aria-selected={activeTab === tab.key}
+            className={`tab-btn ${activeTab === tab.key ? 'active' : ''}`}
+            onClick={() => handleTabChange(tab.key)}
+          >
+            <Icon name={tab.icon} size="xs" ariaHidden />
+            <span>{tab.label}</span>
+            {tab.count !== undefined && <span className="tab-count">{tab.count}</span>}
+          </button>
+        ))}
       </div>
 
-      {/* Tab-specific error alert if any resource failed (UI-15 & V12-18) */}
       {tabErrors[activeTab] && (
         <div className="alert alert-error mb-md flex justify-between items-center">
           <span>{tabErrors[activeTab]}</span>
@@ -263,55 +193,21 @@ export const AdminPage = () => {
         </div>
       )}
 
-      {/* Tab Contents */}
       {activeTab === 'overview' && (
-        <AdminAnalyticsDashboard
-          stats={stats}
-          events={events}
-          orders={orders}
-          users={users}
-          reports={reports}
-        />
+        <AdminAnalyticsDashboard stats={stats} events={events} orders={orders} users={users} reports={reports} />
       )}
-
       {activeTab === 'users' && (
-        <AdminUsersTab
-          users={users}
-          currentUser={currentUser}
-          onReload={loadData}
-          notify={notify}
-        />
+        <AdminUsersTab users={users} currentUser={currentUser} onReload={loadData} notify={notify} />
       )}
-
       {activeTab === 'events' && (
-        <AdminEventsTab
-          events={events}
-          onReload={loadData}
-          notify={notify}
-        />
+        <AdminEventsTab events={events} onReload={loadData} notify={notify} />
       )}
-
-      {activeTab === 'orders' && (
-        <AdminOrdersTab
-          orders={orders}
-        />
-      )}
-
+      {activeTab === 'orders' && <AdminOrdersTab orders={orders} />}
       {activeTab === 'announcements' && (
-        <AdminAnnouncementsTab
-          announcements={announcements}
-          onReload={loadData}
-          notify={notify}
-        />
+        <AdminAnnouncementsTab announcements={announcements} onReload={loadData} notify={notify} />
       )}
-
       {activeTab === 'reports' && (
-        <AdminReportsTab
-          reports={reports}
-          loading={loading}
-          onUpdateReport={handleUpdateReport}
-          notify={notify}
-        />
+        <AdminReportsTab reports={reports} loading={loading} onUpdateReport={handleUpdateReport} notify={notify} />
       )}
     </section>
   );

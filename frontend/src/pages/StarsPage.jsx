@@ -98,17 +98,16 @@ export const StarsPage = () => {
       {loading ? (
         <div className="card loading-state flex flex-col items-center justify-center p-12 text-center my-8">
           <VectorSpinner size={36} />
-          <p className="muted mt-3">Đang tải danh sách nghệ sĩ và lịch hoạt động...</p>
+          <p className="muted mt-3">Đang tải...</p>
         </div>
       ) : filteredStars.length === 0 ? (
         <div className="card empty-state text-center p-12 my-8">
           <div className="empty-state-icon mx-auto mb-3">
             <Icon name="star" size="xl" className="text-muted" ariaHidden />
           </div>
-          <h3 className="text-lg font-bold mb-2">
+          <h3 className="text-lg font-bold mb-4">
             {t('stars.empty_search', 'Không tìm thấy nghệ sĩ nào khớp với từ khóa tìm kiếm.')}
           </h3>
-          <p className="text-sm muted mb-4">Hãy thử tìm với tên gọi khác hoặc chọn xem tất cả thể loại.</p>
           <button
             type="button"
             className="btn btn-secondary btn-sm"
@@ -140,7 +139,7 @@ export const StarsPage = () => {
             </div>
 
             <div className="stars-count-badge">
-              <span>Hiển thị <strong>{filteredStars.length}</strong> gương mặt nổi bật</span>
+              <span><strong>{filteredStars.length}</strong> nghệ sĩ</span>
             </div>
           </div>
 

@@ -96,6 +96,7 @@ app.use(cors({
     'x-order-token',
     'x-signature',
     'x-webhook-signature',
+    'x-visitor-id',
   ],
 }));
 

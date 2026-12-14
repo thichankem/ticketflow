@@ -30,7 +30,4 @@ router.post('/:id/refund', optionalAuthenticateToken, ordersController.refund);
 router.post('/:id/payment', optionalAuthenticateToken, ordersController.processPayment);
 router.post('/:id/simulate-payment', optionalAuthenticateToken, ordersController.simulatePayment);
 
-// Digital Receipt
-router.get('/:id/receipt', optionalAuthenticateToken, ordersController.getReceipt);
-
 export default router;

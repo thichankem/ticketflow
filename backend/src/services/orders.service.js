@@ -61,18 +61,6 @@ const resolveCheckoutPayment = ({ status, expiresAt, total, subtotal, discount, 
   };
 };
 
-const maskEmail = (em) => {
-  if (!em || typeof em !== 'string') return '';
-  const [local, domain] = em.split('@');
-  if (!domain) return '***';
-  return local.length <= 2 ? `${local[0]}***@${domain}` : `${local[0]}***${local[local.length - 1]}@${domain}`;
-};
-
-const maskName = (nm) =>
-  !nm || typeof nm !== 'string'
-    ? ''
-    : nm.trim().split(/\s+/).map((p) => (p.length <= 1 ? p : `${p[0]}***`)).join(' ');
-
 const isEventOrganizerOwner = async (eventId, user) => {
   if (!user || user.role !== 'ORGANIZER') return false;
   const ev = await eventsService.getEventById(eventId);
@@ -315,6 +303,10 @@ class OrdersService {
       }
     });
 
+    if (user?.id && numEventId) {
+      await recommendationService.trackReserve({ userId: user.id, eventId: numEventId }).catch(() => {});
+    }
+
     const summary = {
       id: orderId,
       orderId,
@@ -506,8 +498,8 @@ class OrdersService {
       ...(paymentPlan.resolvedOrderStatus === 'COMPLETED' && { paid_at: new Date().toISOString() }),
     });
 
-    if (order.user_id && order.event_id) {
-      recommendationService.trackPurchase(order.user_id, order.event_id);
+    if (order.user_id && order.event_id && paymentPlan.resolvedOrderStatus === 'COMPLETED') {
+      await recommendationService.trackPurchase({ userId: order.user_id, eventId: order.event_id }).catch(() => {});
     }
     if (paymentPlan.resolvedOrderStatus === 'COMPLETED') {
       mailService.sendOrderConfirmationEmail(order.id).catch(() => {});
@@ -542,82 +534,6 @@ class OrdersService {
     order.status = 'CANCELLED';
     order.attendees = (order.attendees || []).map((a) => ({ ...a, status: 'CANCELLED' }));
     return { message: 'Order cancelled and inventory restored', order };
-  }
-
-  async getDigitalReceipt(orderIdentifier, { user = null, sessionSecret = null } = {}) {
-    const identifier = String(orderIdentifier).trim();
-    let order = null;
-    let isAuthorized = false;
-
-    const hasReceiptAccess = (ord) =>
-      (user && (user.role === 'ADMIN' || (ord.user_id && Number(ord.user_id) === Number(user.id)) ||
-        (ord.buyer?.email && user.email && ord.buyer.email.toLowerCase() === user.email.toLowerCase()))) ||
-      Boolean(sessionSecret && this._verifyGuestSecret(sessionSecret, ord));
-
-    if (/^\d+$/.test(identifier)) {
-      if (!user && !sessionSecret) {
-        throw httpError(401, 'Unauthorized: Please log in to view receipt for this order');
-      }
-      order = await this._fetchOrderGraph(Number(identifier));
-      if (order) {
-        if (!hasReceiptAccess(order)) {
-          throw httpError(403, 'Forbidden: You do not have permission to view this receipt');
-        }
-        isAuthorized = true;
-      }
-    } else {
-      const res = await query('SELECT id FROM orders WHERE public_id = $1 OR short_id = $1 LIMIT 1', [identifier]);
-      if (res.rowCount > 0) {
-        order = await this._fetchOrderGraph(Number(res.rows[0].id));
-        if (order && hasReceiptAccess(order)) isAuthorized = true;
-      }
-    }
-
-    if (!order) throw httpError(404, 'Receipt not found for the given order identifier');
-
-    const event = await eventsService.getEventById(order.event_id);
-    const buyerData = isAuthorized
-      ? (order.buyer || {})
-      : {
-          name: maskName(order.buyer?.name || 'Ticket Buyer'),
-          email: maskEmail(order.buyer?.email || ''),
-        };
-
-    return {
-      receipt_id: `RCP-${order.orderShortId || order.short_id || order.id}`,
-      order_id: order.id,
-      order_short_id: order.orderShortId || order.short_id,
-      event: {
-        id: event ? event.id : order.event_id,
-        title: event ? event.title : 'Event Registration',
-        starts_at: event ? event.starts_at || event.start_date : null,
-        location: event ? event.location : 'Online',
-      },
-      buyer: buyerData,
-      items: order.items || [],
-      subtotal: order.subtotal || 0,
-      discount: order.discount || 0,
-      total: order.total || 0,
-      payment_status: order.payment_status || (order.total === 0 ? 'NO_PAYMENT_REQUIRED' : 'PAYMENT_RECEIVED'),
-      payment_gateway: order.payment_gateway || (order.total === 0 ? 'FREE' : 'ONLINE'),
-      transaction_id: order.payment_transaction_id || `TXN-SIM-${order.id}`,
-      issued_at: order.paid_at || order.created_at || new Date().toISOString(),
-      attendees: (order.attendees || []).map((a) => {
-        const matchedItem = (order.items || []).find((it) => Number(it.ticket_tier_id) === Number(a.ticket_tier_id));
-        return {
-          id: a.id,
-          name: isAuthorized ? (a.name || 'Ticket Buyer') : maskName(a.name || 'Ticket Buyer'),
-          email: isAuthorized ? a.email : maskEmail(a.email),
-          ticket_tier_id: a.ticket_tier_id,
-          tier_name: a.tier_name || matchedItem?.name || 'General Admission',
-          ticket_code: isAuthorized ? a.barcode || a.ticket_code : 'REDACTED_PUBLIC_VIEW',
-          qr_hash: isAuthorized ? a.barcode || a.ticket_code : 'REDACTED_PUBLIC_VIEW',
-          barcode: isAuthorized ? a.barcode : 'REDACTED_PUBLIC_VIEW',
-          seat: null,
-          status: a.status,
-        };
-      }),
-    };
   }
 
   refundOrder(orderId, user = null, reason = 'Customer requested refund', options = {}) {

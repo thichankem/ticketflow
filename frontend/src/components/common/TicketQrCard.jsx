@@ -9,8 +9,6 @@ export const TicketQrCard = ({
   tierName,
   ticketCode,
   qrValue,
-  usageNote = 'Vé QR độc lập (Chuyển nhượng tự do qua QR)',
-  seatingNote = 'Ghế tự do theo hạng vé (Open Seating)',
   statusBadge = null,
   qrSize = 130,
 }) => (
@@ -22,14 +20,6 @@ export const TicketQrCard = ({
 
     <div className="ticket-main-body">
       <div className="ticket-info-col">
-        <div className="ticket-field">
-          <span className="field-label">Hình thức sử dụng</span>
-          <span className="field-value font-medium">{usageNote}</span>
-        </div>
-        <div className="ticket-field">
-          <span className="field-label">Quy chế chỗ ngồi</span>
-          <span className="field-value muted">{seatingNote}</span>
-        </div>
         <div className="ticket-field">
           <span className="field-label">Mã vé</span>
           <span className="field-value font-mono font-semibold text-main">{ticketCode}</span>

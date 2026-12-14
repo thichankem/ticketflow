@@ -8,6 +8,7 @@ import { money, formatDateTime, formatFollowers, starAvatarImage, starCoverImage
 import { Icon } from '../components/ui/Icon';
 import { eventProvinceLabel } from '../utils/location';
 import { VectorSpinner } from '../components/ui/VectorAnimation';
+import { SliderSection } from '../components/SliderSection';
 
 export const StarDetailPage = () => {
   const { id } = useParams();
@@ -16,6 +17,7 @@ export const StarDetailPage = () => {
   const toast = useToast();
 
   const [star, setStar] = useState(null);
+  const [relatedStars, setRelatedStars] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -34,6 +36,7 @@ export const StarDetailPage = () => {
       try {
         setLoading(true);
         setError(null);
+        setRelatedStars([]);
         const res = await api.stars.getById(id);
         if (isMounted) {
           const s = res.star || res;
@@ -44,6 +47,16 @@ export const StarDetailPage = () => {
             const saved = JSON.parse(localStorage.getItem('tf_followed_stars') || '[]');
             setIsFollowed(saved.includes(s.id));
           } catch {}
+
+          api.stars.getRelated(s.slug || s.id, { limit: 6 })
+            .then((relRes) => {
+              if (isMounted && Array.isArray(relRes?.stars)) {
+                setRelatedStars(relRes.stars);
+              }
+            })
+            .catch(() => {
+              if (isMounted) setRelatedStars([]);
+            });
         }
       } catch (err) {
         if (isMounted) setError(err.message || 'Không thể tải thông tin hồ sơ.');
@@ -113,7 +126,7 @@ export const StarDetailPage = () => {
     return (
       <div className="card loading-state flex flex-col items-center justify-center p-12 text-center my-8">
         <VectorSpinner size={36} />
-        <p className="muted mt-3">Đang tải hồ sơ và lịch hoạt động...</p>
+        <p className="muted mt-3">Đang tải...</p>
       </div>
     );
   }
@@ -212,18 +225,18 @@ export const StarDetailPage = () => {
               <div className="star-hero-submeta mt-3 flex items-center gap-2.5 flex-wrap">
                 {star.location && (
                   <div className="star-hero-chip">
-                    <Icon name="location" size={13} className="text-teal-400" ariaHidden />
+                    <Icon name="location" size={13} className="text-teal-accent" ariaHidden />
                     <span>{star.location}</span>
                   </div>
                 )}
                 <div className="star-hero-chip">
-                  <Icon name="users" size={13} className="text-teal-400" ariaHidden />
+                  <Icon name="users" size={13} className="text-teal-accent" ariaHidden />
                   <span>
                     <strong>{formatFollowers(followersCount)}</strong> {isOrganizer ? 'khán giả quan tâm' : 'người hâm mộ'}
                   </span>
                 </div>
                 <div className="star-hero-chip">
-                  <Icon name="calendar" size={13} className="text-teal-400" ariaHidden />
+                  <Icon name="calendar" size={13} className="text-teal-accent" ariaHidden />
                   <span>
                     <strong>{allEvents.length}</strong> {isOrganizer ? 'sự kiện tổ chức' : 'buổi biểu diễn'}
                   </span>
@@ -362,11 +375,6 @@ export const StarDetailPage = () => {
               <div className="star-events-empty">
                 <Icon name="calendar" size="xl" className="mx-auto text-muted" ariaHidden />
                 <p className="star-events-empty-title">Chưa có sự kiện nào trong danh mục này</p>
-                <p className="star-events-empty-desc">
-                  {eventFilter !== 'ALL'
-                    ? 'Thử chọn bộ lọc "Tất cả" để xem toàn bộ lịch trình sự kiện.'
-                    : 'Các sự kiện mới đang được cập nhật, vui lòng quay lại sau!'}
-                </p>
               </div>
             ) : (
               /* Uniform, Modern Event Grid */
@@ -423,11 +431,11 @@ export const StarDetailPage = () => {
                           </div>
                         )}
 
-                        <p className="organizer-event-excerpt">
-                          {ev.summary || ev.description
-                            ? (ev.summary || ev.description).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 150)
-                            : 'Xem thông tin chương trình, thời gian check-in và các hạng vé đang mở bán.'}
-                        </p>
+                        {(ev.summary || ev.description) && (
+                          <p className="organizer-event-excerpt">
+                            {(ev.summary || ev.description).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 150)}
+                          </p>
+                        )}
 
                         <div className="organizer-event-card-footer">
                           <div className="organizer-event-price-col">
@@ -451,6 +459,88 @@ export const StarDetailPage = () => {
           </div>
         </section>
       </div>
+
+      {relatedStars.length > 0 && (
+        <section className="star-recommendations-wrapper" aria-label="Nghệ sĩ và ban tổ chức tương đồng">
+          <SliderSection
+            id="section-star-recommendations"
+            title="Nghệ sĩ & Ban tổ chức tương đồng"
+            subtitle="Gợi ý dựa trên thể loại, phong cách hoạt động và hồ sơ tương đồng"
+            cardBasis="default"
+            actionButton={
+              <Link to="/stars" className="tkb-view-all-link flex items-center gap-1">
+                <span>Xem tất cả</span>
+                <Icon name="arrow-right" size="xs" ariaHidden />
+              </Link>
+            }
+          >
+            {relatedStars.map((item) => (
+              <article key={`rel-star-${item.id}`} className="star-card">
+                <div className="star-card-cover">
+                  <img
+                    src={starCoverImage(item)}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = SUPABASE_DEFAULT_STAR_COVER;
+                    }}
+                  />
+                  <div className="star-card-cover-overlay" />
+                </div>
+                <div className="star-card-body">
+                  <div className="star-avatar-wrap">
+                    <img
+                      src={starAvatarImage(item)}
+                      alt={item.name}
+                      className="star-avatar-img"
+                      loading="lazy"
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = SUPABASE_DEFAULT_STAR_AVATAR;
+                      }}
+                    />
+                  </div>
+                  <div className="star-meta-header">
+                    <div className="star-name-row">
+                      <Link to={`/stars/${item.slug || item.id}`} className="star-name-link">
+                        <h3 className="star-name">{item.name}</h3>
+                      </Link>
+                      {item.verified && (
+                        <span className="star-tick-icon" title="Đã xác thực">
+                          <Icon name="check" size={12} ariaHidden />
+                        </span>
+                      )}
+                    </div>
+                    <div className="star-role-text text-xs text-muted">
+                      <span>{item.genre || (item.role_type === 'ORGANIZER' ? 'Ban tổ chức' : 'Nghệ sĩ')}</span>
+                    </div>
+                  </div>
+                  {item.bio && <p className="star-bio-excerpt">{item.bio}</p>}
+                  <div className="star-stats-row">
+                    <div className="star-stat-item">
+                      <span className="star-stat-val">{formatFollowers(item.followers_count)}</span>
+                      <span className="star-stat-lbl">Người theo dõi</span>
+                    </div>
+                    <div className="star-stat-sep" />
+                    <div className="star-stat-item">
+                      <span className="star-stat-val highlight">{item.events?.length || 0}</span>
+                      <span className="star-stat-lbl">Sự kiện</span>
+                    </div>
+                  </div>
+                  <div className="star-actions-row">
+                    <Link to={`/stars/${item.slug || item.id}`} className="star-view-btn star-view-btn-full">
+                      <span>Xem hồ sơ</span>
+                      <Icon name="chevron-right" size="xs" ariaHidden className="star-view-arrow" />
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </SliderSection>
+        </section>
+      )}
     </div>
   );
 };

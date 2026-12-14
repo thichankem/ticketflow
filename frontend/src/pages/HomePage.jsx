@@ -65,7 +65,6 @@ export const HomePage = () => {
 
   // Filters & State
   const [search, setSearch] = useState('');
-  const [upcomingTab, setUpcomingTab] = useState('coming_soon'); // 'coming_soon' | 'newly_opened'
 
   const [userProvince, setUserProvince] = useState(() => {
     return localStorage.getItem('tf_user_province') || 'ALL';
@@ -86,68 +85,69 @@ export const HomePage = () => {
 
   useEffect(() => {
     let isMounted = true;
-    const loadData = async () => {
+    const loadEvents = async () => {
       try {
-        const [eventsRes, recsRes] = await Promise.allSettled([
-          api.events.list(),
-          api.events.getRecommendations(),
-        ]);
-
+        const eventsRes = await api.events.list();
         if (isMounted) {
-          const loadedEvents = eventsRes.status === 'fulfilled' ? (eventsRes.value?.events || eventsRes.value || []) : [];
-          setEvents(loadedEvents);
-
-          if (recsRes.status === 'fulfilled' && recsRes.value?.recommendations?.length > 0) {
-            setRecommendations(recsRes.value.recommendations);
-          } else if (loadedEvents.length > 0) {
-            // Intelligent hybrid fallback: pick featured / top rated events
-            setRecommendations(loadedEvents.slice(0, 6));
-          }
+          setEvents(eventsRes?.events || eventsRes || []);
         }
+      } catch {
+        // Ignore; handled by empty state
       } finally {
         if (isMounted) setLoading(false);
       }
     };
 
-    loadData();
+    loadEvents();
     return () => { isMounted = false; };
   }, []);
+
+  useEffect(() => {
+    let isMounted = true;
+    const loadCollaborativeRecommendations = async () => {
+      try {
+        const recsRes = await api.events.getRecommendations({
+          mode: 'collaborative',
+          province: userProvince && userProvince !== 'ALL' ? userProvince : undefined,
+          limit: 8,
+        });
+        if (isMounted && recsRes?.recommendations?.length > 0) {
+          setRecommendations(recsRes.recommendations);
+        }
+      } catch {
+        // Fallback handled via displayedRecommendations
+      }
+    };
+
+    loadCollaborativeRecommendations();
+    return () => { isMounted = false; };
+  }, [user?.id, userProvince]);
+
+  const displayedRecommendations = useMemo(() => {
+    if (recommendations.length > 0) return recommendations;
+    return events.slice(0, 6);
+  }, [recommendations, events]);
 
   const categories = EVENT_CATEGORIES;
 
   // Derived datasets for specialized sliders (UI-05: real sorting & time-based filtering)
   const upcomingEvents = useMemo(() => {
     const now = Date.now();
-    if (upcomingTab === 'coming_soon') {
-      return events
-        .filter((e) => {
-          const st = new Date(e.start_date || e.starts_at || 0).getTime();
-          const et = new Date(e.end_date || e.ends_at || 0).getTime();
-          // Exclude ended events
-          if (!isNaN(et) && et > 0 && et <= now) return false;
-          return !isNaN(st) && st >= now;
-        })
-        .sort((a, b) => {
-          const da = new Date(a.start_date || a.starts_at || 0).getTime();
-          const db = new Date(b.start_date || b.starts_at || 0).getTime();
-          return da - db;
-        })
-        .slice(0, 8);
-    } else {
-      return events
-        .filter((e) => {
-          const et = new Date(e.end_date || e.ends_at || 0).getTime();
-          if (!isNaN(et) && et > 0 && et <= now) return false;
-          return e.status === 'LIVE' || e.status === 'PUBLISHED' || !e.status;
-        })
-        .sort((a, b) => {
-          const da = new Date(a.sale_start_date || a.created_at || a.start_date || 0).getTime();
-          const db = new Date(b.sale_start_date || b.created_at || b.start_date || 0).getTime();
-          return db - da;
-        })
-        .slice(0, 8);
-    }
-  }, [events, upcomingTab]);
+    return events
+      .filter((e) => {
+        const st = new Date(e.start_date || e.starts_at || 0).getTime();
+        const et = new Date(e.end_date || e.ends_at || 0).getTime();
+        // Exclude ended events
+        if (!isNaN(et) && et > 0 && et <= now) return false;
+        return !isNaN(st) && st >= now;
+      })
+      .sort((a, b) => {
+        const da = new Date(a.start_date || a.starts_at || 0).getTime();
+        const db = new Date(b.start_date || b.starts_at || 0).getTime();
+        return da - db;
+      })
+      .slice(0, 8);
+  }, [events]);
 
   const musicEvents = useMemo(() => {
     return events.filter((e) => e.category && e.category.toLowerCase().includes('music')).slice(0, 6);
@@ -299,12 +299,9 @@ export const HomePage = () => {
 
           {liveSearchResults.length === 0 ? (
             <div className="card empty-state p-xl text-center">
-              <h3 className="text-lg font-bold mb-1">
+              <h3 className="text-lg font-bold mb-3">
                 Không tìm thấy sự kiện phù hợp{userProvince && userProvince !== 'ALL' ? ` tại ${userProvince}` : ''}
               </h3>
-              <p className="muted text-sm mb-3">
-                Thử chuyển khu vực sang &ldquo;Toàn quốc&rdquo; hoặc nhập từ khóa ngắn hơn (tên sự kiện, thể loại, thành phố...).
-              </p>
               <div className="flex justify-center gap-2 flex-wrap">
                 {userProvince && userProvince !== 'ALL' && (
                   <button
@@ -339,12 +336,17 @@ export const HomePage = () => {
       )}
 
       {/* ====================================================================
-          PHẦN 1: GỢI Ý (SỰ KIỆN NỔI BẬT)
+          PHẦN 1: GỢI Ý (LỌC CỘNG TÁC - COLLABORATIVE FILTERING)
           ==================================================================== */}
-      {!isLiveSearching && recommendations.length > 0 && (
+      {!isLiveSearching && displayedRecommendations.length > 0 && (
         <SliderSection
           id="section-recommendations"
           title="Gợi ý sự kiện"
+          subtitle={
+            user
+              ? 'Gợi ý cá nhân hóa bằng lọc cộng tác từ sự kiện bạn và cộng đồng cùng quan tâm'
+              : 'Gợi ý theo hành vi quan tâm và đặt vé của cộng đồng người dùng'
+          }
           cardBasis="default"
           actionButton={
             <Link to="/events" className="tkb-view-all-link flex items-center gap-1">
@@ -353,7 +355,7 @@ export const HomePage = () => {
             </Link>
           }
         >
-          {recommendations.map((event) => (
+          {displayedRecommendations.map((event) => (
             <EventSliderCard
               key={`rec-slide-${event.id}`}
               event={event}
@@ -391,24 +393,6 @@ export const HomePage = () => {
         id="section-upcoming"
         title="Sự kiện sắp diễn ra"
         cardBasis="portrait"
-        actionButton={
-          <div className="tkb-tabs">
-            <button
-              type="button"
-              className={`tkb-tab-btn ${upcomingTab === 'coming_soon' ? 'active' : ''}`}
-              onClick={() => setUpcomingTab('coming_soon')}
-            >
-              {t('home.upcoming_heading', 'Sắp diễn ra')}
-            </button>
-            <button
-              type="button"
-              className={`tkb-tab-btn ${upcomingTab === 'newly_opened' ? 'active' : ''}`}
-              onClick={() => setUpcomingTab('newly_opened')}
-            >
-              {t('home.featured_heading', 'Mới mở bán')}
-            </button>
-          </div>
-        }
       >
         {upcomingEvents.length > 0 ? upcomingEvents.map((event) => {            const from = startingPrice(event.ticket_tiers || event.tiers);
             const countdownText = computeEventCountdown(event.start_date || event.starts_at, event.end_date || event.ends_at);
@@ -439,7 +423,7 @@ export const HomePage = () => {
 
                 <div className="tkb-portrait-content">
                   <div className="tkb-countdown-tag">
-                    {upcomingTab === 'coming_soon' ? countdownText : 'Đang mở bán'}
+                    {countdownText}
                   </div>
                   <h3 className="tkb-portrait-title">
                     <span className="text-white">

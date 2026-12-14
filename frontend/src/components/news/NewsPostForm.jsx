@@ -234,12 +234,7 @@ export const NewsPostForm = ({
       {!isEditing && (
         <div className="news-template-picker mb-lg">
           <div className="news-template-picker-head">
-            <div>
-              <span className="news-template-eyebrow">Mẫu bài viết nhanh theo chuyên mục</span>
-              <p className="news-template-sub">
-                Chọn 1 trong 5 mẫu tương ứng từng chuyên mục để điền sẵn bố cục, hoặc tự soạn từ đầu.
-              </p>
-            </div>
+            <span className="news-template-eyebrow">Mẫu bài viết nhanh</span>
             <button
               type="button"
               className="btn btn-ghost btn-xs flex-shrink-0"
@@ -269,7 +264,6 @@ export const NewsPostForm = ({
                         <span className="news-template-label">{tpl.label}</span>
                         <span className="news-template-cat-tag">{tplCat.label}</span>
                       </div>
-                      <span className="news-template-desc">{tpl.desc}</span>
                     </div>
                   </button>
                 );
@@ -288,7 +282,6 @@ export const NewsPostForm = ({
                     <span className="news-template-label">Tự soạn từ đầu</span>
                     <span className="news-template-cat-tag">Trống</span>
                   </div>
-                  <span className="news-template-desc">Xóa nội dung mẫu để tự viết theo cấu trúc riêng của bạn</span>
                 </div>
               </button>
             </div>
@@ -332,9 +325,6 @@ export const NewsPostForm = ({
                     ))}
                   </select>
                 )}
-                <span className="text-xs text-muted mt-1 block">
-                  Khi gắn sự kiện, bài viết sẽ tự động hiển thị trên trang sự kiện và mục Vé của tôi.
-                </span>
               </div>
 
               <div className="form-group">
@@ -420,9 +410,6 @@ export const NewsPostForm = ({
                 <h2 className="card-title text-lg font-bold m-0">
                   2. Ảnh bìa bài viết
                 </h2>
-                <p className="text-xs text-muted m-0 mt-0.5">
-                  Nếu bỏ trống, hệ thống sẽ tự động dùng ảnh bìa của sự kiện liên kết.
-                </p>
               </div>
               <button
                 type="button"
@@ -509,7 +496,7 @@ export const NewsPostForm = ({
                   {formData.title.trim() || 'Tiêu đề bài viết sẽ hiển thị ở đây...'}
                 </h3>
                 <p className="news-editorial-summary">
-                  {formData.summary.trim() || formData.content.trim() || 'Đoạn tóm tắt ngắn giúp người đọc nắm nhanh nội dung chính trước khi bấm vào bài viết.'}
+                  {formData.summary.trim() || formData.content.trim()}
                 </p>
 
                 {selectedEvent && (
@@ -529,15 +516,6 @@ export const NewsPostForm = ({
               <Icon name="eye" size="xs" ariaHidden />
               <span>Xem trước toàn bài viết</span>
             </button>
-
-            <div className="news-editor-tips">
-              <div className="news-editor-tips-title">Mẹo viết tin hiệu quả</div>
-              <ul>
-                <li>Tiêu đề nên nêu rõ sự kiện hoặc thông tin mới (giờ mở cổng, line-up, ưu đãi).</li>
-                <li>Gắn đúng sự kiện để bài tự xuất hiện ở trang đặt vé &amp; mục Vé của tôi.</li>
-                <li>Tránh chép y nguyên đoạn tóm tắt xuống phần mở đầu.</li>
-              </ul>
-            </div>
           </div>
         </aside>
       </div>
@@ -585,7 +563,6 @@ export const NewsPostForm = ({
         isOpen={showFullPreview}
         onClose={() => setShowFullPreview(false)}
         title="Chế độ xem trước bài viết"
-        subtitle="Nội dung hiển thị thực tế với người đọc trên TicketFlow"
         size="xl"
         footer={(
           <div className="flex items-center justify-end gap-2 w-full">
