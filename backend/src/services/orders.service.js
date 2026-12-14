@@ -1,6 +1,8 @@
 import crypto from 'node:crypto';
 import { withTransaction, releaseTickets, query, InventoryExhaustedError } from '../config/db.js';
 import { generateTicketBarcode, httpError, requireEventOwner } from '../utils/http.js';
+import { generateShortId } from '../utils/id.js';
+import { appCache } from '../utils/cache.js';
 import promosService from './promos.service.js';
 import eventsService from './events.service.js';
 import recommendationService from './recommendation.service.js';
@@ -93,7 +95,7 @@ async function releaseOrderInventory(client, orderId, eventId, promoCode, target
     );
   }
   if (promoCode && eventId) {
-    await promosService.decrementUsage(eventId, promoCode).catch(() => {});
+    await promosService.decrementUsage(eventId, promoCode, client).catch(() => {});
   }
 }
 
@@ -107,29 +109,50 @@ class OrdersService {
     }
   }
 
-  async cleanupExpiredReservations() {
+  async cleanupExpiredReservations(eventId = null) {
     try {
-      const res = await query(
-        "SELECT id, event_id, promo_code FROM orders WHERE status IN ('RESERVED', 'PENDING_PAYMENT') AND reserved_until < NOW()"
-      );
-      for (const row of res.rows || []) {
-        await withTransaction(async (client) => {
-          const check = await client.query(
-            "SELECT id FROM orders WHERE id = $1 AND status IN ('RESERVED', 'PENDING_PAYMENT') FOR UPDATE",
-            [Number(row.id)]
-          );
-          if (check.rowCount > 0) {
+      const hasEventFilter = eventId !== null && eventId !== undefined;
+      const numEventId = hasEventFilter ? Number(eventId) : null;
+      const peekSql = hasEventFilter
+        ? "SELECT 1 FROM orders WHERE event_id = $1 AND status IN ('RESERVED', 'PENDING_PAYMENT') AND reserved_until < NOW() LIMIT 1"
+        : "SELECT 1 FROM orders WHERE status IN ('RESERVED', 'PENDING_PAYMENT') AND reserved_until < NOW() LIMIT 1";
+      const peek = await query(peekSql, hasEventFilter ? [numEventId] : []);
+      if (peek.rowCount === 0) return 0;
+
+      let totalReleased = 0;
+      for (let round = 0; round < 10; round += 1) {
+        const releasedInBatch = await withTransaction(async (client) => {
+          const claimSql = hasEventFilter
+            ? `SELECT id, event_id, promo_code FROM orders
+               WHERE event_id = $1 AND status IN ('RESERVED', 'PENDING_PAYMENT') AND reserved_until < NOW()
+               ORDER BY id ASC LIMIT 50 FOR UPDATE SKIP LOCKED`
+            : `SELECT id, event_id, promo_code FROM orders
+               WHERE status IN ('RESERVED', 'PENDING_PAYMENT') AND reserved_until < NOW()
+               ORDER BY id ASC LIMIT 50 FOR UPDATE SKIP LOCKED`;
+          const batch = await client.query(claimSql, hasEventFilter ? [numEventId] : []);
+          for (const row of batch.rows || []) {
             await releaseOrderInventory(client, Number(row.id), Number(row.event_id), row.promo_code, 'EXPIRED');
           }
+          return batch.rowCount || 0;
         });
+
+        totalReleased += releasedInBatch;
+        if (releasedInBatch < 50) break;
       }
+
+      if (totalReleased > 0) {
+        appCache.invalidatePrefix('events:');
+        appCache.invalidatePrefix('recs:');
+      }
+      return totalReleased;
     } catch (err) {
       console.warn('[cleanupExpiredReservations] Cleanup error:', err.message);
+      return 0;
     }
   }
 
   async reserveOrder({ eventId, items = [], promoCode = null, user = null }) {
-    await this.cleanupExpiredReservations();
+    await this.cleanupExpiredReservations(eventId);
 
     const numEventId = Number(eventId);
     const event = await eventsService.getEventById(numEventId);
@@ -276,8 +299,8 @@ class OrdersService {
          ) VALUES ($1, $2, $3, $4, 'RESERVED', $5, $5, $6, $7, $8, $9, $10, 'VND', NOW(), NOW())
          RETURNING id, short_id`,
         [
-          `ord_${Date.now().toString().slice(-6)}`,
-          `ord_pub_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`,
+          generateShortId('ord'),
+          `ord_pub_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`,
           numEventId,
           user ? user.id : null,
           subtotal,
@@ -319,6 +342,9 @@ class OrdersService {
       expires_at: expiresAt,
       seats: [],
     };
+    appCache.invalidatePrefix('events:');
+    appCache.invalidatePrefix('recs:');
+
     return {
       ...summary,
       guest_session_token: guestSessionSecret,
@@ -530,6 +556,8 @@ class OrdersService {
     }
 
     await withTransaction((client) => releaseOrderInventory(client, numId, order.event_id, order.promo_code, 'CANCELLED'));
+    appCache.invalidatePrefix('events:');
+    appCache.invalidatePrefix('recs:');
 
     order.status = 'CANCELLED';
     order.attendees = (order.attendees || []).map((a) => ({ ...a, status: 'CANCELLED' }));

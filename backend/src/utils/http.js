@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { generateShortId } from './id.js';
 import * as XLSX from 'xlsx';
 
 export function httpError(statusCode, message, code) {
@@ -113,7 +114,7 @@ export async function provisionUserAccount(queryFn, { userId, name, email, role 
   const accRes = await queryFn(
     `INSERT INTO accounts (name, email, short_id, currency_code, timezone, created_at, updated_at)
      VALUES ($1, $2, $3, 'VND', 'UTC', NOW(), NOW()) RETURNING id`,
-    [name, email, `acc_${Date.now()}`]
+    [name, email, generateShortId('acc')]
   );
   if (accRes.rowCount === 0) return null;
   const accountId = Number(accRes.rows[0].id);

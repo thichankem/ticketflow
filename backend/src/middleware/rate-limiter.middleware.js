@@ -23,3 +23,12 @@ export const orderReservationRateLimiter = rateLimit({
   legacyHeaders: false,
   message: { error: 'Too Many Requests: Rate limit exceeded on reservations' },
 });
+
+export const apiReadRateLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: isTest ? 10000 : 600,
+  skip: () => isTest,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too Many Requests: API rate limit exceeded' },
+});

@@ -11,6 +11,7 @@ import { query, withTransaction } from '../config/db.js';
 import gatewayAdapter, { formatVnpDate } from './gateway-adapter.js';
 import eventsService from './events.service.js';
 import { assertEventOwnership, httpError } from '../utils/http.js';
+import { appCache } from '../utils/cache.js';
 
 function _classifyGatewayFailure(err) {
   const isIndeterminate = Boolean(err.isNetworkTimeout || err.statusCode === 502 || !err.gatewayResponse);
@@ -265,6 +266,11 @@ class RefundService {
           );
         }
       }
+    }
+
+    if (restoreInventory && !alreadyReleased) {
+      appCache.invalidatePrefix('events:');
+      appCache.invalidatePrefix('recs:');
     }
 
     return { orderUpdated: orderUpd.rowCount, requestUpdated: reqUpd?.rowCount };

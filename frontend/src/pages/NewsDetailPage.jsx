@@ -136,7 +136,7 @@ export const NewsDetailPage = () => {
 
       {/* Breadcrumb & Back Nav */}
       <div className="news-detail-top-bar flex items-center justify-between flex-wrap gap-3 mb-6">
-        <nav className="breadcrumb-nav mb-0" aria-label="Đường dẫn">
+        <nav className="breadcrumb-nav mb-0 min-w-0 max-w-full" aria-label="Đường dẫn">
           <Link to="/" className="text-muted no-underline">{t('nav.explore', 'Trang chủ')}</Link>
           <span>/</span>
           <Link to="/news" className="text-muted no-underline">{t('nav.news', 'Tin Tức')}</Link>

@@ -114,7 +114,7 @@ const apiFetch = async (endpoint, options = {}) => {
       const errorMsg = data?.message || data?.error || `Request failed with status ${response.status}`;
       const isAuthEndpoint = url.includes('/auth/login') || url.includes('/auth/register') || url.includes('/auth/refresh');
 
-      if (response.status === 401 && !options._retriedAfterRefresh && !isAuthEndpoint) {
+      if (response.status === 401 && !options._retriedAfterRefresh && !options.skipSilentRefresh && !isAuthEndpoint) {
         const renewedToken = await trySilentRefresh();
         if (renewedToken) {
           return apiFetch(endpoint, { ...options, _retriedAfterRefresh: true });

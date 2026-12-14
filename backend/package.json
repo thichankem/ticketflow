@@ -6,6 +6,9 @@
   "type": "module",
   "scripts": {
     "start": "node src/server.js",
+    "start:cluster": "node src/cluster.js",
+    "start:recommender": "node --input-type=module -e \"import {spawn} from 'node:child_process'; import {resolvePythonExecutable} from './src/services/python-recommender.client.js'; spawn(resolvePythonExecutable(), ['-m','uvicorn','main:app','--host','127.0.0.1','--port','8001'], {cwd:'recommender',stdio:'inherit'});\"",
+    "test:recommender": "node --input-type=module -e \"import {spawnSync} from 'node:child_process'; import {resolvePythonExecutable} from './src/services/python-recommender.client.js'; const r=spawnSync(resolvePythonExecutable(), ['-m','pytest','tests','-v'], {cwd:'recommender',stdio:'inherit'}); process.exit(r.status??1);\"",
     "dev": "nodemon src/server.js",
     "migrate": "node database/migrations/run-migrations.js",
     "seed": "node database/seeders/seed.js",

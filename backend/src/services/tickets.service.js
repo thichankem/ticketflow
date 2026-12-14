@@ -1,5 +1,6 @@
 import { query } from '../config/db.js';
 import { httpError, normalizeTier, requireEventOwner } from '../utils/http.js';
+import { appCache } from '../utils/cache.js';
 
 class TicketsService {
   async listByEventId(eventId, includeHidden = false) {
@@ -44,6 +45,8 @@ class TicketsService {
        RETURNING *`,
       [numEventId, tierName, tier_type.toUpperCase(), calculatedPrice, total_quantity, min_per_order, max_per_order, Boolean(is_hidden)]
     );
+    appCache.invalidatePrefix('events:');
+    appCache.invalidatePrefix('recs:');
     return normalizeTier(res.rows[0]);
   }
 
@@ -83,6 +86,8 @@ class TicketsService {
       ]
     );
     if (res.rowCount === 0) throw httpError(404, 'Ticket tier not found for this event');
+    appCache.invalidatePrefix('events:');
+    appCache.invalidatePrefix('recs:');
     return normalizeTier(res.rows[0]);
   }
 
@@ -100,7 +105,11 @@ class TicketsService {
     }
 
     const res = await query('DELETE FROM ticket_tiers WHERE id = $1 AND event_id = $2 RETURNING id', [numTierId, numEventId]);
-    if (res.rowCount > 0) return true;
+    if (res.rowCount > 0) {
+      appCache.invalidatePrefix('events:');
+      appCache.invalidatePrefix('recs:');
+      return true;
+    }
 
     throw httpError(404, 'Ticket tier not found');
   }

@@ -5,6 +5,7 @@ import gatewayAdapter, { formatVnpDate } from './gateway-adapter.js';
 import mailService from './mail.service.js';
 import recommendationService from './recommendation.service.js';
 import { generateTicketBarcode, httpError } from '../utils/http.js';
+import { appCache } from '../utils/cache.js';
 
 export { gatewayAdapter };
 
@@ -342,10 +343,12 @@ class PaymentService {
         if (!order.inventory_released_at && order.items?.length) {
           await releaseTickets(client, order.items);
         }
+        if (order.promo_code && order.event_id) {
+          await promosService.decrementUsage(order.event_id, order.promo_code, client).catch(() => {});
+        }
       });
-      if (order.promo_code && order.event_id) {
-        await promosService.decrementUsage(order.event_id, order.promo_code).catch(() => {});
-      }
+      appCache.invalidatePrefix('events:');
+      appCache.invalidatePrefix('recs:');
       order.status = 'CANCELLED';
       order.payment_status = 'PAYMENT_FAILED';
       return { success: false, message: 'Payment failed callback processed and inventory released', order };

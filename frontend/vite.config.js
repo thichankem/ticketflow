@@ -78,5 +78,15 @@ export default defineConfig({
     outDir: path.resolve(__dirname, 'dist').replace(/\\/g, '/'),
     emptyOutDir: true,
     sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          'vendor-supabase': ['@supabase/supabase-js'],
+          'vendor-xlsx': ['xlsx'],
+          'vendor-utils': ['dompurify', 'qrcode'],
+        },
+      },
+    },
   },
 });

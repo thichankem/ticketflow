@@ -11,6 +11,9 @@
   "scripts": {
     "build": "npm run build --workspace=frontend",
     "start": "node backend/src/server.js",
+    "start:cluster": "node backend/src/cluster.js",
+    "start:recommender": "node --input-type=module -e \"import {spawn} from 'node:child_process'; import {resolvePythonExecutable} from './backend/src/services/python-recommender.client.js'; spawn(resolvePythonExecutable(), ['-m','uvicorn','main:app','--host','127.0.0.1','--port','8001'], {cwd:'backend/recommender',stdio:'inherit'});\"",
+    "test:recommender": "node --input-type=module -e \"import {spawnSync} from 'node:child_process'; import {resolvePythonExecutable} from './backend/src/services/python-recommender.client.js'; const r=spawnSync(resolvePythonExecutable(), ['-m','pytest','tests','-v'], {cwd:'backend/recommender',stdio:'inherit'}); process.exit(r.status??1);\"",
     "db:local:start": "npm run db:local:start --workspace=backend",
     "db:local:stop": "npm run db:local:stop --workspace=backend",
     "db:local:setup": "npm run db:local:setup --workspace=backend",

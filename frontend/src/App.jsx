@@ -83,7 +83,7 @@ const RoleGate = ({ allowedRoles, title, children }) => {
         <h2>Giới hạn quyền truy cập</h2>
         <p className="muted">
           {currentRole === 'ADMIN'
-            ? 'Quản trị viên sàn (Super Admin) không có quyền truy cập vào giao diện Ban tổ chức sự kiện.'
+            ? `Quản trị viên sàn (Super Admin) không có quyền truy cập vào ${title}.`
             : `Không gian làm việc dành cho ${title}.`}
         </p>
 

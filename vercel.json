@@ -14,7 +14,19 @@
     "backend": {
       "root": "backend",
       "framework": "express",
-      "entrypoint": "src/app.js"
+      "entrypoint": "src/app.js",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "recommender",
+          "format": "url",
+          "env": "RECOMMENDER_INTERNAL_URL"
+        }
+      ]
+    },
+    "recommender": {
+      "root": "backend/recommender",
+      "entrypoint": "main:app"
     }
   },
   "headers": [

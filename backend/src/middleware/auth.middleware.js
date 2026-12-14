@@ -1,11 +1,66 @@
+import cluster from 'node:cluster';
 import authService from '../services/auth.service.js';
 import { decodeToken } from '../utils/token.js';
 
+const MAX_SESSION_ENTRIES = 10000;
+const SESSION_TTL_MS = 30 * 60 * 1000;
+
 export const activeUserSessions = new Map();
 
+function setLocalActivity(userId, ts = Date.now()) {
+  const key = Number(userId);
+  if (!key) return;
+  if (activeUserSessions.has(key)) {
+    activeUserSessions.delete(key);
+  } else if (activeUserSessions.size >= MAX_SESSION_ENTRIES) {
+    const cutoff = ts - SESSION_TTL_MS;
+    for (const [uid, seenAt] of activeUserSessions.entries()) {
+      if (seenAt < cutoff || activeUserSessions.size >= MAX_SESSION_ENTRIES) {
+        activeUserSessions.delete(uid);
+      } else {
+        break;
+      }
+    }
+  }
+  activeUserSessions.set(key, ts);
+}
+
 export const recordUserActivity = (userId) => {
-  if (userId) activeUserSessions.set(Number(userId), Date.now());
+  if (!userId) return;
+  const now = Date.now();
+  const key = Number(userId);
+  const prev = activeUserSessions.get(key) || 0;
+  setLocalActivity(key, now);
+  // Broadcast across cluster workers at most once per 15s per user to keep IPC cheap
+  if (cluster.isWorker && typeof process.send === 'function' && now - prev > 15000) {
+    try {
+      process.send({ type: 'tf:user:active', userId: key, ts: now });
+    } catch {
+      // Ignore IPC disconnect errors during shutdown
+    }
+  }
 };
+
+export const clearUserActivity = (userId) => {
+  if (!userId) return;
+  const key = Number(userId);
+  activeUserSessions.delete(key);
+  if (cluster.isWorker && typeof process.send === 'function') {
+    try {
+      process.send({ type: 'tf:user:logout', userId: key });
+    } catch {
+      // Ignore IPC disconnect errors during shutdown
+    }
+  }
+};
+
+if (cluster.isWorker) {
+  process.on('message', (msg) => {
+    if (!msg) return;
+    if (msg.type === 'tf:user:active') setLocalActivity(msg.userId, msg.ts);
+    if (msg.type === 'tf:user:logout') activeUserSessions.delete(Number(msg.userId));
+  });
+}
 
 export const isUserActiveOnline = (userId, timeoutMs = 5 * 60 * 1000) => {
   const lastTime = activeUserSessions.get(Number(userId));

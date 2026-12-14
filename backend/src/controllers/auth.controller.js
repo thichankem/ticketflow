@@ -1,6 +1,6 @@
 import authService from '../services/auth.service.js';
 import storageService from '../services/storage.service.js';
-import { recordUserActivity, activeUserSessions } from '../middleware/auth.middleware.js';
+import { recordUserActivity, clearUserActivity } from '../middleware/auth.middleware.js';
 import { asyncHandler, extractUploadPayload } from '../utils/http.js';
 
 const setRefreshCookie = (res, refreshToken) => {
@@ -93,7 +93,7 @@ export default {
   }),
 
   logout: asyncHandler(async (req, res) => {
-    if (req.user?.id) activeUserSessions.delete(Number(req.user.id));
+    if (req.user?.id) clearUserActivity(req.user.id);
     res.clearCookie('refreshToken', { path: '/api/auth' });
     return res.status(200).json({ success: true, message: 'Logged out successfully' });
   }),

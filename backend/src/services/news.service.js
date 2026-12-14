@@ -2,7 +2,7 @@ import { query } from '../config/db.js';
 import { httpError, padCatalogId, parseJsonValue } from '../utils/http.js';
 import { resolveImageUrl } from './events.service.js';
 import storageService from './storage.service.js';
-import { buildTfIdfVectors, cosineSimilarity, extractBlocksText } from '../utils/content-similarity.js';
+import pythonRecommender, { mergeScoredItems } from './python-recommender.client.js';
 
 const blocksToPlainText = (blocks, fallback) =>
   blocks
@@ -236,61 +236,31 @@ class NewsService {
     if (candidates.length === 0) {
       return {
         posts: [],
-        meta: { algorithm: 'CONTENT_BASED', source_post_id: numId },
+        meta: { algorithm: 'CONTENT_BASED', source_post_id: numId, engine: 'python' },
       };
     }
 
-    const resolveNewsFields = (post) => [
-      { text: post.title || '', weight: 3.0 },
-      { text: post.summary || '', weight: 2.0 },
-      { text: post.category || '', weight: 2.0 },
-      { text: post.event_title || '', weight: 2.0 },
-      { text: post.event_category || '', weight: 1.5 },
-      { text: `${post.content || ''} ${extractBlocksText(post.blocks)}`, weight: 1.0 },
-    ];
-
-    const vectors = buildTfIdfVectors([sourcePost, ...candidates], resolveNewsFields);
-    const sourceVec = vectors[0];
-
-    const scored = candidates.map((cand, idx) => {
-      const { similarity: tfidfSim, matchedTerms } = cosineSimilarity(sourceVec, vectors[idx + 1], 3);
-      const sameEvent = sourcePost.event_id && Number(cand.event_id) === Number(sourcePost.event_id) ? 1 : 0;
-      const sameCategory =
-        String(sourcePost.category || '').toUpperCase() === String(cand.category || '').toUpperCase() ? 1 : 0;
-      const sameEventCategory =
-        sourcePost.event_category &&
-        String(cand.event_category || '').toUpperCase() === String(sourcePost.event_category || '').toUpperCase()
-          ? 1
-          : 0;
-
-      const score =
-        Math.round((0.50 * tfidfSim + 0.25 * sameEvent + 0.15 * sameCategory + 0.10 * sameEventCategory) * 10000) /
-        100;
-
-      return {
-        ...cand,
-        recommendation_algorithm: 'CONTENT_BASED',
-        recommendation_strategy: 'content_based',
-        recommendation_score: score,
-        cb_metrics: {
-          tfidf_similarity: Math.round(tfidfSim * 1000) / 1000,
-          same_event: Boolean(sameEvent),
-          same_category: Boolean(sameCategory),
-          matched_terms: matchedTerms,
-        },
-      };
+    const projectPost = (p) => ({
+      id: Number(p.id),
+      title: p.title || '',
+      summary: p.summary || '',
+      category: p.category || '',
+      event_id: p.event_id || null,
+      event_title: p.event_title || '',
+      event_category: p.event_category || '',
+      content: p.content || '',
+      blocks: Array.isArray(p.blocks) ? p.blocks : [],
     });
 
-    scored.sort((a, b) => {
-      if (b.recommendation_score !== a.recommendation_score) {
-        return b.recommendation_score - a.recommendation_score;
-      }
-      return b.id - a.id;
+    const result = await pythonRecommender.recommendNews({
+      source_post: projectPost(sourcePost),
+      posts: candidates.map(projectPost),
+      limit: numLimit,
     });
 
     return {
-      posts: scored.slice(0, numLimit),
-      meta: { algorithm: 'CONTENT_BASED', source_post_id: numId },
+      posts: mergeScoredItems(candidates, result.items || []),
+      meta: result.meta,
     };
   }
 

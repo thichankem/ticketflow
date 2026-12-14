@@ -10,7 +10,7 @@ import { query, withTransaction } from '../config/db.js';
 import { httpError, padCatalogId, parseJsonValue } from '../utils/http.js';
 import { resolveImageUrl } from './events.service.js';
 import storageService from './storage.service.js';
-import { buildTfIdfVectors, cosineSimilarity, jaccardSimilarity, normalizeText } from '../utils/content-similarity.js';
+import pythonRecommender, { mergeScoredItems } from './python-recommender.client.js';
 
 function parseStarLookup(idOrSlug) {
   const raw = String(idOrSlug || '').trim();
@@ -279,69 +279,33 @@ class StarsService {
     if (candidates.length === 0) {
       return {
         stars: [],
-        meta: { algorithm: 'CONTENT_BASED', source_star_id: sourceStar.id },
+        meta: { algorithm: 'CONTENT_BASED', source_star_id: sourceStar.id, engine: 'python' },
       };
     }
 
-    const splitGenres = (raw) =>
-      String(raw || '')
-        .split(/[,/&|]+/)
-        .map((g) => g.trim())
-        .filter(Boolean);
-
-    const resolveStarFields = (s) => [
-      { text: s.genre || '', weight: 3.5 },
-      { text: s.role || '', weight: 2.0 },
-      { text: s.name || '', weight: 1.5 },
-      { text: `${s.bio || ''} ${s.quote || ''} ${(s.highlights || []).join(' ')}`, weight: 1.5 },
-      { text: s.location || '', weight: 1.0 },
-      { text: (s.events || []).map((e) => `${e.title || ''} ${e.category || ''}`).join(' '), weight: 1.5 },
-    ];
-
-    const vectors = buildTfIdfVectors([sourceStar, ...candidates], resolveStarFields);
-    const sourceVec = vectors[0];
-    const sourceGenres = splitGenres(sourceStar.genre);
-    const sourceLoc = normalizeText(sourceStar.location || '');
-
-    const scored = candidates.map((cand, idx) => {
-      const { similarity: tfidfSim, matchedTerms } = cosineSimilarity(sourceVec, vectors[idx + 1], 3);
-      const genreJaccard = jaccardSimilarity(sourceGenres, splitGenres(cand.genre));
-      const sameRoleType =
-        String(sourceStar.role_type || '').toUpperCase() === String(cand.role_type || '').toUpperCase() ? 1 : 0;
-      const candLoc = normalizeText(cand.location || '');
-      const sameLocation =
-        sourceLoc && candLoc && (sourceLoc === candLoc || sourceLoc.includes(candLoc) || candLoc.includes(sourceLoc))
-          ? 1
-          : 0;
-
-      const score =
-        Math.round((0.45 * tfidfSim + 0.30 * genreJaccard + 0.15 * sameRoleType + 0.10 * sameLocation) * 10000) /
-        100;
-
-      return {
-        ...cand,
-        recommendation_algorithm: 'CONTENT_BASED',
-        recommendation_strategy: 'content_based',
-        recommendation_score: score,
-        cb_metrics: {
-          tfidf_similarity: Math.round(tfidfSim * 1000) / 1000,
-          genre_jaccard: Math.round(genreJaccard * 1000) / 1000,
-          same_role_type: Boolean(sameRoleType),
-          matched_terms: matchedTerms,
-        },
-      };
+    const projectStar = (s) => ({
+      id: Number(s.id),
+      name: s.name || '',
+      role: s.role || '',
+      role_type: s.role_type || '',
+      genre: s.genre || '',
+      location: s.location || '',
+      bio: s.bio || '',
+      quote: s.quote || '',
+      highlights: Array.isArray(s.highlights) ? s.highlights : [],
+      events: Array.isArray(s.events) ? s.events : [],
+      followers_count: Number(s.followers_count || 0),
     });
 
-    scored.sort((a, b) => {
-      if (b.recommendation_score !== a.recommendation_score) {
-        return b.recommendation_score - a.recommendation_score;
-      }
-      return b.followers_count - a.followers_count;
+    const result = await pythonRecommender.recommendStars({
+      source_star: projectStar(sourceStar),
+      stars: candidates.map(projectStar),
+      limit: numLimit,
     });
 
     return {
-      stars: scored.slice(0, numLimit),
-      meta: { algorithm: 'CONTENT_BASED', source_star_id: sourceStar.id },
+      stars: mergeScoredItems(candidates, result.items || []),
+      meta: result.meta,
     };
   }
 

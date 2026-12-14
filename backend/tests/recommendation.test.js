@@ -100,6 +100,7 @@ describe('Dual Recommendation System (Collaborative Filtering & Content-Based)',
 
     assert.strictEqual(meta.algorithm, 'COLLABORATIVE_FILTERING');
     assert.strictEqual(meta.strategy_used, 'user_and_item_collaborative_filtering');
+    assert.strictEqual(meta.engine, 'python');
     assert.ok(recommendations.length > 0);
     assert.strictEqual(
       recommendations.some((e) => e.id === ev1),
@@ -138,6 +139,7 @@ describe('Dual Recommendation System (Collaborative Filtering & Content-Based)',
 
     assert.strictEqual(meta.algorithm, 'CONTENT_BASED');
     assert.strictEqual(meta.strategy_used, 'content_based');
+    assert.strictEqual(meta.engine, 'python');
     assert.ok(recommendations.length > 0);
     assert.strictEqual(
       recommendations.some((e) => e.id === 1),
@@ -233,6 +235,7 @@ describe('Dual Recommendation System (Collaborative Filtering & Content-Based)',
       const targetPostId = newsRes.body.posts[0].id;
       const relNewsRes = await request(app).get(`/api/news/${targetPostId}/related?limit=4`).expect(200);
       assert.strictEqual(relNewsRes.body.algorithm, 'CONTENT_BASED');
+      assert.strictEqual(relNewsRes.body.meta.engine, 'python');
       assert.strictEqual(relNewsRes.body.posts.some((p) => Number(p.id) === Number(targetPostId)), false);
     }
 
@@ -241,6 +244,7 @@ describe('Dual Recommendation System (Collaborative Filtering & Content-Based)',
       const targetStarId = starsRes.body.stars[0].id;
       const relStarsRes = await request(app).get(`/api/stars/${targetStarId}/related?limit=4`).expect(200);
       assert.strictEqual(relStarsRes.body.algorithm, 'CONTENT_BASED');
+      assert.strictEqual(relStarsRes.body.meta.engine, 'python');
       assert.strictEqual(relStarsRes.body.stars.some((s) => Number(s.id) === Number(targetStarId)), false);
     }
   });

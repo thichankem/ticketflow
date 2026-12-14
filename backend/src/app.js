@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 import apiRouter from './routes/index.js';
 import { sanitizerMiddleware } from './middleware/sanitizer.middleware.js';
+import { compressionMiddleware } from './middleware/compression.middleware.js';
 import { centralizedErrorHandler } from './middleware/error.middleware.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -105,6 +106,9 @@ app.use(express.json({ limit: '15mb' }));
 app.use(express.urlencoded({ extended: true, limit: '15mb' }));
 app.use(cookieParser());
 
+// HTTP Response Compression (br / gzip / deflate)
+app.use(compressionMiddleware({ threshold: 1024 }));
+
 // DOMPurify XSS input sanitizer
 app.use(sanitizerMiddleware);
 
@@ -115,21 +119,35 @@ app.use('/api', apiRouter);
 const isServerlessRuntime = Boolean(
   process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME
 );
+const uploadStaticOpts = { maxAge: '1h', etag: true };
 if (!isServerlessRuntime) {
   fs.mkdirSync(publicUploadsPath, { recursive: true });
-  app.use('/uploads', express.static(publicUploadsPath));
+  app.use('/uploads', express.static(publicUploadsPath, uploadStaticOpts));
 } else if (fs.existsSync(publicUploadsPath)) {
-  app.use('/uploads', express.static(publicUploadsPath));
+  app.use('/uploads', express.static(publicUploadsPath, uploadStaticOpts));
 }
 
 // Serve static compiled frontend assets when running locally outside serverless
 if (!isServerlessRuntime && fs.existsSync(distPath)) {
-  app.use(express.static(distPath));
+  app.use('/assets', express.static(path.join(distPath, 'assets'), {
+    maxAge: '7d',
+    immutable: true,
+    etag: true,
+  }));
+  app.use(express.static(distPath, {
+    etag: true,
+    setHeaders: (res, filePath) => {
+      if (filePath.endsWith('index.html')) {
+        res.setHeader('Cache-Control', 'no-cache');
+      }
+    },
+  }));
 
   app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api') || path.extname(req.path)) {
       return next();
     }
+    res.setHeader('Cache-Control', 'no-cache');
     const indexHtmlPath = path.join(distPath, 'index.html');
     res.sendFile(indexHtmlPath, (err) => {
       if (err) {

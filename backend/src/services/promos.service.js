@@ -74,8 +74,9 @@ class PromosService {
     return { valid: true, promo, discount, new_total: Math.max(0, subtotal - discount) };
   }
 
-  async decrementUsage(eventId, code) {
-    await query(
+  async decrementUsage(eventId, code, dbClient = null) {
+    const exec = dbClient ? dbClient.query.bind(dbClient) : query;
+    await exec(
       'UPDATE promo_codes SET order_usage_count = GREATEST(0, order_usage_count - 1) WHERE event_id = $1 AND UPPER(code) = $2',
       [Number(eventId), code.toUpperCase().trim()]
     );

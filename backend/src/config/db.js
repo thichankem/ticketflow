@@ -26,13 +26,23 @@ const requiresSsl =
       connectionString.includes('supabase.com'))) ||
   (isProduction && !isLocalHost && process.env.DB_SSL !== 'false');
 
+const workerCount = Math.max(1, parseInt(process.env.CLUSTER_WORKERS || '1', 10) || 1);
+const defaultPoolMax = isProduction
+  ? (workerCount > 1 ? String(Math.max(4, Math.floor(40 / workerCount))) : '10')
+  : (workerCount > 1 ? String(Math.max(5, Math.floor(60 / workerCount))) : '25');
+const configuredPoolMax = parseInt(process.env.DB_POOL_MAX || defaultPoolMax, 10);
+const statementTimeoutMs = parseInt(process.env.DB_STATEMENT_TIMEOUT_MS || '15000', 10);
+
 const poolConfig = connectionString
   ? {
       connectionString,
       ssl: requiresSsl ? { rejectUnauthorized: false } : false,
-      max: parseInt(process.env.DB_POOL_MAX || (isProduction ? '5' : '10'), 10),
+      max: configuredPoolMax,
       idleTimeoutMillis: parseInt(process.env.DB_IDLE_TIMEOUT || '30000', 10),
       connectionTimeoutMillis: parseInt(process.env.DB_CONNECTION_TIMEOUT || '15000', 10),
+      statement_timeout: statementTimeoutMs,
+      idle_in_transaction_session_timeout: statementTimeoutMs,
+      keepAlive: true,
     }
   : {
       host: process.env.DB_HOST || '127.0.0.1',
@@ -41,9 +51,12 @@ const poolConfig = connectionString
       user: process.env.DB_USERNAME || process.env.DB_USER || 'postgres',
       password: process.env.DB_PASSWORD || 'postgres',
       ssl: requiresSsl ? { rejectUnauthorized: false } : false,
-      max: parseInt(process.env.DB_POOL_MAX || (isProduction ? '5' : '10'), 10),
+      max: configuredPoolMax,
       idleTimeoutMillis: parseInt(process.env.DB_IDLE_TIMEOUT || '30000', 10),
       connectionTimeoutMillis: parseInt(process.env.DB_CONNECTION_TIMEOUT || '15000', 10),
+      statement_timeout: statementTimeoutMs,
+      idle_in_transaction_session_timeout: statementTimeoutMs,
+      keepAlive: true,
     };
 
 export const pool = new Pool(poolConfig);
@@ -256,8 +269,30 @@ export const releaseTickets = async (client, items) => {
 };
 
 /**
- * Closes all connections in the pool. Used for test teardown and graceful shutdown.
+ * Checks PostgreSQL connectivity for load-balancer readiness probes.
+ */
+export const pingDb = async () => {
+  const started = Date.now();
+  await pool.query('SELECT 1 AS ok');
+  return { ok: true, latencyMs: Date.now() - started };
+};
+
+/**
+ * Returns lightweight connection pool utilization stats.
+ */
+export const getPoolStats = () => ({
+  totalCount: pool.totalCount,
+  idleCount: pool.idleCount,
+  waitingCount: pool.waitingCount,
+  max: configuredPoolMax,
+});
+
+/**
+ * Closes all connections in the pool and tears down resident recommender workers.
  */
 export const closePool = async () => {
+  await import('../services/python-recommender.client.js')
+    .then((mod) => mod.default?.shutdown?.())
+    .catch(() => {});
   await pool.end();
 };

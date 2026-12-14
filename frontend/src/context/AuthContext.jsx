@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { api, setAuthToken, getAuthToken } from '../services/api';
 import { toast } from './ToastContext';
 
@@ -23,8 +23,13 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(getAuthToken());
   const [loading, setLoading] = useState(true);
+  const skipTokenEffectRef = useRef(false);
 
   useEffect(() => {
+    if (skipTokenEffectRef.current) {
+      skipTokenEffectRef.current = false;
+      return undefined;
+    }
     let isMounted = true;
     const fetchMe = async () => {
       if (!token) {
@@ -32,15 +37,16 @@ export const AuthProvider = ({ children }) => {
         return;
       }
       try {
-        const res = await api.auth.getProfile({ skipAuthRedirect: true });
+        const res = await api.auth.getProfile({ skipAuthRedirect: true, skipSilentRefresh: true });
         if (isMounted && res.user) setUser(res.user);
       } catch {
         try {
           const refreshRes = await api.auth.refresh();
-          if (refreshRes.token) {
+          if (refreshRes?.token) {
             setAuthToken(refreshRes.token);
+            skipTokenEffectRef.current = true;
             setToken(refreshRes.token);
-            const userRes = await api.auth.getProfile({ skipAuthRedirect: true });
+            const userRes = await api.auth.getProfile({ skipAuthRedirect: true, skipSilentRefresh: true });
             if (isMounted) setUser(userRes.user);
           }
         } catch {

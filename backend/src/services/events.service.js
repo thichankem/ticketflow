@@ -1,4 +1,6 @@
 import { query } from '../config/db.js';
+import { generateShortId } from '../utils/id.js';
+import { appCache } from '../utils/cache.js';
 import {
   httpError,
   assertEventOwnership,
@@ -98,7 +100,7 @@ const buildEventSelectSql = (whereSql, tierFilterSql) => `
           'remaining_quantity', t.remaining_quantity,
           'min_per_order', t.min_per_order, 'max_per_order', t.max_per_order,
           'is_hidden', t.is_hidden
-        )
+        ) ORDER BY t.sort_order ASC, t.id ASC
       ) FILTER (WHERE t.id IS NOT NULL AND ${tierFilterSql}),
       '[]'::json
     ) AS ticket_tiers
@@ -110,9 +112,12 @@ const buildEventSelectSql = (whereSql, tierFilterSql) => `
 
 class EventsService {
   async listEvents() {
-    const sql = `${buildEventSelectSql('e.deleted_at IS NULL', 't.is_hidden = false')} ORDER BY e.id ASC`;
-    const res = await query(sql);
-    return (res.rows || []).map(formatEvent);
+    const list = await appCache.getOrCompute('events:list', 5000, async () => {
+      const sql = `${buildEventSelectSql('e.deleted_at IS NULL', 't.is_hidden = false')} ORDER BY e.id ASC`;
+      const res = await query(sql);
+      return (res.rows || []).map(formatEvent);
+    });
+    return list.slice();
   }
 
   async getEventById(id, user = null) {
@@ -205,7 +210,7 @@ class EventsService {
     });
 
     const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || `event-${Date.now()}`;
-    const shortId = `ev_${Date.now()}`;
+    const shortId = generateShortId('ev');
     const sql = `
       INSERT INTO events (
         account_id, title, slug, description, status, start_date, end_date,
@@ -263,6 +268,8 @@ class EventsService {
       }
     }
 
+    appCache.invalidatePrefix('events:');
+    appCache.invalidatePrefix('recs:');
     return formatEvent(created);
   }
 
@@ -375,6 +382,8 @@ class EventsService {
       [numId, updatedCover, updatedBanner]
     ).catch(() => {});
 
+    appCache.invalidatePrefix('events:');
+    appCache.invalidatePrefix('recs:');
     return formatEvent(res.rows[0]);
   }
 
@@ -436,6 +445,8 @@ class EventsService {
       await query('DELETE FROM events WHERE id = $1', [numId]);
     }
 
+    appCache.invalidatePrefix('events:');
+    appCache.invalidatePrefix('recs:');
     return {
       success: true,
       message: refundedOrdersCount > 0
@@ -500,6 +511,8 @@ class EventsService {
       [normalizedStatus, numId]
     );
     if (res.rowCount === 0) throw httpError(404, 'Event not found');
+    appCache.invalidatePrefix('events:');
+    appCache.invalidatePrefix('recs:');
     return { ...res.rows[0], id: Number(res.rows[0].id), account_id: Number(res.rows[0].account_id) };
   }
 
