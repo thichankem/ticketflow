@@ -138,17 +138,64 @@ export class PaymentGatewayService {
     if (!res.ok || json.code !== '00' || !json.data) {
       throw httpError(502, `PayOS error: ${json.desc || res.statusText}`);
     }
+    const bin = json.data.bin || '';
+    const accountNumber = json.data.accountNumber || '';
+    const accountName = json.data.accountName || '';
+    const resolvedDesc = json.data.description || desc;
+    const qrImageUrl = bin && accountNumber
+      ? `https://img.vietqr.io/image/${encodeURIComponent(bin)}-${encodeURIComponent(accountNumber)}-compact2.png?amount=${Math.round(Number(json.data.amount || finalAmount))}&addInfo=${encodeURIComponent(resolvedDesc)}&accountName=${encodeURIComponent(accountName)}`
+      : null;
+
     return {
       checkoutUrl: json.data.checkoutUrl,
       qrCode: json.data.qrCode,
-      bin: json.data.bin,
-      accountNumber: json.data.accountNumber,
-      accountName: json.data.accountName,
+      qrImageUrl,
+      bin,
+      accountNumber,
+      accountName,
       amount: json.data.amount,
-      description: json.data.description,
+      description: resolvedDesc,
       paymentLinkId: json.data.paymentLinkId,
       payosOrderCode: numericOrderCode,
     };
+  }
+
+  async getPayOSPaymentStatus(paymentLinkOrOrderCode) {
+    if (!this.isPayOSConfigured() || !paymentLinkOrOrderCode) {
+      return null;
+    }
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 6000);
+    try {
+      const res = await fetch(
+        `https://api-merchant.payos.vn/v2/payment-requests/${encodeURIComponent(String(paymentLinkOrOrderCode))}`,
+        {
+          method: 'GET',
+          headers: {
+            'x-client-id': process.env.PAYOS_CLIENT_ID,
+            'x-api-key': process.env.PAYOS_API_KEY,
+          },
+          signal: controller.signal,
+        }
+      );
+      clearTimeout(timeoutId);
+      const json = await res.json().catch(() => null);
+      if (!res.ok || json?.code !== '00' || !json?.data) {
+        return null;
+      }
+      return {
+        id: json.data.id || null,
+        orderCode: json.data.orderCode || null,
+        amount: Number(json.data.amount || 0),
+        amountPaid: Number(json.data.amountPaid || 0),
+        amountRemaining: Number(json.data.amountRemaining || 0),
+        status: String(json.data.status || '').toUpperCase(),
+        transactions: Array.isArray(json.data.transactions) ? json.data.transactions : [],
+      };
+    } catch {
+      clearTimeout(timeoutId);
+      return null;
+    }
   }
 
   verifyPayOSWebhook(body = {}) {

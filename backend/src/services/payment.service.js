@@ -193,6 +193,7 @@ export class PaymentService {
       let paymentUrl = null;
       let gatewayMode = 'VIETQR_SIMULATOR';
       let vietqrPayload = baseVietQr;
+      let resolvedIntentId = intentId;
 
       if (gatewayAdapter.isPayOSConfigured()) {
         try {
@@ -204,12 +205,14 @@ export class PaymentService {
           });
           paymentUrl = payosRes.checkoutUrl;
           gatewayMode = 'PAYOS_LIVE';
+          resolvedIntentId = `PAYOS-${payosRes.payosOrderCode}`;
           vietqrPayload = {
             ...baseVietQr,
             bankBin: payosRes.bin || baseVietQr.bankBin,
             accountNo: payosRes.accountNumber || baseVietQr.accountNo,
             accountName: payosRes.accountName || baseVietQr.accountName,
             addInfo: payosRes.description || baseVietQr.addInfo,
+            qrImageUrl: payosRes.qrImageUrl || baseVietQr.qrImageUrl,
             qrString: payosRes.qrCode || null,
             payosOrderCode: payosRes.payosOrderCode,
           };
@@ -220,13 +223,13 @@ export class PaymentService {
 
       await query(
         "UPDATE orders SET status = 'PENDING_PAYMENT', payment_status = 'PENDING', payment_gateway = 'VIETQR', payment_transaction_id = $1, provider_txn_ref = $2, updated_at = NOW() WHERE id = $3",
-        [intentId, vietqrPayload.addInfo || providerTxnRef, numId]
+        [resolvedIntentId, vietqrPayload.addInfo || providerTxnRef, numId]
       );
 
       order.status = 'PENDING_PAYMENT';
       order.payment_status = 'PENDING';
       order.payment_gateway = 'VIETQR';
-      order.payment_transaction_id = intentId;
+      order.payment_transaction_id = resolvedIntentId;
       order.provider_txn_ref = vietqrPayload.addInfo || providerTxnRef;
 
       return {
@@ -234,7 +237,7 @@ export class PaymentService {
         status: 'PENDING_PAYMENT',
         message: 'VietQR dynamic invoice generated.',
         payment_url: paymentUrl,
-        payment_intent_id: intentId,
+        payment_intent_id: resolvedIntentId,
         gateway_mode: gatewayMode,
         vietqr: vietqrPayload,
         email_configured: mailService.isConfigured(),
@@ -545,6 +548,64 @@ export class PaymentService {
       email_configured: mailService.isConfigured(),
       order,
     };
+  }
+
+  async syncPayOSOrderStatus(order, ordersService = null) {
+    if (!order || !gatewayAdapter.isPayOSConfigured()) return null;
+    const txId = String(order.payment_transaction_id || '');
+    const orderSt = String(order.status || '').toUpperCase();
+    if (orderSt !== 'PENDING_PAYMENT' || !txId.startsWith('PAYOS-')) {
+      return null;
+    }
+
+    const payosOrderCode = txId.slice('PAYOS-'.length).trim();
+    if (!payosOrderCode) return null;
+
+    const remote = await gatewayAdapter.getPayOSPaymentStatus(payosOrderCode);
+    if (!remote) return null;
+
+    const expectedTotal = Math.round(Number(order.total_gross || order.total || 0));
+    if (remote.status === 'PAID' && remote.amountPaid >= expectedTotal) {
+      const firstTx = remote.transactions[0] || {};
+      const finalTxnRef = firstTx.reference || `PAYOS-${remote.orderCode || payosOrderCode}`;
+      const sig = gatewayAdapter.signWebhookPayload(`${order.id}|SUCCESS|${remote.amountPaid}|${finalTxnRef}`);
+      return this.handlePaymentWebhook(
+        {
+          order_id: order.id,
+          order_public_id: order.provider_txn_ref || `TF${order.id}`,
+          payment_intent_id: finalTxnRef,
+          payment_method: 'VIETQR',
+          amount_paid: remote.amountPaid,
+          signature: sig,
+          status: 'SUCCESS',
+          vnp_bank_code: firstTx.counterAccountBankId || 'VIETQR',
+          vnp_txn_ref: order.provider_txn_ref || `TF${order.id}`,
+          vnp_response_code: '00',
+          vnp_transaction_status: '00',
+        },
+        ordersService
+      );
+    }
+
+    if (remote.status === 'CANCELLED' || remote.status === 'EXPIRED') {
+      const sig = gatewayAdapter.signWebhookPayload(`${order.id}|FAILED|${expectedTotal}|${txId}`);
+      return this.handlePaymentWebhook(
+        {
+          order_id: order.id,
+          payment_intent_id: txId,
+          payment_method: 'VIETQR',
+          amount_paid: expectedTotal,
+          signature: sig,
+          status: 'FAILED',
+          vnp_txn_ref: order.provider_txn_ref || `TF${order.id}`,
+          vnp_response_code: '99',
+          vnp_transaction_status: '02',
+        },
+        ordersService
+      );
+    }
+
+    return { pending: true, remoteStatus: remote.status };
   }
 
   /**
