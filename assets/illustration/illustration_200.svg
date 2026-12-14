@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Real-Time Venue Capacity Headcount Turnstile Meter Display">
+  <defs>
+    <linearGradient id="bgGrad200" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#021b1a"/>
+      <stop offset="55%" stop-color="#0a051b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="meterGlow200" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#14b8a6" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#021b1a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gaugeArc200" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="65%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <filter id="shadow200" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000000" flood-opacity="0.78"/>
+    </filter>
+    <filter id="glow200" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bgGrad200)"/>
+  <circle cx="400" cy="370" r="350" fill="url(#meterGlow200)"/>
+
+  <!-- MAIN TELEMETRY DISPLAY MONITOR PANEL -->
+  <g transform="translate(80, 82)" filter="url(#shadow200)">
+    <rect width="640" height="635" rx="24" fill="#0f172a" stroke="#334155" stroke-width="3.5"/>
+    <rect x="18" y="18" width="604" height="599" rx="16" fill="#020617" stroke="#06b6d4" stroke-width="2"/>
+
+    <!-- Top Live Status Header -->
+    <rect x="36" y="36" width="568" height="54" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+    <circle cx="62" cy="63" r="8" fill="#14b8a6" filter="url(#glow200)"/>
+    <text x="82" y="69" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="bold" letter-spacing="2">VENUE CAPACITY TELEMETRY</text>
+    <rect x="478" y="48" width="110" height="30" rx="15" fill="#021b1a" stroke="#14b8a6" stroke-width="1.5"/>
+    <text x="533" y="68" fill="#5eead4" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">LIVE SYNC</text>
+
+    <!-- RADIAL CAPACITY GAUGE METER (Center) -->
+    <g transform="translate(320, 268)">
+      <!-- Background Track Arc -->
+      <path d="M -165 65 A 178 178 0 1 1 165 65" fill="none" stroke="#1e293b" stroke-width="26" stroke-linecap="round"/>
+      <!-- Active Glowing Capacity Arc (84% Full) -->
+      <path d="M -165 65 A 178 178 0 1 1 145 -92" fill="none" stroke="url(#gaugeArc200)" stroke-width="26" stroke-linecap="round" filter="url(#glow200)"/>
+      <!-- Tick Marks -->
+      <g stroke="#64748b" stroke-width="2">
+        <line x1="-138" y1="54" x2="-122" y2="48"/>
+        <line x1="-145" y1="-48" x2="-128" y2="-42"/>
+        <line x1="0" y1="-150" x2="0" y2="-134"/>
+        <line x1="145" y1="-48" x2="128" y2="-42"/>
+        <line x1="138" y1="54" x2="122" y2="48"/>
+      </g>
+
+      <!-- Big Digital Headcount Readout -->
+      <text x="0" y="-22" fill="#94a3b8" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle" letter-spacing="3">CURRENT HEADCOUNT</text>
+      <text x="0" y="34" fill="#ffffff" font-family="monospace" font-size="56" font-weight="bold" text-anchor="middle" filter="url(#glow200)">16,842</text>
+      <text x="0" y="64" fill="#fbbf24" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle">84.2% OF 20,000 MAX</text>
+    </g>
+
+    <!-- GATE BREAKDOWN CARDS (Bottom Row Inside Display) -->
+    <g transform="translate(36, 392)">
+      <!-- Card 1: North Turnstiles -->
+      <rect x="0" y="0" width="178" height="106" rx="12" fill="#0f172a" stroke="#14b8a6" stroke-width="2"/>
+      <text x="16" y="28" fill="#14b8a6" font-family="sans-serif" font-size="12" font-weight="bold">NORTH GATES</text>
+      <text x="16" y="62" fill="#ffffff" font-family="monospace" font-size="26" font-weight="bold">7,420</text>
+      <text x="16" y="88" fill="#94a3b8" font-family="sans-serif" font-size="11">▲ 142 / min flow</text>
+
+      <!-- Card 2: South Turnstiles -->
+      <rect x="195" y="0" width="178" height="106" rx="12" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+      <text x="211" y="28" fill="#06b6d4" font-family="sans-serif" font-size="12" font-weight="bold">SOUTH GATES</text>
+      <text x="211" y="62" fill="#ffffff" font-family="monospace" font-size="26" font-weight="bold">6,112</text>
+      <text x="211" y="88" fill="#94a3b8" font-family="sans-serif" font-size="11">▲ 98 / min flow</text>
+
+      <!-- Card 3: VIP & Box Office -->
+      <rect x="390" y="0" width="178" height="106" rx="12" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+      <text x="406" y="28" fill="#fbbf24" font-family="sans-serif" font-size="12" font-weight="bold">VIP &amp; SUITES</text>
+      <text x="406" y="62" fill="#ffffff" font-family="monospace" font-size="26" font-weight="bold">3,310</text>
+      <text x="406" y="88" fill="#94a3b8" font-family="sans-serif" font-size="11">▲ 36 / min flow</text>
+    </g>
+
+    <!-- Bottom Turnstile Optical Sensor Bar & Net Ingress Sparkline -->
+    <g transform="translate(36, 518)">
+      <rect width="568" height="76" rx="12" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
+      <text x="20" y="28" fill="#06b6d4" font-family="sans-serif" font-size="12" font-weight="bold">TURNSTILE THROUGHPUT (LAST 30M)</text>
+      <polyline points="20,60 75,54 130,42 185,48 240,30 295,36 350,22 405,28 460,18 525,24" fill="none" stroke="#14b8a6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="525" cy="24" r="5" fill="#fbbf24" filter="url(#glow200)"/>
+      <text x="548" y="60" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="end">NORMAL</text>
+    </g>
+  </g>
+</svg>

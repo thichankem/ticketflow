@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Corporate Anniversary Celebration Banner with Golden Streamers">
+  <defs>
+    <linearGradient id="bg_118" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="50%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="gold_halo_118" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#f43f5e" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold_grad_118" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="45%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <filter id="glow_118" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" rx="28" fill="url(#bg_118)"/>
+  <rect width="800" height="800" rx="28" fill="url(#gold_halo_118)"/>
+  <rect x="4" y="4" width="792" height="792" rx="25" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Radial Celebration Rays -->
+  <g stroke="#fbbf24" stroke-width="1.5" opacity="0.18">
+    <line x1="400" y1="360" x2="80" y2="80"/>
+    <line x1="400" y1="360" x2="720" y2="80"/>
+    <line x1="400" y1="360" x2="40" y2="420"/>
+    <line x1="400" y1="360" x2="760" y2="420"/>
+    <line x1="400" y1="360" x2="140" y2="720"/>
+    <line x1="400" y1="360" x2="660" y2="720"/>
+  </g>
+
+  <!-- Overhead Rigging Bar & Suspension Chains -->
+  <rect x="75" y="75" width="650" height="12" rx="6" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+  <line x1="150" y1="87" x2="150" y2="175" stroke="#fbbf24" stroke-width="3"/>
+  <line x1="650" y1="87" x2="650" y2="175" stroke="#fbbf24" stroke-width="3"/>
+
+  <!-- Central Crest Medallion Above Banner -->
+  <g transform="translate(400, 175)" filter="url(#glow_118)">
+    <circle cx="0" cy="0" r="68" fill="#0f172a" stroke="url(#gold_grad_118)" stroke-width="5"/>
+    <circle cx="0" cy="0" r="56" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="0" y="10" font-family="system-ui, sans-serif" font-size="42" font-weight="900" fill="url(#gold_grad_118)" text-anchor="middle">25</text>
+    <text x="0" y="34" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="2">YEARS</text>
+  </g>
+
+  <!-- Grand Corporate Anniversary Ribbon Banner -->
+  <g transform="translate(400, 365)">
+    <!-- Folded Ribbon Ends -->
+    <polygon points="-320,25 -255,25 -255,140 -335,140 -295,82" fill="#9f1239" stroke="#fbbf24" stroke-width="2"/>
+    <polygon points="320,25 255,25 255,140 335,140 295,82" fill="#9f1239" stroke="#fbbf24" stroke-width="2"/>
+
+    <!-- Main Banner Shield Body -->
+    <rect x="-275" y="-80" width="550" height="190" rx="18" fill="#0f172a" stroke="url(#gold_grad_118)" stroke-width="4"/>
+    <rect x="-260" y="-65" width="520" height="160" rx="12" fill="#131c31" stroke="#06b6d4" stroke-width="1.5"/>
+
+    <!-- Typography -->
+    <text x="0" y="-22" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#06b6d4" text-anchor="middle" letter-spacing="5">CELEBRATING EXCELLENCE</text>
+    <text x="0" y="24" font-family="system-ui, sans-serif" font-size="38" font-weight="900" fill="url(#gold_grad_118)" text-anchor="middle" letter-spacing="3">ANNIVERSARY</text>
+    <line x1="-180" y1="44" x2="180" y2="44" stroke="#fbbf24" stroke-width="2" opacity="0.7"/>
+    <text x="0" y="70" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="3">GALA &amp; MILESTONE SUMMIT 2001 – 2026</text>
+  </g>
+
+  <!-- Swirling Golden Streamers & Ribbons -->
+  <g fill="none" stroke-linecap="round" filter="url(#glow_118)">
+    <path d="M 95 160 C 145 240, 65 340, 125 460 C 175 550, 90 650, 160 725" stroke="url(#gold_grad_118)" stroke-width="7"/>
+    <path d="M 705 160 C 655 240, 735 340, 675 460 C 625 550, 710 650, 640 725" stroke="url(#gold_grad_118)" stroke-width="7"/>
+    <path d="M 185 520 Q 260 610 190 710" stroke="#06b6d4" stroke-width="4" opacity="0.85"/>
+    <path d="M 615 520 Q 540 610 610 710" stroke="#14b8a6" stroke-width="4" opacity="0.85"/>
+    <path d="M 300 500 C 330 580, 275 640, 345 730" stroke="#fbbf24" stroke-width="5"/>
+    <path d="M 500 500 C 470 580, 525 640, 455 730" stroke="#fbbf24" stroke-width="5"/>
+  </g>
+
+  <!-- Floating Confetti Diamonds & Stars -->
+  <g>
+    <rect x="135" y="235" width="14" height="14" fill="#fbbf24" transform="rotate(28 142 242)"/>
+    <rect x="655" y="245" width="14" height="14" fill="#06b6d4" transform="rotate(-22 662 252)"/>
+    <rect x="220" y="610" width="12" height="12" fill="#f43f5e" transform="rotate(40 226 616)"/>
+    <rect x="565" y="595" width="12" height="12" fill="#fbbf24" transform="rotate(15 571 601)"/>
+    <circle cx="290" cy="140" r="5" fill="#fbbf24"/>
+    <circle cx="510" cy="140" r="5" fill="#14b8a6"/>
+    <circle cx="400" cy="650" r="6" fill="#fbbf24"/>
+    <circle cx="360" cy="605" r="4" fill="#ffffff"/>
+    <circle cx="440" cy="605" r="4" fill="#ffffff"/>
+  </g>
+
+  <!-- Gala Stage Pedestal Base -->
+  <polygon points="80,745 720,745 770,795 30,795" fill="#0f172a" stroke="#fbbf24" stroke-width="2" opacity="0.8"/>
+</svg>

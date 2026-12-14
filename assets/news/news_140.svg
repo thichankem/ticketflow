@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="n140-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#190918" />
+      <stop offset="50%" stop-color="#361033" />
+      <stop offset="100%" stop-color="#551a44" />
+    </linearGradient>
+
+    <!-- Sugar Pink & Waffle Gold Gradients -->
+    <linearGradient id="n140-pink" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f472b6" />
+      <stop offset="50%" stop-color="#ec4899" />
+      <stop offset="100%" stop-color="#db2777" />
+    </linearGradient>
+    <linearGradient id="n140-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="50%" stop-color="#facc15" />
+      <stop offset="100%" stop-color="#eab308" />
+    </linearGradient>
+    <radialGradient id="n140-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#190918" stop-opacity="0" />
+    </radialGradient>
+
+    <filter id="n140-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.75" />
+    </filter>
+  </defs>
+
+  <!-- Sweet Treats Cocoa & Rose Canvas Base -->
+  <rect width="1200" height="675" fill="url(#n140-bg)" />
+
+  <!-- Ambient Light -->
+  <circle cx="960" cy="280" r="300" fill="url(#n140-glow)" />
+
+  <!-- Sparkling Sugar Sparkles Background -->
+  <g opacity="0.3" fill="#fef08a">
+    <circle cx="680" cy="180" r="3" />
+    <circle cx="750" cy="120" r="2.5" />
+    <circle cx="820" cy="210" r="4" />
+    <circle cx="1080" cy="140" r="3.5" />
+    <circle cx="1140" cy="220" r="2" />
+    <circle cx="720" cy="480" r="3" />
+    <circle cx="1110" cy="460" r="2.5" />
+  </g>
+
+  <!-- Left Content Column -->
+  <!-- Category Badge -->
+  <g transform="translate(80, 110)">
+    <rect width="215" height="38" rx="19" fill="#2d0b2b" stroke="url(#n140-pink)" stroke-width="1.5" />
+    <circle cx="22" cy="19" r="5" fill="#ec4899" />
+    <text x="120" y="24" fill="#fce7f3" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="2" text-anchor="middle">SWEET STREET ALLEY</text>
+  </g>
+
+  <!-- News Subhead / Date -->
+  <text x="80" y="180" fill="#f472b6" font-family="system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="1.5">
+    MAY 15, 2027 • SUGAR PARK DESSERT EXPO
+  </text>
+
+  <!-- Headline Title -->
+  <text x="80" y="240" fill="#ffffff" font-family="system-ui, sans-serif" font-size="44" font-weight="800" filter="url(#n140-shadow)">
+    <tspan x="80" dy="0">Global Sweet Treats Alley:</tspan>
+    <tspan x="80" dy="56" fill="url(#n140-pink)">Churros, Gelato &amp; Waffles</tspan>
+    <tspan x="80" dy="56">Unite for Epic Dessert Carnival</tspan>
+  </text>
+
+  <!-- Summary Description -->
+  <text x="80" y="440" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="19" font-weight="400">
+    <tspan x="80" dy="0">Indulge in cinnamon-dusted Spanish churros with rich dark chocolate,</tspan>
+    <tspan x="80" dy="30">Hong Kong egg puff waffle sundaes, and artisanal Sicilian gelato creations.</tspan>
+  </text>
+
+  <!-- Metadata Footer Bar -->
+  <g transform="translate(80, 520)">
+    <rect width="180" height="46" rx="8" fill="url(#n140-pink)" />
+    <text x="90" y="28" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1" text-anchor="middle">EXPLORE DESSERTS →</text>
+
+    <rect x="200" y="0" width="130" height="46" rx="8" fill="#2d0b2b" stroke="#5b144e" stroke-width="1" />
+    <text x="265" y="19" fill="#fbcfe8" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">READ TIME</text>
+    <text x="265" y="37" fill="#facc15" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle">3 MINS</text>
+
+    <g transform="translate(350, 27)">
+      <circle cx="6" cy="-2" r="3" fill="#f472b6" />
+      <text x="16" y="2" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14" font-weight="500">Exhibition Square, Melbourne</text>
+    </g>
+  </g>
+
+  <!-- Thematic Right-Hand Vector Artwork (Churro Loop, Gelato Cone & Chocolate) -->
+  <g transform="translate(850, 150)" filter="url(#n140-shadow)">
+    <!-- Artisan Gelato Waffle Cone -->
+    <g transform="translate(40, 70)">
+      <!-- Waffle Cone Body -->
+      <polygon points="40,240 10,120 70,120" fill="#d97706" stroke="#b45309" stroke-width="2" />
+      <!-- Waffle Grid Lines -->
+      <line x1="20" y1="140" x2="60" y2="200" stroke="#92400e" stroke-width="1.5" />
+      <line x1="15" y1="170" x2="50" y2="220" stroke="#92400e" stroke-width="1.5" />
+      <line x1="60" y1="140" x2="20" y2="200" stroke="#92400e" stroke-width="1.5" />
+      <line x1="65" y1="170" x2="30" y2="220" stroke="#92400e" stroke-width="1.5" />
+
+      <!-- Gelato Scoops -->
+      <!-- Lower Scoop (Pistachio) -->
+      <circle cx="40" cy="115" r="28" fill="#86efac" stroke="#22c55e" stroke-width="1.5" />
+      <!-- Upper Scoop (Strawberry Rose) -->
+      <circle cx="40" cy="75" r="26" fill="#f472b6" stroke="#db2777" stroke-width="1.5" />
+      <!-- Cream Swirl Crown -->
+      <path d="M 40,49 Q 30,55 40,65 Q 50,55 40,49 Z" fill="#ffffff" />
+      <!-- Glossy Cherry on Top -->
+      <circle cx="40" cy="46" r="8" fill="#e11d48" stroke="#be123c" stroke-width="1" />
+      <path d="M 40,40 Q 50,25 60,30" fill="none" stroke="#65a30d" stroke-width="2" />
+    </g>
+
+    <!-- Crispy Golden Churro Loop & Chocolate Dip Cup -->
+    <g transform="translate(130, 80)">
+      <!-- Hot Chocolate Dipping Cup -->
+      <rect x="30" y="160" width="60" height="50" rx="6" fill="#3b0728" stroke="#ec4899" stroke-width="2" />
+      <ellipse cx="60" cy="160" rx="30" ry="8" fill="#451a03" stroke="#f472b6" stroke-width="1.5" />
+      <!-- Chocolate Gloss -->
+      <ellipse cx="60" cy="160" rx="22" ry="5" fill="#260e04" />
+
+      <!-- Star-Ridged Golden Churro Dipped Inside -->
+      <path d="M 50,165 L 75,30 Q 95,15 110,40 L 80,185" fill="none" stroke="#f59e0b" stroke-width="12" stroke-linecap="round" />
+      <!-- Cinnamon Sugar Granules Overlay -->
+      <path d="M 50,165 L 75,30 Q 95,15 110,40 L 80,185" fill="none" stroke="#fef08a" stroke-width="3" stroke-dasharray="3 5" />
+      <!-- Chocolate Coating on Tip -->
+      <path d="M 50,165 L 56,130" fill="none" stroke="#260e04" stroke-width="12" stroke-linecap="round" />
+    </g>
+  </g>
+
+  <!-- TicketFlow News Watermark Badge -->
+  <g transform="translate(1030, 595)">
+    <rect x="-80" y="-14" width="160" height="28" rx="6" fill="#1e061d" stroke="#551a44" stroke-width="1" />
+    <text x="0" y="5" fill="#f472b6" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">TICKETFLOW NEWS</text>
+  </g>
+</svg>

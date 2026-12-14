@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Orrery Solar System Mechanical Planetary Orbit Model">
+  <defs>
+    <linearGradient id="bgGrad155" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050212"/>
+      <stop offset="50%" stop-color="#0f0b24"/>
+      <stop offset="100%" stop-color="#02000a"/>
+    </linearGradient>
+    <radialGradient id="sunGlow155" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="30%" stop-color="#fbbf24"/>
+      <stop offset="70%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brassGrad155" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="40%" stop-color="#f59e0b"/>
+      <stop offset="70%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <filter id="sunBloom155" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bgGrad155)"/>
+
+  <!-- Starry Background -->
+  <g fill="#ffffff" opacity="0.6">
+    <circle cx="120" cy="140" r="1.5"/>
+    <circle cx="220" cy="90" r="1"/>
+    <circle cx="680" cy="120" r="2"/>
+    <circle cx="720" cy="220" r="1.5"/>
+    <circle cx="150" cy="620" r="1"/>
+    <circle cx="670" cy="600" r="2"/>
+    <circle cx="310" cy="70" r="2.5"/>
+    <circle cx="530" cy="80" r="1.5"/>
+    <circle cx="90" cy="380" r="1"/>
+    <circle cx="710" cy="430" r="1.5"/>
+  </g>
+
+  <!-- Orrery Concentric Geometrical Orbital Planes (Perspective Ellipses) -->
+  <g fill="none" stroke="url(#brassGrad155)" stroke-opacity="0.35" stroke-width="1.5">
+    <!-- Orbit 1: Mercury -->
+    <ellipse cx="400" cy="370" rx="90" ry="35" stroke-dasharray="3 3"/>
+    <!-- Orbit 2: Venus -->
+    <ellipse cx="400" cy="370" rx="145" ry="55"/>
+    <!-- Orbit 3: Earth -->
+    <ellipse cx="400" cy="370" rx="210" ry="80" stroke-dasharray="6 4"/>
+    <!-- Orbit 4: Mars -->
+    <ellipse cx="400" cy="370" rx="270" ry="105"/>
+    <!-- Orbit 5: Jupiter -->
+    <ellipse cx="400" cy="370" rx="335" ry="130" stroke-dasharray="8 6"/>
+  </g>
+
+  <!-- Orrery Machine Base & Geared Mechanism Support -->
+  <ellipse cx="400" cy="700" rx="180" ry="30" fill="#02000a" opacity="0.8"/>
+  <!-- Multi-tier Cast Brass Footing -->
+  <path d="M 280 690 C 280 670, 520 670, 520 690 L 490 640 L 310 640 Z" fill="url(#brassGrad155)" stroke="#78350f" stroke-width="2"/>
+  <ellipse cx="400" cy="640" rx="90" ry="16" fill="url(#brassGrad155)"/>
+
+  <!-- Clockwork Gear Box (Main Mechanism Housing) -->
+  <cylinder/>
+  <rect x="365" y="470" width="70" height="170" rx="8" fill="url(#brassGrad155)" stroke="#78350f" stroke-width="2"/>
+  <!-- Exposed Gears on Mechanism Housing -->
+  <g transform="translate(400, 540)" stroke="#fef08a" stroke-width="1.5" fill="#b45309">
+    <circle cx="0" cy="0" r="28" stroke-dasharray="4 4"/>
+    <circle cx="0" cy="0" r="10" fill="#f59e0b"/>
+    <circle cx="0" cy="50" r="20" stroke-dasharray="3 3"/>
+  </g>
+
+  <!-- Central Brass Spindle Shaft -->
+  <rect x="396" y="196" width="8" height="278" rx="4" fill="url(#brassGrad155)"/>
+  <circle cx="400" cy="370" r="14" fill="url(#brassGrad155)" stroke="#fef08a" stroke-width="2"/>
+
+  <!-- THE SUN (Center Sphere with Radiant Aura) -->
+  <circle cx="400" cy="370" r="70" fill="url(#sunGlow155)" filter="url(#sunBloom155)"/>
+  <circle cx="400" cy="370" r="32" fill="#fbbf24" stroke="#fef08a" stroke-width="2"/>
+
+  <!-- Mechanical Planetary Arms and Spheres -->
+  <!-- 1. Mercury (Small, Closest) -->
+  <path d="M 400 370 L 465 350 L 465 320" fill="none" stroke="url(#brassGrad155)" stroke-width="2.5"/>
+  <circle cx="465" cy="320" r="7" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- 2. Venus (Pearlescent Amber) -->
+  <path d="M 400 370 L 290 340 L 290 300" fill="none" stroke="url(#brassGrad155)" stroke-width="2.5"/>
+  <circle cx="290" cy="300" r="12" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
+
+  <!-- 3. Earth & Luna (Blue Planet with Moon on Epicycle) -->
+  <path d="M 400 370 L 560 410 L 560 350" fill="none" stroke="url(#brassGrad155)" stroke-width="3"/>
+  <!-- Earth -->
+  <circle cx="560" cy="350" r="14" fill="#0284c7" stroke="#38bdf8" stroke-width="2"/>
+  <circle cx="558" cy="348" r="8" fill="#10b981" opacity="0.6"/>
+  <!-- Moon Arm and Moon -->
+  <line x1="560" y1="350" x2="585" y2="335" stroke="url(#brassGrad155)" stroke-width="1.5"/>
+  <circle cx="585" cy="335" r="4" fill="#e2e8f0"/>
+
+  <!-- 4. Mars (Red Planet) -->
+  <path d="M 400 370 L 200 420 L 200 340" fill="none" stroke="url(#brassGrad155)" stroke-width="3"/>
+  <circle cx="200" cy="340" r="11" fill="#ef4444" stroke="#f87171" stroke-width="1.5"/>
+
+  <!-- 5. Jupiter & Saturn (Outer Rim Giant) -->
+  <path d="M 400 370 L 680 340 L 680 260" fill="none" stroke="url(#brassGrad155)" stroke-width="3.5"/>
+  <!-- Jupiter with Bands -->
+  <circle cx="680" cy="260" r="24" fill="#d97706" stroke="#fbbf24" stroke-width="2"/>
+  <line x1="658" y1="256" x2="702" y2="256" stroke="#92400e" stroke-width="2.5"/>
+  <line x1="658" y1="264" x2="702" y2="264" stroke="#b45309" stroke-width="2"/>
+
+  <!-- Saturn (Left Outer Arm with Ring System) -->
+  <path d="M 400 370 L 120 330 L 120 250" fill="none" stroke="url(#brassGrad155)" stroke-width="3.5"/>
+  <!-- Saturn Globe -->
+  <circle cx="120" cy="250" r="18" fill="#eab308" stroke="#fde047" stroke-width="1.5"/>
+  <!-- Saturn Rings -->
+  <ellipse cx="120" cy="250" rx="38" ry="10" fill="none" stroke="#fef08a" stroke-width="4" stroke-opacity="0.8" transform="rotate(-18 120 250)"/>
+
+  <!-- Zodiac Degree Ring Frame on Machine Exterior -->
+  <path d="M 160 180 A 300 300 0 0 1 640 180" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="10 5" opacity="0.5"/>
+
+  <!-- Plaque at Base -->
+  <g transform="translate(320, 715)">
+    <rect width="160" height="30" rx="4" fill="#0f172a" stroke="url(#brassGrad155)" stroke-width="1.5"/>
+    <text x="80" y="20" fill="#fde047" font-family="serif" font-size="13" font-weight="bold" text-anchor="middle" letter-spacing="2">SOLIS ORRERY</text>
+  </g>
+</svg>

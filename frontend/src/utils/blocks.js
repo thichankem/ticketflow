@@ -14,7 +14,7 @@ export const DEFAULT_EVENT_BLOCKS = [
   },
 ];
 
-export function createContentBlock(type = 'paragraph') {
+function createContentBlock(type = 'paragraph') {
   return {
     id: `block_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
     type,

@@ -105,7 +105,7 @@ export const Modal = ({
       : size === 'lg'
       ? 'modal-container-lg'
       : size === 'xl'
-      ? 'modal-container-lg max-w-4xl'
+      ? 'modal-container-xl'
       : 'max-w-xl';
 
   return (

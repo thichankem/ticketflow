@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Swimming Pool Lane Lines with Blue Water Wave Reflections">
+  <defs>
+    <linearGradient id="bg047" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#021b1a"/>
+      <stop offset="45%" stop-color="#083344"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </linearGradient>
+    <radialGradient id="poolGlow047" cx="50%" cy="55%" r="55%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#14b8a6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#021b1a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow047" filterUnits="userSpaceOnUse" x="-120" y="-120" width="1040" height="1040">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg047)"/>
+  <rect width="800" height="800" rx="28" fill="url(#poolGlow047)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.35"/>
+
+  <!-- Aquatic Center Overhead Timing Board & Pool Deck -->
+  <g id="poolDeck047">
+    <rect x="240" y="65" width="320" height="58" rx="10" fill="#090d16" stroke="#06b6d4" stroke-width="2.5"/>
+    <text x="276" y="102" fill="#14b8a6" font-family="monospace" font-size="22" font-weight="bold" filter="url(#glow047)">WR 46.40 • LANE 4</text>
+    <!-- Starting Blocks Deck Edge -->
+    <rect x="40" y="160" width="720" height="45" rx="6" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+    <rect x="135" y="142" width="52" height="32" rx="4" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+    <rect x="295" y="142" width="52" height="32" rx="4" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+    <rect x="455" y="142" width="52" height="32" rx="4" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+    <rect x="615" y="142" width="52" height="32" rx="4" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+  </g>
+
+  <!-- Olympic Pool Water Surface & Underwater T-Markers -->
+  <g id="poolWater047">
+    <polygon points="40,205 760,205 785,755 15,755" fill="#075985" stroke="#38bdf8" stroke-width="3"/>
+    <!-- Dark Underwater Lane T-Lines -->
+    <g stroke="#021b1a" stroke-width="10" opacity="0.55">
+      <line x1="160" y1="255" x2="105" y2="725"/>
+      <line x1="320" y1="255" x2="295" y2="725"/>
+      <line x1="480" y1="255" x2="505" y2="725"/>
+      <line x1="640" y1="255" x2="695" y2="725"/>
+    </g>
+
+    <!-- Caustic Blue Water Wave Reflections -->
+    <g fill="none" stroke="#67e8f9" stroke-width="3" stroke-linecap="round" opacity="0.45">
+      <path d="M 80 285 Q 160 265 240 285 T 400 285 T 560 285 T 720 285"/>
+      <path d="M 60 385 Q 150 360 250 385 T 430 385 T 610 385 T 745 385"/>
+      <path d="M 45 505 Q 145 480 260 505 T 460 505 T 650 505 T 760 505"/>
+      <path d="M 35 635 Q 155 605 280 635 T 500 635 T 700 635"/>
+    </g>
+  </g>
+
+  <!-- Floating Anti-Wave Lane Ropes (Perspective Buoys) -->
+  <g id="laneLines047">
+    <!-- Lane Rope 1 -->
+    <line x1="235" y1="205" x2="180" y2="755" stroke="#06b6d4" stroke-width="12" stroke-dasharray="14 6"/>
+    <line x1="235" y1="205" x2="180" y2="755" stroke="#f8fafc" stroke-width="12" stroke-dasharray="10 30"/>
+    <!-- Lane Rope 2 (Center Championship Lane Border) -->
+    <line x1="400" y1="205" x2="400" y2="755" stroke="#fbbf24" stroke-width="14" stroke-dasharray="16 6" filter="url(#glow047)"/>
+    <line x1="400" y1="205" x2="400" y2="755" stroke="#f43f5e" stroke-width="14" stroke-dasharray="12 36"/>
+    <!-- Lane Rope 3 -->
+    <line x1="565" y1="205" x2="620" y2="755" stroke="#06b6d4" stroke-width="12" stroke-dasharray="14 6"/>
+    <line x1="565" y1="205" x2="620" y2="755" stroke="#f8fafc" stroke-width="12" stroke-dasharray="10 30"/>
+  </g>
+
+  <!-- Swimmer Freestyle Wake & Splash in Lane 4 -->
+  <g id="swimmerWake047" transform="translate(490, 485)">
+    <path d="M 0 -75 C -26 -25 -34 45 -45 145 L 45 145 C 34 45 26 -25 0 -75 Z" fill="#cffafe" opacity="0.35" filter="url(#glow047)"/>
+    <circle cx="0" cy="-78" r="15" fill="#fbbf24" stroke="#ffffff" stroke-width="2.5"/>
+    <path d="M -24 -45 Q 0 -62 24 -45" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

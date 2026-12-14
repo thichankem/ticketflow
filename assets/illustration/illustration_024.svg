@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Artificial Intelligence Neural Network Node Visualization">
+  <defs>
+    <linearGradient id="bg024" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="coreGlow024" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#14b8a6" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow024" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg024)"/>
+  <rect width="800" height="800" rx="28" fill="url(#coreGlow024)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.35"/>
+
+  <!-- Outer Concentric Data Orbits -->
+  <g fill="none" opacity="0.35">
+    <circle cx="400" cy="400" r="320" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="10 10"/>
+    <circle cx="400" cy="400" r="245" stroke="#14b8a6" stroke-width="2"/>
+  </g>
+
+  <!-- Neural Network Synaptic Connections (Input -> Hidden 1 -> Hidden 2 -> Output) -->
+  <g id="synapses024" stroke-width="2" opacity="0.65">
+    <!-- Input (x=120) to Hidden 1 (x=300) -->
+    <g stroke="#06b6d4">
+      <line x1="120" y1="220" x2="300" y2="175"/><line x1="120" y1="220" x2="300" y2="285"/>
+      <line x1="120" y1="220" x2="300" y2="400"/><line x1="120" y1="220" x2="300" y2="515"/>
+      <line x1="120" y1="340" x2="300" y2="175"/><line x1="120" y1="340" x2="300" y2="285"/>
+      <line x1="120" y1="340" x2="300" y2="400"/><line x1="120" y1="340" x2="300" y2="625"/>
+      <line x1="120" y1="460" x2="300" y2="285"/><line x1="120" y1="460" x2="300" y2="400"/>
+      <line x1="120" y1="460" x2="300" y2="515"/><line x1="120" y1="460" x2="300" y2="625"/>
+      <line x1="120" y1="580" x2="300" y2="400"/><line x1="120" y1="580" x2="300" y2="515"/>
+      <line x1="120" y1="580" x2="300" y2="625"/>
+    </g>
+    <!-- Hidden 1 (x=300) to Hidden 2 (x=500) -->
+    <g stroke="#14b8a6">
+      <line x1="300" y1="175" x2="500" y2="210"/><line x1="300" y1="175" x2="500" y2="335"/>
+      <line x1="300" y1="285" x2="500" y2="210"/><line x1="300" y1="285" x2="500" y2="335"/>
+      <line x1="300" y1="285" x2="500" y2="465"/>
+      <line x1="300" y1="400" x2="500" y2="210"/><line x1="300" y1="400" x2="500" y2="335"/>
+      <line x1="300" y1="400" x2="500" y2="465"/><line x1="300" y1="400" x2="500" y2="590"/>
+      <line x1="300" y1="515" x2="500" y2="335"/><line x1="300" y1="515" x2="500" y2="465"/>
+      <line x1="300" y1="515" x2="500" y2="590"/>
+      <line x1="300" y1="625" x2="500" y2="465"/><line x1="300" y1="625" x2="500" y2="590"/>
+    </g>
+    <!-- Hidden 2 (x=500) to Output (x=680) -->
+    <g stroke="#fbbf24">
+      <line x1="500" y1="210" x2="680" y2="280"/><line x1="500" y1="210" x2="680" y2="400"/>
+      <line x1="500" y1="335" x2="680" y2="280"/><line x1="500" y1="335" x2="680" y2="400"/>
+      <line x1="500" y1="335" x2="680" y2="520"/>
+      <line x1="500" y1="465" x2="680" y2="280"/><line x1="500" y1="465" x2="680" y2="400"/>
+      <line x1="500" y1="465" x2="680" y2="520"/>
+      <line x1="500" y1="590" x2="680" y2="400"/><line x1="500" y1="590" x2="680" y2="520"/>
+    </g>
+  </g>
+
+  <!-- Highlighted Active Inference Pathways -->
+  <g fill="none" stroke-width="4" filter="url(#glow024)">
+    <polyline points="120,340 300,400 500,335 680,400" stroke="#f43f5e"/>
+    <polyline points="120,460 300,285 500,465 680,400" stroke="#06b6d4"/>
+  </g>
+
+  <!-- Central AI Core Brain Halo -->
+  <g transform="translate(400, 400)" opacity="0.9">
+    <polygon points="0,-54 47,-27 47,27 0,54 -47,27 -47,-27" fill="#090514" stroke="#06b6d4" stroke-width="3" filter="url(#glow024)"/>
+    <circle cx="0" cy="0" r="22" fill="#14b8a6" filter="url(#glow024)"/>
+    <circle cx="0" cy="0" r="10" fill="#ffffff"/>
+  </g>
+
+  <!-- Neural Network Layer Nodes -->
+  <g id="nodes024">
+    <!-- Input Layer (4 nodes) -->
+    <g fill="#090514" stroke="#06b6d4" stroke-width="3.5" filter="url(#glow024)">
+      <circle cx="120" cy="220" r="18"/>
+      <circle cx="120" cy="340" r="18"/>
+      <circle cx="120" cy="460" r="18"/>
+      <circle cx="120" cy="580" r="18"/>
+    </g>
+    <!-- Hidden Layer 1 (5 nodes) -->
+    <g fill="#021b1a" stroke="#14b8a6" stroke-width="3.5" filter="url(#glow024)">
+      <circle cx="300" cy="175" r="16"/>
+      <circle cx="300" cy="285" r="18"/>
+      <circle cx="300" cy="400" r="20" stroke="#f43f5e"/>
+      <circle cx="300" cy="515" r="16"/>
+      <circle cx="300" cy="625" r="16"/>
+    </g>
+    <!-- Hidden Layer 2 (4 nodes) -->
+    <g fill="#0f172a" stroke="#fbbf24" stroke-width="3.5" filter="url(#glow024)">
+      <circle cx="500" cy="210" r="16"/>
+      <circle cx="500" cy="335" r="20" stroke="#f43f5e"/>
+      <circle cx="500" cy="465" r="18" stroke="#06b6d4"/>
+      <circle cx="500" cy="590" r="16"/>
+    </g>
+    <!-- Output Layer (3 nodes) -->
+    <g fill="#190a36" stroke="#fbbf24" stroke-width="4" filter="url(#glow024)">
+      <circle cx="680" cy="280" r="18"/>
+      <circle cx="680" cy="400" r="24" stroke="#f43f5e"/>
+      <circle cx="680" cy="520" r="18"/>
+    </g>
+    <circle cx="680" cy="400" r="9" fill="#fbbf24"/>
+  </g>
+
+  <!-- Telemetry Badges -->
+  <g font-family="monospace" font-size="13" font-weight="bold">
+    <rect x="65" y="90" width="140" height="32" rx="6" fill="#090514" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="80" y="111" fill="#06b6d4">INPUT TENSOR</text>
+    <rect x="330" y="90" width="140" height="32" rx="6" fill="#090514" stroke="#14b8a6" stroke-width="1.5"/>
+    <text x="346" y="111" fill="#14b8a6">DEEP LAYERS</text>
+    <rect x="595" y="90" width="140" height="32" rx="6" fill="#090514" stroke="#f43f5e" stroke-width="1.5"/>
+    <text x="615" y="111" fill="#fbbf24">INFERENCE</text>
+  </g>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Multi-Colored Hot Air Balloons Ascending at Dawn">
+  <defs>
+    <linearGradient id="dawn_sky_127" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="45%" stop-color="#190a36"/>
+      <stop offset="78%" stop-color="#4c0519"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <radialGradient id="sun_dawn_127" cx="50%" cy="82%" r="42%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#f43f5e" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow_127" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" rx="28" fill="url(#dawn_sky_127)"/>
+  <rect width="800" height="800" rx="28" fill="url(#sun_dawn_127)"/>
+  <rect x="4" y="4" width="792" height="792" rx="25" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Dawn Sun & Layered Rolling Hills -->
+  <circle cx="400" cy="645" r="78" fill="#fbbf24" opacity="0.85" filter="url(#glow_127)"/>
+  <path d="M 0 650 Q 200 585 400 635 Q 600 685 800 615 L 800 800 L 0 800 Z" fill="#0f172a"/>
+  <path d="M 0 695 Q 250 645 500 705 Q 680 735 800 675 L 800 800 L 0 800 Z" fill="#021b1a"/>
+
+  <!-- Distant Small Balloon (Upper Left) -->
+  <g transform="translate(155, 225) scale(0.55)">
+    <path d="M 0 -110 C 72 -110, 95 -40, 75 20 C 58 68, 25 98, 20 112 L -20 112 C -25 98, -58 68, -75 20 C -95 -40, -72 -110, 0 -110 Z" fill="#14b8a6" stroke="#ffffff" stroke-width="2"/>
+    <path d="M 0 -110 C 30 -110, 42 -40, 32 20 C 24 68, 12 98, 10 112 L -10 112 C -12 98, -24 68, -32 20 C -42 -40, -30 -110, 0 -110 Z" fill="#fbbf24"/>
+    <line x1="-15" y1="112" x2="-12" y2="138" stroke="#cbd5e1" stroke-width="2"/>
+    <line x1="15" y1="112" x2="12" y2="138" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="-18" y="138" width="36" height="26" rx="4" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+  </g>
+
+  <!-- Midground Right Balloon (Coral & Teal) -->
+  <g transform="translate(635, 275) scale(0.75)">
+    <path d="M 0 -110 C 72 -110, 95 -40, 75 20 C 58 68, 25 98, 20 112 L -20 112 C -25 98, -58 68, -75 20 C -95 -40, -72 -110, 0 -110 Z" fill="#f43f5e" stroke="#ffffff" stroke-width="2"/>
+    <path d="M 0 -110 C 32 -110, 45 -40, 34 20 C 25 68, 12 98, 10 112 L -10 112 C -12 98, -25 68, -34 20 C -45 -40, -32 -110, 0 -110 Z" fill="#06b6d4"/>
+    <path d="M -78 -12 Q 0 10 78 -12" fill="none" stroke="#fbbf24" stroke-width="8"/>
+    <line x1="-16" y1="112" x2="-12" y2="140" stroke="#cbd5e1" stroke-width="2"/>
+    <line x1="16" y1="112" x2="12" y2="140" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="-18" y="140" width="36" height="26" rx="4" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+  </g>
+
+  <!-- Hero Foreground Center-Left Hot Air Balloon -->
+  <g transform="translate(385, 315)">
+    <!-- Envelope Base Silhouette -->
+    <path d="M 0 -165 C 110 -165, 145 -58, 114 32 C 88 104, 38 148, 30 168 L -30 168 C -38 148, -88 104, -114 32 C -145 -58, -110 -165, 0 -165 Z" fill="#06b6d4" stroke="#ffffff" stroke-width="3"/>
+    <!-- Gore Color Panels -->
+    <path d="M 0 -165 C 72 -165, 96 -58, 75 32 C 58 104, 24 148, 20 168 L -20 168 C -24 148, -58 104, -75 32 C -96 -58, -72 -165, 0 -165 Z" fill="#fbbf24"/>
+    <path d="M 0 -165 C 34 -165, 45 -58, 35 32 C 26 104, 12 148, 10 168 L -10 168 C -12 148, -26 104, -35 32 C -45 -58, -34 -165, 0 -165 Z" fill="#f43f5e"/>
+    <!-- Equator Checkered Band -->
+    <path d="M -124 -22 Q 0 12 124 -22" fill="none" stroke="#0f172a" stroke-width="18"/>
+    <path d="M -124 -22 Q 0 12 124 -22" fill="none" stroke="#ffffff" stroke-width="10" stroke-dasharray="16 16"/>
+
+    <!-- Burner Flame Glow Inside Throat -->
+    <ellipse cx="0" cy="182" rx="14" ry="18" fill="#fbbf24" filter="url(#glow_127)"/>
+    <ellipse cx="0" cy="185" rx="7" ry="11" fill="#ffffff"/>
+
+    <!-- Suspension Cables & Wicker Basket -->
+    <line x1="-24" y1="168" x2="-20" y2="212" stroke="#cbd5e1" stroke-width="2.5"/>
+    <line x1="24" y1="168" x2="20" y2="212" stroke="#cbd5e1" stroke-width="2.5"/>
+    <rect x="-26" y="212" width="52" height="38" rx="6" fill="#78350f" stroke="#fbbf24" stroke-width="2.5"/>
+    <line x1="-26" y1="224" x2="26" y2="224" stroke="#fbbf24" stroke-width="1.5"/>
+    <line x1="-26" y1="238" x2="26" y2="238" stroke="#fbbf24" stroke-width="1.5"/>
+  </g>
+
+  <!-- Secondary Lower-Left Ascending Balloon -->
+  <g transform="translate(185, 515) scale(0.45)">
+    <path d="M 0 -110 C 72 -110, 95 -40, 75 20 C 58 68, 25 98, 20 112 L -20 112 C -25 98, -58 68, -75 20 C -95 -40, -72 -110, 0 -110 Z" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/>
+    <path d="M 0 -110 C 30 -110, 42 -40, 32 20 C 24 68, 12 98, 10 112 L -10 112 C -12 98, -24 68, -32 20 C -42 -40, -30 -110, 0 -110 Z" fill="#14b8a6"/>
+    <rect x="-18" y="138" width="36" height="26" rx="4" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+  </g>
+</svg>

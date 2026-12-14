@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b175-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070314" />
+      <stop offset="50%" stop-color="#0a0a0f" />
+      <stop offset="100%" stop-color="#190426" />
+    </linearGradient>
+    <linearGradient id="b175-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#facc15" />
+      <stop offset="100%" stop-color="#c084fc" />
+    </linearGradient>
+    <radialGradient id="b175-moon" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="60%" stop-color="#facc15" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#190426" stop-opacity="0" />
+    </radialGradient>
+    <filter id="b175-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b175-bg)" />
+
+  <!-- Gothic Shadow Theatre Vectors: Full Moon & Shadow Raven -->
+  <g transform="translate(970, 190)" opacity="0.9">
+    <!-- Glowing Full Moon -->
+    <circle cx="0" cy="-20" r="105" fill="url(#b175-moon)" opacity="0.75" />
+
+    <!-- Gothic Architectural Spire Silhouette -->
+    <polygon points="-70,180 -55,40 -50,180" fill="#0a0a0f" stroke="#8b5cf6" stroke-width="1.5" />
+    <polygon points="50,180 65,20 70,180" fill="#0a0a0f" stroke="#8b5cf6" stroke-width="1.5" />
+    <polygon points="-10,180 0,-10 10,180" fill="#0a0a0f" stroke="#c084fc" stroke-width="1.5" />
+
+    <!-- Shadow Puppet Raven in Flight -->
+    <g transform="translate(10, -40)">
+      <!-- Body & Tail -->
+      <path d="M -15,0 C -5,-10 25,-10 35,5 C 20,15 -5,15 -15,0 Z" fill="#070314" stroke="#facc15" stroke-width="2" />
+      <!-- Beak & Head -->
+      <path d="M 35,5 L 55,7 L 38,12 Z" fill="#facc15" />
+      <!-- Left Sweeping Wing -->
+      <path d="M 10,-5 C 5,-45 -25,-60 -55,-65 C -40,-45 -20,-25 0,-2 Z" fill="#070314" stroke="#c084fc" stroke-width="2" />
+      <!-- Right Sweeping Wing -->
+      <path d="M 15,5 C 25,45 60,60 85,65 C 65,45 40,25 20,2 Z" fill="#070314" stroke="#facc15" stroke-width="2" />
+      <!-- Eye Spark -->
+      <circle cx="34" cy="5" r="2" fill="#f43f5e" />
+    </g>
+
+    <!-- Hanging Lanterns -->
+    <line x1="-100" y1="-140" x2="-100" y2="-60" stroke="#facc15" stroke-width="1.5" />
+    <polygon points="-108,-60 -92,-60 -90,-35 -110,-35" fill="#facc15" stroke="#f59e0b" stroke-width="1" />
+    <circle cx="-100" cy="-45" r="5" fill="#ffffff" />
+
+    <!-- Mist / Shadow Clouds -->
+    <path d="M -150,140 C -80,110 0,160 80,120 C 140,90 180,130 200,160" fill="none" stroke="#8b5cf6" stroke-width="2" opacity="0.4" />
+  </g>
+
+  <!-- Category Pill Badge -->
+  <g transform="translate(80, 50)">
+    <rect width="210" height="32" rx="16" fill="#190426" stroke="#c084fc" stroke-width="1.5" />
+    <circle cx="20" cy="16" r="5" fill="#facc15" />
+    <text x="115" y="21" fill="#f3e8ff" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">GOTHIC THEATRE</text>
+  </g>
+
+  <!-- Event Title & Subtitle -->
+  <text x="80" y="140" fill="#ffffff" font-family="system-ui, sans-serif" font-size="38" font-weight="800" filter="url(#b175-shadow)">
+    SHADOW PUPPETRY &amp; ILLUSION
+  </text>
+  <text x="80" y="185" fill="#fbcfe8" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+    Haunting silhouette folklore, Victorian automata &amp; atmospheric chamber magic
+  </text>
+
+  <!-- Metadata -->
+  <g transform="translate(80, 230)">
+    <rect width="380" height="28" rx="6" fill="#18181b" opacity="0.8" />
+    <text x="14" y="19" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14" font-weight="500">
+      📅 FEB 20, 2027   📍 LANTERN PLAYHOUSE, DUBLIN
+    </text>
+  </g>
+
+  <!-- CTA Button & Price Badge -->
+  <g transform="translate(80, 285)">
+    <rect width="200" height="46" rx="8" fill="url(#b175-accent)" />
+    <text x="100" y="29" fill="#070314" font-family="system-ui, sans-serif" font-size="15" font-weight="800" text-anchor="middle">
+      ENTER SHADOWS
+    </text>
+  </g>
+  <g transform="translate(295, 285)">
+    <rect width="130" height="46" rx="8" fill="#18181b" stroke="#c084fc" stroke-width="1.5" />
+    <text x="65" y="18" fill="#f3e8ff" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">ADMISSION</text>
+    <text x="65" y="37" fill="#facc15" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">€48 EUR</text>
+  </g>
+
+  <!-- TicketFlow Branding -->
+  <g transform="translate(1080, 350)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#18181b" stroke="#c084fc" stroke-width="1" />
+    <text x="0" y="16" fill="#c084fc" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+      TICKETFLOW
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="n105-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#041812" />
+      <stop offset="50%" stop-color="#0b2e23" />
+      <stop offset="100%" stop-color="#143d2c" />
+    </linearGradient>
+    <linearGradient id="n105-shuttle" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="50%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#facc15" />
+    </linearGradient>
+    <linearGradient id="n105-cork" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#d1d5db" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#n105-bg)" />
+
+  <!-- Badminton Court Tramlines & Net Geometry -->
+  <g opacity="0.25" stroke="#34d399" stroke-width="2.5" fill="none">
+    <polygon points="620,280 1180,280 1080,580 520,580" />
+    <!-- Center Line & Service Lines -->
+    <line x1="850" y1="280" x2="800" y2="580" stroke="#ffffff" stroke-width="2" />
+    <line x1="570" y1="430" x2="1130" y2="430" stroke="#facc15" stroke-width="3" />
+    <!-- Singles sidelines -->
+    <line x1="660" y1="280" x2="570" y2="580" stroke-dasharray="6 6" />
+    <line x1="1140" y1="280" x2="1030" y2="580" stroke-dasharray="6 6" />
+  </g>
+
+  <!-- Shuttlecock Feather Vector Silhouette Motif -->
+  <g transform="translate(860, 160) rotate(42)" opacity="0.85">
+    <!-- Cork Base -->
+    <circle cx="120" cy="220" r="28" fill="url(#n105-cork)" stroke="#34d399" stroke-width="3" />
+    <line x1="95" y1="210" x2="145" y2="210" stroke="#ef4444" stroke-width="3" />
+    <!-- Feathers -->
+    <path d="M 96 200 L 40 70 L 65 65 L 105 195" fill="#f8fafc" stroke="#34d399" stroke-width="2" />
+    <path d="M 106 195 L 80 55 L 105 50 L 120 192" fill="#ffffff" stroke="#34d399" stroke-width="2" />
+    <path d="M 120 192 L 135 50 L 160 55 L 134 195" fill="#ffffff" stroke="#34d399" stroke-width="2" />
+    <path d="M 134 195 L 175 65 L 200 70 L 144 200" fill="#f8fafc" stroke="#34d399" stroke-width="2" />
+    <!-- Feather Binding Threads -->
+    <path d="M 60 120 Q 120 105 180 120" fill="none" stroke="#facc15" stroke-width="4" />
+    <path d="M 75 160 Q 120 148 165 160" fill="none" stroke="#facc15" stroke-width="3" />
+    <!-- Speed Smash Rays -->
+    <line x1="120" y1="260" x2="120" y2="330" stroke="#34d399" stroke-width="4" stroke-linecap="round" />
+    <line x1="140" y1="250" x2="170" y2="310" stroke="#facc15" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  <!-- Category & Badges -->
+  <g transform="translate(80, 75)">
+    <rect width="210" height="36" rx="18" fill="#10b981" fill-opacity="0.25" stroke="#10b981" stroke-width="1.5" />
+    <circle cx="20" cy="18" r="5" fill="#34d399" />
+    <text x="115" y="23" fill="#a7f3d0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" letter-spacing="1.5" text-anchor="middle">BWF SUPER 1000 OPEN</text>
+  </g>
+
+  <g transform="translate(305, 75)">
+    <rect width="170" height="36" rx="18" fill="#facc15" fill-opacity="0.2" stroke="#facc15" stroke-width="1.2" />
+    <text x="85" y="23" fill="#fef08a" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" text-anchor="middle">CHAMPIONSHIP SUNDAY</text>
+  </g>
+
+  <!-- Headline -->
+  <text x="80" y="195" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="900" letter-spacing="-0.5">
+    All England Badminton Open
+  </text>
+  <text x="80" y="255" fill="url(#n105-shuttle)" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800">
+    Men's &amp; Women's Singles Finals
+  </text>
+
+  <!-- Lead Paragraph -->
+  <text x="80" y="320" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400">
+    The world's oldest and most prestigious badminton championship concludes at Utilita Arena Birmingham.
+  </text>
+  <text x="80" y="355" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400">
+    World tour ranking points, 400 km/h smash speed radars, and premium court-level seating live.
+  </text>
+
+  <!-- Matchup Card -->
+  <g transform="translate(80, 415)">
+    <rect width="700" height="135" rx="16" fill="#09221a" fill-opacity="0.85" stroke="#164d3b" stroke-width="1.5" />
+
+    <g transform="translate(40, 45)">
+      <text x="0" y="0" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">VIKTOR AXELSEN</text>
+      <text x="0" y="24" fill="#34d399" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">OLYMPIC CHAMPION • SEED #1</text>
+    </g>
+
+    <circle cx="280" cy="52" r="22" fill="#13382c" stroke="#facc15" stroke-width="1.5" />
+    <text x="280" y="58" fill="#facc15" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="900" text-anchor="middle">VS</text>
+
+    <g transform="translate(340, 45)">
+      <text x="0" y="0" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">SHI YUQI</text>
+      <text x="0" y="24" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">WORLD TOUR LEADER</text>
+    </g>
+
+    <line x1="530" y1="20" x2="530" y2="115" stroke="#164d3b" stroke-width="1.5" />
+    <g transform="translate(555, 48)">
+      <text x="0" y="0" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800">SUN, MAR 22, 2026</text>
+      <text x="0" y="22" fill="#34d399" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">12:00 GMT • BIRMINGHAM</text>
+      <text x="0" y="44" fill="#facc15" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">FINAL ARENA TICKETS</text>
+    </g>
+  </g>
+
+  <!-- TicketFlow Brand Bottom Bar -->
+  <g transform="translate(80, 605)">
+    <rect width="180" height="34" rx="8" fill="#10b981" />
+    <text x="90" y="22" fill="#041f17" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="1" text-anchor="middle">COURTSIDE PASSES</text>
+  </g>
+
+  <text x="1120" y="626" fill="#34d399" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1.5" text-anchor="end">
+    TICKETFLOW BADMINTON #105
+  </text>
+</svg>

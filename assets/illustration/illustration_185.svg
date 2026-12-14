@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Venue Security Bag Inspection X-Ray Scanner Conveyor Belt">
+  <defs>
+    <linearGradient id="bgGrad185" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#021b1a"/>
+      <stop offset="55%" stop-color="#0a051b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="xrayGlow185" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#14b8a6" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#021b1a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="machineBody185" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="shadow185" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000000" flood-opacity="0.75"/>
+    </filter>
+    <filter id="glow185" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bgGrad185)"/>
+  <circle cx="400" cy="370" r="350" fill="url(#xrayGlow185)"/>
+
+  <!-- Venue Security Checkpoint Floor -->
+  <polygon points="0,635 800,635 800,800 0,800" fill="#090d16"/>
+  <ellipse cx="400" cy="650" rx="330" ry="28" fill="#020617" opacity="0.85"/>
+
+  <!-- OVERHEAD X-RAY INSPECTION MONITOR DISPLAY (Top Center) -->
+  <g transform="translate(215, 88)" filter="url(#shadow185)">
+    <!-- Support Arm -->
+    <rect x="172" y="160" width="26" height="65" fill="#475569"/>
+    <!-- Monitor Frame -->
+    <rect width="370" height="170" rx="14" fill="#1e293b" stroke="#06b6d4" stroke-width="3"/>
+    <rect x="14" y="14" width="342" height="142" rx="8" fill="#020617"/>
+    <!-- Live X-Ray Dual-Energy Scan View -->
+    <text x="26" y="34" fill="#14b8a6" font-family="monospace" font-size="11" font-weight="bold">SCANNER #03 • LIVE X-RAY</text>
+    <!-- X-Ray Silhouette of Backpack & Contents -->
+    <g transform="translate(110, 44)">
+      <rect width="145" height="96" rx="14" fill="#083344" stroke="#06b6d4" stroke-width="2"/>
+      <!-- Organic/Water Bottle (Orange/Amber) -->
+      <rect x="20" y="24" width="24" height="54" rx="6" fill="#fbbf24" opacity="0.7"/>
+      <!-- Electronics/Phone (Cyan/Blue) -->
+      <rect x="58" y="32" width="36" height="52" rx="4" fill="#06b6d4" opacity="0.75"/>
+      <rect x="64" y="38" width="24" height="36" fill="#0284c7"/>
+      <!-- Keys/Metal (Teal) -->
+      <circle cx="118" cy="48" r="10" fill="none" stroke="#5eead4" stroke-width="3"/>
+      <line x1="118" y1="58" x2="118" y2="80" stroke="#5eead4" stroke-width="3"/>
+    </g>
+    <!-- Clear Badge -->
+    <rect x="265" y="120" width="76" height="24" rx="4" fill="#14b8a6"/>
+    <text x="303" y="136" fill="#020617" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">CLEAR ✓</text>
+  </g>
+
+  <!-- X-RAY TUNNEL MACHINE & CONVEYOR BELT -->
+  <g transform="translate(60, 295)" filter="url(#shadow185)">
+    <!-- Support Legs -->
+    <rect x="55" y="275" width="32" height="75" rx="4" fill="#334155"/>
+    <rect x="593" y="275" width="32" height="75" rx="4" fill="#334155"/>
+    <rect x="180" y="275" width="32" height="75" rx="4" fill="#1e293b"/>
+    <rect x="468" y="275" width="32" height="75" rx="4" fill="#1e293b"/>
+
+    <!-- Conveyor Belt Bed (Extending Left & Right) -->
+    <rect x="0" y="232" width="680" height="44" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.5"/>
+    <!-- Moving Rubber Belt Top Surface -->
+    <rect x="10" y="220" width="660" height="16" rx="4" fill="#090d16" stroke="#06b6d4" stroke-width="1.5"/>
+    <!-- Conveyor Rollers -->
+    <g fill="#64748b">
+      <circle cx="30" cy="254" r="9"/><circle cx="75" cy="254" r="9"/><circle cx="120" cy="254" r="9"/>
+      <circle cx="560" cy="254" r="9"/><circle cx="605" cy="254" r="9"/><circle cx="650" cy="254" r="9"/>
+    </g>
+
+    <!-- Bag Entering Conveyor (Left) -->
+    <g transform="translate(38, 128)">
+      <!-- Gray Plastic Security Tray -->
+      <polygon points="0,78 122,78 112,92 10,92" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+      <!-- Backpack Inside Tray -->
+      <rect x="16" y="14" width="90" height="68" rx="14" fill="#f43f5e" stroke="#fecdd3" stroke-width="2"/>
+      <rect x="28" y="34" width="66" height="36" rx="6" fill="#be123c"/>
+      <path d="M 42 14 L 42 4 L 80 4 L 80 14" fill="none" stroke="#fda4af" stroke-width="5"/>
+    </g>
+
+    <!-- Bag Exiting Conveyor (Right) -->
+    <g transform="translate(515, 138)">
+      <polygon points="0,68 122,68 112,82 10,82" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+      <rect x="22" y="18" width="78" height="52" rx="8" fill="#0f172a" stroke="#14b8a6" stroke-width="2"/>
+      <rect x="46" y="6" width="30" height="12" rx="3" fill="#14b8a6"/>
+    </g>
+
+    <!-- Central Lead-Shielded X-Ray Tunnel Housing -->
+    <rect x="175" y="15" width="330" height="232" rx="16" fill="url(#machineBody185)" stroke="#64748b" stroke-width="3"/>
+    <!-- Top Amber X-Ray Active Beacon -->
+    <rect x="322" y="-12" width="36" height="28" rx="8" fill="#fbbf24" filter="url(#glow185)"/>
+
+    <!-- Left & Right Lead Curtain Openings -->
+    <rect x="175" y="88" width="22" height="134" fill="#020617" stroke="#fbbf24" stroke-width="2"/>
+    <rect x="483" y="88" width="22" height="134" fill="#020617" stroke="#fbbf24" stroke-width="2"/>
+
+    <!-- Control Panel & Emergency Stop Button on Front Housing -->
+    <rect x="215" y="48" width="250" height="150" rx="10" fill="#090d16" stroke="#06b6d4" stroke-width="2"/>
+    <text x="340" y="90" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle" letter-spacing="2">SECURITY X-RAY</text>
+    <text x="340" y="114" fill="#06b6d4" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle" letter-spacing="2">BAG INSPECTION LANE</text>
+    <!-- Status Lights & E-Stop -->
+    <circle cx="260" cy="156" r="12" fill="#14b8a6" filter="url(#glow185)"/>
+    <circle cx="305" cy="156" r="12" fill="#fbbf24"/>
+    <circle cx="420" cy="156" r="16" fill="#f43f5e" stroke="#ffffff" stroke-width="2.5"/>
+  </g>
+</svg>

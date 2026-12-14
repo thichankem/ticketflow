@@ -11,16 +11,12 @@ export const ImageUploader = ({
   label = 'Tải ảnh lên',
   hint = '',
   value,
-  initialUrl = '',
   onChange,
-  onUploadComplete,
   eventId = null,
   mediaType = null,
-  targetType = null,
   aspect = 'banner', // 'banner' (16:9) | 'cover' (4:3) | 'square' (1:1)
   maxWidth = 1920,
   maxHeight = 1080,
-  quality = 0.82,
   required = false,
 }) => {
   const [isDragging, setIsDragging] = useState(false);
@@ -40,19 +36,10 @@ export const ImageUploader = ({
     };
   }, [localPreview]);
 
-  // Support both canonical and backward-compatible props
-  const effectiveValue = value !== undefined && value !== null ? value : (initialUrl || '');
-  const effectiveMediaType = mediaType || targetType || (aspect === 'banner' ? 'banner' : 'cover');
+  const effectiveValue = value || '';
+  const effectiveMediaType = mediaType || (aspect === 'banner' ? 'banner' : 'cover');
   const effectiveAspect = aspect !== 'banner' ? aspect : (effectiveMediaType === 'cover' ? 'cover' : aspect);
-
-  const triggerChange = (url, metadata = null) => {
-    if (typeof onChange === 'function') {
-      onChange(url, metadata);
-    }
-    if (typeof onUploadComplete === 'function') {
-      onUploadComplete(url, metadata);
-    }
-  };
+  const triggerChange = (url, metadata = null) => onChange?.(url, metadata);
 
   const handleProcessFile = async (file) => {
     if (!file) return;
@@ -265,7 +252,7 @@ export const ImageUploader = ({
           {processing && (
             <div className="uploader-overlay-loading">
               <VectorSpinner size={28} color="#ffffff" />
-              <span className="text-xs font-semibold text-white mt-1">Đang tải lên Supabase Storage...</span>
+              <span className="text-xs font-semibold text-white mt-1">Đang tải lên...</span>
             </div>
           )}
 
@@ -298,8 +285,7 @@ export const ImageUploader = ({
           {processing ? (
             <div className="uploader-processing-state">
               <VectorSpinner size={32} />
-              <p className="font-semibold text-sm mt-05">Đang xử lý & tải lên Supabase Storage...</p>
-              <p className="muted text-xs">Tự động nén WebP và lưu trữ đám mây</p>
+              <p className="font-semibold text-sm mt-05">Đang tải lên...</p>
             </div>
           ) : (
             <div className="uploader-empty-state">
@@ -307,15 +293,11 @@ export const ImageUploader = ({
                 <Icon name="image" size="2xl" color="var(--teal-600, #0d9488)" />
               </div>
               <p className="uploader-prompt">
-                <strong>Nhấp để chọn ảnh</strong> hoặc kéo thả tệp ảnh vào đây
+                <strong>Nhấp để chọn ảnh</strong> hoặc kéo thả vào đây
               </p>
               <p className="uploader-subtext">
-                Hỗ trợ <strong>PNG, JPG, WebP</strong> • Tối đa <strong>10MB</strong> • Lưu trữ đám mây Supabase Storage
+                <strong>PNG, JPG, WebP</strong> • Tối đa <strong>10MB</strong>
               </p>
-              <div className="uploader-restriction-pill flex items-center justify-center gap-1">
-                <Icon name="alert-circle" size="xs" ariaHidden />
-                <span>Không hỗ trợ tệp Video & tệp PDF</span>
-              </div>
             </div>
           )}
         </div>

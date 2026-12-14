@@ -2,7 +2,6 @@ import adminService from '../services/admin.service.js';
 import eventsService from '../services/events.service.js';
 import ordersService from '../services/orders.service.js';
 import announcementsService from '../services/announcements.service.js';
-import auditService from '../services/audit.service.js';
 import { asyncHandler, sendXlsx } from '../utils/http.js';
 
 const ORDER_STATUS_VI = {
@@ -110,16 +109,5 @@ export default {
 
   deleteAnnouncement: asyncHandler(async (req, res) => {
     return res.status(200).json(await announcementsService.deleteAnnouncement(req.params.id));
-  }),
-
-  getAuditLogs: asyncHandler(async (req, res) => {
-    const { limit, offset, action, target_type } = req.query;
-    const logs = await auditService.getLogs({
-      limit: limit ? parseInt(limit, 10) : 50,
-      offset: offset ? parseInt(offset, 10) : 0,
-      action,
-      targetType: target_type,
-    });
-    return res.status(200).json({ logs });
   }),
 };

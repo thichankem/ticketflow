@@ -1,0 +1,1708 @@
+{
+  "total_avatars": 100,
+  "total_wallpapers": 100,
+  "avatars": [
+    {
+      "id": 1,
+      "filename": "avatar_001.svg",
+      "title": "Electric Guitarist #001",
+      "genre": "Rock & Alternative",
+      "palette": "Emerald Aurora",
+      "url": "/images/stars/avatars/avatar_001.svg",
+      "description": "Phong cách Rocker cuồng nhiệt với đàn guitar điện và tia chớp sân khấu"
+    },
+    {
+      "id": 2,
+      "filename": "avatar_002.svg",
+      "title": "Electronic DJ & Producer #002",
+      "genre": "EDM & House",
+      "palette": "Cyberpunk Neon",
+      "url": "/images/stars/avatars/avatar_002.svg",
+      "description": "Nhà sản xuất âm nhạc với tai nghe kiểm âm và bàn xoay đĩa vinyl"
+    },
+    {
+      "id": 3,
+      "filename": "avatar_003.svg",
+      "title": "Hip-hop MC / Rapper #003",
+      "genre": "Rap & Trap",
+      "palette": "Electric Indigo",
+      "url": "/images/stars/avatars/avatar_003.svg",
+      "description": "Rapper cá tính với kính râm thời thượng, micro phòng thu và dây chuyền phong cách"
+    },
+    {
+      "id": 4,
+      "filename": "avatar_004.svg",
+      "title": "Pop Ballad Vocalist #004",
+      "genre": "Pop & Ballad",
+      "palette": "Sunset Fire",
+      "url": "/images/stars/avatars/avatar_004.svg",
+      "description": "Giọng ca truyền cảm hứng cùng micro cổ điển và ánh sáng hào quang lung linh"
+    },
+    {
+      "id": 5,
+      "filename": "avatar_005.svg",
+      "title": "Synthwave Cyber Artist #005",
+      "genre": "Synthwave & Retrowave",
+      "palette": "Deep Space Purple",
+      "url": "/images/stars/avatars/avatar_005.svg",
+      "description": "Nghệ sĩ điện tử phong cách retro tương lai cùng lưới neon và kính thực tế ảo"
+    },
+    {
+      "id": 6,
+      "filename": "avatar_006.svg",
+      "title": "Acoustic Folk Bard #006",
+      "genre": "Indie & Folk",
+      "palette": "Golden Spotlight",
+      "url": "/images/stars/avatars/avatar_006.svg",
+      "description": "Nghệ sĩ mộc mạc với guitar thùng, rừng thông hoàng hôn và giai điệu tự sự"
+    },
+    {
+      "id": 7,
+      "filename": "avatar_007.svg",
+      "title": "Smooth Jazz Saxophonist #007",
+      "genre": "Jazz & Soul",
+      "palette": "Crimson Rocker",
+      "url": "/images/stars/avatars/avatar_007.svg",
+      "description": "Nghệ sĩ kèn saxophone cổ điển với tông màu hoàng hôn ấm áp và quán lounge"
+    },
+    {
+      "id": 8,
+      "filename": "avatar_008.svg",
+      "title": "Symphony Virtuoso #008",
+      "genre": "Classical & Orchestra",
+      "palette": "Cyan Synthwave",
+      "url": "/images/stars/avatars/avatar_008.svg",
+      "description": "Nghệ sĩ vĩ cầm đại hòa nhạc với cây đàn violin và khuôn nhạc uốn lượn"
+    },
+    {
+      "id": 9,
+      "filename": "avatar_009.svg",
+      "title": "Glam Pop Diva #009",
+      "genre": "Dance Pop & R&B",
+      "palette": "Velvet Midnight",
+      "url": "/images/stars/avatars/avatar_009.svg",
+      "description": "Nữ hoàng sân khấu với vương miện hào quang, kính thời trang và ánh đèn pha"
+    },
+    {
+      "id": 10,
+      "filename": "avatar_010.svg",
+      "title": "Festival Event Producer #010",
+      "genre": "Đại nhạc hội & Tổ chức sự kiện",
+      "palette": "Platinum Acoustic",
+      "url": "/images/stars/avatars/avatar_010.svg",
+      "description": "Nhà sản xuất đại nhạc hội quốc tế với kiến trúc sân khấu và biểu trưng uy tín"
+    },
+    {
+      "id": 11,
+      "filename": "avatar_011.svg",
+      "title": "Electric Guitarist #011",
+      "genre": "Rock & Alternative",
+      "palette": "Emerald Aurora",
+      "url": "/images/stars/avatars/avatar_011.svg",
+      "description": "Phong cách Rocker cuồng nhiệt với đàn guitar điện và tia chớp sân khấu"
+    },
+    {
+      "id": 12,
+      "filename": "avatar_012.svg",
+      "title": "Electronic DJ & Producer #012",
+      "genre": "EDM & House",
+      "palette": "Cyberpunk Neon",
+      "url": "/images/stars/avatars/avatar_012.svg",
+      "description": "Nhà sản xuất âm nhạc với tai nghe kiểm âm và bàn xoay đĩa vinyl"
+    },
+    {
+      "id": 13,
+      "filename": "avatar_013.svg",
+      "title": "Hip-hop MC / Rapper #013",
+      "genre": "Rap & Trap",
+      "palette": "Electric Indigo",
+      "url": "/images/stars/avatars/avatar_013.svg",
+      "description": "Rapper cá tính với kính râm thời thượng, micro phòng thu và dây chuyền phong cách"
+    },
+    {
+      "id": 14,
+      "filename": "avatar_014.svg",
+      "title": "Pop Ballad Vocalist #014",
+      "genre": "Pop & Ballad",
+      "palette": "Sunset Fire",
+      "url": "/images/stars/avatars/avatar_014.svg",
+      "description": "Giọng ca truyền cảm hứng cùng micro cổ điển và ánh sáng hào quang lung linh"
+    },
+    {
+      "id": 15,
+      "filename": "avatar_015.svg",
+      "title": "Synthwave Cyber Artist #015",
+      "genre": "Synthwave & Retrowave",
+      "palette": "Deep Space Purple",
+      "url": "/images/stars/avatars/avatar_015.svg",
+      "description": "Nghệ sĩ điện tử phong cách retro tương lai cùng lưới neon và kính thực tế ảo"
+    },
+    {
+      "id": 16,
+      "filename": "avatar_016.svg",
+      "title": "Acoustic Folk Bard #016",
+      "genre": "Indie & Folk",
+      "palette": "Golden Spotlight",
+      "url": "/images/stars/avatars/avatar_016.svg",
+      "description": "Nghệ sĩ mộc mạc với guitar thùng, rừng thông hoàng hôn và giai điệu tự sự"
+    },
+    {
+      "id": 17,
+      "filename": "avatar_017.svg",
+      "title": "Smooth Jazz Saxophonist #017",
+      "genre": "Jazz & Soul",
+      "palette": "Crimson Rocker",
+      "url": "/images/stars/avatars/avatar_017.svg",
+      "description": "Nghệ sĩ kèn saxophone cổ điển với tông màu hoàng hôn ấm áp và quán lounge"
+    },
+    {
+      "id": 18,
+      "filename": "avatar_018.svg",
+      "title": "Symphony Virtuoso #018",
+      "genre": "Classical & Orchestra",
+      "palette": "Cyan Synthwave",
+      "url": "/images/stars/avatars/avatar_018.svg",
+      "description": "Nghệ sĩ vĩ cầm đại hòa nhạc với cây đàn violin và khuôn nhạc uốn lượn"
+    },
+    {
+      "id": 19,
+      "filename": "avatar_019.svg",
+      "title": "Glam Pop Diva #019",
+      "genre": "Dance Pop & R&B",
+      "palette": "Velvet Midnight",
+      "url": "/images/stars/avatars/avatar_019.svg",
+      "description": "Nữ hoàng sân khấu với vương miện hào quang, kính thời trang và ánh đèn pha"
+    },
+    {
+      "id": 20,
+      "filename": "avatar_020.svg",
+      "title": "Festival Event Producer #020",
+      "genre": "Đại nhạc hội & Tổ chức sự kiện",
+      "palette": "Platinum Acoustic",
+      "url": "/images/stars/avatars/avatar_020.svg",
+      "description": "Nhà sản xuất đại nhạc hội quốc tế với kiến trúc sân khấu và biểu trưng uy tín"
+    },
+    {
+      "id": 21,
+      "filename": "avatar_021.svg",
+      "title": "Electric Guitarist #021",
+      "genre": "Rock & Alternative",
+      "palette": "Emerald Aurora",
+      "url": "/images/stars/avatars/avatar_021.svg",
+      "description": "Phong cách Rocker cuồng nhiệt với đàn guitar điện và tia chớp sân khấu"
+    },
+    {
+      "id": 22,
+      "filename": "avatar_022.svg",
+      "title": "Electronic DJ & Producer #022",
+      "genre": "EDM & House",
+      "palette": "Cyberpunk Neon",
+      "url": "/images/stars/avatars/avatar_022.svg",
+      "description": "Nhà sản xuất âm nhạc với tai nghe kiểm âm và bàn xoay đĩa vinyl"
+    },
+    {
+      "id": 23,
+      "filename": "avatar_023.svg",
+      "title": "Hip-hop MC / Rapper #023",
+      "genre": "Rap & Trap",
+      "palette": "Electric Indigo",
+      "url": "/images/stars/avatars/avatar_023.svg",
+      "description": "Rapper cá tính với kính râm thời thượng, micro phòng thu và dây chuyền phong cách"
+    },
+    {
+      "id": 24,
+      "filename": "avatar_024.svg",
+      "title": "Pop Ballad Vocalist #024",
+      "genre": "Pop & Ballad",
+      "palette": "Sunset Fire",
+      "url": "/images/stars/avatars/avatar_024.svg",
+      "description": "Giọng ca truyền cảm hứng cùng micro cổ điển và ánh sáng hào quang lung linh"
+    },
+    {
+      "id": 25,
+      "filename": "avatar_025.svg",
+      "title": "Synthwave Cyber Artist #025",
+      "genre": "Synthwave & Retrowave",
+      "palette": "Deep Space Purple",
+      "url": "/images/stars/avatars/avatar_025.svg",
+      "description": "Nghệ sĩ điện tử phong cách retro tương lai cùng lưới neon và kính thực tế ảo"
+    },
+    {
+      "id": 26,
+      "filename": "avatar_026.svg",
+      "title": "Acoustic Folk Bard #026",
+      "genre": "Indie & Folk",
+      "palette": "Golden Spotlight",
+      "url": "/images/stars/avatars/avatar_026.svg",
+      "description": "Nghệ sĩ mộc mạc với guitar thùng, rừng thông hoàng hôn và giai điệu tự sự"
+    },
+    {
+      "id": 27,
+      "filename": "avatar_027.svg",
+      "title": "Smooth Jazz Saxophonist #027",
+      "genre": "Jazz & Soul",
+      "palette": "Crimson Rocker",
+      "url": "/images/stars/avatars/avatar_027.svg",
+      "description": "Nghệ sĩ kèn saxophone cổ điển với tông màu hoàng hôn ấm áp và quán lounge"
+    },
+    {
+      "id": 28,
+      "filename": "avatar_028.svg",
+      "title": "Symphony Virtuoso #028",
+      "genre": "Classical & Orchestra",
+      "palette": "Cyan Synthwave",
+      "url": "/images/stars/avatars/avatar_028.svg",
+      "description": "Nghệ sĩ vĩ cầm đại hòa nhạc với cây đàn violin và khuôn nhạc uốn lượn"
+    },
+    {
+      "id": 29,
+      "filename": "avatar_029.svg",
+      "title": "Glam Pop Diva #029",
+      "genre": "Dance Pop & R&B",
+      "palette": "Velvet Midnight",
+      "url": "/images/stars/avatars/avatar_029.svg",
+      "description": "Nữ hoàng sân khấu với vương miện hào quang, kính thời trang và ánh đèn pha"
+    },
+    {
+      "id": 30,
+      "filename": "avatar_030.svg",
+      "title": "Festival Event Producer #030",
+      "genre": "Đại nhạc hội & Tổ chức sự kiện",
+      "palette": "Platinum Acoustic",
+      "url": "/images/stars/avatars/avatar_030.svg",
+      "description": "Nhà sản xuất đại nhạc hội quốc tế với kiến trúc sân khấu và biểu trưng uy tín"
+    },
+    {
+      "id": 31,
+      "filename": "avatar_031.svg",
+      "title": "Electric Guitarist #031",
+      "genre": "Rock & Alternative",
+      "palette": "Emerald Aurora",
+      "url": "/images/stars/avatars/avatar_031.svg",
+      "description": "Phong cách Rocker cuồng nhiệt với đàn guitar điện và tia chớp sân khấu"
+    },
+    {
+      "id": 32,
+      "filename": "avatar_032.svg",
+      "title": "Electronic DJ & Producer #032",
+      "genre": "EDM & House",
+      "palette": "Cyberpunk Neon",
+      "url": "/images/stars/avatars/avatar_032.svg",
+      "description": "Nhà sản xuất âm nhạc với tai nghe kiểm âm và bàn xoay đĩa vinyl"
+    },
+    {
+      "id": 33,
+      "filename": "avatar_033.svg",
+      "title": "Hip-hop MC / Rapper #033",
+      "genre": "Rap & Trap",
+      "palette": "Electric Indigo",
+      "url": "/images/stars/avatars/avatar_033.svg",
+      "description": "Rapper cá tính với kính râm thời thượng, micro phòng thu và dây chuyền phong cách"
+    },
+    {
+      "id": 34,
+      "filename": "avatar_034.svg",
+      "title": "Pop Ballad Vocalist #034",
+      "genre": "Pop & Ballad",
+      "palette": "Sunset Fire",
+      "url": "/images/stars/avatars/avatar_034.svg",
+      "description": "Giọng ca truyền cảm hứng cùng micro cổ điển và ánh sáng hào quang lung linh"
+    },
+    {
+      "id": 35,
+      "filename": "avatar_035.svg",
+      "title": "Synthwave Cyber Artist #035",
+      "genre": "Synthwave & Retrowave",
+      "palette": "Deep Space Purple",
+      "url": "/images/stars/avatars/avatar_035.svg",
+      "description": "Nghệ sĩ điện tử phong cách retro tương lai cùng lưới neon và kính thực tế ảo"
+    },
+    {
+      "id": 36,
+      "filename": "avatar_036.svg",
+      "title": "Acoustic Folk Bard #036",
+      "genre": "Indie & Folk",
+      "palette": "Golden Spotlight",
+      "url": "/images/stars/avatars/avatar_036.svg",
+      "description": "Nghệ sĩ mộc mạc với guitar thùng, rừng thông hoàng hôn và giai điệu tự sự"
+    },
+    {
+      "id": 37,
+      "filename": "avatar_037.svg",
+      "title": "Smooth Jazz Saxophonist #037",
+      "genre": "Jazz & Soul",
+      "palette": "Crimson Rocker",
+      "url": "/images/stars/avatars/avatar_037.svg",
+      "description": "Nghệ sĩ kèn saxophone cổ điển với tông màu hoàng hôn ấm áp và quán lounge"
+    },
+    {
+      "id": 38,
+      "filename": "avatar_038.svg",
+      "title": "Symphony Virtuoso #038",
+      "genre": "Classical & Orchestra",
+      "palette": "Cyan Synthwave",
+      "url": "/images/stars/avatars/avatar_038.svg",
+      "description": "Nghệ sĩ vĩ cầm đại hòa nhạc với cây đàn violin và khuôn nhạc uốn lượn"
+    },
+    {
+      "id": 39,
+      "filename": "avatar_039.svg",
+      "title": "Glam Pop Diva #039",
+      "genre": "Dance Pop & R&B",
+      "palette": "Velvet Midnight",
+      "url": "/images/stars/avatars/avatar_039.svg",
+      "description": "Nữ hoàng sân khấu với vương miện hào quang, kính thời trang và ánh đèn pha"
+    },
+    {
+      "id": 40,
+      "filename": "avatar_040.svg",
+      "title": "Festival Event Producer #040",
+      "genre": "Đại nhạc hội & Tổ chức sự kiện",
+      "palette": "Platinum Acoustic",
+      "url": "/images/stars/avatars/avatar_040.svg",
+      "description": "Nhà sản xuất đại nhạc hội quốc tế với kiến trúc sân khấu và biểu trưng uy tín"
+    },
+    {
+      "id": 41,
+      "filename": "avatar_041.svg",
+      "title": "Electric Guitarist #041",
+      "genre": "Rock & Alternative",
+      "palette": "Emerald Aurora",
+      "url": "/images/stars/avatars/avatar_041.svg",
+      "description": "Phong cách Rocker cuồng nhiệt với đàn guitar điện và tia chớp sân khấu"
+    },
+    {
+      "id": 42,
+      "filename": "avatar_042.svg",
+      "title": "Electronic DJ & Producer #042",
+      "genre": "EDM & House",
+      "palette": "Cyberpunk Neon",
+      "url": "/images/stars/avatars/avatar_042.svg",
+      "description": "Nhà sản xuất âm nhạc với tai nghe kiểm âm và bàn xoay đĩa vinyl"
+    },
+    {
+      "id": 43,
+      "filename": "avatar_043.svg",
+      "title": "Hip-hop MC / Rapper #043",
+      "genre": "Rap & Trap",
+      "palette": "Electric Indigo",
+      "url": "/images/stars/avatars/avatar_043.svg",
+      "description": "Rapper cá tính với kính râm thời thượng, micro phòng thu và dây chuyền phong cách"
+    },
+    {
+      "id": 44,
+      "filename": "avatar_044.svg",
+      "title": "Pop Ballad Vocalist #044",
+      "genre": "Pop & Ballad",
+      "palette": "Sunset Fire",
+      "url": "/images/stars/avatars/avatar_044.svg",
+      "description": "Giọng ca truyền cảm hứng cùng micro cổ điển và ánh sáng hào quang lung linh"
+    },
+    {
+      "id": 45,
+      "filename": "avatar_045.svg",
+      "title": "Synthwave Cyber Artist #045",
+      "genre": "Synthwave & Retrowave",
+      "palette": "Deep Space Purple",
+      "url": "/images/stars/avatars/avatar_045.svg",
+      "description": "Nghệ sĩ điện tử phong cách retro tương lai cùng lưới neon và kính thực tế ảo"
+    },
+    {
+      "id": 46,
+      "filename": "avatar_046.svg",
+      "title": "Acoustic Folk Bard #046",
+      "genre": "Indie & Folk",
+      "palette": "Golden Spotlight",
+      "url": "/images/stars/avatars/avatar_046.svg",
+      "description": "Nghệ sĩ mộc mạc với guitar thùng, rừng thông hoàng hôn và giai điệu tự sự"
+    },
+    {
+      "id": 47,
+      "filename": "avatar_047.svg",
+      "title": "Smooth Jazz Saxophonist #047",
+      "genre": "Jazz & Soul",
+      "palette": "Crimson Rocker",
+      "url": "/images/stars/avatars/avatar_047.svg",
+      "description": "Nghệ sĩ kèn saxophone cổ điển với tông màu hoàng hôn ấm áp và quán lounge"
+    },
+    {
+      "id": 48,
+      "filename": "avatar_048.svg",
+      "title": "Symphony Virtuoso #048",
+      "genre": "Classical & Orchestra",
+      "palette": "Cyan Synthwave",
+      "url": "/images/stars/avatars/avatar_048.svg",
+      "description": "Nghệ sĩ vĩ cầm đại hòa nhạc với cây đàn violin và khuôn nhạc uốn lượn"
+    },
+    {
+      "id": 49,
+      "filename": "avatar_049.svg",
+      "title": "Glam Pop Diva #049",
+      "genre": "Dance Pop & R&B",
+      "palette": "Velvet Midnight",
+      "url": "/images/stars/avatars/avatar_049.svg",
+      "description": "Nữ hoàng sân khấu với vương miện hào quang, kính thời trang và ánh đèn pha"
+    },
+    {
+      "id": 50,
+      "filename": "avatar_050.svg",
+      "title": "Festival Event Producer #050",
+      "genre": "Đại nhạc hội & Tổ chức sự kiện",
+      "palette": "Platinum Acoustic",
+      "url": "/images/stars/avatars/avatar_050.svg",
+      "description": "Nhà sản xuất đại nhạc hội quốc tế với kiến trúc sân khấu và biểu trưng uy tín"
+    },
+    {
+      "id": 51,
+      "filename": "avatar_051.svg",
+      "title": "Electric Guitarist #051",
+      "genre": "Rock & Alternative",
+      "palette": "Emerald Aurora",
+      "url": "/images/stars/avatars/avatar_051.svg",
+      "description": "Phong cách Rocker cuồng nhiệt với đàn guitar điện và tia chớp sân khấu"
+    },
+    {
+      "id": 52,
+      "filename": "avatar_052.svg",
+      "title": "Electronic DJ & Producer #052",
+      "genre": "EDM & House",
+      "palette": "Cyberpunk Neon",
+      "url": "/images/stars/avatars/avatar_052.svg",
+      "description": "Nhà sản xuất âm nhạc với tai nghe kiểm âm và bàn xoay đĩa vinyl"
+    },
+    {
+      "id": 53,
+      "filename": "avatar_053.svg",
+      "title": "Hip-hop MC / Rapper #053",
+      "genre": "Rap & Trap",
+      "palette": "Electric Indigo",
+      "url": "/images/stars/avatars/avatar_053.svg",
+      "description": "Rapper cá tính với kính râm thời thượng, micro phòng thu và dây chuyền phong cách"
+    },
+    {
+      "id": 54,
+      "filename": "avatar_054.svg",
+      "title": "Pop Ballad Vocalist #054",
+      "genre": "Pop & Ballad",
+      "palette": "Sunset Fire",
+      "url": "/images/stars/avatars/avatar_054.svg",
+      "description": "Giọng ca truyền cảm hứng cùng micro cổ điển và ánh sáng hào quang lung linh"
+    },
+    {
+      "id": 55,
+      "filename": "avatar_055.svg",
+      "title": "Synthwave Cyber Artist #055",
+      "genre": "Synthwave & Retrowave",
+      "palette": "Deep Space Purple",
+      "url": "/images/stars/avatars/avatar_055.svg",
+      "description": "Nghệ sĩ điện tử phong cách retro tương lai cùng lưới neon và kính thực tế ảo"
+    },
+    {
+      "id": 56,
+      "filename": "avatar_056.svg",
+      "title": "Acoustic Folk Bard #056",
+      "genre": "Indie & Folk",
+      "palette": "Golden Spotlight",
+      "url": "/images/stars/avatars/avatar_056.svg",
+      "description": "Nghệ sĩ mộc mạc với guitar thùng, rừng thông hoàng hôn và giai điệu tự sự"
+    },
+    {
+      "id": 57,
+      "filename": "avatar_057.svg",
+      "title": "Smooth Jazz Saxophonist #057",
+      "genre": "Jazz & Soul",
+      "palette": "Crimson Rocker",
+      "url": "/images/stars/avatars/avatar_057.svg",
+      "description": "Nghệ sĩ kèn saxophone cổ điển với tông màu hoàng hôn ấm áp và quán lounge"
+    },
+    {
+      "id": 58,
+      "filename": "avatar_058.svg",
+      "title": "Symphony Virtuoso #058",
+      "genre": "Classical & Orchestra",
+      "palette": "Cyan Synthwave",
+      "url": "/images/stars/avatars/avatar_058.svg",
+      "description": "Nghệ sĩ vĩ cầm đại hòa nhạc với cây đàn violin và khuôn nhạc uốn lượn"
+    },
+    {
+      "id": 59,
+      "filename": "avatar_059.svg",
+      "title": "Glam Pop Diva #059",
+      "genre": "Dance Pop & R&B",
+      "palette": "Velvet Midnight",
+      "url": "/images/stars/avatars/avatar_059.svg",
+      "description": "Nữ hoàng sân khấu với vương miện hào quang, kính thời trang và ánh đèn pha"
+    },
+    {
+      "id": 60,
+      "filename": "avatar_060.svg",
+      "title": "Festival Event Producer #060",
+      "genre": "Đại nhạc hội & Tổ chức sự kiện",
+      "palette": "Platinum Acoustic",
+      "url": "/images/stars/avatars/avatar_060.svg",
+      "description": "Nhà sản xuất đại nhạc hội quốc tế với kiến trúc sân khấu và biểu trưng uy tín"
+    },
+    {
+      "id": 61,
+      "filename": "avatar_061.svg",
+      "title": "Electric Guitarist #061",
+      "genre": "Rock & Alternative",
+      "palette": "Emerald Aurora",
+      "url": "/images/stars/avatars/avatar_061.svg",
+      "description": "Phong cách Rocker cuồng nhiệt với đàn guitar điện và tia chớp sân khấu"
+    },
+    {
+      "id": 62,
+      "filename": "avatar_062.svg",
+      "title": "Electronic DJ & Producer #062",
+      "genre": "EDM & House",
+      "palette": "Cyberpunk Neon",
+      "url": "/images/stars/avatars/avatar_062.svg",
+      "description": "Nhà sản xuất âm nhạc với tai nghe kiểm âm và bàn xoay đĩa vinyl"
+    },
+    {
+      "id": 63,
+      "filename": "avatar_063.svg",
+      "title": "Hip-hop MC / Rapper #063",
+      "genre": "Rap & Trap",
+      "palette": "Electric Indigo",
+      "url": "/images/stars/avatars/avatar_063.svg",
+      "description": "Rapper cá tính với kính râm thời thượng, micro phòng thu và dây chuyền phong cách"
+    },
+    {
+      "id": 64,
+      "filename": "avatar_064.svg",
+      "title": "Pop Ballad Vocalist #064",
+      "genre": "Pop & Ballad",
+      "palette": "Sunset Fire",
+      "url": "/images/stars/avatars/avatar_064.svg",
+      "description": "Giọng ca truyền cảm hứng cùng micro cổ điển và ánh sáng hào quang lung linh"
+    },
+    {
+      "id": 65,
+      "filename": "avatar_065.svg",
+      "title": "Synthwave Cyber Artist #065",
+      "genre": "Synthwave & Retrowave",
+      "palette": "Deep Space Purple",
+      "url": "/images/stars/avatars/avatar_065.svg",
+      "description": "Nghệ sĩ điện tử phong cách retro tương lai cùng lưới neon và kính thực tế ảo"
+    },
+    {
+      "id": 66,
+      "filename": "avatar_066.svg",
+      "title": "Acoustic Folk Bard #066",
+      "genre": "Indie & Folk",
+      "palette": "Golden Spotlight",
+      "url": "/images/stars/avatars/avatar_066.svg",
+      "description": "Nghệ sĩ mộc mạc với guitar thùng, rừng thông hoàng hôn và giai điệu tự sự"
+    },
+    {
+      "id": 67,
+      "filename": "avatar_067.svg",
+      "title": "Smooth Jazz Saxophonist #067",
+      "genre": "Jazz & Soul",
+      "palette": "Crimson Rocker",
+      "url": "/images/stars/avatars/avatar_067.svg",
+      "description": "Nghệ sĩ kèn saxophone cổ điển với tông màu hoàng hôn ấm áp và quán lounge"
+    },
+    {
+      "id": 68,
+      "filename": "avatar_068.svg",
+      "title": "Symphony Virtuoso #068",
+      "genre": "Classical & Orchestra",
+      "palette": "Cyan Synthwave",
+      "url": "/images/stars/avatars/avatar_068.svg",
+      "description": "Nghệ sĩ vĩ cầm đại hòa nhạc với cây đàn violin và khuôn nhạc uốn lượn"
+    },
+    {
+      "id": 69,
+      "filename": "avatar_069.svg",
+      "title": "Glam Pop Diva #069",
+      "genre": "Dance Pop & R&B",
+      "palette": "Velvet Midnight",
+      "url": "/images/stars/avatars/avatar_069.svg",
+      "description": "Nữ hoàng sân khấu với vương miện hào quang, kính thời trang và ánh đèn pha"
+    },
+    {
+      "id": 70,
+      "filename": "avatar_070.svg",
+      "title": "Festival Event Producer #070",
+      "genre": "Đại nhạc hội & Tổ chức sự kiện",
+      "palette": "Platinum Acoustic",
+      "url": "/images/stars/avatars/avatar_070.svg",
+      "description": "Nhà sản xuất đại nhạc hội quốc tế với kiến trúc sân khấu và biểu trưng uy tín"
+    },
+    {
+      "id": 71,
+      "filename": "avatar_071.svg",
+      "title": "Electric Guitarist #071",
+      "genre": "Rock & Alternative",
+      "palette": "Emerald Aurora",
+      "url": "/images/stars/avatars/avatar_071.svg",
+      "description": "Phong cách Rocker cuồng nhiệt với đàn guitar điện và tia chớp sân khấu"
+    },
+    {
+      "id": 72,
+      "filename": "avatar_072.svg",
+      "title": "Electronic DJ & Producer #072",
+      "genre": "EDM & House",
+      "palette": "Cyberpunk Neon",
+      "url": "/images/stars/avatars/avatar_072.svg",
+      "description": "Nhà sản xuất âm nhạc với tai nghe kiểm âm và bàn xoay đĩa vinyl"
+    },
+    {
+      "id": 73,
+      "filename": "avatar_073.svg",
+      "title": "Hip-hop MC / Rapper #073",
+      "genre": "Rap & Trap",
+      "palette": "Electric Indigo",
+      "url": "/images/stars/avatars/avatar_073.svg",
+      "description": "Rapper cá tính với kính râm thời thượng, micro phòng thu và dây chuyền phong cách"
+    },
+    {
+      "id": 74,
+      "filename": "avatar_074.svg",
+      "title": "Pop Ballad Vocalist #074",
+      "genre": "Pop & Ballad",
+      "palette": "Sunset Fire",
+      "url": "/images/stars/avatars/avatar_074.svg",
+      "description": "Giọng ca truyền cảm hứng cùng micro cổ điển và ánh sáng hào quang lung linh"
+    },
+    {
+      "id": 75,
+      "filename": "avatar_075.svg",
+      "title": "Synthwave Cyber Artist #075",
+      "genre": "Synthwave & Retrowave",
+      "palette": "Deep Space Purple",
+      "url": "/images/stars/avatars/avatar_075.svg",
+      "description": "Nghệ sĩ điện tử phong cách retro tương lai cùng lưới neon và kính thực tế ảo"
+    },
+    {
+      "id": 76,
+      "filename": "avatar_076.svg",
+      "title": "Acoustic Folk Bard #076",
+      "genre": "Indie & Folk",
+      "palette": "Golden Spotlight",
+      "url": "/images/stars/avatars/avatar_076.svg",
+      "description": "Nghệ sĩ mộc mạc với guitar thùng, rừng thông hoàng hôn và giai điệu tự sự"
+    },
+    {
+      "id": 77,
+      "filename": "avatar_077.svg",
+      "title": "Smooth Jazz Saxophonist #077",
+      "genre": "Jazz & Soul",
+      "palette": "Crimson Rocker",
+      "url": "/images/stars/avatars/avatar_077.svg",
+      "description": "Nghệ sĩ kèn saxophone cổ điển với tông màu hoàng hôn ấm áp và quán lounge"
+    },
+    {
+      "id": 78,
+      "filename": "avatar_078.svg",
+      "title": "Symphony Virtuoso #078",
+      "genre": "Classical & Orchestra",
+      "palette": "Cyan Synthwave",
+      "url": "/images/stars/avatars/avatar_078.svg",
+      "description": "Nghệ sĩ vĩ cầm đại hòa nhạc với cây đàn violin và khuôn nhạc uốn lượn"
+    },
+    {
+      "id": 79,
+      "filename": "avatar_079.svg",
+      "title": "Glam Pop Diva #079",
+      "genre": "Dance Pop & R&B",
+      "palette": "Velvet Midnight",
+      "url": "/images/stars/avatars/avatar_079.svg",
+      "description": "Nữ hoàng sân khấu với vương miện hào quang, kính thời trang và ánh đèn pha"
+    },
+    {
+      "id": 80,
+      "filename": "avatar_080.svg",
+      "title": "Festival Event Producer #080",
+      "genre": "Đại nhạc hội & Tổ chức sự kiện",
+      "palette": "Platinum Acoustic",
+      "url": "/images/stars/avatars/avatar_080.svg",
+      "description": "Nhà sản xuất đại nhạc hội quốc tế với kiến trúc sân khấu và biểu trưng uy tín"
+    },
+    {
+      "id": 81,
+      "filename": "avatar_081.svg",
+      "title": "Electric Guitarist #081",
+      "genre": "Rock & Alternative",
+      "palette": "Emerald Aurora",
+      "url": "/images/stars/avatars/avatar_081.svg",
+      "description": "Phong cách Rocker cuồng nhiệt với đàn guitar điện và tia chớp sân khấu"
+    },
+    {
+      "id": 82,
+      "filename": "avatar_082.svg",
+      "title": "Electronic DJ & Producer #082",
+      "genre": "EDM & House",
+      "palette": "Cyberpunk Neon",
+      "url": "/images/stars/avatars/avatar_082.svg",
+      "description": "Nhà sản xuất âm nhạc với tai nghe kiểm âm và bàn xoay đĩa vinyl"
+    },
+    {
+      "id": 83,
+      "filename": "avatar_083.svg",
+      "title": "Hip-hop MC / Rapper #083",
+      "genre": "Rap & Trap",
+      "palette": "Electric Indigo",
+      "url": "/images/stars/avatars/avatar_083.svg",
+      "description": "Rapper cá tính với kính râm thời thượng, micro phòng thu và dây chuyền phong cách"
+    },
+    {
+      "id": 84,
+      "filename": "avatar_084.svg",
+      "title": "Pop Ballad Vocalist #084",
+      "genre": "Pop & Ballad",
+      "palette": "Sunset Fire",
+      "url": "/images/stars/avatars/avatar_084.svg",
+      "description": "Giọng ca truyền cảm hứng cùng micro cổ điển và ánh sáng hào quang lung linh"
+    },
+    {
+      "id": 85,
+      "filename": "avatar_085.svg",
+      "title": "Synthwave Cyber Artist #085",
+      "genre": "Synthwave & Retrowave",
+      "palette": "Deep Space Purple",
+      "url": "/images/stars/avatars/avatar_085.svg",
+      "description": "Nghệ sĩ điện tử phong cách retro tương lai cùng lưới neon và kính thực tế ảo"
+    },
+    {
+      "id": 86,
+      "filename": "avatar_086.svg",
+      "title": "Acoustic Folk Bard #086",
+      "genre": "Indie & Folk",
+      "palette": "Golden Spotlight",
+      "url": "/images/stars/avatars/avatar_086.svg",
+      "description": "Nghệ sĩ mộc mạc với guitar thùng, rừng thông hoàng hôn và giai điệu tự sự"
+    },
+    {
+      "id": 87,
+      "filename": "avatar_087.svg",
+      "title": "Smooth Jazz Saxophonist #087",
+      "genre": "Jazz & Soul",
+      "palette": "Crimson Rocker",
+      "url": "/images/stars/avatars/avatar_087.svg",
+      "description": "Nghệ sĩ kèn saxophone cổ điển với tông màu hoàng hôn ấm áp và quán lounge"
+    },
+    {
+      "id": 88,
+      "filename": "avatar_088.svg",
+      "title": "Symphony Virtuoso #088",
+      "genre": "Classical & Orchestra",
+      "palette": "Cyan Synthwave",
+      "url": "/images/stars/avatars/avatar_088.svg",
+      "description": "Nghệ sĩ vĩ cầm đại hòa nhạc với cây đàn violin và khuôn nhạc uốn lượn"
+    },
+    {
+      "id": 89,
+      "filename": "avatar_089.svg",
+      "title": "Glam Pop Diva #089",
+      "genre": "Dance Pop & R&B",
+      "palette": "Velvet Midnight",
+      "url": "/images/stars/avatars/avatar_089.svg",
+      "description": "Nữ hoàng sân khấu với vương miện hào quang, kính thời trang và ánh đèn pha"
+    },
+    {
+      "id": 90,
+      "filename": "avatar_090.svg",
+      "title": "Festival Event Producer #090",
+      "genre": "Đại nhạc hội & Tổ chức sự kiện",
+      "palette": "Platinum Acoustic",
+      "url": "/images/stars/avatars/avatar_090.svg",
+      "description": "Nhà sản xuất đại nhạc hội quốc tế với kiến trúc sân khấu và biểu trưng uy tín"
+    },
+    {
+      "id": 91,
+      "filename": "avatar_091.svg",
+      "title": "Electric Guitarist #091",
+      "genre": "Rock & Alternative",
+      "palette": "Emerald Aurora",
+      "url": "/images/stars/avatars/avatar_091.svg",
+      "description": "Phong cách Rocker cuồng nhiệt với đàn guitar điện và tia chớp sân khấu"
+    },
+    {
+      "id": 92,
+      "filename": "avatar_092.svg",
+      "title": "Electronic DJ & Producer #092",
+      "genre": "EDM & House",
+      "palette": "Cyberpunk Neon",
+      "url": "/images/stars/avatars/avatar_092.svg",
+      "description": "Nhà sản xuất âm nhạc với tai nghe kiểm âm và bàn xoay đĩa vinyl"
+    },
+    {
+      "id": 93,
+      "filename": "avatar_093.svg",
+      "title": "Hip-hop MC / Rapper #093",
+      "genre": "Rap & Trap",
+      "palette": "Electric Indigo",
+      "url": "/images/stars/avatars/avatar_093.svg",
+      "description": "Rapper cá tính với kính râm thời thượng, micro phòng thu và dây chuyền phong cách"
+    },
+    {
+      "id": 94,
+      "filename": "avatar_094.svg",
+      "title": "Pop Ballad Vocalist #094",
+      "genre": "Pop & Ballad",
+      "palette": "Sunset Fire",
+      "url": "/images/stars/avatars/avatar_094.svg",
+      "description": "Giọng ca truyền cảm hứng cùng micro cổ điển và ánh sáng hào quang lung linh"
+    },
+    {
+      "id": 95,
+      "filename": "avatar_095.svg",
+      "title": "Synthwave Cyber Artist #095",
+      "genre": "Synthwave & Retrowave",
+      "palette": "Deep Space Purple",
+      "url": "/images/stars/avatars/avatar_095.svg",
+      "description": "Nghệ sĩ điện tử phong cách retro tương lai cùng lưới neon và kính thực tế ảo"
+    },
+    {
+      "id": 96,
+      "filename": "avatar_096.svg",
+      "title": "Acoustic Folk Bard #096",
+      "genre": "Indie & Folk",
+      "palette": "Golden Spotlight",
+      "url": "/images/stars/avatars/avatar_096.svg",
+      "description": "Nghệ sĩ mộc mạc với guitar thùng, rừng thông hoàng hôn và giai điệu tự sự"
+    },
+    {
+      "id": 97,
+      "filename": "avatar_097.svg",
+      "title": "Smooth Jazz Saxophonist #097",
+      "genre": "Jazz & Soul",
+      "palette": "Crimson Rocker",
+      "url": "/images/stars/avatars/avatar_097.svg",
+      "description": "Nghệ sĩ kèn saxophone cổ điển với tông màu hoàng hôn ấm áp và quán lounge"
+    },
+    {
+      "id": 98,
+      "filename": "avatar_098.svg",
+      "title": "Symphony Virtuoso #098",
+      "genre": "Classical & Orchestra",
+      "palette": "Cyan Synthwave",
+      "url": "/images/stars/avatars/avatar_098.svg",
+      "description": "Nghệ sĩ vĩ cầm đại hòa nhạc với cây đàn violin và khuôn nhạc uốn lượn"
+    },
+    {
+      "id": 99,
+      "filename": "avatar_099.svg",
+      "title": "Glam Pop Diva #099",
+      "genre": "Dance Pop & R&B",
+      "palette": "Velvet Midnight",
+      "url": "/images/stars/avatars/avatar_099.svg",
+      "description": "Nữ hoàng sân khấu với vương miện hào quang, kính thời trang và ánh đèn pha"
+    },
+    {
+      "id": 100,
+      "filename": "avatar_100.svg",
+      "title": "Festival Event Producer #100",
+      "genre": "Đại nhạc hội & Tổ chức sự kiện",
+      "palette": "Platinum Acoustic",
+      "url": "/images/stars/avatars/avatar_100.svg",
+      "description": "Nhà sản xuất đại nhạc hội quốc tế với kiến trúc sân khấu và biểu trưng uy tín"
+    }
+  ],
+  "wallpapers": [
+    {
+      "id": 1,
+      "filename": "wallpaper_001.svg",
+      "title": "Mega Stadium Live Stage #001",
+      "mood": "Đại nhạc hội Sân vận động 50.000 khán giả",
+      "palette": "Emerald Aurora",
+      "url": "/images/stars/wallpapers/wallpaper_001.svg"
+    },
+    {
+      "id": 2,
+      "filename": "wallpaper_002.svg",
+      "title": "Retro Cyberpunk Neon Grid #002",
+      "mood": "Lễ hội Retrowave ánh neon tím hồng rực rỡ",
+      "palette": "Cyberpunk Neon",
+      "url": "/images/stars/wallpapers/wallpaper_002.svg"
+    },
+    {
+      "id": 3,
+      "filename": "wallpaper_003.svg",
+      "title": "Acoustic Sunset Pine Forest #003",
+      "mood": "Đêm nhạc hoàng hôn đồi thông lãng mạn",
+      "palette": "Electric Indigo",
+      "url": "/images/stars/wallpapers/wallpaper_003.svg"
+    },
+    {
+      "id": 4,
+      "filename": "wallpaper_004.svg",
+      "title": "Tropical Ocean EDM Rave #004",
+      "mood": "Đại tiệc âm nhạc điện tử bãi biển nhiệt đới",
+      "palette": "Sunset Fire",
+      "url": "/images/stars/wallpapers/wallpaper_004.svg"
+    },
+    {
+      "id": 5,
+      "filename": "wallpaper_005.svg",
+      "title": "Underground Indie Rock Arena #005",
+      "mood": "Sân khấu nhạc Rock bùng nổ năng lượng góc phố",
+      "palette": "Deep Space Purple",
+      "url": "/images/stars/wallpapers/wallpaper_005.svg"
+    },
+    {
+      "id": 6,
+      "filename": "wallpaper_006.svg",
+      "title": "Velvet Midnight Jazz Lounge #006",
+      "mood": "Không gian phòng trà Jazz cổ điển ấm cúng",
+      "palette": "Golden Spotlight",
+      "url": "/images/stars/wallpapers/wallpaper_006.svg"
+    },
+    {
+      "id": 7,
+      "filename": "wallpaper_007.svg",
+      "title": "Futuristic Tech & AI Arena #007",
+      "mood": "Hội nghị công nghệ và trình diễn ánh sáng laser tương lai",
+      "palette": "Crimson Rocker",
+      "url": "/images/stars/wallpapers/wallpaper_007.svg"
+    },
+    {
+      "id": 8,
+      "filename": "wallpaper_008.svg",
+      "title": "Galaxy Starlight Amphitheater #008",
+      "mood": "Nhà hát ngoài trời dưới bầu trời dải ngân hà ngập tràn sao",
+      "palette": "Cyan Synthwave",
+      "url": "/images/stars/wallpapers/wallpaper_008.svg"
+    },
+    {
+      "id": 9,
+      "filename": "wallpaper_009.svg",
+      "title": "Golden Grand Symphony Hall #009",
+      "mood": "Khán phòng hòa nhạc hoàng gia mái vòm dát vàng lộng lẫy",
+      "palette": "Velvet Midnight",
+      "url": "/images/stars/wallpapers/wallpaper_009.svg"
+    },
+    {
+      "id": 10,
+      "filename": "wallpaper_010.svg",
+      "title": "Urban Rooftop Sunset Acoustic #010",
+      "mood": "Đêm nhạc mộc trên tầng thượng ngắm hoàng hôn thành phố",
+      "palette": "Platinum Acoustic",
+      "url": "/images/stars/wallpapers/wallpaper_010.svg"
+    },
+    {
+      "id": 11,
+      "filename": "wallpaper_011.svg",
+      "title": "Mega Stadium Live Stage #011",
+      "mood": "Đại nhạc hội Sân vận động 50.000 khán giả",
+      "palette": "Emerald Aurora",
+      "url": "/images/stars/wallpapers/wallpaper_011.svg"
+    },
+    {
+      "id": 12,
+      "filename": "wallpaper_012.svg",
+      "title": "Retro Cyberpunk Neon Grid #012",
+      "mood": "Lễ hội Retrowave ánh neon tím hồng rực rỡ",
+      "palette": "Cyberpunk Neon",
+      "url": "/images/stars/wallpapers/wallpaper_012.svg"
+    },
+    {
+      "id": 13,
+      "filename": "wallpaper_013.svg",
+      "title": "Acoustic Sunset Pine Forest #013",
+      "mood": "Đêm nhạc hoàng hôn đồi thông lãng mạn",
+      "palette": "Electric Indigo",
+      "url": "/images/stars/wallpapers/wallpaper_013.svg"
+    },
+    {
+      "id": 14,
+      "filename": "wallpaper_014.svg",
+      "title": "Tropical Ocean EDM Rave #014",
+      "mood": "Đại tiệc âm nhạc điện tử bãi biển nhiệt đới",
+      "palette": "Sunset Fire",
+      "url": "/images/stars/wallpapers/wallpaper_014.svg"
+    },
+    {
+      "id": 15,
+      "filename": "wallpaper_015.svg",
+      "title": "Underground Indie Rock Arena #015",
+      "mood": "Sân khấu nhạc Rock bùng nổ năng lượng góc phố",
+      "palette": "Deep Space Purple",
+      "url": "/images/stars/wallpapers/wallpaper_015.svg"
+    },
+    {
+      "id": 16,
+      "filename": "wallpaper_016.svg",
+      "title": "Velvet Midnight Jazz Lounge #016",
+      "mood": "Không gian phòng trà Jazz cổ điển ấm cúng",
+      "palette": "Golden Spotlight",
+      "url": "/images/stars/wallpapers/wallpaper_016.svg"
+    },
+    {
+      "id": 17,
+      "filename": "wallpaper_017.svg",
+      "title": "Futuristic Tech & AI Arena #017",
+      "mood": "Hội nghị công nghệ và trình diễn ánh sáng laser tương lai",
+      "palette": "Crimson Rocker",
+      "url": "/images/stars/wallpapers/wallpaper_017.svg"
+    },
+    {
+      "id": 18,
+      "filename": "wallpaper_018.svg",
+      "title": "Galaxy Starlight Amphitheater #018",
+      "mood": "Nhà hát ngoài trời dưới bầu trời dải ngân hà ngập tràn sao",
+      "palette": "Cyan Synthwave",
+      "url": "/images/stars/wallpapers/wallpaper_018.svg"
+    },
+    {
+      "id": 19,
+      "filename": "wallpaper_019.svg",
+      "title": "Golden Grand Symphony Hall #019",
+      "mood": "Khán phòng hòa nhạc hoàng gia mái vòm dát vàng lộng lẫy",
+      "palette": "Velvet Midnight",
+      "url": "/images/stars/wallpapers/wallpaper_019.svg"
+    },
+    {
+      "id": 20,
+      "filename": "wallpaper_020.svg",
+      "title": "Urban Rooftop Sunset Acoustic #020",
+      "mood": "Đêm nhạc mộc trên tầng thượng ngắm hoàng hôn thành phố",
+      "palette": "Platinum Acoustic",
+      "url": "/images/stars/wallpapers/wallpaper_020.svg"
+    },
+    {
+      "id": 21,
+      "filename": "wallpaper_021.svg",
+      "title": "Mega Stadium Live Stage #021",
+      "mood": "Đại nhạc hội Sân vận động 50.000 khán giả",
+      "palette": "Emerald Aurora",
+      "url": "/images/stars/wallpapers/wallpaper_021.svg"
+    },
+    {
+      "id": 22,
+      "filename": "wallpaper_022.svg",
+      "title": "Retro Cyberpunk Neon Grid #022",
+      "mood": "Lễ hội Retrowave ánh neon tím hồng rực rỡ",
+      "palette": "Cyberpunk Neon",
+      "url": "/images/stars/wallpapers/wallpaper_022.svg"
+    },
+    {
+      "id": 23,
+      "filename": "wallpaper_023.svg",
+      "title": "Acoustic Sunset Pine Forest #023",
+      "mood": "Đêm nhạc hoàng hôn đồi thông lãng mạn",
+      "palette": "Electric Indigo",
+      "url": "/images/stars/wallpapers/wallpaper_023.svg"
+    },
+    {
+      "id": 24,
+      "filename": "wallpaper_024.svg",
+      "title": "Tropical Ocean EDM Rave #024",
+      "mood": "Đại tiệc âm nhạc điện tử bãi biển nhiệt đới",
+      "palette": "Sunset Fire",
+      "url": "/images/stars/wallpapers/wallpaper_024.svg"
+    },
+    {
+      "id": 25,
+      "filename": "wallpaper_025.svg",
+      "title": "Underground Indie Rock Arena #025",
+      "mood": "Sân khấu nhạc Rock bùng nổ năng lượng góc phố",
+      "palette": "Deep Space Purple",
+      "url": "/images/stars/wallpapers/wallpaper_025.svg"
+    },
+    {
+      "id": 26,
+      "filename": "wallpaper_026.svg",
+      "title": "Velvet Midnight Jazz Lounge #026",
+      "mood": "Không gian phòng trà Jazz cổ điển ấm cúng",
+      "palette": "Golden Spotlight",
+      "url": "/images/stars/wallpapers/wallpaper_026.svg"
+    },
+    {
+      "id": 27,
+      "filename": "wallpaper_027.svg",
+      "title": "Futuristic Tech & AI Arena #027",
+      "mood": "Hội nghị công nghệ và trình diễn ánh sáng laser tương lai",
+      "palette": "Crimson Rocker",
+      "url": "/images/stars/wallpapers/wallpaper_027.svg"
+    },
+    {
+      "id": 28,
+      "filename": "wallpaper_028.svg",
+      "title": "Galaxy Starlight Amphitheater #028",
+      "mood": "Nhà hát ngoài trời dưới bầu trời dải ngân hà ngập tràn sao",
+      "palette": "Cyan Synthwave",
+      "url": "/images/stars/wallpapers/wallpaper_028.svg"
+    },
+    {
+      "id": 29,
+      "filename": "wallpaper_029.svg",
+      "title": "Golden Grand Symphony Hall #029",
+      "mood": "Khán phòng hòa nhạc hoàng gia mái vòm dát vàng lộng lẫy",
+      "palette": "Velvet Midnight",
+      "url": "/images/stars/wallpapers/wallpaper_029.svg"
+    },
+    {
+      "id": 30,
+      "filename": "wallpaper_030.svg",
+      "title": "Urban Rooftop Sunset Acoustic #030",
+      "mood": "Đêm nhạc mộc trên tầng thượng ngắm hoàng hôn thành phố",
+      "palette": "Platinum Acoustic",
+      "url": "/images/stars/wallpapers/wallpaper_030.svg"
+    },
+    {
+      "id": 31,
+      "filename": "wallpaper_031.svg",
+      "title": "Mega Stadium Live Stage #031",
+      "mood": "Đại nhạc hội Sân vận động 50.000 khán giả",
+      "palette": "Emerald Aurora",
+      "url": "/images/stars/wallpapers/wallpaper_031.svg"
+    },
+    {
+      "id": 32,
+      "filename": "wallpaper_032.svg",
+      "title": "Retro Cyberpunk Neon Grid #032",
+      "mood": "Lễ hội Retrowave ánh neon tím hồng rực rỡ",
+      "palette": "Cyberpunk Neon",
+      "url": "/images/stars/wallpapers/wallpaper_032.svg"
+    },
+    {
+      "id": 33,
+      "filename": "wallpaper_033.svg",
+      "title": "Acoustic Sunset Pine Forest #033",
+      "mood": "Đêm nhạc hoàng hôn đồi thông lãng mạn",
+      "palette": "Electric Indigo",
+      "url": "/images/stars/wallpapers/wallpaper_033.svg"
+    },
+    {
+      "id": 34,
+      "filename": "wallpaper_034.svg",
+      "title": "Tropical Ocean EDM Rave #034",
+      "mood": "Đại tiệc âm nhạc điện tử bãi biển nhiệt đới",
+      "palette": "Sunset Fire",
+      "url": "/images/stars/wallpapers/wallpaper_034.svg"
+    },
+    {
+      "id": 35,
+      "filename": "wallpaper_035.svg",
+      "title": "Underground Indie Rock Arena #035",
+      "mood": "Sân khấu nhạc Rock bùng nổ năng lượng góc phố",
+      "palette": "Deep Space Purple",
+      "url": "/images/stars/wallpapers/wallpaper_035.svg"
+    },
+    {
+      "id": 36,
+      "filename": "wallpaper_036.svg",
+      "title": "Velvet Midnight Jazz Lounge #036",
+      "mood": "Không gian phòng trà Jazz cổ điển ấm cúng",
+      "palette": "Golden Spotlight",
+      "url": "/images/stars/wallpapers/wallpaper_036.svg"
+    },
+    {
+      "id": 37,
+      "filename": "wallpaper_037.svg",
+      "title": "Futuristic Tech & AI Arena #037",
+      "mood": "Hội nghị công nghệ và trình diễn ánh sáng laser tương lai",
+      "palette": "Crimson Rocker",
+      "url": "/images/stars/wallpapers/wallpaper_037.svg"
+    },
+    {
+      "id": 38,
+      "filename": "wallpaper_038.svg",
+      "title": "Galaxy Starlight Amphitheater #038",
+      "mood": "Nhà hát ngoài trời dưới bầu trời dải ngân hà ngập tràn sao",
+      "palette": "Cyan Synthwave",
+      "url": "/images/stars/wallpapers/wallpaper_038.svg"
+    },
+    {
+      "id": 39,
+      "filename": "wallpaper_039.svg",
+      "title": "Golden Grand Symphony Hall #039",
+      "mood": "Khán phòng hòa nhạc hoàng gia mái vòm dát vàng lộng lẫy",
+      "palette": "Velvet Midnight",
+      "url": "/images/stars/wallpapers/wallpaper_039.svg"
+    },
+    {
+      "id": 40,
+      "filename": "wallpaper_040.svg",
+      "title": "Urban Rooftop Sunset Acoustic #040",
+      "mood": "Đêm nhạc mộc trên tầng thượng ngắm hoàng hôn thành phố",
+      "palette": "Platinum Acoustic",
+      "url": "/images/stars/wallpapers/wallpaper_040.svg"
+    },
+    {
+      "id": 41,
+      "filename": "wallpaper_041.svg",
+      "title": "Mega Stadium Live Stage #041",
+      "mood": "Đại nhạc hội Sân vận động 50.000 khán giả",
+      "palette": "Emerald Aurora",
+      "url": "/images/stars/wallpapers/wallpaper_041.svg"
+    },
+    {
+      "id": 42,
+      "filename": "wallpaper_042.svg",
+      "title": "Retro Cyberpunk Neon Grid #042",
+      "mood": "Lễ hội Retrowave ánh neon tím hồng rực rỡ",
+      "palette": "Cyberpunk Neon",
+      "url": "/images/stars/wallpapers/wallpaper_042.svg"
+    },
+    {
+      "id": 43,
+      "filename": "wallpaper_043.svg",
+      "title": "Acoustic Sunset Pine Forest #043",
+      "mood": "Đêm nhạc hoàng hôn đồi thông lãng mạn",
+      "palette": "Electric Indigo",
+      "url": "/images/stars/wallpapers/wallpaper_043.svg"
+    },
+    {
+      "id": 44,
+      "filename": "wallpaper_044.svg",
+      "title": "Tropical Ocean EDM Rave #044",
+      "mood": "Đại tiệc âm nhạc điện tử bãi biển nhiệt đới",
+      "palette": "Sunset Fire",
+      "url": "/images/stars/wallpapers/wallpaper_044.svg"
+    },
+    {
+      "id": 45,
+      "filename": "wallpaper_045.svg",
+      "title": "Underground Indie Rock Arena #045",
+      "mood": "Sân khấu nhạc Rock bùng nổ năng lượng góc phố",
+      "palette": "Deep Space Purple",
+      "url": "/images/stars/wallpapers/wallpaper_045.svg"
+    },
+    {
+      "id": 46,
+      "filename": "wallpaper_046.svg",
+      "title": "Velvet Midnight Jazz Lounge #046",
+      "mood": "Không gian phòng trà Jazz cổ điển ấm cúng",
+      "palette": "Golden Spotlight",
+      "url": "/images/stars/wallpapers/wallpaper_046.svg"
+    },
+    {
+      "id": 47,
+      "filename": "wallpaper_047.svg",
+      "title": "Futuristic Tech & AI Arena #047",
+      "mood": "Hội nghị công nghệ và trình diễn ánh sáng laser tương lai",
+      "palette": "Crimson Rocker",
+      "url": "/images/stars/wallpapers/wallpaper_047.svg"
+    },
+    {
+      "id": 48,
+      "filename": "wallpaper_048.svg",
+      "title": "Galaxy Starlight Amphitheater #048",
+      "mood": "Nhà hát ngoài trời dưới bầu trời dải ngân hà ngập tràn sao",
+      "palette": "Cyan Synthwave",
+      "url": "/images/stars/wallpapers/wallpaper_048.svg"
+    },
+    {
+      "id": 49,
+      "filename": "wallpaper_049.svg",
+      "title": "Golden Grand Symphony Hall #049",
+      "mood": "Khán phòng hòa nhạc hoàng gia mái vòm dát vàng lộng lẫy",
+      "palette": "Velvet Midnight",
+      "url": "/images/stars/wallpapers/wallpaper_049.svg"
+    },
+    {
+      "id": 50,
+      "filename": "wallpaper_050.svg",
+      "title": "Urban Rooftop Sunset Acoustic #050",
+      "mood": "Đêm nhạc mộc trên tầng thượng ngắm hoàng hôn thành phố",
+      "palette": "Platinum Acoustic",
+      "url": "/images/stars/wallpapers/wallpaper_050.svg"
+    },
+    {
+      "id": 51,
+      "filename": "wallpaper_051.svg",
+      "title": "Mega Stadium Live Stage #051",
+      "mood": "Đại nhạc hội Sân vận động 50.000 khán giả",
+      "palette": "Emerald Aurora",
+      "url": "/images/stars/wallpapers/wallpaper_051.svg"
+    },
+    {
+      "id": 52,
+      "filename": "wallpaper_052.svg",
+      "title": "Retro Cyberpunk Neon Grid #052",
+      "mood": "Lễ hội Retrowave ánh neon tím hồng rực rỡ",
+      "palette": "Cyberpunk Neon",
+      "url": "/images/stars/wallpapers/wallpaper_052.svg"
+    },
+    {
+      "id": 53,
+      "filename": "wallpaper_053.svg",
+      "title": "Acoustic Sunset Pine Forest #053",
+      "mood": "Đêm nhạc hoàng hôn đồi thông lãng mạn",
+      "palette": "Electric Indigo",
+      "url": "/images/stars/wallpapers/wallpaper_053.svg"
+    },
+    {
+      "id": 54,
+      "filename": "wallpaper_054.svg",
+      "title": "Tropical Ocean EDM Rave #054",
+      "mood": "Đại tiệc âm nhạc điện tử bãi biển nhiệt đới",
+      "palette": "Sunset Fire",
+      "url": "/images/stars/wallpapers/wallpaper_054.svg"
+    },
+    {
+      "id": 55,
+      "filename": "wallpaper_055.svg",
+      "title": "Underground Indie Rock Arena #055",
+      "mood": "Sân khấu nhạc Rock bùng nổ năng lượng góc phố",
+      "palette": "Deep Space Purple",
+      "url": "/images/stars/wallpapers/wallpaper_055.svg"
+    },
+    {
+      "id": 56,
+      "filename": "wallpaper_056.svg",
+      "title": "Velvet Midnight Jazz Lounge #056",
+      "mood": "Không gian phòng trà Jazz cổ điển ấm cúng",
+      "palette": "Golden Spotlight",
+      "url": "/images/stars/wallpapers/wallpaper_056.svg"
+    },
+    {
+      "id": 57,
+      "filename": "wallpaper_057.svg",
+      "title": "Futuristic Tech & AI Arena #057",
+      "mood": "Hội nghị công nghệ và trình diễn ánh sáng laser tương lai",
+      "palette": "Crimson Rocker",
+      "url": "/images/stars/wallpapers/wallpaper_057.svg"
+    },
+    {
+      "id": 58,
+      "filename": "wallpaper_058.svg",
+      "title": "Galaxy Starlight Amphitheater #058",
+      "mood": "Nhà hát ngoài trời dưới bầu trời dải ngân hà ngập tràn sao",
+      "palette": "Cyan Synthwave",
+      "url": "/images/stars/wallpapers/wallpaper_058.svg"
+    },
+    {
+      "id": 59,
+      "filename": "wallpaper_059.svg",
+      "title": "Golden Grand Symphony Hall #059",
+      "mood": "Khán phòng hòa nhạc hoàng gia mái vòm dát vàng lộng lẫy",
+      "palette": "Velvet Midnight",
+      "url": "/images/stars/wallpapers/wallpaper_059.svg"
+    },
+    {
+      "id": 60,
+      "filename": "wallpaper_060.svg",
+      "title": "Urban Rooftop Sunset Acoustic #060",
+      "mood": "Đêm nhạc mộc trên tầng thượng ngắm hoàng hôn thành phố",
+      "palette": "Platinum Acoustic",
+      "url": "/images/stars/wallpapers/wallpaper_060.svg"
+    },
+    {
+      "id": 61,
+      "filename": "wallpaper_061.svg",
+      "title": "Mega Stadium Live Stage #061",
+      "mood": "Đại nhạc hội Sân vận động 50.000 khán giả",
+      "palette": "Emerald Aurora",
+      "url": "/images/stars/wallpapers/wallpaper_061.svg"
+    },
+    {
+      "id": 62,
+      "filename": "wallpaper_062.svg",
+      "title": "Retro Cyberpunk Neon Grid #062",
+      "mood": "Lễ hội Retrowave ánh neon tím hồng rực rỡ",
+      "palette": "Cyberpunk Neon",
+      "url": "/images/stars/wallpapers/wallpaper_062.svg"
+    },
+    {
+      "id": 63,
+      "filename": "wallpaper_063.svg",
+      "title": "Acoustic Sunset Pine Forest #063",
+      "mood": "Đêm nhạc hoàng hôn đồi thông lãng mạn",
+      "palette": "Electric Indigo",
+      "url": "/images/stars/wallpapers/wallpaper_063.svg"
+    },
+    {
+      "id": 64,
+      "filename": "wallpaper_064.svg",
+      "title": "Tropical Ocean EDM Rave #064",
+      "mood": "Đại tiệc âm nhạc điện tử bãi biển nhiệt đới",
+      "palette": "Sunset Fire",
+      "url": "/images/stars/wallpapers/wallpaper_064.svg"
+    },
+    {
+      "id": 65,
+      "filename": "wallpaper_065.svg",
+      "title": "Underground Indie Rock Arena #065",
+      "mood": "Sân khấu nhạc Rock bùng nổ năng lượng góc phố",
+      "palette": "Deep Space Purple",
+      "url": "/images/stars/wallpapers/wallpaper_065.svg"
+    },
+    {
+      "id": 66,
+      "filename": "wallpaper_066.svg",
+      "title": "Velvet Midnight Jazz Lounge #066",
+      "mood": "Không gian phòng trà Jazz cổ điển ấm cúng",
+      "palette": "Golden Spotlight",
+      "url": "/images/stars/wallpapers/wallpaper_066.svg"
+    },
+    {
+      "id": 67,
+      "filename": "wallpaper_067.svg",
+      "title": "Futuristic Tech & AI Arena #067",
+      "mood": "Hội nghị công nghệ và trình diễn ánh sáng laser tương lai",
+      "palette": "Crimson Rocker",
+      "url": "/images/stars/wallpapers/wallpaper_067.svg"
+    },
+    {
+      "id": 68,
+      "filename": "wallpaper_068.svg",
+      "title": "Galaxy Starlight Amphitheater #068",
+      "mood": "Nhà hát ngoài trời dưới bầu trời dải ngân hà ngập tràn sao",
+      "palette": "Cyan Synthwave",
+      "url": "/images/stars/wallpapers/wallpaper_068.svg"
+    },
+    {
+      "id": 69,
+      "filename": "wallpaper_069.svg",
+      "title": "Golden Grand Symphony Hall #069",
+      "mood": "Khán phòng hòa nhạc hoàng gia mái vòm dát vàng lộng lẫy",
+      "palette": "Velvet Midnight",
+      "url": "/images/stars/wallpapers/wallpaper_069.svg"
+    },
+    {
+      "id": 70,
+      "filename": "wallpaper_070.svg",
+      "title": "Urban Rooftop Sunset Acoustic #070",
+      "mood": "Đêm nhạc mộc trên tầng thượng ngắm hoàng hôn thành phố",
+      "palette": "Platinum Acoustic",
+      "url": "/images/stars/wallpapers/wallpaper_070.svg"
+    },
+    {
+      "id": 71,
+      "filename": "wallpaper_071.svg",
+      "title": "Mega Stadium Live Stage #071",
+      "mood": "Đại nhạc hội Sân vận động 50.000 khán giả",
+      "palette": "Emerald Aurora",
+      "url": "/images/stars/wallpapers/wallpaper_071.svg"
+    },
+    {
+      "id": 72,
+      "filename": "wallpaper_072.svg",
+      "title": "Retro Cyberpunk Neon Grid #072",
+      "mood": "Lễ hội Retrowave ánh neon tím hồng rực rỡ",
+      "palette": "Cyberpunk Neon",
+      "url": "/images/stars/wallpapers/wallpaper_072.svg"
+    },
+    {
+      "id": 73,
+      "filename": "wallpaper_073.svg",
+      "title": "Acoustic Sunset Pine Forest #073",
+      "mood": "Đêm nhạc hoàng hôn đồi thông lãng mạn",
+      "palette": "Electric Indigo",
+      "url": "/images/stars/wallpapers/wallpaper_073.svg"
+    },
+    {
+      "id": 74,
+      "filename": "wallpaper_074.svg",
+      "title": "Tropical Ocean EDM Rave #074",
+      "mood": "Đại tiệc âm nhạc điện tử bãi biển nhiệt đới",
+      "palette": "Sunset Fire",
+      "url": "/images/stars/wallpapers/wallpaper_074.svg"
+    },
+    {
+      "id": 75,
+      "filename": "wallpaper_075.svg",
+      "title": "Underground Indie Rock Arena #075",
+      "mood": "Sân khấu nhạc Rock bùng nổ năng lượng góc phố",
+      "palette": "Deep Space Purple",
+      "url": "/images/stars/wallpapers/wallpaper_075.svg"
+    },
+    {
+      "id": 76,
+      "filename": "wallpaper_076.svg",
+      "title": "Velvet Midnight Jazz Lounge #076",
+      "mood": "Không gian phòng trà Jazz cổ điển ấm cúng",
+      "palette": "Golden Spotlight",
+      "url": "/images/stars/wallpapers/wallpaper_076.svg"
+    },
+    {
+      "id": 77,
+      "filename": "wallpaper_077.svg",
+      "title": "Futuristic Tech & AI Arena #077",
+      "mood": "Hội nghị công nghệ và trình diễn ánh sáng laser tương lai",
+      "palette": "Crimson Rocker",
+      "url": "/images/stars/wallpapers/wallpaper_077.svg"
+    },
+    {
+      "id": 78,
+      "filename": "wallpaper_078.svg",
+      "title": "Galaxy Starlight Amphitheater #078",
+      "mood": "Nhà hát ngoài trời dưới bầu trời dải ngân hà ngập tràn sao",
+      "palette": "Cyan Synthwave",
+      "url": "/images/stars/wallpapers/wallpaper_078.svg"
+    },
+    {
+      "id": 79,
+      "filename": "wallpaper_079.svg",
+      "title": "Golden Grand Symphony Hall #079",
+      "mood": "Khán phòng hòa nhạc hoàng gia mái vòm dát vàng lộng lẫy",
+      "palette": "Velvet Midnight",
+      "url": "/images/stars/wallpapers/wallpaper_079.svg"
+    },
+    {
+      "id": 80,
+      "filename": "wallpaper_080.svg",
+      "title": "Urban Rooftop Sunset Acoustic #080",
+      "mood": "Đêm nhạc mộc trên tầng thượng ngắm hoàng hôn thành phố",
+      "palette": "Platinum Acoustic",
+      "url": "/images/stars/wallpapers/wallpaper_080.svg"
+    },
+    {
+      "id": 81,
+      "filename": "wallpaper_081.svg",
+      "title": "Mega Stadium Live Stage #081",
+      "mood": "Đại nhạc hội Sân vận động 50.000 khán giả",
+      "palette": "Emerald Aurora",
+      "url": "/images/stars/wallpapers/wallpaper_081.svg"
+    },
+    {
+      "id": 82,
+      "filename": "wallpaper_082.svg",
+      "title": "Retro Cyberpunk Neon Grid #082",
+      "mood": "Lễ hội Retrowave ánh neon tím hồng rực rỡ",
+      "palette": "Cyberpunk Neon",
+      "url": "/images/stars/wallpapers/wallpaper_082.svg"
+    },
+    {
+      "id": 83,
+      "filename": "wallpaper_083.svg",
+      "title": "Acoustic Sunset Pine Forest #083",
+      "mood": "Đêm nhạc hoàng hôn đồi thông lãng mạn",
+      "palette": "Electric Indigo",
+      "url": "/images/stars/wallpapers/wallpaper_083.svg"
+    },
+    {
+      "id": 84,
+      "filename": "wallpaper_084.svg",
+      "title": "Tropical Ocean EDM Rave #084",
+      "mood": "Đại tiệc âm nhạc điện tử bãi biển nhiệt đới",
+      "palette": "Sunset Fire",
+      "url": "/images/stars/wallpapers/wallpaper_084.svg"
+    },
+    {
+      "id": 85,
+      "filename": "wallpaper_085.svg",
+      "title": "Underground Indie Rock Arena #085",
+      "mood": "Sân khấu nhạc Rock bùng nổ năng lượng góc phố",
+      "palette": "Deep Space Purple",
+      "url": "/images/stars/wallpapers/wallpaper_085.svg"
+    },
+    {
+      "id": 86,
+      "filename": "wallpaper_086.svg",
+      "title": "Velvet Midnight Jazz Lounge #086",
+      "mood": "Không gian phòng trà Jazz cổ điển ấm cúng",
+      "palette": "Golden Spotlight",
+      "url": "/images/stars/wallpapers/wallpaper_086.svg"
+    },
+    {
+      "id": 87,
+      "filename": "wallpaper_087.svg",
+      "title": "Futuristic Tech & AI Arena #087",
+      "mood": "Hội nghị công nghệ và trình diễn ánh sáng laser tương lai",
+      "palette": "Crimson Rocker",
+      "url": "/images/stars/wallpapers/wallpaper_087.svg"
+    },
+    {
+      "id": 88,
+      "filename": "wallpaper_088.svg",
+      "title": "Galaxy Starlight Amphitheater #088",
+      "mood": "Nhà hát ngoài trời dưới bầu trời dải ngân hà ngập tràn sao",
+      "palette": "Cyan Synthwave",
+      "url": "/images/stars/wallpapers/wallpaper_088.svg"
+    },
+    {
+      "id": 89,
+      "filename": "wallpaper_089.svg",
+      "title": "Golden Grand Symphony Hall #089",
+      "mood": "Khán phòng hòa nhạc hoàng gia mái vòm dát vàng lộng lẫy",
+      "palette": "Velvet Midnight",
+      "url": "/images/stars/wallpapers/wallpaper_089.svg"
+    },
+    {
+      "id": 90,
+      "filename": "wallpaper_090.svg",
+      "title": "Urban Rooftop Sunset Acoustic #090",
+      "mood": "Đêm nhạc mộc trên tầng thượng ngắm hoàng hôn thành phố",
+      "palette": "Platinum Acoustic",
+      "url": "/images/stars/wallpapers/wallpaper_090.svg"
+    },
+    {
+      "id": 91,
+      "filename": "wallpaper_091.svg",
+      "title": "Mega Stadium Live Stage #091",
+      "mood": "Đại nhạc hội Sân vận động 50.000 khán giả",
+      "palette": "Emerald Aurora",
+      "url": "/images/stars/wallpapers/wallpaper_091.svg"
+    },
+    {
+      "id": 92,
+      "filename": "wallpaper_092.svg",
+      "title": "Retro Cyberpunk Neon Grid #092",
+      "mood": "Lễ hội Retrowave ánh neon tím hồng rực rỡ",
+      "palette": "Cyberpunk Neon",
+      "url": "/images/stars/wallpapers/wallpaper_092.svg"
+    },
+    {
+      "id": 93,
+      "filename": "wallpaper_093.svg",
+      "title": "Acoustic Sunset Pine Forest #093",
+      "mood": "Đêm nhạc hoàng hôn đồi thông lãng mạn",
+      "palette": "Electric Indigo",
+      "url": "/images/stars/wallpapers/wallpaper_093.svg"
+    },
+    {
+      "id": 94,
+      "filename": "wallpaper_094.svg",
+      "title": "Tropical Ocean EDM Rave #094",
+      "mood": "Đại tiệc âm nhạc điện tử bãi biển nhiệt đới",
+      "palette": "Sunset Fire",
+      "url": "/images/stars/wallpapers/wallpaper_094.svg"
+    },
+    {
+      "id": 95,
+      "filename": "wallpaper_095.svg",
+      "title": "Underground Indie Rock Arena #095",
+      "mood": "Sân khấu nhạc Rock bùng nổ năng lượng góc phố",
+      "palette": "Deep Space Purple",
+      "url": "/images/stars/wallpapers/wallpaper_095.svg"
+    },
+    {
+      "id": 96,
+      "filename": "wallpaper_096.svg",
+      "title": "Velvet Midnight Jazz Lounge #096",
+      "mood": "Không gian phòng trà Jazz cổ điển ấm cúng",
+      "palette": "Golden Spotlight",
+      "url": "/images/stars/wallpapers/wallpaper_096.svg"
+    },
+    {
+      "id": 97,
+      "filename": "wallpaper_097.svg",
+      "title": "Futuristic Tech & AI Arena #097",
+      "mood": "Hội nghị công nghệ và trình diễn ánh sáng laser tương lai",
+      "palette": "Crimson Rocker",
+      "url": "/images/stars/wallpapers/wallpaper_097.svg"
+    },
+    {
+      "id": 98,
+      "filename": "wallpaper_098.svg",
+      "title": "Galaxy Starlight Amphitheater #098",
+      "mood": "Nhà hát ngoài trời dưới bầu trời dải ngân hà ngập tràn sao",
+      "palette": "Cyan Synthwave",
+      "url": "/images/stars/wallpapers/wallpaper_098.svg"
+    },
+    {
+      "id": 99,
+      "filename": "wallpaper_099.svg",
+      "title": "Golden Grand Symphony Hall #099",
+      "mood": "Khán phòng hòa nhạc hoàng gia mái vòm dát vàng lộng lẫy",
+      "palette": "Velvet Midnight",
+      "url": "/images/stars/wallpapers/wallpaper_099.svg"
+    },
+    {
+      "id": 100,
+      "filename": "wallpaper_100.svg",
+      "title": "Urban Rooftop Sunset Acoustic #100",
+      "mood": "Đêm nhạc mộc trên tầng thượng ngắm hoàng hôn thành phố",
+      "palette": "Platinum Acoustic",
+      "url": "/images/stars/wallpapers/wallpaper_100.svg"
+    }
+  ]
+}

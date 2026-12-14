@@ -3,9 +3,10 @@ import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
-import { money, startingPrice, eventCoverImage, EVENT_CATEGORIES, SUPABASE_DEFAULT_EVENT_COVER, eventStart, formatDate, plainText, toneClass } from '../utils/display';
-import { matchesSearchTokens, matchesEventProvince, eventProvinceLabel } from '../utils/location';
-import { HighlightText } from '../components/common/HighlightText';
+import { useToast } from '../context/ToastContext';
+import { money, startingPrice, eventCoverImage, EVENT_CATEGORIES, SUPABASE_DEFAULT_EVENT_COVER, plainText } from '../utils/display';
+import { matchesSearchTokens, matchesEventProvince } from '../utils/location';
+import { EventCard } from '../components/common/EventCard';
 import SliderSection, { EventSliderCard } from '../components/SliderSection';
 import CategoryScrollNav from '../components/common/CategoryScrollNav';
 import { SearchableProvinceSelect } from '../components/common/SearchableProvinceSelect';
@@ -57,30 +58,20 @@ export const HomePage = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { t } = useLanguage();
+  const toast = useToast();
   const [events, setEvents] = useState([]);
   const [recommendations, setRecommendations] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
 
   // Filters & State
   const [search, setSearch] = useState('');
-  const [upcomingTab, setUpcomingTab] = useState('coming_soon'); // 'coming_soon' | 'newly_opened'
 
   const [userProvince, setUserProvince] = useState(() => {
     return localStorage.getItem('tf_user_province') || 'ALL';
   });
 
-  const [notificationState, setNotificationState] = useState(null); // toast message
-
-  const showToast = (message) => {
-    setNotificationState(message);
-    setTimeout(() => {
-      setNotificationState(null);
-    }, 2500);
-  };
-
   const handleNotifyMe = (event) => {
-    showToast(`Đã đăng ký nhắc nhở mở bán cho "${event?.title || 'sự kiện'}"!`);
+    toast.success(`Đã đăng ký nhắc nhở mở bán cho "${event?.title || 'sự kiện'}"!`);
   };
 
   // Save selected province to localStorage
@@ -94,70 +85,69 @@ export const HomePage = () => {
 
   useEffect(() => {
     let isMounted = true;
-    const loadData = async () => {
+    const loadEvents = async () => {
       try {
-        const [eventsRes, recsRes] = await Promise.allSettled([
-          api.events.list(),
-          api.events.getRecommendations ? api.events.getRecommendations() : api.get('/events/recommendations'),
-        ]);
-
+        const eventsRes = await api.events.list();
         if (isMounted) {
-          const loadedEvents = eventsRes.status === 'fulfilled' ? (eventsRes.value?.events || eventsRes.value || []) : [];
-          setEvents(loadedEvents);
-
-          if (recsRes.status === 'fulfilled' && recsRes.value?.recommendations?.length > 0) {
-            setRecommendations(recsRes.value.recommendations);
-          } else if (loadedEvents.length > 0) {
-            // Intelligent hybrid fallback: pick featured / top rated events
-            setRecommendations(loadedEvents.slice(0, 6));
-          }
+          setEvents(eventsRes?.events || eventsRes || []);
         }
-      } catch (err) {
-        if (isMounted) setError(err.message);
+      } catch {
+        // Ignore; handled by empty state
       } finally {
         if (isMounted) setLoading(false);
       }
     };
 
-    loadData();
+    loadEvents();
     return () => { isMounted = false; };
   }, []);
+
+  useEffect(() => {
+    let isMounted = true;
+    const loadCollaborativeRecommendations = async () => {
+      try {
+        const recsRes = await api.events.getRecommendations({
+          mode: 'collaborative',
+          province: userProvince && userProvince !== 'ALL' ? userProvince : undefined,
+          limit: 8,
+        });
+        if (isMounted && recsRes?.recommendations?.length > 0) {
+          setRecommendations(recsRes.recommendations);
+        }
+      } catch {
+        // Fallback handled via displayedRecommendations
+      }
+    };
+
+    loadCollaborativeRecommendations();
+    return () => { isMounted = false; };
+  }, [user?.id, userProvince]);
+
+  const displayedRecommendations = useMemo(() => {
+    if (recommendations.length > 0) return recommendations;
+    return events.slice(0, 6);
+  }, [recommendations, events]);
 
   const categories = EVENT_CATEGORIES;
 
   // Derived datasets for specialized sliders (UI-05: real sorting & time-based filtering)
   const upcomingEvents = useMemo(() => {
     const now = Date.now();
-    if (upcomingTab === 'coming_soon') {
-      return events
-        .filter((e) => {
-          const st = new Date(e.start_date || e.starts_at || 0).getTime();
-          const et = new Date(e.end_date || e.ends_at || 0).getTime();
-          // Exclude ended events
-          if (!isNaN(et) && et > 0 && et <= now) return false;
-          return !isNaN(st) && st >= now;
-        })
-        .sort((a, b) => {
-          const da = new Date(a.start_date || a.starts_at || 0).getTime();
-          const db = new Date(b.start_date || b.starts_at || 0).getTime();
-          return da - db;
-        })
-        .slice(0, 8);
-    } else {
-      return events
-        .filter((e) => {
-          const et = new Date(e.end_date || e.ends_at || 0).getTime();
-          if (!isNaN(et) && et > 0 && et <= now) return false;
-          return e.status === 'LIVE' || e.status === 'PUBLISHED' || !e.status;
-        })
-        .sort((a, b) => {
-          const da = new Date(a.sale_start_date || a.created_at || a.start_date || 0).getTime();
-          const db = new Date(b.sale_start_date || b.created_at || b.start_date || 0).getTime();
-          return db - da;
-        })
-        .slice(0, 8);
-    }
-  }, [events, upcomingTab]);
+    return events
+      .filter((e) => {
+        const st = new Date(e.start_date || e.starts_at || 0).getTime();
+        const et = new Date(e.end_date || e.ends_at || 0).getTime();
+        // Exclude ended events
+        if (!isNaN(et) && et > 0 && et <= now) return false;
+        return !isNaN(st) && st >= now;
+      })
+      .sort((a, b) => {
+        const da = new Date(a.start_date || a.starts_at || 0).getTime();
+        const db = new Date(b.start_date || b.starts_at || 0).getTime();
+        return da - db;
+      })
+      .slice(0, 8);
+  }, [events]);
 
   const musicEvents = useMemo(() => {
     return events.filter((e) => e.category && e.category.toLowerCase().includes('music')).slice(0, 6);
@@ -165,10 +155,6 @@ export const HomePage = () => {
 
   const theaterEvents = useMemo(() => {
     return events.filter((e) => e.category && (e.category.toLowerCase().includes('design') || e.category.toLowerCase().includes('film') || e.category.toLowerCase().includes('community'))).slice(0, 6);
-  }, [events]);
-
-  const workshopEvents = useMemo(() => {
-    return events.filter((e) => e.category && (e.category.toLowerCase().includes('tech') || e.category.toLowerCase().includes('business'))).slice(0, 6);
   }, [events]);
 
   const liveSearchResults = useMemo(() => {
@@ -212,13 +198,6 @@ export const HomePage = () => {
     <div className="home-container">
       {/* Accessible Document Heading Level 1 (UI-003) */}
       <h1 className="sr-only">Ticketflow — Nền Tảng Đặt Vé &amp; Quản Lý Sự Kiện Trực Tuyến</h1>
-
-      {/* Toast Notification (UI-24: Accessible toast with status role & aria-live) */}
-      {notificationState && (
-        <div className="toast-floating flex items-center gap-sm" role="status" aria-live="polite">
-          <span>{notificationState}</span>
-        </div>
-      )}
 
       {/* Quick Search & Location Bar */}
       <form onSubmit={handleSearchSubmit} className="hero-search-wrapper mb-175" role="search" aria-label="Tìm kiếm sự kiện">
@@ -311,7 +290,7 @@ export const HomePage = () => {
               </button>
               <Link
                 to={`/events?search=${encodeURIComponent(search.trim())}${userProvince && userProvince !== 'ALL' ? `&province=${encodeURIComponent(userProvince)}` : ''}`}
-                className="btn btn-outline btn-sm"
+                className="btn btn-secondary btn-sm"
               >
                 Lọc nâng cao →
               </Link>
@@ -320,12 +299,9 @@ export const HomePage = () => {
 
           {liveSearchResults.length === 0 ? (
             <div className="card empty-state p-xl text-center">
-              <h3 className="text-lg font-bold mb-1">
+              <h3 className="text-lg font-bold mb-3">
                 Không tìm thấy sự kiện phù hợp{userProvince && userProvince !== 'ALL' ? ` tại ${userProvince}` : ''}
               </h3>
-              <p className="muted text-sm mb-3">
-                Thử chuyển khu vực sang &ldquo;Toàn quốc&rdquo; hoặc nhập từ khóa ngắn hơn (tên sự kiện, thể loại, thành phố...).
-              </p>
               <div className="flex justify-center gap-2 flex-wrap">
                 {userProvince && userProvince !== 'ALL' && (
                   <button
@@ -339,85 +315,38 @@ export const HomePage = () => {
                 <button type="button" className="btn btn-secondary btn-sm" onClick={() => setSearch('')}>
                   Quay lại trang chủ
                 </button>
-                <Link to="/events" className="btn btn-outline btn-sm">
+                <Link to="/events" className="btn btn-secondary btn-sm">
                   Xem tất cả sự kiện
                 </Link>
               </div>
             </div>
           ) : (
             <div className="grid-cards">
-              {liveSearchResults.slice(0, 12).map((ev) => {
-                const from = startingPrice(ev.ticket_tiers || ev.tiers);
-                const snippet = plainText(ev.description);
-                return (
-                  <article key={`home-search-${ev.id}`} className="event-card">
-                    <div className={`event-cover ${toneClass(ev.category)}`}>
-                      <img
-                        src={eventCoverImage(ev)}
-                        alt={ev.title}
-                        loading="lazy"
-                        onError={(e) => {
-                          e.currentTarget.onerror = null;
-                          e.currentTarget.src = SUPABASE_DEFAULT_EVENT_COVER;
-                        }}
-                      />
-                    </div>
-                    <div className="event-card-body">
-                      <div className="meta-row flex items-center gap-1.5 text-xs text-muted">
-                        <span className="font-semibold text-primary">
-                          <HighlightText text={ev.category || 'Sự kiện'} query={search} />
-                        </span>
-                        <span>•</span>
-                        <span>{formatDate(eventStart(ev))}</span>
-                        {eventProvinceLabel(ev) && (
-                          <>
-                            <span>•</span>
-                            <span className="truncate">
-                              <HighlightText text={eventProvinceLabel(ev)} query={search} />
-                            </span>
-                          </>
-                        )}
-                      </div>
-                      <h3 className="event-title">
-                        <Link to={`/events/${ev.id}`}>
-                          <HighlightText text={ev.title} query={search} />
-                        </Link>
-                      </h3>
-                      <p className="event-excerpt">
-                        <HighlightText
-                          text={
-                            snippet
-                              ? (snippet.length > 185 ? `${snippet.slice(0, 185).trim()}...` : snippet)
-                              : 'Khám phá thông tin chi tiết, lịch trình và hạng vé chính thức của sự kiện.'
-                          }
-                          query={search}
-                        />
-                      </p>
-                      <div className="card-actions flex items-center justify-between gap-2 mt-auto pt-2">
-                        <span className="font-bold text-sm text-primary whitespace-nowrap">
-                          {from === null ? 'Đang cập nhật' : from === 0 ? 'Miễn phí' : `Từ ${money(from)}`}
-                        </span>
-                        <Link to={`/events/${ev.id}`} className="btn btn-primary btn-sm inline-flex items-center gap-1 whitespace-nowrap">
-                          <span>Xem vé &amp; Chi tiết</span>
-                          <Icon name="arrow-right" size="xs" ariaHidden />
-                        </Link>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
+              {liveSearchResults.slice(0, 12).map((ev) => (
+                <EventCard
+                  key={`home-search-${ev.id}`}
+                  event={ev}
+                  searchQuery={search}
+                  HeadingTag="h3"
+                />
+              ))}
             </div>
           )}
         </section>
       )}
 
       {/* ====================================================================
-          PHẦN 1: GỢI Ý (SỰ KIỆN NỔI BẬT)
+          PHẦN 1: GỢI Ý (LỌC CỘNG TÁC - COLLABORATIVE FILTERING)
           ==================================================================== */}
-      {!isLiveSearching && recommendations.length > 0 && (
+      {!isLiveSearching && displayedRecommendations.length > 0 && (
         <SliderSection
           id="section-recommendations"
           title="Gợi ý sự kiện"
+          subtitle={
+            user
+              ? 'Gợi ý cá nhân hóa bằng lọc cộng tác từ sự kiện bạn và cộng đồng cùng quan tâm'
+              : 'Gợi ý theo hành vi quan tâm và đặt vé của cộng đồng người dùng'
+          }
           cardBasis="default"
           actionButton={
             <Link to="/events" className="tkb-view-all-link flex items-center gap-1">
@@ -426,7 +355,7 @@ export const HomePage = () => {
             </Link>
           }
         >
-          {recommendations.map((event) => (
+          {displayedRecommendations.map((event) => (
             <EventSliderCard
               key={`rec-slide-${event.id}`}
               event={event}
@@ -438,7 +367,7 @@ export const HomePage = () => {
       )}
 
       {/* Clean Empty State when no events exist (UI-20: Contextual CTA based on user role) */}
-      {events.length === 0 && (
+      {!loading && events.length === 0 && (
         <section className="card empty-state-card">
           <h2 className="empty-state-card-heading">
             Chưa có sự kiện nào
@@ -464,24 +393,6 @@ export const HomePage = () => {
         id="section-upcoming"
         title="Sự kiện sắp diễn ra"
         cardBasis="portrait"
-        actionButton={
-          <div className="tkb-tabs">
-            <button
-              type="button"
-              className={`tkb-tab-btn ${upcomingTab === 'coming_soon' ? 'active' : ''}`}
-              onClick={() => setUpcomingTab('coming_soon')}
-            >
-              {t('home.upcoming_heading', 'Sắp diễn ra')}
-            </button>
-            <button
-              type="button"
-              className={`tkb-tab-btn ${upcomingTab === 'newly_opened' ? 'active' : ''}`}
-              onClick={() => setUpcomingTab('newly_opened')}
-            >
-              {t('home.featured_heading', 'Mới mở bán')}
-            </button>
-          </div>
-        }
       >
         {upcomingEvents.length > 0 ? upcomingEvents.map((event) => {            const from = startingPrice(event.ticket_tiers || event.tiers);
             const countdownText = computeEventCountdown(event.start_date || event.starts_at, event.end_date || event.ends_at);
@@ -512,7 +423,7 @@ export const HomePage = () => {
 
                 <div className="tkb-portrait-content">
                   <div className="tkb-countdown-tag">
-                    {upcomingTab === 'coming_soon' ? countdownText : 'Đang mở bán'}
+                    {countdownText}
                   </div>
                   <h3 className="tkb-portrait-title">
                     <span className="text-white">

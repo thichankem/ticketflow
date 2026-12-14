@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    <!-- Background Linear Gradient -->
+    <linearGradient id="bg_grad_86" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#422006" />
+      <stop offset="60%" stop-color="#1C0F02" />
+      <stop offset="100%" stop-color="#0A0501" />
+    </linearGradient>
+
+    <!-- Ring Accent Radial Gradient -->
+    <radialGradient id="ring_grad_86" cx="50%" cy="50%" r="50%">
+      <stop offset="70%" stop-color="#EAB308" stop-opacity="0" />
+      <stop offset="95%" stop-color="#EAB308" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#FEF08A" stop-opacity="1" />
+    </radialGradient>
+
+    <!-- Glowing Filter -->
+    <filter id="glow_86" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Base Canvas -->
+  <rect width="500" height="500" rx="36" fill="url(#bg_grad_86)" />
+
+  <!-- Outer Stylized Radial Border -->
+  <circle cx="250" cy="240" r="195" fill="none" stroke="#EAB308" stroke-width="4" opacity="0.35" />
+  <circle cx="250" cy="240" r="215" fill="none" stroke="#FEF08A" stroke-width="2" stroke-dasharray="12,8" opacity="0.6" />
+
+  <!-- Dynamic Center Character Art -->
+  
+        <!-- Acoustic Guitar & Pine Sunset -->
+        <g transform="translate(250, 240)">
+            <!-- Sunset disc -->
+            <circle cx="0" cy="-20" r="85" fill="#D97706" opacity="0.8" />
+            <!-- Pine trees silhouette -->
+            <polygon points="-80,40 -65,-10 -50,40" fill="#0A0501" />
+            <polygon points="-50,40 -35,-25 -20,40" fill="#1C0F02" />
+            <polygon points="50,40 65,-10 80,40" fill="#0A0501" />
+            <polygon points="20,40 35,-25 50,40" fill="#1C0F02" />
+            <!-- Acoustic Guitar Silhouette -->
+            <path d="M-35,65 C-55,40 -50,0 -20,-15 C-12,-20 12,-20 20,-15 C50,0 55,40 35,65 C20,80 -20,80 -35,65 Z" fill="#EAB308" stroke="#FEF08A" stroke-width="3" />
+            <circle cx="0" cy="25" r="16" fill="#0A0501" stroke="#FEF08A" stroke-width="2" />
+            <!-- Acoustic Neck -->
+            <rect x="-6" y="-80" width="12" height="70" rx="3" fill="#334155" stroke="#FEF08A" stroke-width="2" />
+        </g>
+        
+
+  <!-- Lower Banner Ribbon & Identity Tag -->
+  <g transform="translate(250, 435)">
+    <rect x="-150" y="-24" width="300" height="42" rx="21" fill="#1C0F02" stroke="#FEF08A" stroke-width="2.5" />
+    <text x="0" y="3" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">
+      STAR-086 • ACOUSTIC FOLK BARD
+    </text>
+  </g>
+
+  <!-- Verified Icon Badge at Top-Right -->
+  <g transform="translate(425, 65)">
+    <circle cx="0" cy="0" r="20" fill="#10B981" stroke="#FFFFFF" stroke-width="3" />
+    <path d="M-7,-1 L-2,5 L8,-6" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

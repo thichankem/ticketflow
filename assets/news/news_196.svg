@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-196" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f090b" />
+      <stop offset="50%" stop-color="#361014" />
+      <stop offset="100%" stop-color="#120406" />
+    </linearGradient>
+    <radialGradient id="glow-196" cx="72%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.35" />
+      <stop offset="60%" stop-color="#10b981" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#1f090b" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="jade-196" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6ee7b7" />
+      <stop offset="50%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="gold-196" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <filter id="shadow-196" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bg-196)" />
+  <rect width="1200" height="675" fill="url(#glow-196)" />
+
+  <!-- Tang Dynasty Silk Scrolls & Jade Bi Vessel (Right) -->
+  <g transform="translate(660, 45)" filter="url(#shadow-196)">
+    <!-- Silk Road Caravan Mountain Horizon in Background -->
+    <path d="M 20,440 L 120,380 L 180,410 L 260,350 L 340,420 L 420,370 L 480,440" fill="none" stroke="#b91c1c" stroke-width="2" opacity="0.4" />
+
+    <!-- Imperial Tang Dynasty Silk Scroll & Jade Disc -->
+    <g transform="translate(130, 110)">
+      <!-- Tang Jade Bi Disc (Ritual Heaven Wheel) -->
+      <circle cx="110" cy="110" r="95" fill="url(#jade-196)" opacity="0.9" />
+      <circle cx="110" cy="110" r="35" fill="#1f090b" stroke="url(#gold-196)" stroke-width="3" />
+
+      <!-- Carved Cloud & Dragon Wave Pattern on Jade -->
+      <path d="M 50,110 C 60,80 80,70 110,70" fill="none" stroke="#a7f3d0" stroke-width="2" stroke-dasharray="4 4" />
+      <path d="M 110,150 C 140,150 160,140 170,110" fill="none" stroke="#a7f3d0" stroke-width="2" stroke-dasharray="4 4" />
+
+      <!-- Flowing Imperial Red Silk Ribbons -->
+      <path d="M -20,220 C 40,160 180,240 240,180" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round" />
+      <path d="M 0,250 C 60,190 200,270 260,210" fill="none" stroke="url(#gold-196)" stroke-width="3" stroke-linecap="round" />
+
+      <!-- Ceramic Vase Silhouette Base -->
+      <path d="M 70,270 L 80,250 C 60,230 65,200 90,190 L 130,190 C 155,200 160,230 140,250 L 150,270 Z" fill="#7f1d1d" stroke="url(#gold-196)" stroke-width="2" />
+    </g>
+
+    <!-- Golden Lantern Sparks & Kyoto Moon -->
+    <circle cx="390" cy="100" r="28" fill="#fef08a" opacity="0.4" />
+    <circle cx="390" cy="100" r="24" stroke="#f59e0b" stroke-width="1.5" fill="none" />
+    <g fill="#fde047">
+      <circle cx="100" cy="90" r="4" />
+      <circle cx="370" cy="280" r="3.5" />
+    </g>
+  </g>
+
+  <!-- Editorial Info & Headline Block (Left) -->
+  <g transform="translate(80, 80)">
+    <!-- Badge -->
+    <g>
+      <rect width="210" height="36" rx="18" fill="#450a0a" stroke="#ef4444" stroke-width="1.5" />
+      <circle cx="22" cy="18" r="5" fill="#ef4444" />
+      <text x="36" y="23" fill="#fef2f2" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2">ASIAN HERITAGE</text>
+    </g>
+
+    <!-- Sub-tag -->
+    <text x="0" y="80" fill="#f87171" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" letter-spacing="3">IMPERIAL SILK ROAD TREASURES</text>
+
+    <!-- Headline -->
+    <text x="0" y="150" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" filter="url(#shadow-196)">
+      <tspan x="0" dy="0">Silk Road Crossroads:</tspan>
+      <tspan x="0" dy="54">Rare Tang Dynasty Silk &amp;</tspan>
+      <tspan x="0" dy="54" fill="url(#jade-196)">Imperial Jade Treasures</tspan>
+    </text>
+
+    <!-- Synopsis -->
+    <text x="0" y="340" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="400">
+      <tspan x="0" dy="0">Kyoto National Museum stages historic cultural exchange survey</tspan>
+      <tspan x="0" dy="28">chronicling trade routes, maritime spice trails, and dynastic craft.</tspan>
+    </text>
+
+    <!-- Footer Metadata -->
+    <g transform="translate(0, 420)">
+      <line x1="0" y1="0" x2="480" y2="0" stroke="#334155" stroke-width="1" opacity="0.6" />
+      <circle cx="10" cy="30" r="4" fill="#ef4444" />
+      <text x="24" y="34" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1">4 MIN READ • HERITAGE CHRONICLE KYOTO</text>
+    </g>
+  </g>
+</svg>

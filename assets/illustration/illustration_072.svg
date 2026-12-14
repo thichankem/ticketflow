@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Modern Geometric Sculpture Displayed on Museum Pedestal">
+  <defs>
+    <linearGradient id="bg_072" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="spotlight_072" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#14b8a6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pedestal_072" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <linearGradient id="facet_cyan_072" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="30%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#0e7490"/>
+    </linearGradient>
+    <linearGradient id="facet_gold_072" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="45%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="facet_rose_072" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fda4af"/>
+      <stop offset="45%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#881337"/>
+    </linearGradient>
+    <filter id="glow_072" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Museum Room Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_072)"/>
+  <!-- Architectural Wall Panels -->
+  <rect x="70" y="90" width="660" height="530" fill="none" stroke="#1e293b" stroke-width="2" opacity="0.6"/>
+  <line x1="0" y1="620" x2="800" y2="620" stroke="#14b8a6" stroke-width="2" opacity="0.4"/>
+  <rect x="0" y="620" width="800" height="180" fill="#021b1a" opacity="0.65"/>
+
+  <!-- Ceiling Track Light & Spotlight Cone -->
+  <rect x="340" y="24" width="120" height="14" rx="6" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+  <circle cx="400" cy="40" r="8" fill="#ffffff" filter="url(#glow_072)"/>
+  <polygon points="380,42 420,42 590,620 210,620" fill="url(#spotlight_072)"/>
+
+  <!-- Floor Spotlight Pool -->
+  <ellipse cx="400" cy="695" rx="190" ry="32" fill="#06b6d4" opacity="0.18" filter="url(#glow_072)"/>
+
+  <!-- Museum Pedestal -->
+  <g>
+    <!-- Pedestal Shadow -->
+    <ellipse cx="400" cy="692" rx="135" ry="20" fill="#020617" opacity="0.9"/>
+    <!-- Main Column -->
+    <polygon points="315,445 485,445 495,685 305,685" fill="url(#pedestal_072)" stroke="#14b8a6" stroke-width="2"/>
+    <!-- Pedestal Top Surface -->
+    <polygon points="295,432 505,432 485,445 315,445" fill="#334155" stroke="#06b6d4" stroke-width="1.5"/>
+    <!-- Pedestal Front Trim -->
+    <line x1="400" y1="445" x2="400" y2="685" stroke="#06b6d4" stroke-width="1" opacity="0.3"/>
+    <!-- Exhibition Brass Plaque -->
+    <rect x="352" y="485" width="96" height="42" rx="4" fill="#0a051b" stroke="url(#facet_gold_072)" stroke-width="2"/>
+    <line x1="368" y1="500" x2="432" y2="500" stroke="#fbbf24" stroke-width="2.5"/>
+    <line x1="376" y1="512" x2="424" y2="512" stroke="#14b8a6" stroke-width="1.5"/>
+  </g>
+
+  <!-- Modern Geometric Sculpture (Interlocking Polyhedra & Floating Ring) -->
+  <g transform="translate(400, 300)">
+    <!-- Base Mounting Block -->
+    <polygon points="-55,132 55,132 40,112 -40,112" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+    <!-- Orbiting Halo Ring -->
+    <ellipse cx="0" cy="-20" rx="115" ry="38" transform="rotate(-22)" fill="none" stroke="#06b6d4" stroke-width="4" filter="url(#glow_072)"/>
+    <ellipse cx="0" cy="-20" rx="115" ry="38" transform="rotate(-22)" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.8"/>
+
+    <!-- Lower Cantilevered Prism -->
+    <polygon points="-60,112 0,10 60,112" fill="url(#facet_rose_072)" stroke="#ffffff" stroke-width="1.5"/>
+    <polygon points="0,10 60,112 85,78 24,-12" fill="#9f1239" stroke="#f43f5e" stroke-width="1.5"/>
+
+    <!-- Central Faceted Polyhedron -->
+    <polygon points="0,-135 -72,-25 0,25" fill="url(#facet_cyan_072)" stroke="#ffffff" stroke-width="1.5"/>
+    <polygon points="0,-135 72,-25 0,25" fill="#14b8a6" stroke="#ffffff" stroke-width="1.5"/>
+    <polygon points="-72,-25 0,25 -35,80" fill="#0e7490" stroke="#06b6d4" stroke-width="1.5"/>
+    <polygon points="72,-25 0,25 35,80" fill="url(#facet_gold_072)" stroke="#ffffff" stroke-width="1.5"/>
+    <polygon points="-35,80 0,25 35,80" fill="#fbbf24" opacity="0.9" stroke="#ffffff" stroke-width="1.5"/>
+
+    <!-- Top Floating Diamond Accent -->
+    <polygon points="0,-172 22,-145 0,-118 -22,-145" fill="url(#facet_gold_072)" stroke="#ffffff" stroke-width="2" filter="url(#glow_072)"/>
+  </g>
+
+  <!-- Museum Stanchion Barrier Foreground -->
+  <g stroke="#fbbf24" stroke-width="3">
+    <line x1="170" y1="610" x2="170" y2="710"/>
+    <line x1="630" y1="610" x2="630" y2="710"/>
+    <circle cx="170" cy="605" r="7" fill="#fbbf24"/>
+    <circle cx="630" cy="605" r="7" fill="#fbbf24"/>
+    <ellipse cx="170" cy="712" rx="20" ry="6" fill="#fbbf24"/>
+    <ellipse cx="630" cy="712" rx="20" ry="6" fill="#fbbf24"/>
+    <path d="M 170 622 Q 400 660, 630 622" fill="none" stroke="#f43f5e" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

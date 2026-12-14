@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b105-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a192f" />
+      <stop offset="50%" stop-color="#172554" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+    <linearGradient id="b105-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+    <linearGradient id="b105-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#22d3ee" />
+    </linearGradient>
+    <filter id="b105-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b105-bg)" />
+
+  <!-- Neural Enterprise Matrix Vector -->
+  <g opacity="0.25" transform="translate(690, 40)">
+    <!-- Neural Layers -->
+    <!-- Input layer -->
+    <circle cx="160" cy="80" r="8" fill="#6366f1" />
+    <circle cx="160" cy="160" r="8" fill="#6366f1" />
+    <circle cx="160" cy="240" r="8" fill="#6366f1" />
+    <circle cx="160" cy="320" r="8" fill="#6366f1" />
+    <!-- Hidden layer 1 -->
+    <circle cx="280" cy="110" r="9" fill="#06b6d4" />
+    <circle cx="280" cy="190" r="9" fill="#06b6d4" />
+    <circle cx="280" cy="270" r="9" fill="#06b6d4" />
+    <!-- Hidden layer 2 -->
+    <circle cx="390" cy="140" r="10" fill="#818cf8" />
+    <circle cx="390" cy="230" r="10" fill="#818cf8" />
+    <!-- Output layer -->
+    <circle cx="490" cy="185" r="12" fill="#22d3ee" stroke="#ffffff" stroke-width="2" />
+    <!-- Synapse connections -->
+    <line x1="160" y1="80" x2="280" y2="110" stroke="#6366f1" stroke-width="1.5" />
+    <line x1="160" y1="80" x2="280" y2="190" stroke="#6366f1" stroke-width="1.2" />
+    <line x1="160" y1="160" x2="280" y2="110" stroke="#6366f1" stroke-width="1.2" />
+    <line x1="160" y1="160" x2="280" y2="190" stroke="#6366f1" stroke-width="1.5" />
+    <line x1="160" y1="160" x2="280" y2="270" stroke="#6366f1" stroke-width="1.2" />
+    <line x1="160" y1="240" x2="280" y2="190" stroke="#6366f1" stroke-width="1.2" />
+    <line x1="160" y1="240" x2="280" y2="270" stroke="#6366f1" stroke-width="1.5" />
+    <line x1="160" y1="320" x2="280" y2="270" stroke="#6366f1" stroke-width="1.5" />
+    <!-- Layer 2 to 3 -->
+    <line x1="280" y1="110" x2="390" y2="140" stroke="#06b6d4" stroke-width="1.5" />
+    <line x1="280" y1="110" x2="390" y2="230" stroke="#06b6d4" stroke-width="1.2" />
+    <line x1="280" y1="190" x2="390" y2="140" stroke="#06b6d4" stroke-width="1.5" />
+    <line x1="280" y1="190" x2="390" y2="230" stroke="#06b6d4" stroke-width="1.5" />
+    <line x1="280" y1="270" x2="390" y2="140" stroke="#06b6d4" stroke-width="1.2" />
+    <line x1="280" y1="270" x2="390" y2="230" stroke="#06b6d4" stroke-width="1.5" />
+    <!-- Layer 3 to output -->
+    <line x1="390" y1="140" x2="490" y2="185" stroke="#818cf8" stroke-width="2" />
+    <line x1="390" y1="230" x2="490" y2="185" stroke="#818cf8" stroke-width="2" />
+  </g>
+
+  <!-- Category Pill Badge -->
+  <g transform="translate(80, 55)">
+    <rect width="210" height="32" rx="16" fill="#131b3e" stroke="url(#b105-accent)" stroke-width="1.5" />
+    <circle cx="20" cy="16" r="5" fill="#6366f1" />
+    <text x="34" y="21" fill="#c7d2fe" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">LEADERSHIP CONGRESS</text>
+  </g>
+
+  <!-- Typography Hierarchy -->
+  <text x="80" y="145" fill="#ffffff" font-family="system-ui, sans-serif" font-size="40" font-weight="800" filter="url(#b105-shadow)">
+    Enterprise AI Leadership Congress
+  </text>
+  <text x="80" y="190" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="18" font-weight="400">
+    Executive Strategies for Deploying Generative AI at Fortune 500 Scale
+  </text>
+
+  <!-- Metadata Badges -->
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      📅 OCT 28-29, 2026   📍 Javits Center, New York, NY
+    </text>
+  </g>
+
+  <!-- CTA & Pricing -->
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b105-accent)" />
+    <text x="95" y="29" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle">
+      BOOK TICKETS
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="130" height="46" rx="8" fill="#131b3e" stroke="#312e81" stroke-width="1" />
+    <text x="65" y="20" fill="#64748b" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">FROM</text>
+    <text x="65" y="37" fill="#818cf8" font-family="system-ui, sans-serif" font-size="15" font-weight="700" text-anchor="middle">$1,150</text>
+  </g>
+
+  <!-- TicketFlow Branding -->
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#131b3e" stroke="#312e81" stroke-width="1" />
+    <text x="0" y="16" fill="#c7d2fe" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">
+      TICKETFLOW
+    </text>
+  </g>
+</svg>

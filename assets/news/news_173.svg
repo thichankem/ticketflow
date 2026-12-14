@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-173" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09182b" />
+      <stop offset="50%" stop-color="#142c47" />
+      <stop offset="100%" stop-color="#050d18" />
+    </linearGradient>
+    <radialGradient id="glow-173" cx="72%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35" />
+      <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#09182b" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ice-173" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e0f2fe" />
+      <stop offset="50%" stop-color="#7dd3fc" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="warm-173" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <filter id="shadow-173" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bg-173)" />
+  <rect width="1200" height="675" fill="url(#glow-173)" />
+
+  <!-- Utah Snowy Mountain Peaks & Indie Film Reel (Right) -->
+  <g transform="translate(650, 50)" filter="url(#shadow-173)">
+    <!-- Mountain Silhouettes -->
+    <polygon points="40,460 180,240 290,460" fill="#0c1e33" opacity="0.8" />
+    <polygon points="180,240 215,300 180,315 155,290" fill="#e0f2fe" opacity="0.6" />
+
+    <polygon points="200,460 340,180 480,460" fill="#081524" />
+    <polygon points="340,180 380,250 340,270 310,240" fill="#e0f2fe" opacity="0.75" />
+
+    <polygon points="130,460 260,280 370,460" fill="#142c47" opacity="0.5" />
+
+    <!-- Film Reel Sun Emerging from Peaks -->
+    <g transform="translate(260, 160)">
+      <circle cx="0" cy="0" r="85" fill="#1e293b" stroke="url(#warm-173)" stroke-width="4" />
+      <circle cx="0" cy="0" r="30" fill="#09182b" stroke="url(#warm-173)" stroke-width="3" />
+      <!-- Film reel holes -->
+      <circle cx="0" cy="-55" r="14" fill="#09182b" />
+      <circle cx="48" cy="-28" r="14" fill="#09182b" />
+      <circle cx="48" cy="28" r="14" fill="#09182b" />
+      <circle cx="0" cy="55" r="14" fill="#09182b" />
+      <circle cx="-48" cy="28" r="14" fill="#09182b" />
+      <circle cx="-48" cy="-28" r="14" fill="#09182b" />
+    </g>
+
+    <!-- Snowflake / Mountain Sparkles -->
+    <g fill="#e0f2fe" opacity="0.8">
+      <circle cx="100" cy="180" r="3" />
+      <circle cx="420" cy="120" r="4" />
+      <circle cx="370" cy="80" r="2.5" />
+      <circle cx="160" cy="110" r="3.5" />
+    </g>
+  </g>
+
+  <!-- Editorial Info & Headline Block (Left) -->
+  <g transform="translate(80, 80)">
+    <!-- Badge -->
+    <g>
+      <rect width="210" height="36" rx="18" fill="#0c223a" stroke="#38bdf8" stroke-width="1.5" />
+      <circle cx="22" cy="18" r="5" fill="#f59e0b" />
+      <text x="36" y="23" fill="#e0f2fe" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2">SUNDANCE AWARDS</text>
+    </g>
+
+    <!-- Sub-tag -->
+    <text x="0" y="80" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" letter-spacing="3">INDIE CINEMA MILESTONE</text>
+
+    <!-- Headline -->
+    <text x="0" y="150" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" filter="url(#shadow-173)">
+      <tspan x="0" dy="0">Sundance Grand Jury</tspan>
+      <tspan x="0" dy="54">Prizes Awarded to</tspan>
+      <tspan x="0" dy="54" fill="url(#ice-173)">Breakthrough Voices</tspan>
+    </text>
+
+    <!-- Synopsis -->
+    <text x="0" y="340" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="400">
+      <tspan x="0" dy="0">Snowy Park City closes triumphantly with historic acquisitions,</tspan>
+      <tspan x="0" dy="28">fresh directorial talents, and festival excitement.</tspan>
+    </text>
+
+    <!-- Footer Metadata -->
+    <g transform="translate(0, 420)">
+      <line x1="0" y1="0" x2="480" y2="0" stroke="#334155" stroke-width="1" opacity="0.6" />
+      <circle cx="10" cy="30" r="4" fill="#38bdf8" />
+      <text x="24" y="34" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1">5 MIN READ • PARK CITY BEAT</text>
+    </g>
+  </g>
+</svg>

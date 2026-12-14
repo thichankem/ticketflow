@@ -74,7 +74,7 @@ export const EventBlocksSection = ({
               <button
                 key={type}
                 type="button"
-                className="btn btn-outline btn-sm flex items-center gap-1"
+                className="btn btn-secondary btn-sm flex items-center gap-1"
                 onClick={() => onAddBlock(type)}
                 disabled={saving}
               >

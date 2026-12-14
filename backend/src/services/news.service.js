@@ -1,9 +1,9 @@
 import { query } from '../config/db.js';
-import { httpError } from '../utils/http.js';
+import { httpError, padCatalogId, parseJsonValue } from '../utils/http.js';
 import { resolveImageUrl } from './events.service.js';
 import storageService from './storage.service.js';
+import pythonRecommender, { mergeScoredItems } from './python-recommender.client.js';
 
-const parseJsonArray = (v) => (typeof v === 'string' ? JSON.parse(v) : (Array.isArray(v) ? v : []));
 const blocksToPlainText = (blocks, fallback) =>
   blocks
     .map((b) => (b.title ? `${b.title}\n${b.content || b.caption || b.desc || ''}` : (b.content || b.caption || b.desc || '')))
@@ -30,17 +30,15 @@ const POST_SELECT_FIELDS = `
 `;
 
 class NewsService {
-  getDefaultCover(_category = null, id = 1) {
-    const num = Number(id);
-    const idx = Number.isFinite(num) && num > 0 ? ((num - 1) % 200) + 1 : 1;
-    return storageService.getPublicUrl('event-images', `catalog/news/${String(idx).padStart(3, '0')}/cover.webp`);
+  getDefaultCover(id = 1) {
+    return storageService.getPublicUrl('event-images', `catalog/news/${padCatalogId(id)}/cover.webp`);
   }
 
   _formatPostRow(r, extra = {}) {
     const minPriceRaw = extra.event_min_price !== undefined ? extra.event_min_price : r.event_min_price;
     const eventMinPrice = minPriceRaw !== null && minPriceRaw !== undefined ? Number(minPriceRaw) : null;
     const resolvedEventCover = resolveImageUrl(r.event_cover) || null;
-    const resolvedCover = resolveImageUrl(r.cover_image) || resolvedEventCover || this.getDefaultCover(r.category, r.id);
+    const resolvedCover = resolveImageUrl(r.cover_image) || resolvedEventCover || this.getDefaultCover(r.id);
 
     return {
       ...r,
@@ -53,8 +51,8 @@ class NewsService {
       author_id: r.author_id ? Number(r.author_id) : null,
       views_count: Number(r.views_count || 0),
       is_pinned: Boolean(r.is_pinned),
-      blocks: parseJsonArray(r.blocks),
-      pdf_attachments: parseJsonArray(r.pdf_attachments),
+      blocks: parseJsonValue(r.blocks, []),
+      pdf_attachments: parseJsonValue(r.pdf_attachments, []),
       author_name: r.author_name || r.user_name || 'Ban Biên Tập TicketFlow',
     };
   }
@@ -225,6 +223,45 @@ class NewsService {
       ]
     );
     return this._fetchPostRowById(numId);
+  }
+
+  async getRelatedPosts(id, { limit = 4 } = {}) {
+    const numId = Number(id);
+    if (!numId) throw httpError(400, 'ID bài viết không hợp lệ');
+    const numLimit = Math.min(20, Math.max(1, parseInt(limit, 10) || 4));
+
+    const sourcePost = await this._fetchPostRowById(numId);
+    const allPosts = await this.getPosts({ limit: 100 });
+    const candidates = allPosts.filter((p) => Number(p.id) !== numId);
+    if (candidates.length === 0) {
+      return {
+        posts: [],
+        meta: { algorithm: 'CONTENT_BASED', source_post_id: numId, engine: 'python' },
+      };
+    }
+
+    const projectPost = (p) => ({
+      id: Number(p.id),
+      title: p.title || '',
+      summary: p.summary || '',
+      category: p.category || '',
+      event_id: p.event_id || null,
+      event_title: p.event_title || '',
+      event_category: p.event_category || '',
+      content: p.content || '',
+      blocks: Array.isArray(p.blocks) ? p.blocks : [],
+    });
+
+    const result = await pythonRecommender.recommendNews({
+      source_post: projectPost(sourcePost),
+      posts: candidates.map(projectPost),
+      limit: numLimit,
+    });
+
+    return {
+      posts: mergeScoredItems(candidates, result.items || []),
+      meta: result.meta,
+    };
   }
 
   async deletePost(id, currentUser) {

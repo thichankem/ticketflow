@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-199" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#190d09" />
+      <stop offset="50%" stop-color="#2d170e" />
+      <stop offset="100%" stop-color="#0d0604" />
+    </linearGradient>
+    <radialGradient id="glow-199" cx="72%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#ea580c" stop-opacity="0.38" />
+      <stop offset="60%" stop-color="#d97706" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#190d09" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ochre-199" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fdba74" />
+      <stop offset="50%" stop-color="#ea580c" />
+      <stop offset="100%" stop-color="#9a3412" />
+    </linearGradient>
+    <linearGradient id="gold-199" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <filter id="shadow-199" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bg-199)" />
+  <rect width="1200" height="675" fill="url(#glow-199)" />
+
+  <!-- First Nations Aboriginal Dot Painting Mandala & Celestial Tracks (Right) -->
+  <g transform="translate(660, 45)" filter="url(#shadow-199)">
+    <!-- Concentric Dreaming Dot Track Rings -->
+    <g fill="none" stroke="url(#ochre-199)" stroke-width="2" opacity="0.4">
+      <circle cx="230" cy="230" r="190" stroke-dasharray="8 8" />
+      <circle cx="230" cy="230" r="140" stroke-dasharray="6 6" />
+      <circle cx="230" cy="230" r="90" stroke-dasharray="4 4" />
+    </g>
+
+    <!-- Sacred Meeting Place Concentric Rings (Center Hero) -->
+    <g transform="translate(130, 130)">
+      <circle cx="100" cy="100" r="65" fill="#431407" stroke="url(#ochre-199)" stroke-width="4" />
+      <circle cx="100" cy="100" r="45" fill="#7c2d12" stroke="url(#gold-199)" stroke-width="3" />
+      <circle cx="100" cy="100" r="25" fill="#ea580c" stroke="#fef08a" stroke-width="2" />
+      <circle cx="100" cy="100" r="10" fill="#fef08a" />
+
+      <!-- Radiating Dot Tracks in 4 Cardinal Directions -->
+      <g fill="#fde047">
+        <!-- Top Track -->
+        <circle cx="100" cy="15" r="4" /><circle cx="100" cy="-5" r="4.5" /><circle cx="100" cy="-25" r="5" />
+        <!-- Bottom Track -->
+        <circle cx="100" cy="185" r="4" /><circle cx="100" cy="205" r="4.5" /><circle cx="100" cy="225" r="5" />
+        <!-- Left Track -->
+        <circle cx="15" cy="100" r="4" /><circle cx="-5" cy="100" r="4.5" /><circle cx="-25" cy="100" r="5" />
+        <!-- Right Track -->
+        <circle cx="185" cy="100" r="4" /><circle cx="205" cy="100" r="4.5" /><circle cx="225" cy="100" r="5" />
+      </g>
+
+      <!-- Traditional U-Shape People Symbols around Fire -->
+      <path d="M 50,60 C 40,45 60,35 70,50" fill="none" stroke="#fde047" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M 150,60 C 160,45 140,35 130,50" fill="none" stroke="#fde047" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M 50,140 C 40,155 60,165 70,150" fill="none" stroke="#fde047" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M 150,140 C 160,155 140,165 130,150" fill="none" stroke="#fde047" stroke-width="3.5" stroke-linecap="round" />
+    </g>
+
+    <!-- Star Clusters / Celestial Emu Tracks in the Sky -->
+    <g fill="#ffedd5" opacity="0.8">
+      <circle cx="90" cy="70" r="3" />
+      <circle cx="360" cy="80" r="3.5" />
+      <circle cx="390" cy="260" r="4" />
+      <circle cx="120" cy="380" r="3.5" />
+      <circle cx="300" cy="390" r="3" />
+    </g>
+  </g>
+
+  <!-- Editorial Info & Headline Block (Left) -->
+  <g transform="translate(80, 80)">
+    <!-- Badge -->
+    <g>
+      <rect width="210" height="36" rx="18" fill="#431407" stroke="#ea580c" stroke-width="1.5" />
+      <circle cx="22" cy="18" r="5" fill="#ea580c" />
+      <text x="36" y="23" fill="#ffedd5" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2">INDIGENOUS ARTS</text>
+    </g>
+
+    <!-- Sub-tag -->
+    <text x="0" y="80" fill="#fdba74" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" letter-spacing="3">FIRST NATIONS SACRED HERITAGE</text>
+
+    <!-- Headline -->
+    <text x="0" y="150" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" filter="url(#shadow-199)">
+      <tspan x="0" dy="0">National Gallery Unveils</tspan>
+      <tspan x="0" dy="54">First Nations Dreamtime</tspan>
+      <tspan x="0" dy="54" fill="url(#ochre-199)">&amp; Celestial Star Maps</tspan>
+    </text>
+
+    <!-- Synopsis -->
+    <text x="0" y="340" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="400">
+      <tspan x="0" dy="0">Ochre sand paintings and ancient cosmic navigational cartography</tspan>
+      <tspan x="0" dy="28">honored in a landmark survey at the National Gallery in Canberra.</tspan>
+    </text>
+
+    <!-- Footer Metadata -->
+    <g transform="translate(0, 420)">
+      <line x1="0" y1="0" x2="480" y2="0" stroke="#334155" stroke-width="1" opacity="0.6" />
+      <circle cx="10" cy="30" r="4" fill="#ea580c" />
+      <text x="24" y="34" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1">4 MIN READ • INDIGENOUS CULTURE CHRONICLE</text>
+    </g>
+  </g>
+</svg>

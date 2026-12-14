@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Tiered University Lecture Hall Amphitheater Seating">
+  <defs>
+    <linearGradient id="bg_141" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <filter id="glow_141" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" rx="28" fill="url(#bg_141)"/>
+  <rect x="4" y="4" width="792" height="792" rx="25" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Ceiling Acoustic Panels & Recessed Spotlights -->
+  <path d="M 60 65 Q 400 20 740 65" fill="none" stroke="#334155" stroke-width="4"/>
+  <path d="M 100 105 Q 400 65 700 105" fill="none" stroke="#1e293b" stroke-width="3"/>
+  <g fill="#fbbf24" opacity="0.7" filter="url(#glow_141)">
+    <circle cx="220" cy="70" r="6"/>
+    <circle cx="400" cy="52" r="7"/>
+    <circle cx="580" cy="70" r="6"/>
+  </g>
+
+  <!-- Tiered Amphitheater Curved Rows (Back-to-Front) -->
+  <!-- Tier 4 (Top Back Row) -->
+  <path d="M 55 245 Q 400 175 745 245 L 745 295 Q 400 225 55 295 Z" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+  <path d="M 75 215 Q 400 148 725 215" fill="none" stroke="#451a03" stroke-width="14"/>
+  <!-- Tier 3 -->
+  <path d="M 40 335 Q 400 265 760 335 L 760 390 Q 400 320 40 390 Z" fill="#131c31" stroke="#14b8a6" stroke-width="2"/>
+  <path d="M 60 302 Q 400 232 740 302" fill="none" stroke="#78350f" stroke-width="16"/>
+  <!-- Tier 2 -->
+  <path d="M 30 435 Q 400 365 770 435 L 770 495 Q 400 425 30 495 Z" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+  <path d="M 45 400 Q 400 330 755 400" fill="none" stroke="#92400e" stroke-width="18"/>
+  <!-- Tier 1 (Front Row) -->
+  <path d="M 25 545 Q 400 475 775 545 L 775 615 Q 400 545 25 615 Z" fill="#131c31" stroke="#fbbf24" stroke-width="2"/>
+  <path d="M 40 508 Q 400 438 760 508" fill="none" stroke="#b45309" stroke-width="20"/>
+
+  <!-- Curved Seat Backs Along Tiers -->
+  <g fill="#be123c" stroke="#fda4af" stroke-width="1.2">
+    <rect x="135" y="180" width="38" height="24" rx="5"/><rect x="195" y="170" width="38" height="24" rx="5"/>
+    <rect x="255" y="162" width="38" height="24" rx="5"/><rect x="381" y="156" width="38" height="24" rx="5"/>
+    <rect x="507" y="162" width="38" height="24" rx="5"/><rect x="567" y="170" width="38" height="24" rx="5"/>
+    <rect x="627" y="180" width="38" height="24" rx="5"/>
+
+    <rect x="115" y="268" width="44" height="26" rx="5"/><rect x="180" y="256" width="44" height="26" rx="5"/>
+    <rect x="245" y="246" width="44" height="26" rx="5"/><rect x="378" y="240" width="44" height="26" rx="5"/>
+    <rect x="511" y="246" width="44" height="26" rx="5"/><rect x="576" y="256" width="44" height="26" rx="5"/>
+    <rect x="641" y="268" width="44" height="26" rx="5"/>
+
+    <rect x="100" y="365" width="48" height="28" rx="6"/><rect x="170" y="352" width="48" height="28" rx="6"/>
+    <rect x="240" y="340" width="48" height="28" rx="6"/><rect x="376" y="334" width="48" height="28" rx="6"/>
+    <rect x="512" y="340" width="48" height="28" rx="6"/><rect x="582" y="352" width="48" height="28" rx="6"/>
+    <rect x="652" y="365" width="48" height="28" rx="6"/>
+  </g>
+
+  <!-- Central Tiered Staircase Aisle with Glowing Step Strips -->
+  <polygon points="348,150 452,150 490,620 310,620" fill="#020617" stroke="#334155" stroke-width="2"/>
+  <g stroke="#fbbf24" stroke-width="3" filter="url(#glow_141)">
+    <line x1="342" y1="225" x2="458" y2="225"/>
+    <line x1="335" y1="315" x2="465" y2="315"/>
+    <line x1="328" y1="415" x2="472" y2="415"/>
+    <line x1="320" y1="525" x2="480" y2="525"/>
+  </g>
+
+  <!-- Lower Lecture Stage Pit & Smart Podium -->
+  <polygon points="0,615 800,615 800,800 0,800" fill="#090d16"/>
+  <rect x="180" y="635" width="440" height="125" rx="10" fill="#0f172a" stroke="#06b6d4" stroke-width="2.5"/>
+  <!-- Podium Desk & Glowing Lecture Screen -->
+  <rect x="355" y="655" width="90" height="95" rx="6" fill="#1e293b" stroke="#14b8a6" stroke-width="2"/>
+  <rect x="368" y="666" width="64" height="22" rx="3" fill="#06b6d4"/>
+  <text x="400" y="726" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="1.5">HALL 101</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-063" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#041217" />
+      <stop offset="50%" stop-color="#07222c" />
+      <stop offset="100%" stop-color="#0b313d" />
+    </linearGradient>
+    <linearGradient id="teal-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14b8a6" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <filter id="shadow-063" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg-063)" />
+
+  <!-- IoT Radio Wave & Mesh Sensors Motif -->
+  <g transform="translate(850, 320)" opacity="0.85">
+    <!-- Concentric Radio Waves from Tower -->
+    <path d="M -80,-90 A 80 80 0 0 1 80,-90" stroke="#14b8a6" stroke-width="2.5" fill="none" opacity="0.7" />
+    <path d="M -120,-130 A 120 120 0 0 1 120,-130" stroke="#06b6d4" stroke-width="2" fill="none" opacity="0.5" />
+    <path d="M -160,-170 A 160 160 0 0 1 160,-170" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="4 6" fill="none" opacity="0.3" />
+
+    <!-- Radio Tower Tower Base -->
+    <polygon points="0,-40 -40,110 40,110" fill="#083344" stroke="#14b8a6" stroke-width="2.5" />
+    <line x1="-20" y1="35" x2="20" y2="35" stroke="#06b6d4" stroke-width="2" />
+    <line x1="-30" y1="75" x2="30" y2="75" stroke="#06b6d4" stroke-width="2" />
+    <circle cx="0" cy="-40" r="10" fill="#2dd4bf" />
+
+    <!-- Edge Sensor Nodes -->
+    <circle cx="-130" cy="50" r="8" fill="#14b8a6" />
+    <circle cx="130" cy="50" r="8" fill="#14b8a6" />
+    <circle cx="80" cy="110" r="6" fill="#06b6d4" />
+    <circle cx="-80" cy="110" r="6" fill="#06b6d4" />
+  </g>
+
+  <!-- Category Badge -->
+  <g transform="translate(100, 95)">
+    <rect width="210" height="38" rx="19" fill="#052730" stroke="url(#teal-cyan)" stroke-width="1.5" />
+    <circle cx="24" cy="19" r="6" fill="#14b8a6" />
+    <text x="117" y="24" fill="#5eead4" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="2" text-anchor="middle">IOT &amp; EDGE SUMMIT</text>
+  </g>
+
+  <!-- Headline & Subtitle -->
+  <text x="100" y="210" fill="#ffffff" font-family="system-ui, sans-serif" font-size="52" font-weight="800" filter="url(#shadow-063)">
+    Global IoT &amp; Edge Summit
+  </text>
+  <text x="100" y="275" fill="#2dd4bf" font-family="system-ui, sans-serif" font-size="44" font-weight="700" filter="url(#shadow-063)">
+    Smart Cities &amp; Low-Power Mesh
+  </text>
+
+  <text x="100" y="340" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="22" font-weight="400">
+    Deploying cellular IoT, ultra-low power LoRaWAN grids, real-time edge telemetry,
+  </text>
+  <text x="100" y="375" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="22" font-weight="400">
+    and autonomous ambient sensor networks for urban infrastructure.
+  </text>
+
+  <!-- Info Strip -->
+  <g transform="translate(100, 480)">
+    <rect width="520" height="70" rx="14" fill="#072027" stroke="#134e4a" stroke-width="1.5" />
+    <text x="35" y="42" fill="#14b8a6" font-family="system-ui, sans-serif" font-size="16" font-weight="bold">MESH</text>
+    <text x="90" y="32" fill="#5eead4" font-family="system-ui, sans-serif" font-size="13" font-weight="600">CONFERENCE DETAILS</text>
+    <text x="90" y="52" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="700">SEP 29 – OCT 01, 2026 • MARINA BAY SANDS, SINGAPORE</text>
+  </g>
+
+  <g transform="translate(100, 580)">
+    <rect width="180" height="34" rx="17" fill="#134e4a" stroke="#14b8a6" stroke-width="1" />
+    <circle cx="20" cy="17" r="5" fill="#14b8a6" />
+    <text x="100" y="22" fill="#ccfbf1" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">EXPO DELEGATE PASS</text>
+  </g>
+</svg>

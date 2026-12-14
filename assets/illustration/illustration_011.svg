@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Heavy Metal Bass Guitar with Distortion Pedals">
+  <defs>
+    <linearGradient id="bg011" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#05020d"/>
+    </linearGradient>
+    <radialGradient id="ampGlow011" cx="50%" cy="45%" r="48%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bassBody011" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="chrome011" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="50%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <filter id="glow011" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg011)"/>
+  <rect width="800" height="800" rx="28" fill="url(#ampGlow011)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.35"/>
+
+  <!-- Stage Floor & Sub-Bass Sound Waves -->
+  <g id="stageFloor011">
+    <ellipse cx="400" cy="650" rx="340" ry="70" fill="#090514" stroke="#1e293b" stroke-width="2"/>
+    <ellipse cx="400" cy="650" rx="280" ry="50" fill="none" stroke="#f43f5e" stroke-width="1.5" opacity="0.35"/>
+    <ellipse cx="400" cy="650" rx="200" ry="34" fill="none" stroke="#06b6d4" stroke-width="1.5" opacity="0.4"/>
+  </g>
+
+  <!-- Background Bass Cabinet Stack -->
+  <g id="bassCabinet011" opacity="0.75">
+    <rect x="110" y="140" width="210" height="320" rx="10" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+    <rect x="125" y="158" width="180" height="284" rx="6" fill="#020617" stroke="#1e293b" stroke-width="2"/>
+    <circle cx="172" cy="220" r="36" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+    <circle cx="172" cy="220" r="14" fill="#1e293b"/>
+    <circle cx="258" cy="220" r="36" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+    <circle cx="258" cy="220" r="14" fill="#1e293b"/>
+    <circle cx="172" cy="315" r="36" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+    <circle cx="172" cy="315" r="14" fill="#1e293b"/>
+    <circle cx="258" cy="315" r="36" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+    <circle cx="258" cy="315" r="14" fill="#1e293b"/>
+    <rect x="155" y="385" width="120" height="36" rx="4" fill="#1e1b4b" stroke="#06b6d4" stroke-width="1.5"/>
+    <circle cx="175" cy="403" r="4" fill="#f43f5e" filter="url(#glow011)"/>
+    <circle cx="192" cy="403" r="4" fill="#fbbf24"/>
+    <circle cx="209" cy="403" r="4" fill="#06b6d4"/>
+  </g>
+
+  <!-- Coiled Instrument Patch Cables -->
+  <g id="cables011" fill="none" stroke-linecap="round">
+    <path d="M 380 480 C 330 560 220 550 230 615" stroke="#06b6d4" stroke-width="5" opacity="0.85"/>
+    <path d="M 275 635 C 335 660 365 615 415 628" stroke="#f43f5e" stroke-width="5"/>
+    <path d="M 480 635 C 530 655 565 620 595 630" stroke="#fbbf24" stroke-width="5"/>
+    <path d="M 655 625 C 710 600 720 510 680 440" stroke="#14b8a6" stroke-width="4" opacity="0.7"/>
+  </g>
+
+  <!-- Heavy Metal Jagged Bass Guitar (Angled Centerpiece) -->
+  <g id="bassGuitar011" transform="translate(455, 330) rotate(-32)">
+    <!-- Aggressive V / Warlock-Style Body -->
+    <path d="M -85 45 L -35 -35 L 0 -55 L 35 -35 L 85 45 L 55 155 L 18 115 L 0 160 L -18 115 L -55 155 Z" fill="url(#bassBody011)" stroke="#f43f5e" stroke-width="3.5"/>
+    <!-- Inner Bevel Accent Lines -->
+    <path d="M -68 48 L -28 -20 L 0 -38 L 28 -20 L 68 48 L 44 128 L 0 100 L -44 128 Z" fill="none" stroke="#06b6d4" stroke-width="1.5" opacity="0.65"/>
+
+    <!-- Neck & Fretboard (Long-scale 24-fret) -->
+    <rect x="-15" y="-295" width="30" height="260" fill="#090514" stroke="#475569" stroke-width="2"/>
+    <!-- Headstock -->
+    <path d="M -16 -295 L -28 -360 L 8 -385 L 28 -345 L 15 -295 Z" fill="#0f172a" stroke="#f43f5e" stroke-width="2.5"/>
+    <!-- Tuning Pegs (4 inline heavy bass tuners) -->
+    <circle cx="-26" cy="-312" r="6" fill="url(#chrome011)"/>
+    <circle cx="-29" cy="-328" r="6" fill="url(#chrome011)"/>
+    <circle cx="-32" cy="-344" r="6" fill="url(#chrome011)"/>
+    <circle cx="-24" cy="-360" r="6" fill="url(#chrome011)"/>
+
+    <!-- Frets & Sharkfin Inlays -->
+    <g stroke="#94a3b8" stroke-width="1.5">
+      <line x1="-14" y1="-270" x2="14" y2="-270"/>
+      <line x1="-14" y1="-246" x2="14" y2="-246"/>
+      <line x1="-14" y1="-222" x2="14" y2="-222"/>
+      <line x1="-14" y1="-198" x2="14" y2="-198"/>
+      <line x1="-14" y1="-174" x2="14" y2="-174"/>
+      <line x1="-14" y1="-150" x2="14" y2="-150"/>
+      <line x1="-14" y1="-126" x2="14" y2="-126"/>
+      <line x1="-14" y1="-102" x2="14" y2="-102"/>
+      <line x1="-14" y1="-78" x2="14" y2="-78"/>
+      <line x1="-14" y1="-54" x2="14" y2="-54"/>
+    </g>
+    <polygon points="-8,-238 8,-234 -8,-230" fill="#06b6d4"/>
+    <polygon points="-8,-190 8,-186 -8,-182" fill="#06b6d4"/>
+    <polygon points="-8,-142 8,-138 -8,-134" fill="#f43f5e"/>
+    <polygon points="-8,-94 8,-90 -8,-86" fill="#06b6d4"/>
+
+    <!-- Active Soapbar Humbucker Pickups -->
+    <rect x="-24" y="-12" width="48" height="22" rx="3" fill="#020617" stroke="#06b6d4" stroke-width="1.5"/>
+    <rect x="-24" y="28" width="48" height="22" rx="3" fill="#020617" stroke="#f43f5e" stroke-width="1.5"/>
+    <!-- Heavy Bridge -->
+    <rect x="-22" y="72" width="44" height="22" rx="2" fill="url(#chrome011)"/>
+
+    <!-- 4 Thick Bass Strings -->
+    <line x1="-9" y1="-295" x2="-9" y2="85" stroke="#cbd5e1" stroke-width="2.6"/>
+    <line x1="-3" y1="-295" x2="-3" y2="85" stroke="#e2e8f0" stroke-width="2.1"/>
+    <line x1="3" y1="-295" x2="3" y2="85" stroke="#e2e8f0" stroke-width="1.7"/>
+    <line x1="9" y1="-295" x2="9" y2="85" stroke="#f8fafc" stroke-width="1.3"/>
+
+    <!-- Control Knobs -->
+    <circle cx="32" cy="70" r="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+    <circle cx="44" cy="88" r="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+    <circle cx="30" cy="104" r="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  </g>
+
+  <!-- Distortion Pedalboard (Foreground) -->
+  <g id="pedalboard011">
+    <polygon points="150,585 690,585 720,715 120,715" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+
+    <!-- Pedal 1: Sub-Octave Fuzz (Cyan) -->
+    <g transform="translate(185, 598)">
+      <rect x="0" y="0" width="98" height="102" rx="8" fill="#021b1a" stroke="#06b6d4" stroke-width="2.5"/>
+      <circle cx="49" cy="18" r="5" fill="#06b6d4" filter="url(#glow011)"/>
+      <circle cx="24" cy="38" r="9" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+      <circle cx="49" cy="38" r="9" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+      <circle cx="74" cy="38" r="9" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+      <rect x="14" y="60" width="70" height="32" rx="4" fill="#164e63" stroke="#06b6d4" stroke-width="1.5"/>
+      <circle cx="49" cy="76" r="6" fill="#e2e8f0"/>
+    </g>
+
+    <!-- Pedal 2: Metal Distortion (Crimson) -->
+    <g transform="translate(365, 594)">
+      <rect x="0" y="0" width="110" height="108" rx="8" fill="#190a36" stroke="#f43f5e" stroke-width="3"/>
+      <circle cx="55" cy="16" r="6" fill="#f43f5e" filter="url(#glow011)"/>
+      <circle cx="26" cy="38" r="10" fill="#0f172a" stroke="#f43f5e" stroke-width="2"/>
+      <circle cx="55" cy="38" r="10" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+      <circle cx="84" cy="38" r="10" fill="#0f172a" stroke="#f43f5e" stroke-width="2"/>
+      <rect x="15" y="62" width="80" height="36" rx="4" fill="#4c0519" stroke="#f43f5e" stroke-width="1.5"/>
+      <circle cx="55" cy="80" r="7" fill="#fbbf24"/>
+    </g>
+
+    <!-- Pedal 3: Overdrive Gate (Amber/Teal) -->
+    <g transform="translate(555, 598)">
+      <rect x="0" y="0" width="98" height="102" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5"/>
+      <circle cx="49" cy="18" r="5" fill="#fbbf24" filter="url(#glow011)"/>
+      <circle cx="30" cy="38" r="9" fill="#021b1a" stroke="#14b8a6" stroke-width="2"/>
+      <circle cx="68" cy="38" r="9" fill="#021b1a" stroke="#14b8a6" stroke-width="2"/>
+      <rect x="14" y="60" width="70" height="32" rx="4" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+      <circle cx="49" cy="76" r="6" fill="#14b8a6"/>
+    </g>
+  </g>
+
+  <!-- Electric Distortion Lightning Accents -->
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" filter="url(#glow011)">
+    <polyline points="110,500 140,480 130,510 165,490" stroke="#06b6d4"/>
+    <polyline points="640,480 675,460 660,492 700,470" stroke="#f43f5e"/>
+  </g>
+</svg>

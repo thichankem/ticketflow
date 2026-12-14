@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Polished Brass Queue Stanchions with Crimson Velvet Rope">
+  <defs>
+    <linearGradient id="bgGrad192" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="redCarpetGlow192" cx="50%" cy="48%" r="54%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#f43f5e" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brassPost192" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#92400e"/>
+      <stop offset="35%" stop-color="#fef3c7"/>
+      <stop offset="65%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <linearGradient id="velvetRope192" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="45%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#881337"/>
+    </linearGradient>
+    <filter id="shadow192" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000000" flood-opacity="0.75"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bgGrad192)"/>
+  <circle cx="400" cy="390" r="350" fill="url(#redCarpetGlow192)"/>
+
+  <!-- VIP Red Carpet Perspective Runner -->
+  <polygon points="0,565 800,565 800,800 0,800" fill="#090d16"/>
+  <polygon points="185,565 615,565 760,800 40,800" fill="#881337" stroke="#fbbf24" stroke-width="3"/>
+  <polygon points="215,565 585,565 705,800 95,800" fill="#be123c" opacity="0.65"/>
+
+  <!-- Overhead VIP Entrance Plaque -->
+  <g transform="translate(230, 88)" filter="url(#shadow192)">
+    <rect width="340" height="68" rx="14" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>
+    <text x="170" y="32" fill="#fbbf24" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle" letter-spacing="3">VIP PRIORITY LANE</text>
+    <text x="170" y="54" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle" letter-spacing="2">TICKET HOLDERS ONLY</text>
+  </g>
+
+  <!-- DRAPED CRIMSON VELVET ROPE (Center Catenary Curve) -->
+  <g filter="url(#shadow192)">
+    <!-- Back Left & Right Rope Extensions -->
+    <path d="M 35 280 Q 105 355 185 305" fill="none" stroke="url(#velvetRope192)" stroke-width="24" stroke-linecap="round"/>
+    <path d="M 615 305 Q 695 355 765 280" fill="none" stroke="url(#velvetRope192)" stroke-width="24" stroke-linecap="round"/>
+    <!-- Main Center Velvet Rope Swag -->
+    <path d="M 200 305 Q 400 455 600 305" fill="none" stroke="url(#velvetRope192)" stroke-width="28" stroke-linecap="round"/>
+    <path d="M 200 298 Q 400 448 600 298" fill="none" stroke="#fecdd3" stroke-width="4" opacity="0.45" stroke-linecap="round"/>
+
+    <!-- Brass Snap Hook Clasp Ends -->
+    <rect x="195" y="288" width="26" height="32" rx="6" transform="rotate(24 208 304)" fill="url(#brassPost192)" stroke="#fef3c7" stroke-width="1.5"/>
+    <rect x="579" y="288" width="26" height="32" rx="6" transform="rotate(-24 592 304)" fill="url(#brassPost192)" stroke="#fef3c7" stroke-width="1.5"/>
+  </g>
+
+  <!-- LEFT POLISHED BRASS STANCHION POST -->
+  <g transform="translate(150, 215)" filter="url(#shadow192)">
+    <!-- Heavy Domed Base -->
+    <ellipse cx="45" cy="405" rx="65" ry="18" fill="#020617" opacity="0.8"/>
+    <path d="M -15 400 C -15 372, 105 372, 105 400 Z" fill="url(#brassPost192)" stroke="#fef3c7" stroke-width="2"/>
+    <ellipse cx="45" cy="400" rx="60" ry="12" fill="#b45309"/>
+    <!-- Column Shaft -->
+    <rect x="31" y="75" width="28" height="305" fill="url(#brassPost192)" stroke="#78350f" stroke-width="1.5"/>
+    <!-- Collar Ring for Rope Clasps -->
+    <rect x="23" y="84" width="44" height="18" rx="6" fill="url(#brassPost192)" stroke="#fef3c7" stroke-width="1.5"/>
+    <!-- Crown Ball Finial -->
+    <circle cx="45" cy="48" r="30" fill="url(#brassPost192)" stroke="#fef3c7" stroke-width="2"/>
+    <ellipse cx="35" cy="36" rx="9" ry="14" transform="rotate(-25 35 36)" fill="#ffffff" opacity="0.45"/>
+  </g>
+
+  <!-- RIGHT POLISHED BRASS STANCHION POST -->
+  <g transform="translate(560, 215)" filter="url(#shadow192)">
+    <!-- Heavy Domed Base -->
+    <ellipse cx="45" cy="405" rx="65" ry="18" fill="#020617" opacity="0.8"/>
+    <path d="M -15 400 C -15 372, 105 372, 105 400 Z" fill="url(#brassPost192)" stroke="#fef3c7" stroke-width="2"/>
+    <ellipse cx="45" cy="400" rx="60" ry="12" fill="#b45309"/>
+    <!-- Column Shaft -->
+    <rect x="31" y="75" width="28" height="305" fill="url(#brassPost192)" stroke="#78350f" stroke-width="1.5"/>
+    <!-- Collar Ring -->
+    <rect x="23" y="84" width="44" height="18" rx="6" fill="url(#brassPost192)" stroke="#fef3c7" stroke-width="1.5"/>
+    <!-- Crown Ball Finial -->
+    <circle cx="45" cy="48" r="30" fill="url(#brassPost192)" stroke="#fef3c7" stroke-width="2"/>
+    <ellipse cx="35" cy="36" rx="9" ry="14" transform="rotate(-25 35 36)" fill="#ffffff" opacity="0.45"/>
+  </g>
+
+  <!-- Standing Brass Sign Holder Attached to Right Post (Foreground) -->
+  <g transform="translate(325, 495)" filter="url(#shadow192)">
+    <rect width="150" height="82" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>
+    <text x="75" y="34" fill="#fbbf24" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">ENTRY A</text>
+    <text x="75" y="58" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">PLEASE HAVE PASS READY</text>
+  </g>
+</svg>

@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Movie Theater Popcorn Tub with Retro 3D Glasses">
+  <defs>
+    <linearGradient id="bg_grad_065" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#090514"/>
+      <stop offset="60%" stop-color="#140924"/>
+      <stop offset="100%" stop-color="#030108"/>
+    </linearGradient>
+    <linearGradient id="popcorn_butter_065" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="40%" stop-color="#fde047"/>
+      <stop offset="80%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="red_stripe_065" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="50%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+    <radialGradient id="counter_glow_065" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.3"/>
+      <stop offset="70%" stop-color="#06b6d4" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#090514" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow_065" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Darkened Cinema Concourse Backdrop -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_grad_065)"/>
+  <rect width="800" height="800" rx="28" fill="url(#counter_glow_065)"/>
+
+  <!-- Distant Blue Projector Ray Streaks Across Upper Sky -->
+  <polygon points="120,0 260,0 480,500 420,500" fill="#38bdf8" opacity="0.08"/>
+  <polygon points="680,0 540,0 380,500 440,500" fill="#f43f5e" opacity="0.06"/>
+
+  <!-- Concession Stand Polished Counter Surface -->
+  <ellipse cx="400" cy="710" rx="360" ry="70" fill="#0f0717" stroke="#331442" stroke-width="2"/>
+  <ellipse cx="400" cy="700" rx="320" ry="55" fill="#1e0c2b" opacity="0.6"/>
+
+  <!-- THE POPCORN TUB (Tapered Bucket with Red & White Vertical Stripes) -->
+  <g transform="translate(400, 480)">
+    <!-- Tub Drop Shadow -->
+    <ellipse cx="0" cy="185" rx="140" ry="25" fill="#030005" opacity="0.8"/>
+
+    <!-- Tapered Tub Body Shape -->
+    <!-- Clip Path for Stripes Inside Tub Bucket -->
+    <clipPath id="tub_clip_065">
+      <polygon points="-160,-130 160,-130 115,180 -115,180"/>
+    </clipPath>
+
+    <!-- White Base Container -->
+    <polygon points="-160,-130 160,-130 115,180 -115,180" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+
+    <!-- Red Vertical Stripes Clipped into Tub -->
+    <g clip-path="url(#tub_clip_065)">
+      <!-- Alternating Red Stripes -->
+      <polygon points="-160,-130 -125,-130 -90,180 -115,180" fill="url(#red_stripe_065)"/>
+      <polygon points="-85,-130 -45,-130 -35,180 -65,180" fill="url(#red_stripe_065)"/>
+      <polygon points="-5,-130 35,-130 25,180 -5,180" fill="url(#red_stripe_065)"/>
+      <polygon points="75,-130 115,-130 85,180 55,180" fill="url(#red_stripe_065)"/>
+      <polygon points="155,-130 160,-130 115,180 110,180" fill="url(#red_stripe_065)"/>
+    </g>
+
+    <!-- Front Classic Cinema Popcorn Oval Badge Emblem -->
+    <ellipse cx="0" cy="20" rx="75" ry="50" fill="#ffffff" stroke="#dc2626" stroke-width="4" filter="url(#glow_065)"/>
+    <ellipse cx="0" cy="20" rx="66" ry="42" fill="#fef2f2"/>
+    <text x="0" y="16" font-family="'Impact', 'Arial Black', sans-serif" font-size="28" font-weight="900" fill="#dc2626" text-anchor="middle" letter-spacing="2">POPCORN</text>
+    <text x="0" y="38" font-family="'Arial Black', sans-serif" font-size="12" font-weight="bold" fill="#f59e0b" text-anchor="middle" letter-spacing="3">FRESH &amp; HOT</text>
+    <circle cx="-50" cy="20" r="3" fill="#f59e0b"/>
+    <circle cx="50" cy="20" r="3" fill="#f59e0b"/>
+
+    <!-- Tub Rim Rolled Edge -->
+    <ellipse cx="0" cy="-130" rx="160" ry="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
+  </g>
+
+  <!-- OVERFLOWING GOLDEN BUTTERED POPCORN MOUND (Piled High Above Rim) -->
+  <g transform="translate(400, 310)">
+    <!-- Base Cluster of Popped Kernels -->
+    <g fill="url(#popcorn_butter_065)" stroke="#b45309" stroke-width="1.5">
+      <!-- Outer Mound Kernels -->
+      <circle cx="-130" cy="20" r="28"/><circle cx="-100" cy="0" r="30"/>
+      <circle cx="-120" cy="-30" r="26"/><circle cx="-80" cy="-40" r="32"/>
+      <circle cx="-90" cy="-80" r="28"/><circle cx="-50" cy="-70" r="34"/>
+      <circle cx="-60" cy="-110" r="28"/><circle cx="-20" cy="-100" r="36"/>
+      <circle cx="0" cy="-130" r="32"/><circle cx="30" cy="-110" r="35"/>
+      <circle cx="10" cy="-80" r="36"/><circle cx="50" cy="-80" r="32"/>
+      <circle cx="80" cy="-100" r="28"/><circle cx="70" cy="-50" r="34"/>
+      <circle cx="110" cy="-70" r="28"/><circle cx="100" cy="-20" r="32"/>
+      <circle cx="130" cy="0" r="28"/><circle cx="120" cy="25" r="26"/>
+      <!-- Inner Fill Kernels -->
+      <circle cx="-40" cy="-30" r="30"/><circle cx="0" cy="-40" r="32"/>
+      <circle cx="40" cy="-30" r="30"/><circle cx="-20" cy="0" r="32"/>
+      <circle cx="20" cy="0" r="32"/><circle cx="-60" cy="15" r="30"/>
+      <circle cx="60" cy="15" r="30"/><circle cx="0" cy="20" r="30"/>
+    </g>
+
+    <!-- Detailed Fluffy Kernel Butterfly Folds / Creases -->
+    <g stroke="#78350f" stroke-width="2" fill="none" opacity="0.6">
+      <path d="M -110 -30 Q -100 -20, -90 -30"/>
+      <path d="M -50 -70 Q -40 -60, -30 -70"/>
+      <path d="M 0 -130 Q 10 -120, 20 -130"/>
+      <path d="M 60 -80 Q 70 -70, 80 -80"/>
+      <path d="M -20 -100 Q -10 -90, 0 -100"/>
+      <path d="M 20 0 Q 30 10, 40 0"/>
+    </g>
+
+    <!-- Melted Golden Butter Drizzle Accents -->
+    <path d="M -40 -120 Q -20 -80, 0 -90 Q 20 -100, 40 -60" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" filter="url(#glow_065)"/>
+    <path d="M -70 -60 Q -50 -30, -30 -40 Q -10 -20, 10 -40" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" filter="url(#glow_065)"/>
+  </g>
+
+  <!-- SCATTERED LOOSE POPCORN ON COUNTER -->
+  <g fill="url(#popcorn_butter_065)" stroke="#b45309" stroke-width="1.5">
+    <circle cx="220" cy="690" r="16"/>
+    <circle cx="205" cy="682" r="14"/>
+    <circle cx="235" cy="685" r="13"/>
+
+    <circle cx="580" cy="680" r="15"/>
+    <circle cx="598" cy="675" r="14"/>
+
+    <circle cx="270" cy="710" r="12"/>
+    <circle cx="550" cy="710" r="14"/>
+  </g>
+
+  <!-- MOVIE ADMISSION TICKET STUBS (Resting on Counter) -->
+  <g transform="translate(180, 620) rotate(-22)">
+    <rect x="0" y="0" width="130" height="55" rx="6" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+    <circle cx="0" cy="27" r="10" fill="#090514"/>
+    <circle cx="130" cy="27" r="10" fill="#090514"/>
+    <line x1="28" y1="0" x2="28" y2="55" stroke="#78350f" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="75" y="26" font-family="'Arial Black', sans-serif" font-size="11" font-weight="900" fill="#451a03" text-anchor="middle">ADMIT ONE</text>
+    <text x="75" y="42" font-family="'Courier New', monospace" font-size="10" font-weight="bold" fill="#78350f" text-anchor="middle">#048192 • CINEMA</text>
+  </g>
+
+  <!-- RETRO 3D ANAGLYPH GLASSES (Foreground Hero Center-Stage) -->
+  <g transform="translate(400, 660) rotate(-4)">
+    <!-- Red & Cyan Anaglyph Chromatic Shadow Offset -->
+    <!-- Cyan Shift Shadow -->
+    <path d="M -158 -28 L -20 -28 L -8 -12 L 8 -12 L 20 -28 L 158 -28 C 172 -28, 172 24, 158 24 L 20 24 L 10 0 L -10 0 L -20 24 L -158 24 C -172 24, -172 -28, -158 -28 Z" fill="none" stroke="#06b6d4" stroke-width="4" opacity="0.6"/>
+    <!-- Red Shift Shadow -->
+    <path d="M -162 -32 L -24 -32 L -12 -16 L 4 -16 L 16 -32 L 154 -32 C 168 -32, 168 20, 154 20 L 16 20 L 6 -4 L -14 -4 L -24 20 L -154 20 C -168 20, -168 -32, -154 -32 Z" fill="none" stroke="#f43f5e" stroke-width="4" opacity="0.6"/>
+
+    <!-- Main White Cardboard Frame Body -->
+    <path d="M -160 -30 L -22 -30 L -10 -14 L 10 -14 L 22 -30 L 160 -30 C 175 -30, 175 22, 160 22 L 22 22 L 12 -2 L -12 -2 L -22 22 L -160 22 C -175 22, -175 -30, -160 -30 Z" fill="#f8fafc" stroke="#64748b" stroke-width="2.5" filter="url(#glow_065)"/>
+
+    <!-- Left Eyepiece Lens Aperture: TRANSPARENT RED CELLOPHANE -->
+    <rect x="-140" y="-22" width="105" height="40" rx="8" fill="#ef4444" opacity="0.85" stroke="#991b1b" stroke-width="1.5"/>
+    <!-- Red Lens Highlight Reflection -->
+    <line x1="-135" y1="-16" x2="-90" y2="-16" stroke="#fecaca" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+
+    <!-- Right Eyepiece Lens Aperture: TRANSPARENT CYAN CELLOPHANE -->
+    <rect x="35" y="-22" width="105" height="40" rx="8" fill="#06b6d4" opacity="0.85" stroke="#0891b2" stroke-width="1.5"/>
+    <!-- Cyan Lens Highlight Reflection -->
+    <line x1="40" y1="-16" x2="85" y2="-16" stroke="#cffafe" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+
+    <!-- Folded Cardboard Temples / Ear Arms extending behind -->
+    <polygon points="-160,-28 -220,-80 -210,-82 -155,-24" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+    <polygon points="160,-28 220,-80 210,-82 155,-24" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  </g>
+
+  <!-- Frame Corners -->
+  <circle cx="40" cy="40" r="6" fill="#f43f5e" opacity="0.7"/>
+  <circle cx="760" cy="40" r="6" fill="#f43f5e" opacity="0.7"/>
+  <circle cx="40" cy="760" r="6" fill="#f43f5e" opacity="0.7"/>
+  <circle cx="760" cy="760" r="6" fill="#f43f5e" opacity="0.7"/>
+</svg>

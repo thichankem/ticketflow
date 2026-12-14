@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Ballerina Silhouette Performing Pirouette on Point Shoes">
+  <defs>
+    <linearGradient id="bg_grad_068" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="50%" stop-color="#1f0933"/>
+      <stop offset="100%" stop-color="#05010a"/>
+    </linearGradient>
+    <radialGradient id="halo_spot_068" cx="50%" cy="40%" r="48%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.9"/>
+      <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#d946ef" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tutu_grad_068" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="35%" stop-color="#ec4899"/>
+      <stop offset="70%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <radialGradient id="floor_pool_068" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.6"/>
+      <stop offset="60%" stop-color="#d946ef" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#05010a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow_068" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Deep Stage Backdrop -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_grad_068)"/>
+
+  <!-- Dramatic Overhead Celestial Spotlight Halo Illuminating the Dancer -->
+  <circle cx="400" cy="380" r="320" fill="url(#halo_spot_068)"/>
+
+  <!-- Stage Hardwood Floor Ground -->
+  <ellipse cx="400" cy="720" rx="380" ry="70" fill="#090514" stroke="#1f0e2b" stroke-width="2"/>
+  <ellipse cx="400" cy="710" rx="190" ry="38" fill="url(#floor_pool_068)"/>
+
+  <!-- SPINNING MAGIC DUST & GLOWING LIGHT TRAILS (Pirouette Vortices) -->
+  <path d="M 300 240 C 500 200, 580 320, 480 440 C 380 560, 260 620, 400 700" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="10 8" opacity="0.7" filter="url(#glow_068)"/>
+  <path d="M 500 260 C 320 220, 240 340, 320 480 C 400 620, 520 640, 400 710" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="8 6" opacity="0.6" filter="url(#glow_068)"/>
+
+  <!-- DANCER'S EXPANSIVE TULLE TUTU SKIRT (Flared in High-Speed Spin) -->
+  <g transform="translate(400, 410)" filter="url(#glow_068)">
+    <!-- Underskirt Layers -->
+    <ellipse cx="0" cy="10" rx="190" ry="32" fill="url(#tutu_grad_068)" opacity="0.4"/>
+    <ellipse cx="0" cy="5" rx="170" ry="28" fill="url(#tutu_grad_068)" opacity="0.6"/>
+    <!-- Top Fluted Tutu Layer with Scalloped Edges -->
+    <path d="M -160 0 C -120 -15, -60 -15, 0 -15 C 60 -15, 120 -15, 160 0 C 130 18, 70 24, 0 24 C -70 24, -130 18, -160 0 Z" fill="#ffffff" stroke="#f472b6" stroke-width="2"/>
+    <!-- Pleated Ruffle Ridges -->
+    <path d="M -140 2 L -110 -12 M -80 8 L -60 -14 M -20 10 L -10 -15 M 30 10 L 40 -15 M 90 8 L 110 -12 M 130 2 L 145 -5" stroke="#ec4899" stroke-width="1.5" opacity="0.8"/>
+  </g>
+
+  <!-- BALLERINA FIGURE SILHOUETTE (Graceful Midnight Velvet Shadow with Glowing Rim) -->
+  <g filter="url(#glow_068)">
+    <!-- HEAD & HAIR BUN (Chignon) -->
+    <circle cx="400" cy="180" r="18" fill="#030006" stroke="#ffffff" stroke-width="1.5"/>
+    <!-- Sleek High Bun -->
+    <ellipse cx="408" cy="170" rx="9" ry="10" fill="#030006" stroke="#f43f5e" stroke-width="1.5"/>
+    <circle cx="408" cy="170" r="3" fill="#fbbf24"/>
+
+    <!-- SLENDER NECK & UPPER CHEST -->
+    <path d="M 395 195 L 394 220 L 406 220 L 404 195 Z" fill="#030006"/>
+
+    <!-- ARMS IN 5TH POSITION (En Haut - Crown-like Oval Arc Above Head) -->
+    <!-- Left Arm -->
+    <path d="M 390 220 C 350 200, 340 140, 385 110" fill="none" stroke="#030006" stroke-width="11" stroke-linecap="round"/>
+    <path d="M 390 220 C 350 200, 340 140, 385 110" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+    <!-- Left Hand & Fingertips -->
+    <path d="M 385 110 C 390 108, 395 110, 396 112" stroke="#ffffff" stroke-width="2" fill="none"/>
+
+    <!-- Right Arm -->
+    <path d="M 410 220 C 450 200, 460 140, 415 110" fill="none" stroke="#030006" stroke-width="11" stroke-linecap="round"/>
+    <path d="M 410 220 C 450 200, 460 140, 415 110" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+    <!-- Right Hand & Fingertips Meeting in Center -->
+    <path d="M 415 110 C 410 108, 405 110, 404 112" stroke="#ffffff" stroke-width="2" fill="none"/>
+
+    <!-- TORSO & CORSET BODICE -->
+    <path d="M 388 220 C 386 280, 388 340, 388 410 L 412 410 C 412 340, 414 280, 412 220 Z" fill="#030006" stroke="#ffffff" stroke-width="1"/>
+    <!-- Corset Front Lacing -->
+    <line x1="395" y1="260" x2="405" y2="260" stroke="#f43f5e" stroke-width="1.5"/>
+    <line x1="396" y1="290" x2="404" y2="290" stroke="#f43f5e" stroke-width="1.5"/>
+    <line x1="397" y1="320" x2="403" y2="320" stroke="#f43f5e" stroke-width="1.5"/>
+
+    <!-- LEGS & FEET -->
+    <!-- Retiré / Passé Leg (Right Leg Lifted with Toe at Supporting Knee) -->
+    <path d="M 410 420 C 450 450, 460 490, 418 520 L 410 520" fill="none" stroke="#030006" stroke-width="13" stroke-linecap="round"/>
+    <path d="M 410 420 C 450 450, 460 490, 418 520 L 410 520" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+    <!-- Lifted Right Pointe Shoe Pointed Inward -->
+    <polygon points="418,515 410,528 425,528" fill="#f472b6" stroke="#ffffff" stroke-width="1"/>
+
+    <!-- Supporting Leg (Left Leg Extended Pure Vertically en Pointe) -->
+    <path d="M 395 420 L 398 680" stroke="#030006" stroke-width="15" stroke-linecap="round"/>
+    <path d="M 395 420 L 398 680" stroke="#ffffff" stroke-width="1.5" opacity="0.8"/>
+
+    <!-- Satin Ankle Ribbons Crisscrossed up Calf -->
+    <path d="M 392 630 L 406 645 M 406 630 L 392 645" stroke="#f472b6" stroke-width="2"/>
+    <path d="M 392 650 L 406 665 M 406 650 L 392 665" stroke="#f472b6" stroke-width="2"/>
+
+    <!-- THE POINTE SHOE BLOCK (Balancing perfectly on tiny square toe platform) -->
+    <!-- Pink Satin Shoe Body -->
+    <polygon points="393,678 405,678 403,702 395,702" fill="#f472b6" stroke="#ffffff" stroke-width="1.5"/>
+    <!-- Flat Box Toe Tip on Stage -->
+    <line x1="395" y1="702" x2="403" y2="702" stroke="#ffffff" stroke-width="3"/>
+  </g>
+
+  <!-- Glint Sparkle at Contact Point of Toe on Stage -->
+  <circle cx="399" cy="702" r="8" fill="#ffffff" filter="url(#glow_068)"/>
+  <ellipse cx="399" cy="702" rx="24" ry="4" fill="#38bdf8" filter="url(#glow_068)"/>
+
+  <!-- Floating Sparkles / Fairy Dust around Dancer -->
+  <g fill="#fde047" filter="url(#glow_068)">
+    <circle cx="360" cy="140" r="2.5"/>
+    <circle cx="440" cy="130" r="3"/>
+    <circle cx="320" cy="300" r="2"/>
+    <circle cx="490" cy="310" r="2.5"/>
+    <circle cx="270" cy="420" r="3"/>
+    <circle cx="530" cy="410" r="2"/>
+    <circle cx="340" cy="560" r="2.5"/>
+    <circle cx="470" cy="580" r="2"/>
+  </g>
+
+  <!-- Frame Corners -->
+  <circle cx="40" cy="40" r="6" fill="#ec4899" opacity="0.7"/>
+  <circle cx="760" cy="40" r="6" fill="#ec4899" opacity="0.7"/>
+  <circle cx="40" cy="760" r="6" fill="#ec4899" opacity="0.7"/>
+  <circle cx="760" cy="760" r="6" fill="#ec4899" opacity="0.7"/>
+</svg>

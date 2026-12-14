@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="n146-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140d04" />
+      <stop offset="50%" stop-color="#2d1d08" />
+      <stop offset="100%" stop-color="#4e310d" />
+    </linearGradient>
+
+    <!-- Hazy Mango & Citra Hop Gradients -->
+    <linearGradient id="n146-mango" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#ea580c" />
+    </linearGradient>
+    <radialGradient id="n146-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#140d04" stop-opacity="0" />
+    </radialGradient>
+
+    <filter id="n146-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.75" />
+    </filter>
+  </defs>
+
+  <!-- Hazy IPA Citrus Canvas Base -->
+  <rect width="1200" height="675" fill="url(#n146-bg)" />
+
+  <!-- Ambient Light -->
+  <circle cx="960" cy="280" r="300" fill="url(#n146-glow)" />
+
+  <!-- Citrus Ring Geometry Lines Background -->
+  <g opacity="0.12" stroke="#f59e0b" stroke-width="2" fill="none">
+    <circle cx="960" cy="280" r="230" stroke-dasharray="8 6" />
+    <circle cx="960" cy="280" r="160" />
+    <path d="M 680,480 Q 820,380 960,480 T 1240,420" />
+  </g>
+
+  <!-- Left Content Column -->
+  <!-- Category Badge -->
+  <g transform="translate(80, 110)">
+    <rect width="215" height="38" rx="19" fill="#261705" stroke="url(#n146-mango)" stroke-width="1.5" />
+    <circle cx="22" cy="19" r="5" fill="#f59e0b" />
+    <text x="120" y="24" fill="#fef3c7" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="2" text-anchor="middle">HAZY IPA SHOWDOWN</text>
+  </g>
+
+  <!-- News Subhead / Date -->
+  <text x="80" y="180" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="1.5">
+    JULY 22, 2027 • BOSTON SEAPORT CRAFT PAVILION
+  </text>
+
+  <!-- Headline Title -->
+  <text x="80" y="240" fill="#ffffff" font-family="system-ui, sans-serif" font-size="44" font-weight="800" filter="url(#n146-shadow)">
+    <tspan x="80" dy="0">Hazy IPA Championship:</tspan>
+    <tspan x="80" dy="56" fill="url(#n146-mango)">East Coast Microbreweries</tspan>
+    <tspan x="80" dy="56">Battle with Double-Dry-Hopped Ales</tspan>
+  </text>
+
+  <!-- Summary Description -->
+  <text x="80" y="440" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="19" font-weight="400">
+    <tspan x="80" dy="0">Sixty pioneer New England brewers reveal unreleased Citra, Galaxy, and Mosaic</tspan>
+    <tspan x="80" dy="30">can drops, pouring opaque golden juice bombs with tropical passionfruit notes.</tspan>
+  </text>
+
+  <!-- Metadata Footer Bar -->
+  <g transform="translate(80, 520)">
+    <rect width="180" height="46" rx="8" fill="url(#n146-mango)" />
+    <text x="90" y="28" fill="#422006" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1" text-anchor="middle">SEE CAN DROPS →</text>
+
+    <rect x="200" y="0" width="130" height="46" rx="8" fill="#261705" stroke="#4a2c0c" stroke-width="1" />
+    <text x="265" y="19" fill="#fed7aa" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">READ TIME</text>
+    <text x="265" y="37" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle">3 MINS</text>
+
+    <g transform="translate(350, 27)">
+      <circle cx="6" cy="-2" r="3" fill="#ea580c" />
+      <text x="16" y="2" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14" font-weight="500">Seaport, Boston, MA</text>
+    </g>
+  </g>
+
+  <!-- Thematic Right-Hand Vector Artwork (Craft Beer 16oz Can & Hazy Tulip Pint) -->
+  <g transform="translate(860, 150)" filter="url(#n146-shadow)">
+    <!-- 16oz Tallboy Craft Can -->
+    <g transform="translate(30, 70)">
+      <!-- Can Body -->
+      <rect x="15" y="30" width="75" height="175" rx="10" fill="#261505" stroke="#f59e0b" stroke-width="2.5" />
+      <!-- Can Lid Chime & Lip -->
+      <ellipse cx="52" cy="30" rx="35" ry="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5" />
+      <ellipse cx="52" cy="205" rx="35" ry="8" fill="#94a3b8" />
+      <!-- Colorful Artistic Label Wrap -->
+      <rect x="16" y="55" width="73" height="125" fill="#ea580c" />
+      <circle cx="52" cy="115" r="26" fill="#fde047" />
+      <polygon points="52,95 59,110 74,115 59,120 52,135 45,120 30,115 45,110" fill="#c2410c" />
+      <text x="52" y="165" fill="#ffffff" font-family="system-ui, sans-serif" font-size="10" font-weight="800" text-anchor="middle">DDH IPA</text>
+    </g>
+
+    <!-- Frosted Glass with Opaque Hazy Juice -->
+    <g transform="translate(120, 60)">
+      <!-- Stem and Foot -->
+      <path d="M 50,170 L 50,230" stroke="#fef08a" stroke-width="4" stroke-linecap="round" />
+      <ellipse cx="50" cy="232" rx="35" ry="6" fill="#d97706" />
+      <!-- Glass Bowl -->
+      <path d="M 15,50 C 10,120 25,170 50,170 C 75,170 90,120 85,50 Z" fill="#261705" stroke="#fef08a" stroke-width="2.5" />
+      <!-- Opaque Hazy Juice Liquid -->
+      <path d="M 17,75 C 13,125 28,166 50,166 C 72,166 87,125 83,75 Z" fill="#f59e0b" />
+      <!-- Thick Fluffy Cream Head -->
+      <ellipse cx="50" cy="74" rx="33" ry="10" fill="#ffffff" stroke="#fef08a" stroke-width="1.5" />
+    </g>
+
+    <!-- Citrus Wheel Wedge Accent -->
+    <g transform="translate(170, 200)">
+      <circle cx="25" cy="25" r="22" fill="#ea580c" stroke="#fef08a" stroke-width="2" />
+      <circle cx="25" cy="25" r="18" fill="#fde047" />
+      <line x1="25" y1="7" x2="25" y2="43" stroke="#ea580c" stroke-width="1.5" />
+      <line x1="7" y1="25" x2="43" y2="25" stroke="#ea580c" stroke-width="1.5" />
+      <line x1="12" y1="12" x2="38" y2="38" stroke="#ea580c" stroke-width="1.5" />
+      <line x1="12" y1="38" x2="38" y2="12" stroke="#ea580c" stroke-width="1.5" />
+    </g>
+  </g>
+
+  <!-- TicketFlow News Watermark Badge -->
+  <g transform="translate(1030, 595)">
+    <rect x="-80" y="-14" width="160" height="28" rx="6" fill="#1f1204" stroke="#4e310d" stroke-width="1" />
+    <text x="0" y="5" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">TICKETFLOW NEWS</text>
+  </g>
+</svg>

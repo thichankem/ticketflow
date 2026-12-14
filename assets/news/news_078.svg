@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-078" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020817" />
+      <stop offset="50%" stop-color="#05172e" />
+      <stop offset="100%" stop-color="#0b2847" />
+    </linearGradient>
+    <linearGradient id="neon-blue-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <filter id="shadow-078" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.7" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg-078)" />
+
+  <!-- Supercomputer Server Rack Perspective & Liquid Cooling Motif -->
+  <g transform="translate(850, 320)" opacity="0.85">
+    <!-- Server Rack Frame -->
+    <rect x="-100" y="-120" width="200" height="240" rx="10" fill="#030c1e" stroke="#38bdf8" stroke-width="3" />
+    
+    <!-- Server Blades -->
+    <rect x="-85" y="-100" width="170" height="28" rx="4" fill="#082f49" stroke="#38bdf8" stroke-width="1.5" />
+    <circle cx="65" cy="-86" r="4" fill="#4ade80" />
+    <line x1="-70" y1="-86" x2="30" y2="-86" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 4" />
+
+    <rect x="-85" y="-60" width="170" height="28" rx="4" fill="#082f49" stroke="#38bdf8" stroke-width="1.5" />
+    <circle cx="65" cy="-46" r="4" fill="#4ade80" />
+    <line x1="-70" y1="-46" x2="30" y2="-46" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 4" />
+
+    <rect x="-85" y="-20" width="170" height="28" rx="4" fill="#082f49" stroke="#38bdf8" stroke-width="1.5" />
+    <circle cx="65" cy="-6" r="4" fill="#38bdf8" />
+    <line x1="-70" y1="-6" x2="30" y2="-6" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 4" />
+
+    <rect x="-85" y="20" width="170" height="28" rx="4" fill="#082f49" stroke="#38bdf8" stroke-width="1.5" />
+    <circle cx="65" cy="34" r="4" fill="#4ade80" />
+    <line x1="-70" y1="34" x2="30" y2="34" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 4" />
+
+    <rect x="-85" y="60" width="170" height="28" rx="4" fill="#082f49" stroke="#38bdf8" stroke-width="1.5" />
+    <circle cx="65" cy="74" r="4" fill="#4ade80" />
+    <line x1="-70" y1="74" x2="30" y2="74" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 4" />
+  </g>
+
+  <!-- Category Badge -->
+  <g transform="translate(100, 95)">
+    <rect width="210" height="38" rx="19" fill="#08233d" stroke="url(#neon-blue-cyan)" stroke-width="1.5" />
+    <circle cx="24" cy="19" r="6" fill="#38bdf8" />
+    <text x="117" y="24" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="2" text-anchor="middle">HPC EXPO 2026</text>
+  </g>
+
+  <!-- Headline & Subtitle -->
+  <text x="100" y="210" fill="#ffffff" font-family="system-ui, sans-serif" font-size="52" font-weight="800" filter="url(#shadow-078)">
+    High-Performance Computing
+  </text>
+  <text x="100" y="275" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="44" font-weight="700" filter="url(#shadow-078)">
+    Exascale Clusters &amp; Quantum Sim
+  </text>
+
+  <text x="100" y="340" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="22" font-weight="400">
+    Supercomputing research centers benchmark 2-exoflop supercomputing clusters,
+  </text>
+  <text x="100" y="375" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="22" font-weight="400">
+    direct-to-chip liquid cooling manifolds, and optical interconnect backplanes.
+  </text>
+
+  <!-- Info Strip -->
+  <g transform="translate(100, 480)">
+    <rect width="520" height="70" rx="14" fill="#06182c" stroke="#0369a1" stroke-width="1.5" />
+    <text x="35" y="42" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="16" font-weight="bold">FLOPS</text>
+    <text x="100" y="32" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="13" font-weight="600">SYMPOSIUM VENUE</text>
+    <text x="100" y="52" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="700">NOV 15–20, 2026 • KAY BAILEY CC, DALLAS, TX</text>
+  </g>
+
+  <g transform="translate(100, 580)">
+    <rect width="180" height="34" rx="17" fill="#0369a1" stroke="#38bdf8" stroke-width="1" />
+    <circle cx="20" cy="17" r="5" fill="#38bdf8" />
+    <text x="100" y="22" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">SUPERCOMPUTE PASS</text>
+  </g>
+</svg>

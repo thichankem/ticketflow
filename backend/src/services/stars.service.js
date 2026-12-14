@@ -7,138 +7,173 @@
  */
 
 import { query, withTransaction } from '../config/db.js';
-import { httpError } from '../utils/http.js';
+import { appCache } from '../utils/cache.js';
+import { httpError, padCatalogId, parseJsonValue } from '../utils/http.js';
 import { resolveImageUrl } from './events.service.js';
 import storageService from './storage.service.js';
+import pythonRecommender, { mergeScoredItems } from './python-recommender.client.js';
+
+const STAR_SUMMARY_COLUMNS = `
+  s.id, s.slug, s.name, s.role, s.role_type, s.verified,
+  s.avatar, s.cover, s.genre, s.bio, s.location, s.followers_count,
+  s.organizer_id, o.account_id AS organizer_account_id,
+  jsonb_array_length(COALESCE(s.events, '[]'::jsonb))::int AS events_count,
+  s.created_at, s.updated_at
+`;
 
 function parseStarLookup(idOrSlug) {
   const raw = String(idOrSlug || '').trim();
   const isNumeric = /^\d+$/.test(raw);
   return { raw, isNumeric, param: isNumeric ? Number(raw) : raw };
 }
-const padStarId = (id) => {
-  const num = Number(id);
-  const idx = Number.isFinite(num) && num > 0 ? ((num - 1) % 100) + 1 : 1;
-  return String(idx).padStart(3, '0');
-};
 
-function parseJsonField(val, fallback) {
-  if (val === null || val === undefined) return fallback;
-  if (typeof val === 'string') {
-    try {
-      return JSON.parse(val);
-    } catch {
-      return fallback;
-    }
-  }
-  return val;
-}
-
-function formatStarRow(row) {
+function formatStarRow(row, { summary = false } = {}) {
   if (!row) return null;
-  const eventsList = parseJsonField(row.events, []);
-  const sortedEvents = Array.isArray(eventsList)
-    ? [...eventsList].sort((a, b) => new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime())
-    : [];
-
-  return {
+  const paddedId = padCatalogId(row.id, 100);
+  const base = {
     id: Number(row.id),
     slug: row.slug,
     name: row.name,
     role: row.role,
     role_type: row.role_type,
     verified: Boolean(row.verified),
-    avatar: resolveImageUrl(row.avatar) || storageService.getPublicUrl('event-images', `catalog/stars/avatars/avatar_${padStarId(row.id)}.webp`),
-    cover: resolveImageUrl(row.cover) || storageService.getPublicUrl('event-images', `catalog/stars/wallpapers/wallpaper_${padStarId(row.id)}.webp`),
+    avatar: resolveImageUrl(row.avatar) || storageService.getPublicUrl('event-images', `catalog/stars/avatars/avatar_${paddedId}.webp`),
+    cover: resolveImageUrl(row.cover) || storageService.getPublicUrl('event-images', `catalog/stars/wallpapers/wallpaper_${paddedId}.webp`),
     genre: row.genre || '',
     bio: row.bio || '',
     location: row.location || '',
-    quote: row.quote || '',
     followers_count: Number(row.followers_count || 0),
-    highlights: parseJsonField(row.highlights, []),
-    gallery: parseJsonField(row.gallery, []),
-    top_tracks: parseJsonField(row.top_tracks, []),
-    stats: parseJsonField(row.stats, {}),
-    org_capacity: parseJsonField(row.org_capacity, null),
-    services: parseJsonField(row.services, null),
-    partners: parseJsonField(row.partners, null),
-    contact_info: parseJsonField(row.contact_info, null),
-    social_links: parseJsonField(row.social_links, {}),
-    events: sortedEvents,
     organizer_id: row.organizer_id ? Number(row.organizer_id) : null,
     organizer_account_id: row.organizer_account_id ? Number(row.organizer_account_id) : null,
     created_at: row.created_at,
     updated_at: row.updated_at,
   };
+
+  if (summary) {
+    return {
+      ...base,
+      events_count: Number(row.events_count || 0),
+    };
+  }
+
+  const eventsList = parseJsonValue(row.events, []);
+  const sortedEvents = Array.isArray(eventsList)
+    ? [...eventsList].sort((a, b) => new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime())
+    : [];
+
+  return {
+    ...base,
+    quote: row.quote || '',
+    highlights: parseJsonValue(row.highlights, []),
+    gallery: parseJsonValue(row.gallery, []),
+    top_tracks: parseJsonValue(row.top_tracks, []),
+    stats: parseJsonValue(row.stats, {}),
+    org_capacity: parseJsonValue(row.org_capacity, null),
+    services: parseJsonValue(row.services, null),
+    partners: parseJsonValue(row.partners, null),
+    contact_info: parseJsonValue(row.contact_info, null),
+    social_links: parseJsonValue(row.social_links, {}),
+    events: sortedEvents,
+    events_count: sortedEvents.length,
+  };
 }
 
 class StarsService {
   /**
-   * List Stars with search, genre, and role filtering from PostgreSQL
+   * List Stars with search, genre, and role filtering from PostgreSQL.
+   * Uses a single windowed query + bounded micro-cache for low latency.
    */
-  async getStars({ search = '', genre = '', role = '', limit = 100, page = 1 } = {}) {
-    const conditions = [];
-    const params = [];
-    let idx = 1;
-
-    if (search && String(search).trim()) {
-      const q = `%${String(search).trim()}%`;
-      conditions.push(`(name ILIKE $${idx} OR genre ILIKE $${idx} OR bio ILIKE $${idx} OR role ILIKE $${idx} OR location ILIKE $${idx})`);
-      params.push(q);
-      idx++;
-    }
-
-    if (genre && genre !== 'ALL') {
-      conditions.push(`genre ILIKE $${idx}`);
-      params.push(`%${String(genre).trim()}%`);
-      idx++;
-    }
-
-    if (role && role !== 'ALL') {
-      conditions.push(`UPPER(role_type) = $${idx}`);
-      params.push(String(role).toUpperCase().trim());
-      idx++;
-    }
-
-    const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+  async getStars({ search = '', genre = '', role = '', limit = 100, page = 1, summary = false } = {}) {
+    const normSearch = String(search || '').trim();
+    const normGenre = String(genre || '').trim();
+    const normRole = String(role || '').toUpperCase().trim();
     const parsedLimit = Math.min(200, Math.max(1, parseInt(limit, 10) || 100));
     const parsedPage = Math.max(1, parseInt(page, 10) || 1);
-    const offset = (parsedPage - 1) * parsedLimit;
 
-    const countRes = await query(`SELECT COUNT(*)::int AS total FROM stars ${whereClause}`, params);
-    const total = countRes.rows[0]?.total || 0;
+    const cacheKey = `stars:list:${summary ? 'sum' : 'full'}:${parsedPage}:${parsedLimit}:${normRole || 'ALL'}:${normGenre.toLowerCase() || 'ALL'}:${normSearch.toLowerCase().slice(0, 64)}`;
+    const ttlMs = normSearch ? 5000 : 15000;
 
-    const listSql = `
-      SELECT s.*, o.account_id AS organizer_account_id
-      FROM stars s
-      LEFT JOIN organizers o ON s.organizer_id = o.id
-      ${whereClause}
-      ORDER BY s.verified DESC, s.followers_count DESC, s.id ASC
-      LIMIT $${idx++} OFFSET $${idx++}
-    `;
-    const listRes = await query(listSql, [...params, parsedLimit, offset]);
-    const stars = (listRes.rows || []).map(formatStarRow);
+    return appCache.getOrCompute(cacheKey, ttlMs, async () => {
+      const conditions = [];
+      const params = [];
+      let idx = 1;
 
-    return {
-      stars,
-      total,
-      page: parsedPage,
-      limit: parsedLimit,
-      total_pages: Math.max(1, Math.ceil(total / parsedLimit)),
-    };
+      if (normSearch) {
+        const q = `%${normSearch}%`;
+        conditions.push(`(s.name ILIKE $${idx} OR s.genre ILIKE $${idx} OR s.bio ILIKE $${idx} OR s.role ILIKE $${idx} OR s.location ILIKE $${idx})`);
+        params.push(q);
+        idx++;
+      }
+
+      if (normGenre && normGenre.toUpperCase() !== 'ALL') {
+        conditions.push(`s.genre ILIKE $${idx}`);
+        params.push(`%${normGenre}%`);
+        idx++;
+      }
+
+      if (normRole && normRole !== 'ALL') {
+        conditions.push(`UPPER(s.role_type) = $${idx}`);
+        params.push(normRole);
+        idx++;
+      }
+
+      const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+      const offset = (parsedPage - 1) * parsedLimit;
+      const columns = summary ? STAR_SUMMARY_COLUMNS : 's.*, o.account_id AS organizer_account_id';
+
+      const listSql = `
+        SELECT ${columns}, COUNT(*) OVER()::int AS _total_count
+        FROM stars s
+        LEFT JOIN organizers o ON s.organizer_id = o.id
+        ${whereClause}
+        ORDER BY s.verified DESC, s.followers_count DESC, s.id ASC
+        LIMIT $${idx++} OFFSET $${idx++}
+      `;
+      const listRes = await query(listSql, [...params, parsedLimit, offset]);
+      const rows = listRes.rows || [];
+
+      let total = 0;
+      if (rows.length > 0) {
+        total = Number(rows[0]._total_count || 0);
+      } else if (parsedPage > 1) {
+        const countRes = await query(`SELECT COUNT(*)::int AS total FROM stars s ${whereClause}`, params);
+        total = countRes.rows[0]?.total || 0;
+      }
+
+      const stars = rows.map((row) => formatStarRow(row, { summary }));
+
+      return {
+        stars,
+        total,
+        page: parsedPage,
+        limit: parsedLimit,
+        total_pages: Math.max(1, Math.ceil(total / parsedLimit)),
+      };
+    });
   }
 
-  /**
-   * Get single Star profile by ID or Slug
-   */
-  async getStarById(idOrSlug) {
+  async _findStarRow(idOrSlug) {
     if (!idOrSlug) return null;
     const { isNumeric, param } = parseStarLookup(idOrSlug);
-    const sql = isNumeric
-      ? 'SELECT s.*, o.account_id AS organizer_account_id FROM stars s LEFT JOIN organizers o ON s.organizer_id = o.id WHERE s.id = $1 LIMIT 1'
-      : 'SELECT s.*, o.account_id AS organizer_account_id FROM stars s LEFT JOIN organizers o ON s.organizer_id = o.id WHERE LOWER(s.slug) = LOWER($1) LIMIT 1';
-    const res = await query(sql, [param]);
-    return res.rows?.[0] ? formatStarRow(res.rows[0]) : null;
+    const whereSql = isNumeric ? 's.id = $1' : 'LOWER(s.slug) = LOWER($1)';
+    const res = await query(
+      `SELECT s.*, o.account_id AS organizer_account_id
+       FROM stars s
+       LEFT JOIN organizers o ON s.organizer_id = o.id
+       WHERE ${whereSql}
+       LIMIT 1`,
+      [param]
+    );
+    return res.rows?.[0] || null;
+  }
+
+  async getStarById(idOrSlug) {
+    if (!idOrSlug) return null;
+    const cacheKey = `stars:detail:${String(idOrSlug).trim().toLowerCase()}`;
+    return appCache.getOrCompute(cacheKey, 15000, async () => {
+      const row = await this._findStarRow(idOrSlug);
+      return row ? formatStarRow(row) : null;
+    });
   }
 
   /**
@@ -168,7 +203,7 @@ class StarsService {
    * Toggle Follow / Unfollow for an artist / star persistently in star_follows
    */
   async toggleFollow(idOrSlug, userIdOrSession, numericUserId = null) {
-    return withTransaction(async (client) => {
+    const result = await withTransaction(async (client) => {
       const { isNumeric, param } = parseStarLookup(idOrSlug);
       const starRes = await client.query(
         isNumeric
@@ -208,6 +243,9 @@ class StarsService {
         star_name: star.name,
       };
     });
+
+    appCache.invalidatePrefix('stars:');
+    return result;
   }
 
   /**
@@ -215,18 +253,10 @@ class StarsService {
    * Requires matching record and ownership authorization when actorUser is supplied.
    */
   async updateStar(idOrSlug, updateData = {}, actorUser = null) {
-    if (!idOrSlug) return null;
-    const { isNumeric, param } = parseStarLookup(idOrSlug);
+    const rawRow = await this._findStarRow(idOrSlug);
+    if (!rawRow) return null;
 
-    const findRes = await query(
-      isNumeric
-        ? 'SELECT s.*, o.account_id AS organizer_account_id FROM stars s LEFT JOIN organizers o ON s.organizer_id = o.id WHERE s.id = $1 LIMIT 1'
-        : 'SELECT s.*, o.account_id AS organizer_account_id FROM stars s LEFT JOIN organizers o ON s.organizer_id = o.id WHERE LOWER(s.slug) = LOWER($1) LIMIT 1',
-      [param]
-    );
-    if (!findRes.rows?.length) return null;
-
-    const current = formatStarRow(findRes.rows[0]);
+    const current = formatStarRow(rawRow);
     if (actorUser) {
       const role = String(actorUser.role || '').toUpperCase();
       const isAdmin = role === 'ADMIN';
@@ -279,9 +309,56 @@ class StarsService {
       ]
     );
 
+    appCache.invalidatePrefix('stars:');
+
     return formatStarRow({
       ...updRes.rows[0],
       organizer_account_id: current.organizer_account_id,
+    });
+  }
+
+  async getRelatedStars(idOrSlug, { limit = 6 } = {}) {
+    if (!idOrSlug) return null;
+    const numLimit = Math.min(24, Math.max(1, parseInt(limit, 10) || 6));
+    const cacheKey = `stars:related:${String(idOrSlug).trim().toLowerCase()}:${numLimit}`;
+
+    return appCache.getOrCompute(cacheKey, 30000, async () => {
+      const sourceStar = await this.getStarById(idOrSlug);
+      if (!sourceStar) return null;
+
+      const { stars: allStars } = await this.getStars({ limit: 200, summary: false });
+      const candidates = allStars.filter((s) => Number(s.id) !== Number(sourceStar.id));
+      if (candidates.length === 0) {
+        return {
+          stars: [],
+          meta: { algorithm: 'CONTENT_BASED', source_star_id: sourceStar.id, engine: 'python' },
+        };
+      }
+
+      const projectStar = (s) => ({
+        id: Number(s.id),
+        name: s.name || '',
+        role: s.role || '',
+        role_type: s.role_type || '',
+        genre: s.genre || '',
+        location: s.location || '',
+        bio: s.bio || '',
+        quote: s.quote || '',
+        highlights: Array.isArray(s.highlights) ? s.highlights : [],
+        events: Array.isArray(s.events) ? s.events : [],
+        followers_count: Number(s.followers_count || 0),
+      });
+
+      const result = await pythonRecommender.recommendStars({
+        source_star: projectStar(sourceStar),
+        stars: candidates.map(projectStar),
+        limit: numLimit,
+      });
+
+      return {
+        stars: mergeScoredItems(candidates, result.items || []),
+        meta: result.meta,
+      };
     });
   }
 

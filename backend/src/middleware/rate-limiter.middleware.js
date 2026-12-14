@@ -33,8 +33,18 @@ export const aiChatRateLimiter = rateLimit({
   message: { error: 'Bạn đang gửi quá nhiều câu hỏi liên tiếp, vui lòng thử lại sau ít giây.' },
 });
 
+export const apiReadRateLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: isTest ? 10000 : 600,
+  skip: () => isTest,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too Many Requests: API rate limit exceeded' },
+});
+
 export default {
   authRateLimiter,
   orderReservationRateLimiter,
   aiChatRateLimiter,
+  apiReadRateLimiter,
 };

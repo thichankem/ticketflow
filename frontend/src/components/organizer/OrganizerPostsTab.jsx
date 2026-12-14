@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { api } from '../../services/api';
+import { useCopyText } from '../../hooks/useCopyText';
 import { Icon } from '../ui/Icon';
 import { VectorSpinner } from '../ui/VectorAnimation';
 import { ConfirmModal } from '../common/ConfirmModal';
@@ -23,8 +24,8 @@ export const OrganizerPostsTab = ({ selectedEventId = null, notify = () => {} })
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('ALL');
+  const { copy } = useCopyText();
 
-  // Detail preview & editor states
   const [viewingPost, setViewingPost] = useState(null);
   const [previewDoc, setPreviewDoc] = useState(null);
   const [showEditor, setShowEditor] = useState(false);
@@ -69,9 +70,7 @@ export const OrganizerPostsTab = ({ selectedEventId = null, notify = () => {} })
     try {
       await api.news.delete(postToDelete.id);
       notify(`Đã xóa bài viết "${postToDelete.title}".`, 'success');
-      if (viewingPost && viewingPost.id === postToDelete.id) {
-        setViewingPost(null);
-      }
+      if (viewingPost && viewingPost.id === postToDelete.id) setViewingPost(null);
       setPostToDelete(null);
       loadPosts();
     } catch (err) {
@@ -89,11 +88,10 @@ export const OrganizerPostsTab = ({ selectedEventId = null, notify = () => {} })
     [posts, search, categoryFilter]
   );
 
-  // View 1: Organizer Dedicated Post Detail View (Uses unified 2-column NewsArticleView inside OrganizerLayout)
   if (viewingPost) {
     return (
-      <div className="organizer-post-detail-view stack space-y-6">
-        <div className="card p-md flex items-center justify-between flex-wrap gap-md shadow-sm">
+      <div className="organizer-post-detail-view stack gap-lg">
+        <div className="card p-md flex items-center justify-between flex-wrap gap-md">
           <button
             type="button"
             className="btn btn-secondary btn-sm inline-flex items-center gap-xs font-semibold"
@@ -108,7 +106,7 @@ export const OrganizerPostsTab = ({ selectedEventId = null, notify = () => {} })
               href={`/news/${viewingPost.id}?public=1`}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-outline btn-sm inline-flex items-center gap-1.5 font-semibold"
+              className="btn btn-secondary btn-sm inline-flex items-center gap-1.5 font-semibold"
               title="Mở giao diện công khai dành cho khách chưa đăng nhập"
             >
               <Icon name="external-link" size="xs" ariaHidden />
@@ -117,12 +115,7 @@ export const OrganizerPostsTab = ({ selectedEventId = null, notify = () => {} })
             <button
               type="button"
               className="btn btn-secondary btn-sm inline-flex items-center gap-1.5 font-semibold"
-              onClick={() => {
-                if (navigator.clipboard) {
-                  navigator.clipboard.writeText(`${window.location.origin}/news/${viewingPost.id}`);
-                  notify('Đã sao chép liên kết bài viết công khai!');
-                }
-              }}
+              onClick={() => copy(`${window.location.origin}/news/${viewingPost.id}`, 'Đã sao chép liên kết bài viết công khai!')}
               title="Sao chép đường dẫn bài viết"
             >
               <Icon name="copy" size="xs" ariaHidden />
@@ -147,18 +140,12 @@ export const OrganizerPostsTab = ({ selectedEventId = null, notify = () => {} })
           </div>
         </div>
 
-        <NewsArticleView
-          post={viewingPost}
-          isPreview={false}
-          onPreviewPdf={setPreviewDoc}
-        />
-
+        <NewsArticleView post={viewingPost} isPreview={false} onPreviewPdf={setPreviewDoc} />
         <PdfPreviewModal doc={previewDoc} onClose={() => setPreviewDoc(null)} defaultTitle="Tài liệu bài viết" />
       </div>
     );
   }
 
-  // View 2: Full-width Create or Edit Post Editor with 1-Click Templates + Live Preview
   if (showEditor) {
     return (
       <div className="organizer-post-editor-view stack">
@@ -174,7 +161,7 @@ export const OrganizerPostsTab = ({ selectedEventId = null, notify = () => {} })
         </div>
 
         <div className="mb-lg pb-xs border-b">
-          <h1 className="text-2xl font-bold m-0 flex items-center gap-2 text-foreground">
+          <h1 className="text-2xl font-bold m-0 flex items-center gap-2 text-main">
             <Icon name="newspaper" size="md" className="text-primary" ariaHidden />
             <span>{editingPost ? 'Chỉnh Sửa Bài Viết Tin Tức' : 'Đăng Bài Viết Tin Tức Mới'}</span>
           </h1>
@@ -198,43 +185,38 @@ export const OrganizerPostsTab = ({ selectedEventId = null, notify = () => {} })
     );
   }
 
-  // View 3: Main Posts Management List
+  const countBadge = <span className="badge badge-primary text-xs font-semibold">{filteredPosts.length} bài viết</span>;
+  const createButton = (
+    <button type="button" className="btn btn-primary btn-sm flex items-center gap-1.5 font-semibold" onClick={handleOpenCreate}>
+      <Icon name="plus" size="xs" ariaHidden />
+      <span>Đăng Tin Mới</span>
+    </button>
+  );
+
   return (
     <div className="organizer-posts-tab stack">
-      <section className="card p-0 overflow-hidden shadow-sm border border-border">
-        <div className="p-md border-b flex justify-between items-center flex-wrap gap-sm bg-card">
-          <div className="flex items-center gap-2">
-            <h2 className="panel-title m-0 font-bold text-lg text-foreground flex items-center gap-2">
-              <Icon name="newspaper" size="md" className="text-primary" ariaHidden />
-              <span>{selectedEventId ? 'Tin Tức & Cập Nhật Của Sự Kiện' : 'Quản Lý Tin Tức Ban Tổ Chức'}</span>
-            </h2>
-            <span className="badge badge-primary text-xs font-semibold">
-              {filteredPosts.length} bài viết
-            </span>
+      <section className="tf-section-card">
+        {selectedEventId && (
+          <div className="tf-section-card-header">
+            <div className="flex items-center gap-2">
+              <h2 className="panel-title m-0 font-bold text-lg text-main flex items-center gap-2">
+                <Icon name="newspaper" size="md" className="text-primary" ariaHidden />
+                <span>Tin Tức &amp; Cập Nhật Của Sự Kiện</span>
+              </h2>
+              {countBadge}
+            </div>
+            {createButton}
           </div>
+        )}
 
-          <button
-            type="button"
-            className="btn btn-primary btn-sm flex items-center gap-1.5 font-semibold"
-            onClick={handleOpenCreate}
-          >
-            <Icon name="plus" size="xs" ariaHidden />
-            <span>Đăng Tin Mới</span>
-          </button>
-        </div>
-
-        {/* Filter & Search Bar */}
-        <div className="p-md border-b flex items-center justify-between flex-wrap gap-sm bg-card">
-          <div className="flex items-center gap-sm flex-wrap flex-1">
+        <div className="admin-toolbar">
+          <div className="admin-toolbar-left">
             <SearchInput
               id="post-search-input"
+              variant="inline"
               value={search}
               onChange={setSearch}
               placeholder="Tìm kiếm theo tiêu đề, tóm tắt, sự kiện..."
-              wrapperClassName="search-box-wrap"
-              inputClassName="input input-sm"
-              clearClassName="search-clear"
-              iconClassName="search-icon"
               ariaLabel="Tìm kiếm tin tức"
             />
 
@@ -253,31 +235,29 @@ export const OrganizerPostsTab = ({ selectedEventId = null, notify = () => {} })
               ))}
             </select>
           </div>
+
+          {!selectedEventId && (
+            <div className="admin-toolbar-right">
+              {countBadge}
+              {createButton}
+            </div>
+          )}
         </div>
 
         {loading ? (
-          <div className="p-xl text-center flex flex-col items-center justify-center">
+          <div className="tf-loading-center">
             <VectorSpinner size={36} />
-            <p className="text-muted mt-3 text-xs">Đang tải danh sách bài viết...</p>
+            <p className="text-muted text-xs m-0">Đang tải...</p>
           </div>
         ) : filteredPosts.length === 0 ? (
           <div className="empty-state p-xl text-center">
-            <div className="empty-icon-wrap mb-2 text-primary">
+            <div className="empty-icon-wrap mb-xs text-primary">
               <Icon name="newspaper" size="xl" ariaHidden />
             </div>
-            <h3 className="font-bold text-base mb-1">
+            <h3 className="font-bold text-base mb-md">
               {search ? 'Không tìm thấy tin tức nào' : 'Chưa có bài viết tin tức nào'}
             </h3>
-            <p className="text-muted text-xs max-w-md mx-auto mb-4">
-              {search
-                ? `Không có bài viết nào phù hợp với từ khóa "${search}".`
-                : 'Sử dụng mẫu bài viết nhanh (Line-up, Cẩm nang Check-in, Lịch trình) để đăng thông báo chính thức tới khán giả.'}
-            </p>
-            <button
-              type="button"
-              className="btn btn-primary btn-sm inline-flex items-center gap-1.5 font-semibold"
-              onClick={handleOpenCreate}
-            >
+            <button type="button" className="btn btn-primary btn-sm inline-flex items-center gap-1.5 font-semibold" onClick={handleOpenCreate}>
               <Icon name="plus" size="xs" ariaHidden />
               <span>Đăng Tin Tức Đầu Tiên</span>
             </button>
@@ -299,7 +279,8 @@ export const OrganizerPostsTab = ({ selectedEventId = null, notify = () => {} })
                         setViewingPost(post);
                       }
                     }}
-                    className="news-editorial-cover-wrap cursor-pointer"
+                    className="news-editorial-cover-wrap"
+                    style={{ cursor: 'pointer' }}
                     title="Nhấp để xem trước bài viết"
                   >
                     <img
@@ -330,11 +311,7 @@ export const OrganizerPostsTab = ({ selectedEventId = null, notify = () => {} })
                     </div>
 
                     <h3 className="news-editorial-title">
-                      <button
-                        type="button"
-                        className="news-editorial-title-btn"
-                        onClick={() => setViewingPost(post)}
-                      >
+                      <button type="button" className="news-editorial-title-btn" onClick={() => setViewingPost(post)}>
                         <HighlightText text={post.title} query={search} />
                       </button>
                     </h3>
@@ -344,18 +321,16 @@ export const OrganizerPostsTab = ({ selectedEventId = null, notify = () => {} })
                     </p>
 
                     {post.event_title && (
-                      <div className="news-event-pill mb-2">
+                      <div className="news-event-pill mb-xs">
                         <Icon name="calendar" size="xs" ariaHidden />
-                        <span>
-                          <HighlightText text={post.event_title} query={search} />
-                        </span>
+                        <span><HighlightText text={post.event_title} query={search} /></span>
                       </div>
                     )}
 
                     <div className="news-organizer-actions">
                       <button
                         type="button"
-                        className="btn btn-xs btn-outline inline-flex items-center justify-center gap-1 flex-1 font-semibold"
+                        className="btn btn-xs btn-secondary inline-flex items-center justify-center gap-1 flex-1 font-semibold"
                         onClick={() => setViewingPost(post)}
                       >
                         <Icon name="eye" size="xs" ariaHidden />
@@ -371,7 +346,7 @@ export const OrganizerPostsTab = ({ selectedEventId = null, notify = () => {} })
                       </button>
                       <button
                         type="button"
-                        className="btn btn-xs btn-outline inline-flex items-center justify-center text-red-600 hover:bg-red-50 border-red-200"
+                        className="btn btn-xs btn-outline-danger inline-flex items-center justify-center"
                         onClick={() => setPostToDelete(post)}
                         title="Xóa bài viết"
                         aria-label={`Xóa bài viết ${post.title}`}
@@ -393,7 +368,7 @@ export const OrganizerPostsTab = ({ selectedEventId = null, notify = () => {} })
           onClose={() => setPostToDelete(null)}
           onConfirm={handleDeleteConfirm}
           title={`Xác nhận xóa bài viết: "${postToDelete.title}"`}
-          message="Bạn có chắc chắn muốn xóa tin tức này không? Thao tác này sẽ gỡ bài viết khỏi hệ thống và không thể hoàn tác."
+          message="Xác nhận xóa bài viết này? Thao tác này không thể hoàn tác."
           isDanger={true}
           confirmText="Xác nhận xóa bài"
         />

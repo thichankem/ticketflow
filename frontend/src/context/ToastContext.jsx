@@ -13,7 +13,7 @@ import Icon from '../components/ui/Icon';
 const ToastContext = createContext(null);
 
 // Universal default duration: exactly 2.5 seconds (2500ms) for all notification popups
-export const TOAST_DEFAULT_DURATION = 3000;
+const TOAST_DEFAULT_DURATION = 3000;
 
 // Global singleton bridge so toasts can also be triggered from anywhere (services, utilities, callbacks)
 let globalToastInstance = null;
@@ -186,31 +186,29 @@ export const ToastProvider = ({ children }) => {
   const error = useCallback((msg, title, duration = TOAST_DEFAULT_DURATION) => show({ type: 'error', message: msg, title, duration }), [show]);
   const info = useCallback((msg, title, duration = TOAST_DEFAULT_DURATION) => show({ type: 'info', message: msg, title, duration }), [show]);
   const warning = useCallback((msg, title, duration = TOAST_DEFAULT_DURATION) => show({ type: 'warning', message: msg, title, duration }), [show]);
+  const notify = useCallback((message, type = 'success', title) => show({ type, message, title }), [show]);
 
   useEffect(() => {
-    globalToastInstance = { show, success, error, info, warning, removeToast };
-    if (typeof window !== 'undefined') {
-      window.toast = toast;
-    }
+    globalToastInstance = { show, success, error, info, warning, notify, removeToast };
     return () => {
       globalToastInstance = null;
     };
-  }, [show, success, error, info, warning, removeToast]);
+  }, [show, success, error, info, warning, notify, removeToast]);
 
   return (
-    <ToastContext.Provider value={{ show, success, error, info, warning, removeToast, toasts }}>
+    <ToastContext.Provider value={{ show, success, error, info, warning, notify, removeToast, toasts }}>
       {children}
       <ToastContainer toasts={toasts} onRemove={removeToast} />
     </ToastContext.Provider>
   );
 };
 
-export const useToast = () => {
-  const ctx = useContext(ToastContext);
-  if (!ctx) {
-    return toast;
-  }
-  return ctx;
-};
+export const useToast = () => useContext(ToastContext) || toast;
 
-export default ToastContext;
+export const useNotify = (defaultTitle) => {
+  const ctx = useToast();
+  return useCallback(
+    (message, type = 'success', title = defaultTitle) => ctx.show({ type, message, title }),
+    [ctx, defaultTitle]
+  );
+};

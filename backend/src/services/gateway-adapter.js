@@ -102,7 +102,7 @@ export class PaymentGatewayService {
     const numericOrderCode = Number(`${orderId}${String(Date.now()).slice(-4)}`);
     const finalAmount = Math.max(1000, Math.round(Number(amount || 0)));
     const desc = String(description || `TF${orderId}`).slice(0, 25);
-    const returnUrl = `${frontendBase}/orders/${orderId}/receipt?payment_status=SUCCESS`;
+    const returnUrl = `${frontendBase}/my-tickets?payment_status=SUCCESS`;
     const cancelUrl = `${frontendBase}/checkout?cancelled=1`;
 
     const signature = this._signPayOSData(
@@ -296,7 +296,7 @@ export class PaymentGatewayService {
     const { isProd, secret, tmnCode } = this._credentials();
     const txnRef = String(orderCode || orderId);
 
-    const targetReturnUrl = returnUrl || process.env.VNP_RETURN_URL || (isProd ? null : `http://localhost:5173/orders/${orderId}/receipt`);
+    const targetReturnUrl = returnUrl || process.env.VNP_RETURN_URL || (isProd ? null : `http://localhost:5173/my-tickets`);
     if (!targetReturnUrl) throw httpError(500, 'Payment return URL (VNP_RETURN_URL) is not configured in production mode.');
 
     const targetPaymentUrl = this.vnpUrl || process.env.VNP_URL || (isProd ? null : DEFAULT_VNP_URL);
@@ -591,11 +591,8 @@ export class PaymentGatewayService {
       verified: true,
       response_code: responseData.vnp_ResponseCode,
       transaction_status: responseData.vnp_TransactionStatus,
-      vnp_ResponseCode: responseData.vnp_ResponseCode,
-      vnp_TransactionStatus: responseData.vnp_TransactionStatus,
       transaction_no: responseData.vnp_TransactionNo,
       transaction_type: responseData.vnp_TransactionType,
-      vnp_TransactionType: responseData.vnp_TransactionType,
       amount: Number(responseData.vnp_Amount) / 100,
       raw_amount: Number(responseData.vnp_Amount),
       bank_code: responseData.vnp_BankCode,
@@ -603,7 +600,6 @@ export class PaymentGatewayService {
       message: responseData.vnp_Message,
       response_id: responseData.vnp_ResponseId,
       raw: responseData,
-      raw_response: responseData,
     };
   }
 }

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Keynote Speaker Podium with Curved LED Mega-Screen">
+  <defs>
+    <linearGradient id="bg021" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#021b1a"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#050814"/>
+    </linearGradient>
+    <radialGradient id="screenGlow021" cx="50%" cy="38%" r="52%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#14b8a6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#021b1a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow021" filterUnits="userSpaceOnUse" x="-120" y="-120" width="1040" height="1040">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg021)"/>
+  <rect width="800" height="800" rx="28" fill="url(#screenGlow021)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.35"/>
+
+  <!-- Overhead Rigging & Spotlights -->
+  <g id="rigging021">
+    <rect x="85" y="65" width="630" height="18" rx="4" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+    <polygon points="230,83 120,560 340,560" fill="#06b6d4" opacity="0.08"/>
+    <polygon points="570,83 460,560 680,560" fill="#14b8a6" opacity="0.08"/>
+    <circle cx="230" cy="86" r="7" fill="#06b6d4" filter="url(#glow021)"/>
+    <circle cx="400" cy="86" r="8" fill="#fbbf24" filter="url(#glow021)"/>
+    <circle cx="570" cy="86" r="7" fill="#06b6d4" filter="url(#glow021)"/>
+  </g>
+
+  <!-- Curved LED Mega-Screen -->
+  <g id="curvedMegaScreen021">
+    <path d="M 70 155 Q 400 205 730 155 L 730 475 Q 400 525 70 475 Z" fill="#020617" stroke="#06b6d4" stroke-width="4" filter="url(#glow021)"/>
+    <path d="M 88 173 Q 400 220 712 173 L 712 457 Q 400 504 88 457 Z" fill="#071324" stroke="#14b8a6" stroke-width="1.5"/>
+
+    <!-- Presentation Charts & Data Visualizations on Mega-Screen -->
+    <!-- Left Growth Line Graph -->
+    <g transform="translate(115, 225)">
+      <rect x="0" y="0" width="190" height="145" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+      <polyline points="16,118 54,96 92,102 130,52 174,24" fill="none" stroke="#14b8a6" stroke-width="4" stroke-linecap="round" filter="url(#glow021)"/>
+      <circle cx="130" cy="52" r="5" fill="#fbbf24"/>
+      <circle cx="174" cy="24" r="6" fill="#06b6d4"/>
+    </g>
+
+    <!-- Center Keynote Title & Geometric Emblem -->
+    <g transform="translate(335, 225)">
+      <circle cx="65" cy="56" r="38" fill="none" stroke="#06b6d4" stroke-width="3" stroke-dasharray="10 5"/>
+      <polygon points="65,30 88,68 42,68" fill="#fbbf24" opacity="0.9"/>
+      <rect x="0" y="114" width="130" height="12" rx="6" fill="#06b6d4"/>
+      <rect x="20" y="136" width="90" height="8" rx="4" fill="#14b8a6" opacity="0.75"/>
+    </g>
+
+    <!-- Right KPI Metric Bars -->
+    <g transform="translate(495, 225)">
+      <rect x="0" y="0" width="190" height="145" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+      <rect x="24" y="88" width="22" height="38" rx="3" fill="#06b6d4"/>
+      <rect x="58" y="64" width="22" height="62" rx="3" fill="#14b8a6"/>
+      <rect x="92" y="42" width="22" height="84" rx="3" fill="#fbbf24"/>
+      <rect x="126" y="24" width="22" height="102" rx="3" fill="#f43f5e"/>
+    </g>
+  </g>
+
+  <!-- Curved Keynote Stage Platform -->
+  <g id="stagePlatform021">
+    <ellipse cx="400" cy="585" rx="330" ry="58" fill="#090d16" stroke="#06b6d4" stroke-width="2.5"/>
+    <ellipse cx="400" cy="596" rx="330" ry="58" fill="none" stroke="#14b8a6" stroke-width="2" opacity="0.5"/>
+  </g>
+
+  <!-- Keynote Speaker & Illuminated Glass Podium -->
+  <g id="speakerPodium021">
+    <!-- Speaker Silhouette Behind Podium -->
+    <circle cx="400" cy="405" r="20" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+    <path d="M 366 490 Q 400 432 434 490 Z" fill="#0f172a" stroke="#14b8a6" stroke-width="2"/>
+    <path d="M 372 465 L 340 432" stroke="#0f172a" stroke-width="10" stroke-linecap="round"/>
+
+    <!-- Sleek Podium Structure -->
+    <polygon points="348,475 452,475 438,588 362,588" fill="#021b1a" stroke="#06b6d4" stroke-width="3"/>
+    <rect x="336" y="468" width="128" height="12" rx="4" fill="#1e293b" stroke="#14b8a6" stroke-width="2"/>
+    <!-- Podium Illuminated Front Strip & Badge -->
+    <line x1="400" y1="490" x2="400" y2="572" stroke="#fbbf24" stroke-width="3" filter="url(#glow021)"/>
+    <circle cx="400" cy="518" r="12" fill="#090514" stroke="#06b6d4" stroke-width="2"/>
+    <!-- Gooseneck Microphone -->
+    <path d="M 365 468 Q 368 442 385 436" fill="none" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="387" cy="436" r="4" fill="#f43f5e"/>
+    <!-- Podium Base -->
+    <rect x="338" y="585" width="124" height="14" rx="4" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+  </g>
+
+  <!-- Audience Silhouette Foreground -->
+  <g id="audience021" fill="#030712">
+    <path d="M 30 740 Q 85 680 140 740 Q 200 675 260 740 Q 330 680 400 740 Q 470 675 540 740 Q 600 680 660 740 Q 715 680 770 740 L 800 800 L 0 800 Z"/>
+  </g>
+</svg>

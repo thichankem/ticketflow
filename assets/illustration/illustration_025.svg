@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Server Rack Cluster in High-Tech Data Center">
+  <defs>
+    <linearGradient id="bg025" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#021b1a"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#050814"/>
+    </linearGradient>
+    <radialGradient id="dcGlow025" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#14b8a6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#021b1a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow025" filterUnits="userSpaceOnUse" x="-120" y="-120" width="1040" height="1040">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg025)"/>
+  <rect width="800" height="800" rx="28" fill="url(#dcGlow025)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.35"/>
+
+  <!-- Perspective Data Center Corridor Floor & Ceiling Conduits -->
+  <g id="corridor025">
+    <polygon points="40,700 760,700 660,575 140,575" fill="#040b14" stroke="#06b6d4" stroke-width="2" opacity="0.8"/>
+    <line x1="250" y1="575" x2="180" y2="700" stroke="#14b8a6" stroke-width="1.5" opacity="0.5"/>
+    <line x1="400" y1="575" x2="400" y2="700" stroke="#14b8a6" stroke-width="2" opacity="0.6"/>
+    <line x1="550" y1="575" x2="620" y2="700" stroke="#14b8a6" stroke-width="1.5" opacity="0.5"/>
+    <!-- Overhead Cable Trays -->
+    <rect x="95" y="70" width="610" height="18" rx="4" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+    <line x1="200" y1="88" x2="200" y2="145" stroke="#06b6d4" stroke-width="4"/>
+    <line x1="400" y1="88" x2="400" y2="125" stroke="#14b8a6" stroke-width="4"/>
+    <line x1="600" y1="88" x2="600" y2="145" stroke="#06b6d4" stroke-width="4"/>
+  </g>
+
+  <!-- Left Server Rack -->
+  <g id="leftRack025" transform="translate(105, 145)">
+    <rect x="0" y="0" width="175" height="445" rx="10" fill="#090d16" stroke="#334155" stroke-width="3"/>
+    <rect x="14" y="16" width="147" height="413" rx="6" fill="#020617"/>
+    <!-- Server Blades -->
+    <g fill="#0f172a" stroke="#1e293b" stroke-width="1.5">
+      <rect x="22" y="28" width="131" height="44" rx="3"/>
+      <rect x="22" y="84" width="131" height="44" rx="3"/>
+      <rect x="22" y="140" width="131" height="44" rx="3"/>
+      <rect x="22" y="196" width="131" height="44" rx="3"/>
+      <rect x="22" y="252" width="131" height="44" rx="3"/>
+      <rect x="22" y="308" width="131" height="44" rx="3"/>
+      <rect x="22" y="364" width="131" height="44" rx="3"/>
+    </g>
+    <!-- Status LEDs -->
+    <circle cx="38" cy="50" r="4" fill="#14b8a6" filter="url(#glow025)"/>
+    <circle cx="54" cy="50" r="4" fill="#06b6d4"/>
+    <circle cx="38" cy="106" r="4" fill="#14b8a6" filter="url(#glow025)"/>
+    <circle cx="38" cy="162" r="4" fill="#fbbf24"/>
+    <circle cx="38" cy="218" r="4" fill="#14b8a6" filter="url(#glow025)"/>
+    <circle cx="38" cy="274" r="4" fill="#f43f5e" filter="url(#glow025)"/>
+    <circle cx="38" cy="330" r="4" fill="#14b8a6"/>
+    <circle cx="38" cy="386" r="4" fill="#06b6d4"/>
+  </g>
+
+  <!-- Center Hero Server Rack (Primary Compute Cluster) -->
+  <g id="centerRack025" transform="translate(302, 120)">
+    <rect x="0" y="0" width="196" height="485" rx="12" fill="#0f172a" stroke="#06b6d4" stroke-width="3.5"/>
+    <rect x="14" y="16" width="168" height="453" rx="6" fill="#020617"/>
+    <!-- Vertical Neon Light Strips -->
+    <line x1="8" y1="24" x2="8" y2="460" stroke="#06b6d4" stroke-width="3" filter="url(#glow025)"/>
+    <line x1="188" y1="24" x2="188" y2="460" stroke="#06b6d4" stroke-width="3" filter="url(#glow025)"/>
+
+    <!-- 8 High-Density Compute Blades -->
+    <g fill="#091122" stroke="#1e293b" stroke-width="1.5">
+      <rect x="24" y="28" width="148" height="44" rx="4"/>
+      <rect x="24" y="82" width="148" height="44" rx="4"/>
+      <rect x="24" y="136" width="148" height="44" rx="4"/>
+      <rect x="24" y="190" width="148" height="44" rx="4"/>
+      <rect x="24" y="244" width="148" height="44" rx="4"/>
+      <rect x="24" y="298" width="148" height="44" rx="4"/>
+      <rect x="24" y="352" width="148" height="44" rx="4"/>
+      <rect x="24" y="406" width="148" height="44" rx="4"/>
+    </g>
+    <!-- Drive Activity LEDs & Vent Slots -->
+    <g>
+      <circle cx="40" cy="50" r="4.5" fill="#14b8a6" filter="url(#glow025)"/>
+      <circle cx="56" cy="50" r="4.5" fill="#06b6d4"/>
+      <rect x="85" y="44" width="72" height="12" rx="2" fill="#06b6d4" opacity="0.35"/>
+
+      <circle cx="40" cy="104" r="4.5" fill="#14b8a6" filter="url(#glow025)"/>
+      <circle cx="56" cy="104" r="4.5" fill="#fbbf24"/>
+      <rect x="85" y="98" width="72" height="12" rx="2" fill="#14b8a6" opacity="0.35"/>
+
+      <circle cx="40" cy="158" r="4.5" fill="#06b6d4" filter="url(#glow025)"/>
+      <circle cx="56" cy="158" r="4.5" fill="#14b8a6"/>
+      <rect x="85" y="152" width="72" height="12" rx="2" fill="#06b6d4" opacity="0.35"/>
+
+      <circle cx="40" cy="212" r="4.5" fill="#f43f5e" filter="url(#glow025)"/>
+      <circle cx="56" cy="212" r="4.5" fill="#fbbf24"/>
+      <rect x="85" y="206" width="72" height="12" rx="2" fill="#f43f5e" opacity="0.35"/>
+
+      <circle cx="40" cy="266" r="4.5" fill="#14b8a6" filter="url(#glow025)"/>
+      <rect x="85" y="260" width="72" height="12" rx="2" fill="#14b8a6" opacity="0.35"/>
+
+      <circle cx="40" cy="320" r="4.5" fill="#06b6d4" filter="url(#glow025)"/>
+      <rect x="85" y="314" width="72" height="12" rx="2" fill="#06b6d4" opacity="0.35"/>
+
+      <circle cx="40" cy="374" r="4.5" fill="#14b8a6" filter="url(#glow025)"/>
+      <rect x="85" y="368" width="72" height="12" rx="2" fill="#14b8a6" opacity="0.35"/>
+
+      <circle cx="40" cy="428" r="4.5" fill="#fbbf24" filter="url(#glow025)"/>
+      <rect x="85" y="422" width="72" height="12" rx="2" fill="#fbbf24" opacity="0.35"/>
+    </g>
+  </g>
+
+  <!-- Right Server Rack -->
+  <g id="rightRack025" transform="translate(520, 145)">
+    <rect x="0" y="0" width="175" height="445" rx="10" fill="#090d16" stroke="#334155" stroke-width="3"/>
+    <rect x="14" y="16" width="147" height="413" rx="6" fill="#020617"/>
+    <g fill="#0f172a" stroke="#1e293b" stroke-width="1.5">
+      <rect x="22" y="28" width="131" height="44" rx="3"/>
+      <rect x="22" y="84" width="131" height="44" rx="3"/>
+      <rect x="22" y="140" width="131" height="44" rx="3"/>
+      <rect x="22" y="196" width="131" height="44" rx="3"/>
+      <rect x="22" y="252" width="131" height="44" rx="3"/>
+      <rect x="22" y="308" width="131" height="44" rx="3"/>
+      <rect x="22" y="364" width="131" height="44" rx="3"/>
+    </g>
+    <circle cx="136" cy="50" r="4" fill="#06b6d4" filter="url(#glow025)"/>
+    <circle cx="136" cy="106" r="4" fill="#14b8a6" filter="url(#glow025)"/>
+    <circle cx="136" cy="162" r="4" fill="#14b8a6"/>
+    <circle cx="136" cy="218" r="4" fill="#fbbf24" filter="url(#glow025)"/>
+    <circle cx="136" cy="274" r="4" fill="#06b6d4"/>
+    <circle cx="136" cy="330" r="4" fill="#14b8a6" filter="url(#glow025)"/>
+    <circle cx="136" cy="386" r="4" fill="#f43f5e"/>
+  </g>
+
+  <!-- Fiber Optic Underfloor Data Streams -->
+  <g fill="none" stroke-width="3" stroke-linecap="round" filter="url(#glow025)">
+    <path d="M 192 590 L 192 650 L 360 650" stroke="#14b8a6"/>
+    <path d="M 608 590 L 608 650 L 440 650" stroke="#06b6d4"/>
+    <line x1="400" y1="605" x2="400" y2="710" stroke="#fbbf24"/>
+  </g>
+</svg>

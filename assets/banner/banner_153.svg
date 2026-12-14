@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b153-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#022c22" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="b153-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#6ee7b7" />
+    </linearGradient>
+    <linearGradient id="b153-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#fef08a" />
+    </linearGradient>
+    <filter id="b153-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b153-bg)" />
+
+  <!-- Typography Vector Artwork: Giant Ampersand & Calipers -->
+  <g transform="translate(880, 50)" opacity="0.3">
+    <!-- Baseline, X-Height, Cap-Height guides -->
+    <line x1="-120" y1="60" x2="280" y2="60" stroke="#fbbf24" stroke-width="1" stroke-dasharray="6 4" />
+    <text x="-140" y="64" fill="#fbbf24" font-family="monospace" font-size="10">CAP</text>
+    <line x1="-120" y1="130" x2="280" y2="130" stroke="#34d399" stroke-width="1" stroke-dasharray="4 4" />
+    <text x="-140" y="134" fill="#34d399" font-family="monospace" font-size="10">MEAN</text>
+    <line x1="-120" y1="240" x2="280" y2="240" stroke="#fbbf24" stroke-width="1.5" />
+    <text x="-140" y="244" fill="#fbbf24" font-family="monospace" font-size="10">BASE</text>
+    <line x1="-120" y1="290" x2="280" y2="290" stroke="#6ee7b7" stroke-width="1" stroke-dasharray="6 4" />
+    <text x="-140" y="294" fill="#6ee7b7" font-family="monospace" font-size="10">DESC</text>
+  </g>
+
+  <!-- Giant Stylized Ampersand & Letter Glyphs -->
+  <g transform="translate(930, 260)">
+    <text x="0" y="0" fill="none" stroke="url(#b153-accent)" stroke-width="3" font-family="serif" font-size="280" font-weight="700" text-anchor="middle" opacity="0.55">
+      &amp;
+    </text>
+    <!-- Vector Bezier Anchors on Ampersand -->
+    <circle cx="-50" cy="-140" r="4" fill="#fbbf24" />
+    <circle cx="40" cy="-60" r="4" fill="#34d399" />
+    <circle cx="-70" cy="10" r="4" fill="#fbbf24" />
+    <circle cx="80" cy="-10" r="4" fill="#34d399" />
+    <!-- Drafting Caliper Tool Silhouette -->
+    <path d="M 120,-180 L 160,-20 M 120,-180 L 190,-40" stroke="#fbbf24" stroke-width="2" fill="none" opacity="0.7" />
+    <circle cx="120" cy="-180" r="8" fill="#0f172a" stroke="#fbbf24" stroke-width="2" />
+  </g>
+
+  <!-- Category Pill Badge -->
+  <g transform="translate(80, 50)">
+    <rect width="210" height="32" rx="16" fill="#064e3b" stroke="#34d399" stroke-width="1.5" />
+    <circle cx="20" cy="16" r="5" fill="#34d399" />
+    <text x="115" y="21" fill="#ecfdf5" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">DESIGN BOOTCAMP</text>
+  </g>
+
+  <!-- Event Title & Subtitle -->
+  <text x="80" y="140" fill="#ffffff" font-family="system-ui, sans-serif" font-size="38" font-weight="800" filter="url(#b153-shadow)">
+    CREATIVE TYPOGRAPHY &amp; LETTERING
+  </text>
+  <text x="80" y="185" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+    From classical calligraphy principles to bespoke display typefaces &amp; font mastering
+  </text>
+
+  <!-- Metadata -->
+  <g transform="translate(80, 230)">
+    <rect width="360" height="28" rx="6" fill="#0f172a" opacity="0.75" />
+    <text x="14" y="19" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14" font-weight="500">
+      📅 NOV 18-20, 2026   📍 TYPO LAB, LONDON
+    </text>
+  </g>
+
+  <!-- CTA Button & Price Badge -->
+  <g transform="translate(80, 285)">
+    <rect width="200" height="46" rx="8" fill="url(#b153-accent)" />
+    <text x="100" y="29" fill="#064e3b" font-family="system-ui, sans-serif" font-size="15" font-weight="800" text-anchor="middle">
+      CLAIM YOUR PASS
+    </text>
+  </g>
+  <g transform="translate(295, 285)">
+    <rect width="130" height="46" rx="8" fill="#0f172a" stroke="#047857" stroke-width="1.5" />
+    <text x="65" y="18" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">PRICE</text>
+    <text x="65" y="37" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">$249 USD</text>
+  </g>
+
+  <!-- TicketFlow Branding -->
+  <g transform="translate(1080, 350)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#0f172a" stroke="#047857" stroke-width="1" />
+    <text x="0" y="16" fill="#34d399" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+      TICKETFLOW
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Corporate Lanyard with Plastic Event Pass and QR Code">
+  <defs>
+    <linearGradient id="bg_103" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="glow_103" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#14b8a6" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="badge_header_103" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="50%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="lanyard_strap_103" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="50%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="metal_clip_103" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="50%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="holo_foil_103" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.7"/>
+      <stop offset="35%" stop-color="#fbbf24" stop-opacity="0.7"/>
+      <stop offset="70%" stop-color="#06b6d4" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.7"/>
+    </linearGradient>
+    <filter id="glow_filter_103" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_103)"/>
+  <rect width="800" height="800" rx="28" fill="url(#glow_103)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="8 6" opacity="0.3"/>
+
+  <!-- Background Decorative Geometry / Tech Mesh -->
+  <g opacity="0.15">
+    <circle cx="400" cy="480" r="280" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <circle cx="400" cy="480" r="220" fill="none" stroke="#14b8a6" stroke-width="1"/>
+    <line x1="120" y1="200" x2="680" y2="760" stroke="#64748b" stroke-width="1"/>
+    <line x1="680" y1="200" x2="120" y2="760" stroke="#64748b" stroke-width="1"/>
+  </g>
+
+  <!-- LANYARD STRAP (Top loops hanging down) -->
+  <!-- Left Strap Strand -->
+  <path d="M 320 0 C 320 90, 360 180, 386 215" fill="none" stroke="url(#lanyard_strap_103)" stroke-width="28" stroke-linecap="round"/>
+  <path d="M 320 0 C 320 90, 360 180, 386 215" fill="none" stroke="#042f2e" stroke-width="2" stroke-dasharray="6 4" opacity="0.5"/>
+
+  <!-- Right Strap Strand -->
+  <path d="M 480 0 C 480 90, 440 180, 414 215" fill="none" stroke="url(#lanyard_strap_103)" stroke-width="28" stroke-linecap="round"/>
+  <path d="M 480 0 C 480 90, 440 180, 414 215" fill="none" stroke="#042f2e" stroke-width="2" stroke-dasharray="6 4" opacity="0.5"/>
+
+  <!-- Repeating Lanyard Text Pattern on Straps -->
+  <text transform="translate(325, 110) rotate(58)" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#ffffff" letter-spacing="2" opacity="0.85">TICKETFLOW VIP</text>
+  <text transform="translate(454, 105) rotate(-62)" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#ffffff" letter-spacing="2" opacity="0.85">GLOBAL SUMMIT</text>
+
+  <!-- Lanyard Safety Breakaway / Metal Crimp -->
+  <rect x="382" y="206" width="36" height="18" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+  <circle cx="400" cy="215" r="3" fill="#cbd5e1"/>
+
+  <!-- Swivel Lobster Clasp & Ring -->
+  <circle cx="400" cy="235" r="12" fill="none" stroke="url(#metal_clip_103)" stroke-width="4"/>
+  <path d="M 394 246 L 406 246 L 403 274 L 397 274 Z" fill="url(#metal_clip_103)" stroke="#1e293b" stroke-width="1"/>
+  <path d="M 390 274 Q 400 288 410 274 Q 412 284 400 292 Q 388 284 390 274 Z" fill="url(#metal_clip_103)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Badge Soft Drop Shadow -->
+  <rect x="220" y="280" width="360" height="480" rx="20" fill="#020617" opacity="0.6"/>
+
+  <!-- TRANSPARENT PLASTIC SLEEVE / POUCH -->
+  <rect x="210" y="270" width="380" height="500" rx="22" fill="#0f172a" fill-opacity="0.3" stroke="#64748b" stroke-width="2"/>
+  <!-- Plastic sleeve punch hole bracket at top -->
+  <path d="M 210 270 L 590 270 L 590 320 L 210 320 Z" fill="#1e293b" fill-opacity="0.6"/>
+  <!-- Oval Lanyard Slot Punch Hole -->
+  <rect x="360" y="285" width="80" height="16" rx="8" fill="#0a051b" stroke="#94a3b8" stroke-width="1.5"/>
+
+  <!-- INSERTED EVENT BADGE CARD -->
+  <rect x="230" y="325" width="340" height="430" rx="14" fill="#ffffff"/>
+
+  <!-- Badge Top Brand Header Banner -->
+  <path d="M 230 325 L 570 325 L 570 415 L 230 415 Z" fill="url(#badge_header_103)"/>
+  <!-- Micro pattern on header -->
+  <circle cx="255" cy="350" r="18" fill="#ffffff" opacity="0.15"/>
+  <circle cx="545" cy="385" r="24" fill="#ffffff" opacity="0.12"/>
+  <!-- Summit Title & Subtitle -->
+  <text x="400" y="360" font-family="system-ui, sans-serif" font-size="18" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="3">GLOBAL TECH SUMMIT</text>
+  <text x="400" y="380" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#a5f3fc" text-anchor="middle" letter-spacing="2">CONVENTION CENTER • 2026</text>
+  <!-- Access Tier Pill Tag -->
+  <rect x="330" y="392" width="140" height="22" rx="11" fill="#0f172a"/>
+  <text x="400" y="407" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#fbbf24" text-anchor="middle" letter-spacing="2">★ VIP ALL ACCESS ★</text>
+
+  <!-- Attendee Photo & Info Section -->
+  <!-- Photo Frame -->
+  <rect x="256" y="435" width="84" height="96" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- User Silhouette Avatar -->
+  <circle cx="298" cy="468" r="18" fill="#64748b"/>
+  <path d="M 276 515 C 276 495, 320 495, 320 515 Z" fill="#64748b"/>
+
+  <!-- Attendee Details -->
+  <text x="356" y="462" font-family="system-ui, sans-serif" font-size="18" font-weight="800" fill="#0f172a">ALEX MORGAN</text>
+  <text x="356" y="482" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0284c7">CHIEF ARCHITECT</text>
+  <text x="356" y="500" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#64748b">SYNAPSE CLOUD LABS</text>
+
+  <!-- Holographic Security Seal (Foil Stamp) -->
+  <g filter="url(#glow_filter_103)">
+    <circle cx="525" cy="465" r="18" fill="url(#holo_foil_103)"/>
+    <polygon points="525,453 530,463 540,463 532,469 535,479 525,472 515,479 518,469 510,463 520,463" fill="#ffffff" opacity="0.9"/>
+  </g>
+
+  <!-- Divider Line -->
+  <line x1="256" y1="545" x2="544" y2="545" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- LOWER SECTION: Large Scannable QR Code & RFID Contactless Indicator -->
+  <!-- QR Code Container -->
+  <g>
+    <!-- QR Outer Box -->
+    <rect x="256" y="560" width="130" height="130" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+    <!-- Position Detection Patterns (Top-Left, Top-Right, Bottom-Left) -->
+    <!-- Top-Left Marker -->
+    <rect x="268" y="572" width="32" height="32" fill="#0f172a"/>
+    <rect x="274" y="578" width="20" height="20" fill="#ffffff"/>
+    <rect x="280" y="584" width="8" height="8" fill="#0f172a"/>
+
+    <!-- Top-Right Marker -->
+    <rect x="342" y="572" width="32" height="32" fill="#0f172a"/>
+    <rect x="348" y="578" width="20" height="20" fill="#ffffff"/>
+    <rect x="354" y="584" width="8" height="8" fill="#0f172a"/>
+
+    <!-- Bottom-Left Marker -->
+    <rect x="268" y="646" width="32" height="32" fill="#0f172a"/>
+    <rect x="274" y="652" width="20" height="20" fill="#ffffff"/>
+    <rect x="280" y="658" width="8" height="8" fill="#0f172a"/>
+
+    <!-- QR Data Elements (Grid Dots & Pixels) -->
+    <rect x="306" y="575" width="8" height="8" fill="#0f172a"/>
+    <rect x="318" y="575" width="6" height="6" fill="#0f172a"/>
+    <rect x="328" y="575" width="6" height="8" fill="#0f172a"/>
+    <rect x="306" y="590" width="14" height="6" fill="#0f172a"/>
+    <rect x="325" y="590" width="8" height="10" fill="#0f172a"/>
+    <rect x="268" y="612" width="10" height="8" fill="#0f172a"/>
+    <rect x="284" y="612" width="8" height="14" fill="#0f172a"/>
+    <rect x="302" y="610" width="16" height="8" fill="#0f172a"/>
+    <rect x="328" y="612" width="10" height="8" fill="#0f172a"/>
+    <rect x="345" y="612" width="18" height="6" fill="#0f172a"/>
+    <rect x="308" y="626" width="8" height="16" fill="#0f172a"/>
+    <rect x="322" y="626" width="14" height="8" fill="#0f172a"/>
+    <rect x="345" y="626" width="8" height="14" fill="#0f172a"/>
+    <rect x="360" y="626" width="12" height="6" fill="#0f172a"/>
+    <rect x="310" y="650" width="12" height="8" fill="#0f172a"/>
+    <rect x="330" y="648" width="8" height="12" fill="#0f172a"/>
+    <rect x="344" y="650" width="22" height="8" fill="#0f172a"/>
+    <rect x="312" y="666" width="20" height="8" fill="#0f172a"/>
+    <rect x="340" y="666" width="10" height="12" fill="#0f172a"/>
+    <rect x="358" y="666" width="14" height="8" fill="#0f172a"/>
+  </g>
+
+  <!-- Right Side Metadata & RFID Sensor Symbol -->
+  <g transform="translate(405, 560)">
+    <!-- RFID / NFC Contactless Waves -->
+    <path d="M 40 18 A 12 12 0 0 1 40 38" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 46 12 A 20 20 0 0 1 46 44" fill="none" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 52 6 A 28 28 0 0 1 52 50" fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="75" y="30" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f172a">NFC ENABLED</text>
+
+    <!-- Pass ID & Timestamp -->
+    <text x="0" y="70" font-family="monospace" font-size="10" font-weight="600" fill="#64748b">PASS ID: #VIP-99420</text>
+    <text x="0" y="85" font-family="monospace" font-size="10" font-weight="600" fill="#64748b">ZONE: MAIN + LOUNGE</text>
+
+    <!-- Linear Barcode -->
+    <rect x="0" y="100" width="3" height="25" fill="#0f172a"/>
+    <rect x="5" y="100" width="5" height="25" fill="#0f172a"/>
+    <rect x="13" y="100" width="2" height="25" fill="#0f172a"/>
+    <rect x="18" y="100" width="6" height="25" fill="#0f172a"/>
+    <rect x="27" y="100" width="3" height="25" fill="#0f172a"/>
+    <rect x="33" y="100" width="4" height="25" fill="#0f172a"/>
+    <rect x="40" y="100" width="7" height="25" fill="#0f172a"/>
+    <rect x="50" y="100" width="2" height="25" fill="#0f172a"/>
+    <rect x="55" y="100" width="5" height="25" fill="#0f172a"/>
+    <rect x="63" y="100" width="3" height="25" fill="#0f172a"/>
+    <rect x="69" y="100" width="6" height="25" fill="#0f172a"/>
+    <rect x="78" y="100" width="4" height="25" fill="#0f172a"/>
+    <rect x="85" y="100" width="8" height="25" fill="#0f172a"/>
+    <rect x="96" y="100" width="3" height="25" fill="#0f172a"/>
+    <rect x="102" y="100" width="5" height="25" fill="#0f172a"/>
+    <rect x="110" y="100" width="2" height="25" fill="#0f172a"/>
+    <rect x="115" y="100" width="6" height="25" fill="#0f172a"/>
+    <rect x="124" y="100" width="4" height="25" fill="#0f172a"/>
+    <text x="65" y="134" font-family="monospace" font-size="8" fill="#64748b" text-anchor="middle">9 8 4 1 0 2 7 6 5 3</text>
+  </g>
+
+  <!-- Plastic Surface Diagonal Sheen / Gloss Reflection -->
+  <path d="M 230 350 L 450 325 L 350 755 L 230 755 Z" fill="#ffffff" opacity="0.08"/>
+  <path d="M 480 325 L 530 325 L 430 755 L 380 755 Z" fill="#ffffff" opacity="0.05"/>
+
+  <!-- Foreground Atmospheric Glow & Sparks -->
+  <circle cx="180" cy="300" r="2" fill="#06b6d4" opacity="0.7"/>
+  <circle cx="640" cy="520" r="2.5" fill="#14b8a6" opacity="0.6"/>
+  <circle cx="200" cy="680" r="2" fill="#fbbf24" opacity="0.5"/>
+</svg>

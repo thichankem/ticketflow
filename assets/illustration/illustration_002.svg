@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Electric Lead Guitar Resting on Tube Amplifier Stack">
+  <defs>
+    <linearGradient id="bg002" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#090514"/>
+      <stop offset="60%" stop-color="#160829"/>
+      <stop offset="100%" stop-color="#05020a"/>
+    </linearGradient>
+    <radialGradient id="spotlight002" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.3"/>
+      <stop offset="45%" stop-color="#f43f5e" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#090514" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="guitarBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="45%" stop-color="#be123c"/>
+      <stop offset="85%" stop-color="#4c0519"/>
+      <stop offset="100%" stop-color="#1e040a"/>
+    </linearGradient>
+    <linearGradient id="neckGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="50%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="ampBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e1e24"/>
+      <stop offset="50%" stop-color="#121217"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="tubeGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="60%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <filter id="glow002" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bg002)"/>
+  <rect width="800" height="800" rx="28" fill="url(#spotlight002)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.3"/>
+
+  <!-- Stage Wooden Floor -->
+  <polygon points="40,640 760,640 800,800 0,800" fill="#0d0914"/>
+  <line x1="160" y1="640" x2="130" y2="800" stroke="#1f182b" stroke-width="2"/>
+  <line x1="320" y1="640" x2="310" y2="800" stroke="#1f182b" stroke-width="2"/>
+  <line x1="480" y1="640" x2="490" y2="800" stroke="#1f182b" stroke-width="2"/>
+  <line x1="640" y1="640" x2="670" y2="800" stroke="#1f182b" stroke-width="2"/>
+
+  <!-- Tube Amplifier Stack (Background Structure) -->
+  <!-- Amp 4x12 Speaker Cabinet (Lower) -->
+  <g id="ampCabinet">
+    <rect x="180" y="380" width="360" height="260" rx="8" fill="url(#ampBody)" stroke="#3f3f46" stroke-width="4"/>
+    <!-- Metal Corner Protectors -->
+    <path d="M 180 400 L 180 380 L 200 380 Z" fill="#71717a"/>
+    <path d="M 540 400 L 540 380 L 520 380 Z" fill="#71717a"/>
+    <path d="M 180 620 L 180 640 L 200 640 Z" fill="#71717a"/>
+    <path d="M 540 620 L 540 640 L 520 640 Z" fill="#71717a"/>
+    <!-- Grill Cloth -->
+    <rect x="200" y="400" width="320" height="220" rx="4" fill="#18181b" stroke="#27272a" stroke-width="2"/>
+    <!-- Speaker Cones (4x12 circular impressions) -->
+    <circle cx="270" cy="460" r="48" fill="#111113" stroke="#27272a" stroke-width="3"/>
+    <circle cx="270" cy="460" r="16" fill="#09090b" stroke="#3f3f46" stroke-width="1.5"/>
+    <circle cx="450" cy="460" r="48" fill="#111113" stroke="#27272a" stroke-width="3"/>
+    <circle cx="450" cy="460" r="16" fill="#09090b" stroke="#3f3f46" stroke-width="1.5"/>
+    <circle cx="270" cy="560" r="48" fill="#111113" stroke="#27272a" stroke-width="3"/>
+    <circle cx="270" cy="560" r="16" fill="#09090b" stroke="#3f3f46" stroke-width="1.5"/>
+    <circle cx="450" cy="560" r="48" fill="#111113" stroke="#27272a" stroke-width="3"/>
+    <circle cx="450" cy="560" r="16" fill="#09090b" stroke="#3f3f46" stroke-width="1.5"/>
+  </g>
+
+  <!-- Tube Amp Head (Upper) -->
+  <g id="ampHead">
+    <rect x="195" y="240" width="330" height="135" rx="6" fill="url(#ampBody)" stroke="#3f3f46" stroke-width="3.5"/>
+    <!-- Gold Front Panel -->
+    <rect x="210" y="255" width="300" height="42" rx="3" fill="#854d0e" stroke="#ca8a04" stroke-width="1.5"/>
+    <!-- Control Knobs -->
+    <circle cx="230" cy="276" r="8" fill="#18181b" stroke="#fef08a" stroke-width="1.5"/>
+    <circle cx="255" cy="276" r="8" fill="#18181b" stroke="#fef08a" stroke-width="1.5"/>
+    <circle cx="280" cy="276" r="8" fill="#18181b" stroke="#fef08a" stroke-width="1.5"/>
+    <circle cx="305" cy="276" r="8" fill="#18181b" stroke="#fef08a" stroke-width="1.5"/>
+    <circle cx="330" cy="276" r="8" fill="#18181b" stroke="#fef08a" stroke-width="1.5"/>
+    <circle cx="355" cy="276" r="8" fill="#18181b" stroke="#fef08a" stroke-width="1.5"/>
+    <!-- Pilot Light Jewel (Red) -->
+    <circle cx="485" cy="276" r="7" fill="#ef4444" filter="url(#glow002)"/>
+    <!-- Toggle Switches -->
+    <rect x="445" y="268" width="6" height="16" fill="#d4d4d8"/>
+    <rect x="460" y="268" width="6" height="16" fill="#d4d4d8"/>
+    <!-- Glowing Vacuum Tubes inside rear mesh opening -->
+    <rect x="220" y="304" width="280" height="60" rx="3" fill="#09090b"/>
+    <!-- 4 Power Tubes Glowing Warm Amber -->
+    <ellipse cx="270" cy="336" rx="10" ry="20" fill="url(#tubeGlow)" filter="url(#glow002)"/>
+    <ellipse cx="320" cy="336" rx="10" ry="20" fill="url(#tubeGlow)" filter="url(#glow002)"/>
+    <ellipse cx="400" cy="336" rx="10" ry="20" fill="url(#tubeGlow)" filter="url(#glow002)"/>
+    <ellipse cx="450" cy="336" rx="10" ry="20" fill="url(#tubeGlow)" filter="url(#glow002)"/>
+  </g>
+
+  <!-- Coiled Guitar Cable on Floor -->
+  <path d="M 440 680 C 490 710, 520 670, 560 690 C 600 710, 640 660, 690 700 C 730 730, 680 770, 610 760 C 530 750, 480 770, 420 740 C 370 715, 390 690, 430 670" fill="none" stroke="#06b6d4" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Distortion Stompbox Pedal on Stage Floor -->
+  <g id="stompbox" transform="translate(140, 660)">
+    <rect x="0" y="0" width="70" height="95" rx="6" fill="#e11d48" stroke="#881337" stroke-width="2"/>
+    <rect x="8" y="8" width="54" height="24" rx="2" fill="#18181b"/>
+    <!-- Knobs -->
+    <circle cx="20" cy="20" r="5" fill="#f43f5e"/>
+    <circle cx="50" cy="20" r="5" fill="#f43f5e"/>
+    <!-- LED indicator -->
+    <circle cx="35" cy="40" r="3.5" fill="#22c55e" filter="url(#glow002)"/>
+    <!-- Foot switch button -->
+    <circle cx="35" cy="68" r="12" fill="#d4d4d8" stroke="#71717a" stroke-width="2"/>
+  </g>
+
+  <!-- Focal Subject: Electric Lead Guitar Resting Diagonally Against Amp -->
+  <!-- Guitar Angle approx 28 degrees -->
+  <g id="leadGuitar" transform="rotate(-26 480 500)">
+    <!-- Headstock -->
+    <path d="M 460 30 Q 485 25 500 45 L 490 120 L 460 120 Z" fill="#18181b" stroke="#e11d48" stroke-width="1.5"/>
+    <!-- Tuning Pegs -->
+    <circle cx="452" cy="48" r="4" fill="#e2e8f0"/>
+    <circle cx="452" cy="62" r="4" fill="#e2e8f0"/>
+    <circle cx="452" cy="76" r="4" fill="#e2e8f0"/>
+    <circle cx="452" cy="90" r="4" fill="#e2e8f0"/>
+    <circle cx="452" cy="104" r="4" fill="#e2e8f0"/>
+    <circle cx="452" cy="118" r="4" fill="#e2e8f0"/>
+
+    <!-- Guitar Neck & Rosewood Fretboard -->
+    <rect x="464" y="120" width="24" height="260" fill="#292524" stroke="#78350f" stroke-width="1"/>
+    <!-- Frets (Silver Lines) -->
+    <line x1="464" y1="140" x2="488" y2="140" stroke="#d4d4d8" stroke-width="1.5"/>
+    <line x1="464" y1="165" x2="488" y2="165" stroke="#d4d4d8" stroke-width="1.5"/>
+    <line x1="464" y1="195" x2="488" y2="195" stroke="#d4d4d8" stroke-width="1.5"/>
+    <line x1="464" y1="230" x2="488" y2="230" stroke="#d4d4d8" stroke-width="1.5"/>
+    <line x1="464" y1="270" x2="488" y2="270" stroke="#d4d4d8" stroke-width="1.5"/>
+    <line x1="464" y1="315" x2="488" y2="315" stroke="#d4d4d8" stroke-width="1.5"/>
+    <line x1="464" y1="360" x2="488" y2="360" stroke="#d4d4d8" stroke-width="1.5"/>
+    <!-- Fret Inlay Dots -->
+    <circle cx="476" cy="180" r="3" fill="#f8fafc"/>
+    <circle cx="476" cy="250" r="3" fill="#f8fafc"/>
+    <circle cx="476" cy="337" r="3" fill="#f8fafc"/>
+
+    <!-- Double-Cutaway Solid Guitar Body -->
+    <path d="M 430 380 C 400 340, 390 380, 420 420 C 370 450, 380 560, 430 600 C 470 630, 520 620, 540 580 C 580 500, 530 430, 510 400 C 530 360, 510 330, 490 380 Z" fill="url(#guitarBody)" stroke="#f43f5e" stroke-width="3"/>
+
+    <!-- White Pearloid Pickguard -->
+    <path d="M 445 400 C 425 430, 420 470, 450 510 C 480 550, 520 540, 520 480 C 520 440, 500 410, 490 400 Z" fill="#f1f5f9" opacity="0.9" stroke="#cbd5e1" stroke-width="1"/>
+
+    <!-- Pickups (Humbuckers) -->
+    <rect x="466" y="420" width="20" height="12" rx="2" fill="#09090b" stroke="#d4d4d8" stroke-width="1.5"/>
+    <rect x="466" y="445" width="20" height="12" rx="2" fill="#09090b" stroke="#d4d4d8" stroke-width="1.5"/>
+    <rect x="466" y="475" width="20" height="12" rx="2" fill="#09090b" stroke="#d4d4d8" stroke-width="1.5"/>
+
+    <!-- Bridge & Tremolo Bar -->
+    <rect x="464" y="505" width="24" height="20" rx="3" fill="#a1a1aa" stroke="#52525b" stroke-width="1.5"/>
+    <line x1="482" y1="518" x2="520" y2="550" stroke="#d4d4d8" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Volume & Tone Knobs -->
+    <circle cx="495" cy="540" r="6" fill="#fbbf24" stroke="#78350f" stroke-width="1"/>
+    <circle cx="485" cy="565" r="6" fill="#fbbf24" stroke="#78350f" stroke-width="1"/>
+
+    <!-- Strings across Neck & Body -->
+    <line x1="468" y1="50" x2="468" y2="510" stroke="#f8fafc" stroke-width="1" opacity="0.9"/>
+    <line x1="471" y1="50" x2="471" y2="510" stroke="#f8fafc" stroke-width="1" opacity="0.9"/>
+    <line x1="474" y1="50" x2="474" y2="510" stroke="#f8fafc" stroke-width="1" opacity="0.9"/>
+    <line x1="477" y1="50" x2="477" y2="510" stroke="#f8fafc" stroke-width="1" opacity="0.9"/>
+    <line x1="480" y1="50" x2="480" y2="510" stroke="#f8fafc" stroke-width="1" opacity="0.9"/>
+    <line x1="483" y1="50" x2="483" y2="510" stroke="#f8fafc" stroke-width="1" opacity="0.9"/>
+  </g>
+
+  <!-- Ambient Light Sparks & Floating Dust Specs -->
+  <g opacity="0.75">
+    <circle cx="210" cy="180" r="3" fill="#fbbf24"/>
+    <circle cx="620" cy="220" r="2.5" fill="#f43f5e"/>
+    <circle cx="680" cy="460" r="3" fill="#06b6d4"/>
+    <circle cx="120" cy="520" r="2" fill="#fbbf24"/>
+  </g>
+</svg>

@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Concert Main Stage with Sweeping Lasers and Crowd Silhouettes">
+  <defs>
+    <linearGradient id="bg001" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="60%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#05020a"/>
+    </linearGradient>
+    <radialGradient id="stageGlow001" cx="50%" cy="55%" r="50%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.5"/>
+      <stop offset="40%" stop-color="#8b5cf6" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="laserCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="laserPink" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="laserTeal" x1="50%" y1="0%" x2="20%" y2="100%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="trussGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="50%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <filter id="glow001" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bg001)"/>
+  <rect width="800" height="800" rx="28" fill="url(#stageGlow001)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.3"/>
+
+  <!-- Overhead Stage Lighting Truss Rig -->
+  <g id="trussStructure">
+    <rect x="80" y="70" width="640" height="24" rx="4" fill="url(#trussGrad)"/>
+    <path d="M 80 70 L 720 94 M 140 70 L 200 94 M 200 70 L 260 94 M 260 70 L 320 94 M 320 70 L 380 94 M 380 70 L 440 94 M 440 70 L 500 94 M 500 70 L 560 94 M 560 70 L 620 94 M 620 70 L 680 94" stroke="#4338ca" stroke-width="2" opacity="0.8"/>
+    <!-- Spotlights on Truss -->
+    <circle cx="160" cy="98" r="10" fill="#06b6d4" filter="url(#glow001)"/>
+    <circle cx="280" cy="98" r="10" fill="#f43f5e" filter="url(#glow001)"/>
+    <circle cx="400" cy="98" r="12" fill="#fbbf24" filter="url(#glow001)"/>
+    <circle cx="520" cy="98" r="10" fill="#f43f5e" filter="url(#glow001)"/>
+    <circle cx="640" cy="98" r="10" fill="#06b6d4" filter="url(#glow001)"/>
+  </g>
+
+  <!-- Sweeping Laser Beams -->
+  <g id="lasers" opacity="0.75">
+    <polygon points="160,98 0,650 70,680" fill="url(#laserCyan)"/>
+    <polygon points="160,98 250,750 320,750" fill="url(#laserCyan)"/>
+    <polygon points="280,98 100,750 180,750" fill="url(#laserPink)"/>
+    <polygon points="400,98 320,700 480,700" fill="url(#laserTeal)"/>
+    <polygon points="520,98 620,750 700,750" fill="url(#laserPink)"/>
+    <polygon points="640,98 730,680 800,650" fill="url(#laserCyan)"/>
+    <polygon points="640,98 480,750 550,750" fill="url(#laserCyan)"/>
+  </g>
+
+  <!-- Stage Platform & LED Backscreen -->
+  <rect x="180" y="240" width="440" height="230" rx="16" fill="#110d29" stroke="#6366f1" stroke-width="3"/>
+  <path d="M 200 260 L 600 260 L 580 450 L 220 450 Z" fill="#18133b"/>
+  <!-- Graphic Visualizer on LED Screen -->
+  <g opacity="0.8">
+    <line x1="230" y1="420" x2="230" y2="350" stroke="#06b6d4" stroke-width="10" stroke-linecap="round"/>
+    <line x1="260" y1="420" x2="260" y2="310" stroke="#06b6d4" stroke-width="10" stroke-linecap="round"/>
+    <line x1="290" y1="420" x2="290" y2="380" stroke="#14b8a6" stroke-width="10" stroke-linecap="round"/>
+    <line x1="320" y1="420" x2="320" y2="280" stroke="#14b8a6" stroke-width="10" stroke-linecap="round"/>
+    <line x1="350" y1="420" x2="350" y2="340" stroke="#fbbf24" stroke-width="10" stroke-linecap="round"/>
+    <line x1="380" y1="420" x2="380" y2="290" stroke="#fbbf24" stroke-width="10" stroke-linecap="round"/>
+    <line x1="410" y1="420" x2="410" y2="330" stroke="#f43f5e" stroke-width="10" stroke-linecap="round"/>
+    <line x1="440" y1="420" x2="440" y2="270" stroke="#f43f5e" stroke-width="10" stroke-linecap="round"/>
+    <line x1="470" y1="420" x2="470" y2="360" stroke="#ec4899" stroke-width="10" stroke-linecap="round"/>
+    <line x1="500" y1="420" x2="500" y2="300" stroke="#ec4899" stroke-width="10" stroke-linecap="round"/>
+    <line x1="530" y1="420" x2="530" y2="390" stroke="#8b5cf6" stroke-width="10" stroke-linecap="round"/>
+    <line x1="560" y1="420" x2="560" y2="330" stroke="#8b5cf6" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <!-- DJ / Performer Silhouette on Stage -->
+  <polygon points="120,490 680,490 740,550 60,550" fill="#0d0a21" stroke="#312e81" stroke-width="2"/>
+  <rect x="340" y="460" width="120" height="40" rx="4" fill="#1e1b4b"/>
+  <!-- Performer Figure -->
+  <ellipse cx="400" cy="425" rx="14" ry="16" fill="#090514"/>
+  <path d="M 380 480 Q 400 445 420 480 Z" fill="#090514"/>
+  <path d="M 375 450 L 350 420 M 425 450 L 450 420" stroke="#090514" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Crowd Silhouettes with Cheering Hands & Glow Phones -->
+  <g id="crowd" fill="#04020a">
+    <!-- Back layer crowd -->
+    <path d="M 0 660 Q 50 630 100 660 Q 150 625 200 660 Q 250 620 300 655 Q 350 625 400 660 Q 450 620 500 660 Q 550 630 600 660 Q 650 620 700 660 Q 750 630 800 660 L 800 800 L 0 800 Z" opacity="0.8"/>
+    <!-- Front layer crowd silhouettes with raised hands -->
+    <path d="M 0 710 Q 40 680 80 710 Q 130 670 180 715 Q 230 680 280 720 Q 330 675 380 715 Q 430 670 480 715 Q 530 680 580 720 Q 630 670 680 715 Q 730 680 800 710 L 800 800 L 0 800 Z"/>
+    
+    <!-- Cheering Hands Silhouettes -->
+    <!-- Hand 1 -->
+    <path d="M 120 710 L 122 640 Q 125 630 132 630 Q 138 630 138 645 L 140 710 Z"/>
+    <path d="M 135 645 L 145 640 Q 150 642 148 650 L 140 665"/>
+    <!-- Hand 2 with Phone -->
+    <path d="M 260 720 L 265 650 Q 268 640 278 640 L 285 720 Z"/>
+    <rect x="264" y="625" width="22" height="34" rx="4" fill="#e2e8f0" stroke="#06b6d4" stroke-width="2"/>
+    <circle cx="275" cy="642" r="5" fill="#06b6d4" filter="url(#glow001)"/>
+    <!-- Hand 3 Peace/V sign -->
+    <path d="M 440 710 L 445 635 L 435 615 M 448 635 L 458 615 M 440 655 L 452 710" stroke="#04020a" stroke-width="9" stroke-linecap="round"/>
+    <!-- Hand 4 with phone screen -->
+    <path d="M 570 720 L 575 660 L 590 720 Z"/>
+    <rect x="570" y="635" width="20" height="32" rx="4" fill="#e2e8f0" stroke="#f43f5e" stroke-width="2"/>
+    <circle cx="580" cy="651" r="5" fill="#f43f5e" filter="url(#glow001)"/>
+    <!-- Hand 5 Rock On horns -->
+    <path d="M 690 710 L 695 640 L 688 620 M 705 645 L 705 665 M 712 640 L 718 622 M 690 665 L 710 710" stroke="#04020a" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Atmospheric Glow & Stage Particles -->
+  <g opacity="0.6">
+    <circle cx="220" cy="200" r="2.5" fill="#ffffff"/>
+    <circle cx="340" cy="180" r="3" fill="#fbbf24"/>
+    <circle cx="580" cy="190" r="2" fill="#06b6d4"/>
+    <circle cx="460" cy="220" r="3.5" fill="#f43f5e"/>
+    <circle cx="150" cy="380" r="2" fill="#14b8a6"/>
+    <circle cx="680" cy="350" r="2.5" fill="#fbbf24"/>
+  </g>
+</svg>

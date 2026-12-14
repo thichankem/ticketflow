@@ -1,7 +1,7 @@
 import reportsService from '../services/reports.service.js';
 import { asyncHandler } from '../utils/http.js';
 
-export const reportsController = {
+const reportsController = {
   createReport: asyncHandler(async (req, res) => {
     const user = req.user || null;
     const { target_type = 'EVENT', target_id = null, target_title = null, reason, description, reporter_name = null, reporter_email = null } = req.body;

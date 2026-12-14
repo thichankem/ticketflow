@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Venue Access Optical Turnstile Scanner with Green Entry Arrow">
+  <defs>
+    <linearGradient id="bgGrad182" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#021b1a"/>
+      <stop offset="55%" stop-color="#0a051b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="entryGlow182" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#06b6d4" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#021b1a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="steelBody182" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="glassBarrier182" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.15"/>
+    </linearGradient>
+    <filter id="shadow182" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000000" flood-opacity="0.7"/>
+    </filter>
+    <filter id="glow182" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bgGrad182)"/>
+  <circle cx="400" cy="370" r="350" fill="url(#entryGlow182)"/>
+
+  <!-- Venue Concourse Floor & Entry Lane Guide -->
+  <polygon points="0,585 800,585 800,800 0,800" fill="#090d16"/>
+  <polygon points="270,585 530,585 605,800 195,800" fill="#0f172a" stroke="#14b8a6" stroke-width="2"/>
+  <!-- Glowing Floor Entry Chevron Arrows -->
+  <g stroke="#14b8a6" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow182)">
+    <polyline points="355,650 400,618 445,650"/>
+    <polyline points="340,705 400,665 460,705"/>
+  </g>
+
+  <!-- Overhead Gate Status Sign -->
+  <g transform="translate(220, 88)" filter="url(#shadow182)">
+    <rect width="360" height="72" rx="14" fill="#0f172a" stroke="#14b8a6" stroke-width="3"/>
+    <circle cx="44" cy="36" r="14" fill="#14b8a6" filter="url(#glow182)"/>
+    <text x="200" y="34" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle" letter-spacing="2">LANE 02 • OPEN</text>
+    <text x="200" y="54" fill="#5eead4" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle" letter-spacing="2">SCAN QR OR TAP NFC</text>
+  </g>
+
+  <!-- RETRACTABLE OPTICAL GLASS BARRIERS (Open / Retracted Position) -->
+  <g filter="url(#glow182)">
+    <polygon points="265,335 320,335 315,525 265,525" fill="url(#glassBarrier182)" stroke="#5eead4" stroke-width="2.5"/>
+    <polygon points="480,335 535,335 535,525 485,525" fill="url(#glassBarrier182)" stroke="#5eead4" stroke-width="2.5"/>
+  </g>
+
+  <!-- LEFT TURNSTILE PEDESTAL UNIT -->
+  <g transform="translate(105, 225)" filter="url(#shadow182)">
+    <polygon points="20,40 165,40 165,410 20,410" fill="url(#steelBody182)" stroke="#475569" stroke-width="2.5"/>
+    <!-- Angled Stainless Top Deck -->
+    <polygon points="20,40 70,0 195,0 165,40" fill="#334155" stroke="#64748b" stroke-width="2"/>
+    <polygon points="165,40 195,0 195,365 165,410" fill="#0b1324" stroke="#334155" stroke-width="2"/>
+    <!-- Side Glowing Teal LED Strip -->
+    <rect x="148" y="55" width="8" height="330" rx="4" fill="#14b8a6" filter="url(#glow182)"/>
+    <!-- Front Green Entry Arrow Display -->
+    <rect x="42" y="135" width="90" height="90" rx="12" fill="#020617" stroke="#14b8a6" stroke-width="2.5"/>
+    <path d="M 87 152 L 114 182 L 97 182 L 97 208 L 77 208 L 77 182 L 60 182 Z" fill="#14b8a6" filter="url(#glow182)"/>
+  </g>
+
+  <!-- RIGHT TURNSTILE PEDESTAL UNIT WITH OPTICAL QR/NFC SCANNER -->
+  <g transform="translate(515, 225)" filter="url(#shadow182)">
+    <polygon points="15,40 160,40 160,410 15,410" fill="url(#steelBody182)" stroke="#475569" stroke-width="2.5"/>
+    <!-- Top Angled Scanner Deck -->
+    <polygon points="-15,0 110,0 160,40 15,40" fill="#334155" stroke="#06b6d4" stroke-width="2.5"/>
+    <polygon points="-15,0 15,40 15,410 -15,365" fill="#0b1324" stroke="#334155" stroke-width="2"/>
+
+    <!-- Optical Glass QR Reader Window on Top -->
+    <polygon points="22,10 105,10 125,30 35,30" fill="#020617" stroke="#06b6d4" stroke-width="2"/>
+    <!-- Glowing Laser Scan Cone -->
+    <polygon points="35,20 115,20 135,-45 15,-45" fill="#06b6d4" opacity="0.22" filter="url(#glow182)"/>
+
+    <!-- Side Glowing Teal LED Strip -->
+    <rect x="24" y="55" width="8" height="330" rx="4" fill="#14b8a6" filter="url(#glow182)"/>
+
+    <!-- Front Green Entry Arrow & Status Display -->
+    <rect x="48" y="135" width="90" height="90" rx="12" fill="#020617" stroke="#14b8a6" stroke-width="2.5"/>
+    <path d="M 93 152 L 120 182 L 103 182 L 103 208 L 83 208 L 83 182 L 66 182 Z" fill="#14b8a6" filter="url(#glow182)"/>
+
+    <!-- Ticket Verified Badge -->
+    <rect x="45" y="255" width="96" height="42" rx="8" fill="#090d16" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="93" y="274" fill="#14b8a6" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">VALID</text>
+    <text x="93" y="289" fill="#ffffff" font-family="sans-serif" font-size="9" text-anchor="middle">PROCEED →</text>
+  </g>
+
+  <!-- Floating Ticket Pass Being Scanned Over Reader -->
+  <g transform="translate(532, 145) rotate(-14)" filter="url(#shadow182)">
+    <rect width="88" height="58" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+    <rect x="10" y="10" width="32" height="32" rx="3" fill="#ffffff"/>
+    <rect x="15" y="15" width="10" height="10" fill="#0f172a"/>
+    <rect x="28" y="28" width="10" height="10" fill="#0f172a"/>
+    <text x="64" y="26" fill="#06b6d4" font-family="sans-serif" font-size="9" font-weight="bold" text-anchor="middle">E-PASS</text>
+    <text x="64" y="40" fill="#ffffff" font-family="sans-serif" font-size="8" text-anchor="middle">OK ✓</text>
+  </g>
+</svg>

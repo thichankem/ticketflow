@@ -22,7 +22,6 @@ export const CreateEventPage = () => {
       navigate('/organizer', {
         state: {
           notice: `Sự kiện "${createdEvent.title || formData.title}" đã được tạo thành công!`,
-          selectedEventId: createdEvent.id,
         },
       });
     } catch (err) {

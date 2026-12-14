@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Soccer Stadium Pitch under Giant Stadium Floodlights">
+  <defs>
+    <linearGradient id="bg042" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="stadiumGlow042" cx="50%" cy="52%" r="54%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.38"/>
+      <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#050816" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pitchTurf042" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="50%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#022c22"/>
+    </linearGradient>
+    <filter id="glow042" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg042)"/>
+  <rect width="800" height="800" rx="28" fill="url(#stadiumGlow042)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.35"/>
+
+  <!-- Giant Stadium Floodlight Towers (Left & Right) -->
+  <g id="floodlights042">
+    <!-- Left Tower -->
+    <polygon points="105,360 125,135 155,135 175,360" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+    <rect x="85" y="95" width="110" height="52" rx="6" transform="rotate(14 140 121)" fill="#0f172a" stroke="#06b6d4" stroke-width="2.5"/>
+    <g fill="#fef3c7" filter="url(#glow042)">
+      <circle cx="110" cy="112" r="6"/><circle cx="132" cy="117" r="6"/><circle cx="154" cy="122" r="6"/><circle cx="174" cy="127" r="6"/>
+    </g>
+    <!-- Left Volumetric Light Cone -->
+    <polygon points="140,135 70,560 440,560" fill="#06b6d4" opacity="0.1"/>
+
+    <!-- Right Tower -->
+    <polygon points="625,360 645,135 675,135 695,360" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+    <rect x="605" y="95" width="110" height="52" rx="6" transform="rotate(-14 660 121)" fill="#0f172a" stroke="#06b6d4" stroke-width="2.5"/>
+    <g fill="#fef3c7" filter="url(#glow042)">
+      <circle cx="626" cy="127" r="6"/><circle cx="646" cy="122" r="6"/><circle cx="668" cy="117" r="6"/><circle cx="690" cy="112" r="6"/>
+    </g>
+    <!-- Right Volumetric Light Cone -->
+    <polygon points="660,135 360,560 730,560" fill="#14b8a6" opacity="0.1"/>
+  </g>
+
+  <!-- Stadium Bowl Grandstands Silhouette -->
+  <path d="M 45 455 Q 400 325 755 455 L 755 510 L 45 510 Z" fill="#090d16" stroke="#334155" stroke-width="2"/>
+  <path d="M 70 435 Q 400 340 730 435" fill="none" stroke="#f43f5e" stroke-width="3" stroke-dasharray="10 6" opacity="0.65"/>
+
+  <!-- Emerald Soccer Pitch in Perspective -->
+  <g id="soccerPitch042">
+    <polygon points="125,470 675,470 765,715 35,715" fill="url(#pitchTurf042)" stroke="#e2e8f0" stroke-width="3.5"/>
+    <!-- Halfway Line & Center Circle -->
+    <line x1="85" y1="585" x2="715" y2="585" stroke="#e2e8f0" stroke-width="3"/>
+    <ellipse cx="400" cy="585" rx="95" ry="34" fill="none" stroke="#e2e8f0" stroke-width="3"/>
+    <circle cx="400" cy="585" r="5" fill="#ffffff"/>
+    <!-- Penalty Box & Goalposts (Top Edge) -->
+    <polygon points="295,470 505,470 535,525 265,525" fill="none" stroke="#e2e8f0" stroke-width="2.5"/>
+    <rect x="348" y="432" width="104" height="38" fill="none" stroke="#ffffff" stroke-width="3.5"/>
+    <!-- Foreground Penalty Box -->
+    <polygon points="225,715 575,715 535,648 265,648" fill="none" stroke="#e2e8f0" stroke-width="2.5"/>
+  </g>
+
+  <!-- Hero Classic Soccer Ball at Center Spot -->
+  <g id="soccerBall042" transform="translate(400, 585)">
+    <circle cx="0" cy="0" r="36" fill="#f8fafc" stroke="#0f172a" stroke-width="3" filter="url(#glow042)"/>
+    <polygon points="0,-13 13,-4 8,11 -8,11 -13,-4" fill="#090514"/>
+    <line x1="0" y1="-13" x2="0" y2="-34" stroke="#090514" stroke-width="2.5"/>
+    <line x1="13" y1="-4" x2="32" y2="-11" stroke="#090514" stroke-width="2.5"/>
+    <line x1="8" y1="11" x2="22" y2="29" stroke="#090514" stroke-width="2.5"/>
+    <line x1="-8" y1="11" x2="-22" y2="29" stroke="#090514" stroke-width="2.5"/>
+    <line x1="-13" y1="-4" x2="-32" y2="-11" stroke="#090514" stroke-width="2.5"/>
+  </g>
+</svg>

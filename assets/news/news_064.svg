@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-064" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d091e" />
+      <stop offset="50%" stop-color="#181335" />
+      <stop offset="100%" stop-color="#2a1b10" />
+    </linearGradient>
+    <linearGradient id="amber-orange" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#ea580c" />
+    </linearGradient>
+    <filter id="shadow-064" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.75" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg-064)" />
+
+  <!-- CodeCamp Hackathon Lightning & Coding Badge Motif -->
+  <g transform="translate(850, 320)" opacity="0.85">
+    <!-- Angular badge background -->
+    <polygon points="0,-130 110,-50 110,70 0,130 -110,70 -110,-50" fill="#1c1917" stroke="#f59e0b" stroke-width="3" />
+    
+    <!-- Lightning Bolt Core -->
+    <polygon points="15,-80 -35,5 5,5 -15,75 45,-10 -5,-10" fill="url(#amber-orange)" stroke="#fef08a" stroke-width="1.5" />
+    
+    <!-- Code Editor Braces around -->
+    <text x="-70" y="20" fill="#f59e0b" font-family="Courier, monospace" font-size="48" font-weight="bold">{</text>
+    <text x="50" y="20" fill="#f59e0b" font-family="Courier, monospace" font-size="48" font-weight="bold">}</text>
+  </g>
+
+  <!-- Category Badge -->
+  <g transform="translate(100, 95)">
+    <rect width="210" height="38" rx="19" fill="#2d1706" stroke="url(#amber-orange)" stroke-width="1.5" />
+    <circle cx="24" cy="19" r="6" fill="#f59e0b" />
+    <text x="117" y="24" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="2" text-anchor="middle">NATIONAL HACKATHON</text>
+  </g>
+
+  <!-- Headline & Subtitle -->
+  <text x="100" y="210" fill="#ffffff" font-family="system-ui, sans-serif" font-size="52" font-weight="800" filter="url(#shadow-064)">
+    CodeCamp National 2026
+  </text>
+  <text x="100" y="275" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="44" font-weight="700" filter="url(#shadow-064)">
+    36 Hours of Collegiate Innovation
+  </text>
+
+  <text x="100" y="340" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="22" font-weight="400">
+    Top student programmers, designers, and robotics engineers converge
+  </text>
+  <text x="100" y="375" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="22" font-weight="400">
+    to build transformative hardware hacks and production ready AI tools.
+  </text>
+
+  <!-- Info Strip -->
+  <g transform="translate(100, 480)">
+    <rect width="520" height="70" rx="14" fill="#1f1406" stroke="#78350f" stroke-width="1.5" />
+    <text x="35" y="42" fill="#f59e0b" font-family="Courier New, monospace" font-size="16" font-weight="bold">HACK</text>
+    <text x="85" y="32" fill="#fed7aa" font-family="system-ui, sans-serif" font-size="13" font-weight="600">SCHEDULE &amp; MENTORS</text>
+    <text x="85" y="52" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="700">OCT 09–11, 2026 • UC BERKELEY CAMPUS, CA</text>
+  </g>
+
+  <g transform="translate(100, 580)">
+    <rect width="180" height="34" rx="17" fill="#78350f" stroke="#f59e0b" stroke-width="1" />
+    <circle cx="20" cy="17" r="5" fill="#f59e0b" />
+    <text x="100" y="22" fill="#fef3c7" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">APPLY WITH TEAM</text>
+  </g>
+</svg>

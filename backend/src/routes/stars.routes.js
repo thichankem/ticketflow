@@ -15,6 +15,7 @@ router.get('/my', authenticateToken, requireRole('ORGANIZER', 'ADMIN'), starsCon
 
 // Public routes for attendees and visitors
 router.get('/', starsController.list);
+router.get('/:id/related', starsController.related);
 router.get('/:id', starsController.getById);
 
 // Update star / organizer profile (authenticated owner or admin only)

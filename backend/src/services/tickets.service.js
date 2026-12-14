@@ -1,22 +1,6 @@
 import { query } from '../config/db.js';
-import { httpError, requireEventOwner } from '../utils/http.js';
-
-const normalizeTier = (r) => ({
-  ...r,
-  id: Number(r.id),
-  event_id: Number(r.event_id),
-  price: Number(r.price),
-  initial_quantity: Number(r.initial_quantity),
-  remaining_quantity: Number(r.remaining_quantity),
-  min_per_order: Number(r.min_per_order ?? 1),
-  max_per_order: Number(r.max_per_order ?? 10),
-  name: r.title,
-  title: r.title,
-  type: r.type,
-  tier_type: r.type,
-  total_quantity: Number(r.initial_quantity),
-  is_hidden: Boolean(r.is_hidden),
-});
+import { httpError, normalizeTier, requireEventOwner } from '../utils/http.js';
+import { appCache } from '../utils/cache.js';
 
 class TicketsService {
   async listByEventId(eventId, includeHidden = false) {
@@ -61,6 +45,8 @@ class TicketsService {
        RETURNING *`,
       [numEventId, tierName, tier_type.toUpperCase(), calculatedPrice, total_quantity, min_per_order, max_per_order, Boolean(is_hidden)]
     );
+    appCache.invalidatePrefix('events:');
+    appCache.invalidatePrefix('recs:');
     return normalizeTier(res.rows[0]);
   }
 
@@ -100,6 +86,8 @@ class TicketsService {
       ]
     );
     if (res.rowCount === 0) throw httpError(404, 'Ticket tier not found for this event');
+    appCache.invalidatePrefix('events:');
+    appCache.invalidatePrefix('recs:');
     return normalizeTier(res.rows[0]);
   }
 
@@ -116,15 +104,11 @@ class TicketsService {
       throw httpError(409, 'Cannot delete ticket tier with existing orders or issued tickets (TIER_DELETION_LOCKED)', 'TIER_DELETION_LOCKED');
     }
 
-    try {
-      const res = await query('DELETE FROM ticket_tiers WHERE id = $1 AND event_id = $2 RETURNING id', [numTierId, numEventId]);
-      if (res.rowCount > 0) return true;
-    } catch {
-      const resSoft = await query(
-        'UPDATE ticket_tiers SET deleted_at = NOW(), is_hidden = true, updated_at = NOW() WHERE id = $1 AND event_id = $2 RETURNING id',
-        [numTierId, numEventId]
-      );
-      if (resSoft.rowCount > 0) return true;
+    const res = await query('DELETE FROM ticket_tiers WHERE id = $1 AND event_id = $2 RETURNING id', [numTierId, numEventId]);
+    if (res.rowCount > 0) {
+      appCache.invalidatePrefix('events:');
+      appCache.invalidatePrefix('recs:');
+      return true;
     }
 
     throw httpError(404, 'Ticket tier not found');

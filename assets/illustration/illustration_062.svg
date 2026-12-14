@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Vintage 35mm Film Projector Beam Shining through Dark Room">
+  <defs>
+    <linearGradient id="bg_grad_062" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#020308"/>
+      <stop offset="50%" stop-color="#0b0a1a"/>
+      <stop offset="100%" stop-color="#020205"/>
+    </linearGradient>
+    <linearGradient id="projector_metal_062" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="35%" stop-color="#1e293b"/>
+      <stop offset="70%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="reel_spoke_062" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="50%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="beam_grad_062" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="20%" stop-color="#e0f2fe" stop-opacity="0.6"/>
+      <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.05"/>
+    </linearGradient>
+    <radialGradient id="lens_flare_062" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="30%" stop-color="#38bdf8" stop-opacity="0.8"/>
+      <stop offset="70%" stop-color="#818cf8" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow_062" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Darkened Cinema Theater Backdrop -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_grad_062)"/>
+
+  <!-- LUMINOUS PROJECTION BEAM CONE (Expanding from projector lens across room) -->
+  <polygon points="340,360 800,120 800,600" fill="url(#beam_grad_062)"/>
+  <polygon points="340,360 800,200 800,520" fill="#ffffff" opacity="0.15" filter="url(#glow_062)"/>
+
+  <!-- Dust Motes and Atmospheric Haze Dancing in the Projection Light Beam -->
+  <g fill="#ffffff" filter="url(#glow_062)">
+    <circle cx="420" cy="350" r="2.5" opacity="0.9"/>
+    <circle cx="480" cy="330" r="3" opacity="0.8"/>
+    <circle cx="530" cy="380" r="2" opacity="0.75"/>
+    <circle cx="580" cy="310" r="2.5" opacity="0.7"/>
+    <circle cx="640" cy="420" r="3.5" opacity="0.6"/>
+    <circle cx="700" cy="340" r="2" opacity="0.5"/>
+    <circle cx="460" cy="390" r="1.5" opacity="0.8"/>
+    <circle cx="510" cy="290" r="2" opacity="0.7"/>
+    <circle cx="600" cy="360" r="3" opacity="0.6"/>
+    <circle cx="670" cy="270" r="2.5" opacity="0.5"/>
+    <circle cx="730" cy="450" r="2" opacity="0.4"/>
+    <circle cx="760" cy="320" r="1.5" opacity="0.4"/>
+  </g>
+
+  <!-- VINTAGE 35MM PROJECTOR APPARATUS (Positioned on Left) -->
+  <!-- Projector Cast Iron Base Stand -->
+  <polygon points="120,680 240,680 220,530 140,530" fill="url(#projector_metal_062)" stroke="#475569" stroke-width="2"/>
+  <line x1="100" y1="680" x2="260" y2="680" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Main Projector Lamp-house & Gearbox Chassis -->
+  <rect x="130" y="300" width="160" height="230" rx="14" fill="url(#projector_metal_062)" stroke="#64748b" stroke-width="2.5"/>
+  <!-- Cooling Vents along Lamp-house -->
+  <line x1="150" y1="330" x2="220" y2="330" stroke="#0f172a" stroke-width="4"/>
+  <line x1="150" y1="350" x2="220" y2="350" stroke="#0f172a" stroke-width="4"/>
+  <line x1="150" y1="370" x2="220" y2="370" stroke="#0f172a" stroke-width="4"/>
+  <line x1="150" y1="390" x2="220" y2="390" stroke="#0f172a" stroke-width="4"/>
+
+  <!-- TOP FILM REEL (Supply Spool) -->
+  <g transform="translate(190, 160)">
+    <!-- Reel Outer Rim -->
+    <circle cx="0" cy="0" r="95" fill="none" stroke="url(#reel_spoke_062)" stroke-width="6"/>
+    <!-- Wound Film Celluloid Mass inside Reel -->
+    <circle cx="0" cy="0" r="75" fill="#1e1b4b" stroke="#312e81" stroke-width="2"/>
+    <!-- Spoke Cutouts (6 Radial Arms) -->
+    <circle cx="0" cy="0" r="28" fill="#475569" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="-85" y="-3" width="170" height="6" fill="url(#reel_spoke_062)"/>
+    <rect x="-3" y="-85" width="6" height="170" fill="url(#reel_spoke_062)"/>
+    <line x1="-60" y1="-60" x2="60" y2="60" stroke="url(#reel_spoke_062)" stroke-width="6"/>
+    <line x1="-60" y1="60" x2="60" y2="-60" stroke="url(#reel_spoke_062)" stroke-width="6"/>
+    <circle cx="0" cy="0" r="12" fill="#e2e8f0"/>
+  </g>
+
+  <!-- Celluloid Film Strip Threading Down to Gate -->
+  <path d="M 230 240 C 270 290, 260 320, 290 350" fill="none" stroke="#f59e0b" stroke-width="6"/>
+  <!-- Film Perforations simulation -->
+  <path d="M 230 240 C 270 290, 260 320, 290 350" fill="none" stroke="#0f172a" stroke-width="2" stroke-dasharray="3 3"/>
+
+  <!-- BOTTOM FILM REEL (Take-Up Spool) -->
+  <g transform="translate(190, 620)">
+    <circle cx="0" cy="0" r="85" fill="none" stroke="url(#reel_spoke_062)" stroke-width="6"/>
+    <circle cx="0" cy="0" r="60" fill="#1e1b4b" stroke="#312e81" stroke-width="2"/>
+    <circle cx="0" cy="0" r="25" fill="#475569" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="-75" y="-2.5" width="150" height="5" fill="url(#reel_spoke_062)"/>
+    <rect x="-2.5" y="-75" width="5" height="150" fill="url(#reel_spoke_062)"/>
+    <line x1="-53" y1="-53" x2="53" y2="53" stroke="url(#reel_spoke_062)" stroke-width="5"/>
+    <line x1="-53" y1="53" x2="53" y2="-53" stroke="url(#reel_spoke_062)" stroke-width="5"/>
+    <circle cx="0" cy="0" r="10" fill="#e2e8f0"/>
+  </g>
+
+  <!-- Film Strip Threading into Bottom Reel -->
+  <path d="M 290 370 C 280 430, 270 510, 230 550" fill="none" stroke="#f59e0b" stroke-width="6"/>
+  <path d="M 290 370 C 280 430, 270 510, 230 550" fill="none" stroke="#0f172a" stroke-width="2" stroke-dasharray="3 3"/>
+
+  <!-- OPTICAL LENS BARREL (Protruding Right) -->
+  <rect x="290" y="340" width="50" height="40" rx="4" fill="#64748b" stroke="#cbd5e1" stroke-width="2"/>
+  <ellipse cx="340" cy="360" rx="14" ry="24" fill="#0284c7" stroke="#ffffff" stroke-width="3" filter="url(#glow_062)"/>
+
+  <!-- BLINDING LENS FLARE AT APERTURE -->
+  <circle cx="340" cy="360" r="50" fill="url(#lens_flare_062)" filter="url(#glow_062)"/>
+  <ellipse cx="340" cy="360" rx="90" ry="12" fill="#ffffff" opacity="0.9" filter="url(#glow_062)"/>
+  <circle cx="340" cy="360" r="14" fill="#ffffff"/>
+
+  <!-- Theater Audience Heads Silhouette at Bottom Right -->
+  <g fill="#020617">
+    <ellipse cx="640" cy="780" rx="45" ry="50"/>
+    <ellipse cx="720" cy="770" rx="40" ry="45"/>
+    <ellipse cx="560" cy="790" rx="42" ry="48"/>
+  </g>
+
+  <!-- Frame Corners -->
+  <circle cx="40" cy="40" r="6" fill="#38bdf8" opacity="0.6"/>
+  <circle cx="760" cy="40" r="6" fill="#38bdf8" opacity="0.6"/>
+  <circle cx="40" cy="760" r="6" fill="#38bdf8" opacity="0.6"/>
+  <circle cx="760" cy="760" r="6" fill="#38bdf8" opacity="0.6"/>
+</svg>

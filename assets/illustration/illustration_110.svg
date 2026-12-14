@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Keynote Speaker Stage Confidence Monitors and Timer Display">
+  <defs>
+    <linearGradient id="bg_110" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="50%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="glow_110" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.3"/>
+      <stop offset="60%" stop-color="#22c55e" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stage_floor_110" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="slide_screen_110" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0369a1"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="glow_filter_110" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_110)"/>
+  <rect width="800" height="800" rx="28" fill="url(#glow_110)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="8 6" opacity="0.3"/>
+
+  <!-- Auditorium Audience Arena (Background Upper View) -->
+  <path d="M 0 0 L 800 0 L 800 360 L 0 360 Z" fill="#04060e"/>
+  <!-- Tiered Stadium Seating Curved Silhouettes -->
+  <path d="M 0 160 Q 400 120 800 160" stroke="#1e293b" stroke-width="2" fill="none"/>
+  <path d="M 0 230 Q 400 190 800 230" stroke="#1e293b" stroke-width="2" fill="none"/>
+  <path d="M 0 300 Q 400 260 800 300" stroke="#1e293b" stroke-width="2" fill="none"/>
+
+  <!-- Audience Glowing Smartphones & Laptops in Dark Hall -->
+  <g fill="#38bdf8" opacity="0.4">
+    <rect x="120" y="180" width="8" height="5" rx="1"/>
+    <rect x="240" y="165" width="8" height="5" rx="1"/>
+    <rect x="340" y="175" width="8" height="5" rx="1"/>
+    <rect x="460" y="170" width="8" height="5" rx="1"/>
+    <rect x="580" y="180" width="8" height="5" rx="1"/>
+    <rect x="680" y="165" width="8" height="5" rx="1"/>
+    <rect x="180" y="245" width="8" height="5" rx="1" fill="#fde047"/>
+    <rect x="310" y="240" width="8" height="5" rx="1"/>
+    <rect x="490" y="240" width="8" height="5" rx="1"/>
+    <rect x="620" y="250" width="8" height="5" rx="1" fill="#fde047"/>
+  </g>
+
+  <!-- Stage Overhead Spotlights Shined on Apron -->
+  <polygon points="120,0 200,420 80,420" fill="#06b6d4" opacity="0.08"/>
+  <polygon points="680,0 720,420 600,420" fill="#14b8a6" opacity="0.08"/>
+
+  <!-- STAGE FLOOR (PERSPECTIVE PLANE) -->
+  <polygon points="0,360 800,360 800,800 0,800" fill="url(#stage_floor_110)"/>
+  <line x1="0" y1="360" x2="800" y2="360" stroke="#06b6d4" stroke-width="2" opacity="0.6"/>
+  <!-- Stage Edge Lighting Tape / Luminescent Marker Stripe -->
+  <line x1="0" y1="368" x2="800" y2="368" stroke="#f43f5e" stroke-width="3" stroke-dasharray="16 8" opacity="0.8"/>
+
+  <!-- ==================================================== -->
+  <!-- 1. LEFT CONFIDENCE MONITOR: CURRENT PRESENTATION     -->
+  <!-- ==================================================== -->
+  <g transform="translate(180, 520)">
+    <!-- Wedge Monitor Shadow -->
+    <polygon points="-120,80 120,80 135,115 -105,115" fill="#020617" opacity="0.8"/>
+    <!-- Wedge Chassis Base & Stand -->
+    <polygon points="-115,-70 115,-70 125,85 -105,85" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+    <!-- Bezel -->
+    <polygon points="-108,-64 108,-64 118,78 -98,78" fill="#020617"/>
+    <!-- Angled Display Screen -->
+    <polygon points="-102,-58 102,-58 112,72 -92,72" fill="url(#slide_screen_110)" stroke="#0284c7" stroke-width="1.5"/>
+
+    <!-- Slide Header & Brand -->
+    <text x="-80" y="-35" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#22d3ee" letter-spacing="1">CURRENT SLIDE [24/38]</text>
+    <text x="-80" y="-18" font-family="system-ui, sans-serif" font-size="12" font-weight="900" fill="#ffffff">HYPERSCALE TICKETING</text>
+
+    <!-- Slide Architecture Graphics on Screen -->
+    <rect x="-80" y="-4" width="40" height="25" rx="3" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1"/>
+    <text x="-60" y="12" font-family="system-ui, sans-serif" font-size="7" font-weight="700" fill="#ffffff" text-anchor="middle">EDGE</text>
+    <line x1="-40" y1="8" x2="-20" y2="8" stroke="#38bdf8" stroke-width="2"/>
+    <rect x="-20" y="-4" width="45" height="25" rx="3" fill="#065f46" stroke="#34d399" stroke-width="1"/>
+    <text x="2" y="12" font-family="system-ui, sans-serif" font-size="7" font-weight="700" fill="#ffffff" text-anchor="middle">QUEUE</text>
+    <line x1="25" y1="8" x2="45" y2="8" stroke="#34d399" stroke-width="2"/>
+    <rect x="45" y="-4" width="40" height="25" rx="3" fill="#831843" stroke="#f43f5e" stroke-width="1"/>
+    <text x="65" y="12" font-family="system-ui, sans-serif" font-size="7" font-weight="700" fill="#ffffff" text-anchor="middle">DB CLUSTER</text>
+
+    <!-- Slide Bullet Points -->
+    <circle cx="-75" cy="40" r="3" fill="#38bdf8"/>
+    <rect x="-65" y="37" width="130" height="6" rx="2" fill="#e2e8f0"/>
+    <circle cx="-75" cy="55" r="3" fill="#38bdf8"/>
+    <rect x="-65" y="52" width="105" height="6" rx="2" fill="#94a3b8"/>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- 2. CENTER SPEAKER TIMER & CLOCK DISPLAY CONSOLE      -->
+  <!-- ==================================================== -->
+  <g transform="translate(400, 480)">
+    <!-- Console Ground Shadow -->
+    <ellipse cx="0" cy="80" rx="90" ry="16" fill="#020617" opacity="0.9"/>
+    <!-- Angled Heavy Duty Enclosure -->
+    <polygon points="-75,-50 75,-50 85,70 -65,70" fill="#0b0f19" stroke="#334155" stroke-width="2"/>
+    <!-- Faceplate Screen -->
+    <polygon points="-68,-44 68,-44 76,64 -58,64" fill="#000000" stroke="#1e293b" stroke-width="1.5"/>
+
+    <!-- Seven-Segment Large Digital Countdown Timer Display -->
+    <g filter="url(#glow_filter_110)">
+      <text x="0" y="16" font-family="monospace, Courier" font-size="34" font-weight="900" fill="#22c55e" text-anchor="middle" letter-spacing="3">14:52</text>
+    </g>
+
+    <!-- Timer Status Header & Subtitle -->
+    <text x="0" y="-22" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#94a3b8" text-anchor="middle" letter-spacing="2">SESSION TIME REMAINING</text>
+    <!-- Status LED Pill (Green - On Track) -->
+    <rect x="-42" y="34" width="84" height="18" rx="9" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+    <circle cx="-28" cy="43" r="4" fill="#22c55e" filter="url(#glow_filter_110)"/>
+    <text x="5" y="47" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#22c55e" text-anchor="middle">ON TRACK</text>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- 3. RIGHT CONFIDENCE MONITOR: SPEAKER NOTES & Q&A     -->
+  <!-- ==================================================== -->
+  <g transform="translate(620, 520)">
+    <!-- Wedge Monitor Shadow -->
+    <polygon points="-120,80 120,80 135,115 -105,115" fill="#020617" opacity="0.8"/>
+    <!-- Wedge Chassis -->
+    <polygon points="-115,-70 115,-70 125,85 -105,85" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+    <!-- Screen Bezel -->
+    <polygon points="-108,-64 108,-64 118,78 -98,78" fill="#020617"/>
+    <!-- Display Screen -->
+    <polygon points="-102,-58 102,-58 112,72 -92,72" fill="#090d16" stroke="#0d9488" stroke-width="1.5"/>
+
+    <!-- Screen Header -->
+    <text x="-80" y="-35" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#2dd4bf" letter-spacing="1">SPEAKER NOTES / PROMPTER</text>
+
+    <!-- Notes Text Blocks -->
+    <rect x="-80" y="-22" width="165" height="5" rx="2" fill="#f8fafc"/>
+    <rect x="-80" y="-12" width="145" height="5" rx="2" fill="#cbd5e1"/>
+    <rect x="-80" y="-2" width="155" height="5" rx="2" fill="#94a3b8"/>
+
+    <!-- Live Q&A Question Highlight Box -->
+    <rect x="-80" y="14" width="170" height="46" rx="4" fill="#1e1b4b" stroke="#6366f1" stroke-width="1"/>
+    <text x="-70" y="28" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#a5b4fc">TOP AUDIENCE QUESTION (▲ 142)</text>
+    <rect x="-70" y="34" width="150" height="4" rx="2" fill="#ffffff"/>
+    <rect x="-70" y="44" width="110" height="4" rx="2" fill="#e0e7ff"/>
+  </g>
+
+  <!-- FOREGROUND SPEAKER PODIUM & CLICKER (Corner View) -->
+  <g transform="translate(400, 750)">
+    <!-- Gooseneck Mic Stand on Stage -->
+    <circle cx="-160" cy="-20" r="14" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+    <path d="M -160 -20 Q -150 -70 -130 -100" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+    <rect x="-135" y="-115" width="12" height="22" rx="4" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.5" transform="rotate(25 -130 -105)"/>
+
+    <!-- Wireless Presentation Clicker on Stage Floor Tape -->
+    <rect x="140" y="-25" width="18" height="40" rx="6" fill="#0f172a" stroke="#64748b" stroke-width="1.5" transform="rotate(-15 140 -25)"/>
+    <circle cx="140" cy="-28" r="3" fill="#22c55e" filter="url(#glow_filter_110)"/>
+  </g>
+
+  <!-- Atmospheric Glow & Sparks -->
+  <circle cx="160" cy="400" r="2" fill="#06b6d4" opacity="0.6"/>
+  <circle cx="640" cy="400" r="2" fill="#14b8a6" opacity="0.6"/>
+  <circle cx="400" cy="380" r="1.5" fill="#22c55e" opacity="0.8"/>
+</svg>

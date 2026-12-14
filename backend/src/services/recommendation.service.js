@@ -1,158 +1,307 @@
 /**
- * Hybrid Recommendation Engine
+ * Recommendation Service (Node Data Loader + Python ML Engine Bridge)
  * File: backend/src/services/recommendation.service.js
  *
- * Implements content-based & behavioral recommendations as specified in SPEC.md (Module 2.5).
+ * Persists user/guest interaction signals to PostgreSQL (`event_interactions` + `orders`),
+ * prepares compact feature projections, and delegates Collaborative Filtering (User-User +
+ * Item-Item Cosine) & Content-Based Filtering (TF-IDF + Category + Tags + Geo + Price)
+ * to the Python Recommender engine (`backend/recommender/`).
  */
 
+import { query } from '../config/db.js';
+import { appCache } from '../utils/cache.js';
+import { normalizeText } from '../utils/content-similarity.js';
 import eventsService from './events.service.js';
-import locationService from './location.service.js';
+import pythonRecommender, { mergeScoredItems } from './python-recommender.client.js';
+
+const INTERACTION_WEIGHTS = {
+  VIEW: 1.0,
+  RESERVE: 2.5,
+  PURCHASE: 5.0,
+};
+
+function computeStartingPrice(event) {
+  const tiers = event?.ticket_tiers || event?.tiers || [];
+  if (!Array.isArray(tiers) || tiers.length === 0) return null;
+  let min = Infinity;
+  for (const t of tiers) {
+    const p = Number(t?.price);
+    if (!Number.isNaN(p) && p >= 0 && p < min) min = p;
+  }
+  return Number.isFinite(min) ? min : null;
+}
+
+function projectEventForPython(ev) {
+  if (!ev) return null;
+  return {
+    id: Number(ev.id),
+    status: ev.status || 'LIVE',
+    title: ev.title || '',
+    category: ev.category || '',
+    tags: Array.isArray(ev.tags) ? ev.tags : [],
+    description: ev.description || '',
+    blocks: Array.isArray(ev.blocks) ? ev.blocks : (Array.isArray(ev.blog_blocks) ? ev.blog_blocks : []),
+    venue_name: ev.venue_name || null,
+    province: ev.province || null,
+    province_code: ev.province_code || null,
+    location: ev.location || null,
+    min_price: computeStartingPrice(ev),
+  };
+}
 
 class RecommendationService {
   constructor() {
-    // Behavioral stores
-    this.userViews = new Map(); // userId/sessionId -> Array<{ eventId, timestamp }>
-    this.userPurchases = new Map(); // userId -> Set<eventId>
+    this.memoryInteractions = new Map();
+  }
+
+  _resolveActorParams(actorOrOptions, maybeEventId) {
+    if (actorOrOptions && typeof actorOrOptions === 'object') {
+      const userId = actorOrOptions.userId ? Number(actorOrOptions.userId) : null;
+      const visitorKey = actorOrOptions.visitorKey ? String(actorOrOptions.visitorKey).trim() : null;
+      const eventId = Number(actorOrOptions.eventId ?? maybeEventId);
+      return { userId: Number.isFinite(userId) && userId > 0 ? userId : null, visitorKey, eventId };
+    }
+
+    const eventId = Number(maybeEventId);
+    if (actorOrOptions === null || actorOrOptions === undefined || actorOrOptions === '') {
+      return { userId: null, visitorKey: null, eventId };
+    }
+    const raw = String(actorOrOptions).trim();
+    const isNumericUser = /^\d+$/.test(raw);
+    return {
+      userId: isNumericUser ? Number(raw) : null,
+      visitorKey: isNumericUser ? null : raw,
+      eventId,
+    };
+  }
+
+  _buildActorKey(userId, visitorKey) {
+    if (userId) return `user:${Number(userId)}`;
+    if (visitorKey) return `guest:${String(visitorKey).slice(0, 110)}`;
+    return null;
+  }
+
+  _recordMemoryInteraction(actorKey, eventId, interactionType) {
+    if (!actorKey || !eventId) return;
+    if (!this.memoryInteractions.has(actorKey)) {
+      this.memoryInteractions.set(actorKey, new Map());
+    }
+    const userMap = this.memoryInteractions.get(actorKey);
+    if (!userMap.has(eventId)) {
+      userMap.set(eventId, { VIEW: 0, RESERVE: 0, PURCHASE: 0 });
+    }
+    const entry = userMap.get(eventId);
+    entry[interactionType] = (entry[interactionType] || 0) + 1;
+  }
+
+  async _persistInteraction(actorOrOptions, maybeEventId, interactionType) {
+    const { userId, visitorKey, eventId } = this._resolveActorParams(actorOrOptions, maybeEventId);
+    if (!Number.isInteger(eventId) || eventId <= 0) return;
+
+    const actorKey = this._buildActorKey(userId, visitorKey);
+    if (!actorKey) return;
+
+    this._recordMemoryInteraction(actorKey, eventId, interactionType);
+    appCache.invalidatePrefix('recs:');
+
+    try {
+      await query(
+        `INSERT INTO event_interactions (
+           actor_key, user_id, event_id, interaction_type, interaction_count, last_interacted_at, created_at
+         ) VALUES ($1, $2, $3, $4, 1, NOW(), NOW())
+         ON CONFLICT (actor_key, event_id, interaction_type) DO UPDATE SET
+           interaction_count = public.event_interactions.interaction_count + 1,
+           user_id = COALESCE(public.event_interactions.user_id, EXCLUDED.user_id),
+           last_interacted_at = NOW()`,
+        [actorKey, userId || null, eventId, interactionType]
+      );
+    } catch {
+      // Fallback to in-memory tracking if table is unavailable
+    }
+  }
+
+  trackView(userIdOrOptions, eventId) {
+    return this._persistInteraction(userIdOrOptions, eventId, 'VIEW');
+  }
+
+  trackReserve(userIdOrOptions, eventId) {
+    return this._persistInteraction(userIdOrOptions, eventId, 'RESERVE');
+  }
+
+  trackPurchase(userIdOrOptions, eventId) {
+    return this._persistInteraction(userIdOrOptions, eventId, 'PURCHASE');
   }
 
   /**
-   * Track event page view
+   * Loads compact [actorKey, eventId, weight, isPurchase] tuples from PostgreSQL with
+   * single-flight micro-cache protection against traffic spikes.
    */
-  trackView(userIdOrSession, eventId) {
-    if (!userIdOrSession || !eventId) return;
-    const key = String(userIdOrSession);
-    const numEventId = Number(eventId);
+  async _loadInteractionTuples() {
+    return appCache.getOrCompute('recs:matrix', 15000, async () => {
+      const tuples = [];
+      let loadedFromDb = false;
 
-    if (!this.userViews.has(key)) {
-      this.userViews.set(key, []);
-    }
-    const views = this.userViews.get(key);
-    views.push({ eventId: numEventId, timestamp: Date.now() });
+      try {
+        const interRes = await query(
+          `SELECT actor_key, user_id, event_id, interaction_type, interaction_count
+           FROM event_interactions`
+        );
+        loadedFromDb = true;
+        for (const row of interRes.rows || []) {
+          const actorKey = row.user_id ? `user:${Number(row.user_id)}` : row.actor_key;
+          const evId = Number(row.event_id);
+          const type = String(row.interaction_type || 'VIEW').toUpperCase();
+          const count = Math.max(1, Number(row.interaction_count || 1));
+          const baseWeight = INTERACTION_WEIGHTS[type] || 1.0;
+          const effectiveWeight = type === 'VIEW'
+            ? baseWeight + Math.min(1.5, Math.log1p(count - 1) * 0.5)
+            : baseWeight;
+          if (actorKey && Number.isInteger(evId) && evId > 0) {
+            tuples.push([actorKey, evId, effectiveWeight, type === 'PURCHASE']);
+          }
+        }
+      } catch {
+        // Handled via memory fallback below
+      }
 
-    // Keep last 50 interactions
-    if (views.length > 50) {
-      views.shift();
-    }
+      try {
+        const ordRes = await query(
+          `SELECT user_id, LOWER(TRIM(email)) AS email, event_id, status
+           FROM orders
+           WHERE event_id IS NOT NULL
+             AND status IN ('COMPLETED', 'PAID', 'RESERVED')`
+        );
+        loadedFromDb = true;
+        for (const row of ordRes.rows || []) {
+          const actorKey = row.user_id
+            ? `user:${Number(row.user_id)}`
+            : (row.email ? `email:${row.email}` : null);
+          const evId = Number(row.event_id);
+          const isPurchase = row.status === 'COMPLETED' || row.status === 'PAID';
+          const weight = isPurchase ? INTERACTION_WEIGHTS.PURCHASE : INTERACTION_WEIGHTS.RESERVE;
+          if (actorKey && Number.isInteger(evId) && evId > 0) {
+            tuples.push([actorKey, evId, weight, isPurchase]);
+          }
+        }
+      } catch {
+        // Ignore in isolated unit tests
+      }
+
+      if (!loadedFromDb) {
+        for (const [actorKey, evMap] of this.memoryInteractions.entries()) {
+          for (const [evId, counts] of evMap.entries()) {
+            if (counts.PURCHASE > 0) tuples.push([actorKey, Number(evId), INTERACTION_WEIGHTS.PURCHASE, true]);
+            if (counts.RESERVE > 0) tuples.push([actorKey, Number(evId), INTERACTION_WEIGHTS.RESERVE, false]);
+            if (counts.VIEW > 0) {
+              const w = INTERACTION_WEIGHTS.VIEW + Math.min(1.5, Math.log1p(counts.VIEW - 1) * 0.5);
+              tuples.push([actorKey, Number(evId), w, false]);
+            }
+          }
+        }
+      }
+
+      return tuples;
+    });
   }
 
-  /**
-   * Track order purchase for user profile learning
-   */
-  trackPurchase(userId, eventId) {
-    if (!userId || !eventId) return;
-    const userKey = String(userId);
-    if (!this.userPurchases.has(userKey)) {
-      this.userPurchases.set(userKey, new Set());
-    }
-    this.userPurchases.get(userKey).add(Number(eventId));
+  async _getCompactEvents() {
+    const allEvents = await eventsService.listEvents();
+    const projected = await appCache.getOrCompute('events:py_projected', 5000, async () =>
+      allEvents.map(projectEventForPython)
+    );
+    return { allEvents, projected };
   }
 
-  /**
-   * Hybrid recommendation scoring algorithm
-   */
-  async getRecommendations({
+  async getCollaborativeRecommendations({
     userId = null,
+    visitorKey = null,
+    currentEventId = null,
+    userProvince = null,
+    limit = 6,
+  } = {}) {
+    const numLimit = Math.max(1, parseInt(limit, 10) || 6);
+    const excludeId = currentEventId ? Number(currentEventId) : null;
+    const cacheKey = `recs:cf:${userId || ''}:${visitorKey || ''}:${excludeId || ''}:${userProvince || ''}:${numLimit}`;
+
+    return appCache.getOrCompute(cacheKey, 5000, async () => {
+      const [{ allEvents, projected }, interactions] = await Promise.all([
+        this._getCompactEvents(),
+        this._loadInteractionTuples(),
+      ]);
+
+      const result = await pythonRecommender.recommendEvents({
+        mode: 'collaborative',
+        events: projected,
+        interactions,
+        user_id: userId ? Number(userId) : null,
+        visitor_key: visitorKey || null,
+        current_event_id: excludeId,
+        user_province: userProvince || null,
+        limit: numLimit,
+      });
+
+      return {
+        recommendations: mergeScoredItems(allEvents, result.items || []),
+        meta: result.meta,
+      };
+    });
+  }
+
+  async getContentBasedRecommendations({
     currentEventId = null,
     category = null,
     tags = [],
     userProvince = null,
-    limit = 6,
+    limit = 8,
   } = {}) {
-    const allEvents = await eventsService.listEvents();
+    const numLimit = Math.max(1, parseInt(limit, 10) || 8);
     const excludeId = currentEventId ? Number(currentEventId) : null;
-    const candidates = allEvents.filter(
-      (e) => e.status === 'LIVE' && e.id !== excludeId
-    );
+    const cleanTags = Array.isArray(tags) ? tags.filter(Boolean) : [];
+    const cacheKey = `recs:cb:${excludeId || ''}:${category || ''}:${cleanTags.join(',')}:${userProvince || ''}:${numLimit}`;
 
-    const userKey = userId ? String(userId) : null;
-    const viewedEvents = userKey && this.userViews.has(userKey)
-      ? new Set(this.userViews.get(userKey).map((v) => v.eventId))
-      : new Set();
-    const purchasedEvents = userKey && this.userPurchases.has(userKey)
-      ? this.userPurchases.get(userKey)
-      : new Set();
+    return appCache.getOrCompute(cacheKey, 15000, async () => {
+      const { allEvents, projected } = await this._getCompactEvents();
 
-    // Determine user preferred categories based on purchase and browsing history
-    const preferredCategories = new Map();
-    for (const ev of allEvents) {
-      if (purchasedEvents.has(ev.id) || viewedEvents.has(ev.id)) {
-        const cat = (ev.category || 'GENERAL').toUpperCase();
-        preferredCategories.set(cat, (preferredCategories.get(cat) || 0) + 1);
-      }
-    }
-
-    const scoredEvents = candidates.map((event) => {
-      let score = 0;
-      const reasons = [];
-
-      const evCategory = (event.category || '').toUpperCase();
-      const targetCategory = (category || '').toUpperCase();
-
-      // 1. Content-based: Category Match (35%)
-      if (targetCategory && evCategory === targetCategory) {
-        score += 35;
-        reasons.push(`Similar topic ${event.category}`);
+      let sourceEvent = excludeId ? allEvents.find((e) => Number(e.id) === excludeId) : null;
+      if (!sourceEvent && excludeId) {
+        sourceEvent = await eventsService.getEventById(excludeId).catch(() => null);
       }
 
-      // 2. Content-based: Tags Similarity (25%)
-      const evTags = Array.isArray(event.tags)
-        ? event.tags.map((t) => String(t).toLowerCase())
-        : (event.description || '').toLowerCase().split(/\s+/);
-      const queryTags = Array.isArray(tags) ? tags.map((t) => String(t).toLowerCase()) : [];
-
-      let tagMatches = 0;
-      for (const t of queryTags) {
-        if (evTags.some((et) => et.includes(t) || t.includes(et))) {
-          tagMatches++;
-        }
-      }
-      if (tagMatches > 0) {
-        const tagScore = Math.min(25, tagMatches * 10);
-        score += tagScore;
-        reasons.push('Matches your common interests');
-      }
-
-      // 3. Behavioral: Historical Preferences (25%)
-      if (preferredCategories.has(evCategory)) {
-        score += 20;
-        reasons.push(`Matches ${event.category} events you follow`);
-      }
-      if (viewedEvents.has(event.id)) {
-        score += 15;
-        reasons.push('Recently viewed');
-      }
-
-      // 4. Geographic Proximity Boost (15%)
-      let distanceInfo = null;
-      if (userProvince && event.location) {
-        distanceInfo = locationService.calculateDistance(userProvince, event.location);
-        if (distanceInfo.is_same_province) {
-          score += 15;
-          reasons.push('In your region');
-        } else if (distanceInfo.distance_km && distanceInfo.distance_km < 100) {
-          score += 10;
-          reasons.push('Near you (< 100 km)');
-        }
-      }
-
-      // Default baseline score for popular/live events
-      score += 5;
-      if (reasons.length === 0) {
-        reasons.push('Popular trending event');
-      }
+      const result = await pythonRecommender.recommendEvents({
+        mode: 'content_based',
+        events: projected,
+        source_event: sourceEvent ? projectEventForPython(sourceEvent) : null,
+        current_event_id: excludeId,
+        category: category || null,
+        tags: cleanTags,
+        user_province: userProvince || null,
+        limit: numLimit,
+      });
 
       return {
-        ...event,
-        recommendation_score: score,
-        recommendation_reasons: reasons,
-        distance_info: distanceInfo,
+        recommendations: mergeScoredItems(allEvents, result.items || []),
+        meta: result.meta,
       };
     });
+  }
 
-    // Sort by recommendation score descending
-    scoredEvents.sort((a, b) => b.recommendation_score - a.recommendation_score);
+  async recommendWithMeta(options = {}) {
+    const requestedMode = normalizeText(options.mode || '');
+    const hasCurrentId = Boolean(options.currentEventId);
 
-    return scoredEvents.slice(0, limit);
+    if (
+      requestedMode === 'content_based' ||
+      requestedMode === 'content based' ||
+      (hasCurrentId && requestedMode !== 'collaborative')
+    ) {
+      return this.getContentBasedRecommendations(options);
+    }
+    return this.getCollaborativeRecommendations(options);
+  }
+
+  async getRecommendations(options = {}) {
+    const { recommendations } = await this.recommendWithMeta(options);
+    return recommendations;
   }
 }
 

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Official Event Merchandise Stand with Branded Tour Shirts">
+  <defs>
+    <linearGradient id="bgGrad197" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="merchGlow197" cx="50%" cy="42%" r="54%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#06b6d4" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="counterBase197" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <filter id="shadow197" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000000" flood-opacity="0.75"/>
+    </filter>
+    <filter id="glow197" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bgGrad197)"/>
+  <circle cx="400" cy="340" r="350" fill="url(#merchGlow197)"/>
+
+  <!-- Concourse Floor -->
+  <polygon points="0,660 800,660 800,800 0,800" fill="#090d16"/>
+
+  <!-- MERCHANDISE BOOTH FRAME & HEADER -->
+  <g transform="translate(80, 95)" filter="url(#shadow197)">
+    <!-- Support Pillars -->
+    <rect x="24" y="75" width="24" height="495" fill="#334155" stroke="#64748b" stroke-width="2"/>
+    <rect x="592" y="75" width="24" height="495" fill="#334155" stroke="#64748b" stroke-width="2"/>
+
+    <!-- Top Illuminated Marquee Sign -->
+    <rect x="0" y="0" width="640" height="84" rx="14" fill="#0f172a" stroke="#f43f5e" stroke-width="3.5"/>
+    <text x="320" y="38" fill="#ffffff" font-family="sans-serif" font-size="24" font-weight="bold" text-anchor="middle" letter-spacing="4">OFFICIAL MERCH</text>
+    <text x="320" y="64" fill="#fbbf24" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" letter-spacing="3">LIMITED EDITION TOUR GEAR</text>
+
+    <!-- Merch Display Pegboard Back Wall -->
+    <rect x="48" y="84" width="544" height="310" fill="#090d16" stroke="#334155" stroke-width="2"/>
+
+    <!-- BRANDED TOUR T-SHIRT #1 (Black/Cyan Tour Graphic) -->
+    <g transform="translate(82, 118)">
+      <!-- Wire Hanger -->
+      <path d="M 65 -14 Q 65 -24 72 -24 Q 78 -24 78 -18 L 65 -8 L 22 14 L 108 14 L 65 -8" fill="none" stroke="#94a3b8" stroke-width="3"/>
+      <!-- Shirt Silhouette -->
+      <path d="M 32 10 L 98 10 L 130 34 L 116 68 L 98 58 L 98 152 L 32 152 L 32 58 L 14 68 L 0 34 Z" fill="#1e293b" stroke="#06b6d4" stroke-width="2.5"/>
+      <!-- Printed Tour Graphic -->
+      <circle cx="65" cy="72" r="24" fill="#06b6d4" opacity="0.25" stroke="#06b6d4" stroke-width="2"/>
+      <polygon points="65,54 78,84 52,84" fill="#fbbf24"/>
+      <text x="65" y="114" fill="#ffffff" font-family="sans-serif" font-size="9" font-weight="bold" text-anchor="middle">WORLD TOUR</text>
+      <!-- Price Tag -->
+      <rect x="38" y="162" width="54" height="22" rx="4" fill="#0f172a" stroke="#14b8a6" stroke-width="1.5"/>
+      <text x="65" y="177" fill="#14b8a6" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">$35</text>
+    </g>
+
+    <!-- BRANDED TOUR HOODIE #2 (Center Hero - Crimson/Gold) -->
+    <g transform="translate(252, 112)">
+      <path d="M 68 -14 Q 68 -24 75 -24 L 68 -8 L 22 14 L 114 14 L 68 -8" fill="none" stroke="#94a3b8" stroke-width="3"/>
+      <!-- Hoodie Silhouette -->
+      <path d="M 34 8 L 102 8 L 138 36 L 122 72 L 102 62 L 102 162 L 34 162 L 34 62 L 14 72 L -2 36 Z" fill="#9f1239" stroke="#fbbf24" stroke-width="2.5"/>
+      <!-- Hood Collar & Drawstrings -->
+      <ellipse cx="68" cy="14" rx="22" ry="12" fill="#450a0a" stroke="#fbbf24" stroke-width="1.5"/>
+      <line x1="60" y1="26" x2="60" y2="52" stroke="#ffffff" stroke-width="2"/>
+      <line x1="76" y1="26" x2="76" y2="52" stroke="#ffffff" stroke-width="2"/>
+      <!-- Emblem -->
+      <circle cx="68" cy="86" r="22" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+      <text x="68" y="91" fill="#fbbf24" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">2026</text>
+      <!-- Price Tag -->
+      <rect x="41" y="170" width="54" height="22" rx="4" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+      <text x="68" y="185" fill="#fbbf24" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">$65</text>
+    </g>
+
+    <!-- BRANDED TOUR T-SHIRT #3 (Teal Festival Tee) -->
+    <g transform="translate(425, 118)">
+      <path d="M 65 -14 Q 65 -24 72 -24 L 65 -8 L 22 14 L 108 14 L 65 -8" fill="none" stroke="#94a3b8" stroke-width="3"/>
+      <path d="M 32 10 L 98 10 L 130 34 L 116 68 L 98 58 L 98 152 L 32 152 L 32 58 L 14 68 L 0 34 Z" fill="#0f766e" stroke="#5eead4" stroke-width="2.5"/>
+      <rect x="44" y="48" width="42" height="42" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+      <text x="65" y="74" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">VIP</text>
+      <rect x="38" y="162" width="54" height="22" rx="4" fill="#0f172a" stroke="#06b6d4" stroke-width="1.5"/>
+      <text x="65" y="177" fill="#06b6d4" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">$40</text>
+    </g>
+
+    <!-- MERCH COUNTER TOP & ACCESSORIES (Caps & Tote Bag) -->
+    <!-- Tour Cap on Counter -->
+    <g transform="translate(115, 344)">
+      <path d="M 8 36 C 8 6, 72 6, 72 36 Z" fill="#06b6d4" stroke="#cffafe" stroke-width="2"/>
+      <ellipse cx="48" cy="36" rx="42" ry="7" fill="#0891b2"/>
+    </g>
+    <!-- Vinyl Record & Poster Tube on Counter -->
+    <g transform="translate(435, 336)">
+      <rect width="52" height="52" rx="4" fill="#fbbf24" stroke="#ffffff" stroke-width="1.5"/>
+      <circle cx="48" cy="26" r="20" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+      <circle cx="48" cy="26" r="6" fill="#f43f5e"/>
+    </g>
+
+    <!-- Counter Slab & Front -->
+    <rect x="12" y="388" width="616" height="24" rx="6" fill="#334155" stroke="#06b6d4" stroke-width="2"/>
+    <rect x="24" y="412" width="592" height="162" fill="url(#counterBase197)" stroke="#475569" stroke-width="2"/>
+    <rect x="175" y="445" width="290" height="92" rx="12" fill="#0f172a" stroke="#14b8a6" stroke-width="2"/>
+    <text x="320" y="486" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle" letter-spacing="2">APPAREL &amp; VINYL</text>
+    <text x="320" y="514" fill="#14b8a6" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">TAP RFID WRISTBAND OR CARD</text>
+  </g>
+</svg>

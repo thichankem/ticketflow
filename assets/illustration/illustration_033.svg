@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Keynote Speaker Lapel Mic and Teleprompter Monitors">
+  <defs>
+    <linearGradient id="bg033" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#021b1a"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#090514"/>
+    </linearGradient>
+    <radialGradient id="stageGlow033" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#f43f5e" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#021b1a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow033" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg033)"/>
+  <rect width="800" height="800" rx="28" fill="url(#stageGlow033)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.35"/>
+
+  <!-- Backstage Conference Wall & Live Timer -->
+  <rect x="260" y="75" width="280" height="58" rx="10" fill="#090d16" stroke="#14b8a6" stroke-width="2"/>
+  <circle cx="290" cy="104" r="7" fill="#f43f5e" filter="url(#glow033)"/>
+  <text x="310" y="111" fill="#e2e8f0" font-family="monospace" font-size="18" font-weight="bold">ON AIR  14:22</text>
+
+  <!-- Left Glass Teleprompter Monitor on Stand -->
+  <g id="teleprompterLeft033" transform="translate(80, 210)">
+    <line x1="110" y1="255" x2="110" y2="480" stroke="#475569" stroke-width="10"/>
+    <ellipse cx="110" cy="485" rx="68" ry="16" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+    <polygon points="15,40 205,0 205,235 15,275" fill="#041524" stroke="#06b6d4" stroke-width="3" opacity="0.9"/>
+    <rect x="40" y="65" width="135" height="10" rx="4" fill="#06b6d4"/>
+    <rect x="40" y="95" width="145" height="10" rx="4" fill="#e2e8f0"/>
+    <rect x="40" y="125" width="120" height="10" rx="4" fill="#e2e8f0"/>
+    <rect x="40" y="155" width="140" height="10" rx="4" fill="#14b8a6" filter="url(#glow033)"/>
+    <rect x="40" y="185" width="105" height="10" rx="4" fill="#64748b"/>
+  </g>
+
+  <!-- Right Glass Teleprompter Monitor on Stand -->
+  <g id="teleprompterRight033" transform="translate(500, 210)">
+    <line x1="110" y1="255" x2="110" y2="480" stroke="#475569" stroke-width="10"/>
+    <ellipse cx="110" cy="485" rx="68" ry="16" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+    <polygon points="15,0 205,40 205,275 15,235" fill="#041524" stroke="#06b6d4" stroke-width="3" opacity="0.9"/>
+    <rect x="40" y="65" width="135" height="10" rx="4" fill="#06b6d4"/>
+    <rect x="40" y="95" width="145" height="10" rx="4" fill="#e2e8f0"/>
+    <rect x="40" y="125" width="120" height="10" rx="4" fill="#e2e8f0"/>
+    <rect x="40" y="155" width="140" height="10" rx="4" fill="#14b8a6" filter="url(#glow033)"/>
+    <rect x="40" y="185" width="105" height="10" rx="4" fill="#64748b"/>
+  </g>
+
+  <!-- Central Detailed Suit Jacket Lapel & Wireless Lavalier Microphone -->
+  <g id="lapelMic033" transform="translate(400, 415)">
+    <!-- Tailored Blazer Silhouette -->
+    <path d="M -135 280 L -115 -35 Q -80 -65 -35 -75 L 0 40 L 35 -75 Q 80 -65 115 -35 L 135 280 Z" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+    <!-- Left & Right Suit Lapels -->
+    <polygon points="-35,-75 -75,-15 -42,10 0,95 -12,40" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+    <polygon points="35,-75 75,-15 42,10 0,95 12,40" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+    <!-- Crisp Shirt V -->
+    <polygon points="-32,-72 32,-72 0,88" fill="#090514" stroke="#475569" stroke-width="1.5"/>
+
+    <!-- Clipped Wireless Lavalier Mic Capsule -->
+    <path d="M -52 -15 C -52 55 -70 110 -50 175" fill="none" stroke="#020617" stroke-width="6"/>
+    <rect x="-64" y="-34" width="24" height="32" rx="8" fill="#334155" stroke="#fbbf24" stroke-width="2"/>
+    <circle cx="-52" cy="-28" r="10" fill="#090d16" stroke="#14b8a6" stroke-width="2"/>
+    <circle cx="-52" cy="-12" r="4" fill="#14b8a6" filter="url(#glow033)"/>
+
+    <!-- Audio Signal Ripples Emitting from Lapel Mic -->
+    <g fill="none" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" filter="url(#glow033)">
+      <path d="M -78 -36 Q -90 -24 -78 -12"/>
+      <path d="M -92 -46 Q -110 -24 -92 -2"/>
+      <path d="M -26 -36 Q -14 -24 -26 -12"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-169" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140f02" />
+      <stop offset="50%" stop-color="#2c2207" />
+      <stop offset="100%" stop-color="#0b0801" />
+    </linearGradient>
+    <radialGradient id="glow-169" cx="72%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.38" />
+      <stop offset="60%" stop-color="#d97706" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#140f02" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="oscar-169" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="40%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#92400e" />
+    </linearGradient>
+    <linearGradient id="redcarpet-169" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#991b1b" />
+    </linearGradient>
+    <filter id="shadow-169" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.7" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bg-169)" />
+  <rect width="1200" height="675" fill="url(#glow-169)" />
+
+  <!-- Academy Oscar Statuette & Hollywood Red Carpet (Right) -->
+  <g transform="translate(680, 45)" filter="url(#shadow-169)">
+    <!-- Red Carpet Perspective Floor -->
+    <polygon points="120,490 320,490 280,360 160,360" fill="url(#redcarpet-169)" opacity="0.6" />
+    <line x1="120" y1="490" x2="160" y2="360" stroke="#f59e0b" stroke-width="2" />
+    <line x1="320" y1="490" x2="280" y2="360" stroke="#f59e0b" stroke-width="2" />
+
+    <!-- Cinema Film Reel Ribbons -->
+    <g fill="none" stroke="#fef08a" stroke-width="2" opacity="0.4">
+      <ellipse cx="220" cy="220" rx="190" ry="190" stroke-dasharray="12 10" />
+      <ellipse cx="220" cy="220" rx="150" ry="150" stroke-dasharray="8 8" />
+    </g>
+
+    <!-- Golden Statuette Silhouette -->
+    <g transform="translate(180, 80)">
+      <!-- Pedestal Bases -->
+      <rect x="15" y="310" width="50" height="15" rx="3" fill="#1c1917" stroke="url(#oscar-169)" stroke-width="2" />
+      <rect x="23" y="285" width="34" height="25" fill="#292524" stroke="url(#oscar-169)" stroke-width="1.5" />
+
+      <!-- Oscar Figure Profile -->
+      <!-- Head -->
+      <circle cx="40" cy="40" r="14" fill="url(#oscar-169)" />
+      <!-- Torso & Crossed Arms holding Sword -->
+      <path d="M 33,54 L 47,54 L 54,110 L 48,180 L 40,285 L 32,180 L 26,110 Z" fill="url(#oscar-169)" />
+      <!-- Sword blade down center -->
+      <line x1="40" y1="90" x2="40" y2="280" stroke="#fef08a" stroke-width="2.5" />
+      <!-- Arms crossed across chest -->
+      <path d="M 23,80 Q 40,110 57,80" fill="none" stroke="#fef08a" stroke-width="4" stroke-linecap="round" />
+    </g>
+
+    <!-- Camera Spotlight Cones & Golden Stars -->
+    <polygon points="220,120 40,20 100,20" fill="#fde047" opacity="0.15" />
+    <polygon points="220,120 400,10 450,20" fill="#fbbf24" opacity="0.12" />
+
+    <g fill="#fde047">
+      <polygon points="120,110 123,118 131,121 123,124 120,132 117,124 109,121 117,118" />
+      <polygon points="320,130 322,136 328,138 322,140 320,146 318,140 312,138 318,136" />
+      <polygon points="280,310 282,315 287,317 282,319 280,324 278,319 273,317 278,315" opacity="0.7" />
+    </g>
+  </g>
+
+  <!-- Editorial Info & Headline Block (Left) -->
+  <g transform="translate(80, 80)">
+    <!-- Badge -->
+    <g>
+      <rect width="210" height="36" rx="18" fill="#2c2207" stroke="#fbbf24" stroke-width="1.5" />
+      <circle cx="22" cy="18" r="5" fill="#f59e0b" />
+      <text x="36" y="23" fill="#fef3c7" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2">CINEMA AWARDS</text>
+    </g>
+
+    <!-- Sub-tag -->
+    <text x="0" y="80" fill="#fbbf24" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" letter-spacing="3">ACADEMY OSCARS NOMINEES</text>
+
+    <!-- Headline -->
+    <text x="0" y="150" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" filter="url(#shadow-169)">
+      <tspan x="0" dy="0">Academy Unveils</tspan>
+      <tspan x="0" dy="54">Golden Trophy Contenders</tspan>
+      <tspan x="0" dy="54" fill="url(#oscar-169)">For The 99th Oscars</tspan>
+    </text>
+
+    <!-- Synopsis -->
+    <text x="0" y="340" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="400">
+      <tspan x="0" dy="0">Visionary international auteurs and ground-breaking indie cinema</tspan>
+      <tspan x="0" dy="28">lead historic nominations across 24 craft categories in Los Angeles.</tspan>
+    </text>
+
+    <!-- Footer Metadata -->
+    <g transform="translate(0, 420)">
+      <line x1="0" y1="0" x2="480" y2="0" stroke="#334155" stroke-width="1" opacity="0.6" />
+      <circle cx="10" cy="30" r="4" fill="#fbbf24" />
+      <text x="24" y="34" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1">5 MIN READ • HOLLYWOOD INSIDER REPORT</text>
+    </g>
+  </g>
+</svg>

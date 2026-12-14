@@ -1,3 +1,4 @@
+import './config/env.js';
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
@@ -8,13 +9,13 @@ import { fileURLToPath } from 'node:url';
 
 import apiRouter from './routes/index.js';
 import { sanitizerMiddleware } from './middleware/sanitizer.middleware.js';
+import { compressionMiddleware } from './middleware/compression.middleware.js';
 import { centralizedErrorHandler } from './middleware/error.middleware.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const distPath = path.resolve(__dirname, '../../frontend/dist');
 const publicUploadsPath = path.resolve(__dirname, '../public/uploads');
-const publicDocsPath = path.resolve(__dirname, '../public/documents');
 
 const app = express();
 const isProduction = process.env.NODE_ENV === 'production';
@@ -54,8 +55,8 @@ app.use(
 );
 
 // CORS configuration with strict domain allowlist (SEC-03 remediation)
-const allowedOrigins = process.env.CORS_ALLOWED_ORIGINS
-  ? process.env.CORS_ALLOWED_ORIGINS.split(',').map((o) => o.trim())
+const envAllowedOrigins = process.env.CORS_ALLOWED_ORIGINS
+  ? process.env.CORS_ALLOWED_ORIGINS.split(',').map((o) => o.trim()).filter(Boolean)
   : [
       'http://localhost:3000',
       'http://localhost:5173',
@@ -66,6 +67,18 @@ const allowedOrigins = process.env.CORS_ALLOWED_ORIGINS
       'http://127.0.0.1:5174',
       'http://127.0.0.1:5175',
     ];
+
+const vercelOrigins = [
+  process.env.FRONTEND_URL,
+  process.env.APP_URL,
+  process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null,
+  process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL}` : null,
+  process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : null,
+].filter(Boolean);
+
+const allowedOrigins = Array.from(new Set([...envAllowedOrigins, ...vercelOrigins]));
 
 app.use(cors({
   origin: (origin, callback) => {
@@ -84,6 +97,7 @@ app.use(cors({
     'x-order-token',
     'x-signature',
     'x-webhook-signature',
+    'x-visitor-id',
   ],
 }));
 
@@ -92,35 +106,48 @@ app.use(express.json({ limit: '15mb' }));
 app.use(express.urlencoded({ extended: true, limit: '15mb' }));
 app.use(cookieParser());
 
+// HTTP Response Compression (br / gzip / deflate)
+app.use(compressionMiddleware({ threshold: 1024 }));
+
 // DOMPurify XSS input sanitizer
 app.use(sanitizerMiddleware);
 
 // Mount API routes (supports both /api/* and direct serverless rewrites)
 app.use('/api', apiRouter);
 
-// Serve local upload fallback & static documents when running locally without external object storage
-if (fs.existsSync(publicUploadsPath)) {
-  app.use('/uploads', express.static(publicUploadsPath));
-} else {
-  app.use('/uploads', (req, res, next) => {
-    if (fs.existsSync(publicUploadsPath)) {
-      return express.static(publicUploadsPath)(req, res, next);
-    }
-    return next();
-  });
-}
-if (fs.existsSync(publicDocsPath)) {
-  app.use('/documents', express.static(publicDocsPath));
+// Serve local upload fallback when running locally without external object storage
+const isServerlessRuntime = Boolean(
+  process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME
+);
+const uploadStaticOpts = { maxAge: '1h', etag: true };
+if (!isServerlessRuntime) {
+  fs.mkdirSync(publicUploadsPath, { recursive: true });
+  app.use('/uploads', express.static(publicUploadsPath, uploadStaticOpts));
+} else if (fs.existsSync(publicUploadsPath)) {
+  app.use('/uploads', express.static(publicUploadsPath, uploadStaticOpts));
 }
 
-// Serve static compiled frontend assets if available locally
-if (fs.existsSync(distPath)) {
-  app.use(express.static(distPath));
+// Serve static compiled frontend assets when running locally outside serverless
+if (!isServerlessRuntime && fs.existsSync(distPath)) {
+  app.use('/assets', express.static(path.join(distPath, 'assets'), {
+    maxAge: '7d',
+    immutable: true,
+    etag: true,
+  }));
+  app.use(express.static(distPath, {
+    etag: true,
+    setHeaders: (res, filePath) => {
+      if (filePath.endsWith('index.html')) {
+        res.setHeader('Cache-Control', 'no-cache');
+      }
+    },
+  }));
 
   app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api') || path.extname(req.path)) {
       return next();
     }
+    res.setHeader('Cache-Control', 'no-cache');
     const indexHtmlPath = path.join(distPath, 'index.html');
     res.sendFile(indexHtmlPath, (err) => {
       if (err) {

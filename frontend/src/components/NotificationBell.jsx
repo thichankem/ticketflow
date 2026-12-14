@@ -1,40 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
 import { api } from '../services/api';
 import { subscribeUserNotifications } from '../services/supabase';
-import { formatRelativeTime } from '../utils/display';
+import { formatRelativeTime, getNotifMeta } from '../utils/display';
 import { Icon } from './ui/Icon';
 import { EmptyStateIllustration } from './ui/EmptyStateIllustration';
-
-// Helper for type-based visual styles & icons
-const getNotifMeta = (type) => {
-  const t = (type || '').toUpperCase();
-  if (t === 'RESTOCK' || t === 'TICKET') {
-    return {
-      icon: 'ticket',
-      cls: 'notif-type-ticket',
-    };
-  }
-  if (t === 'REFUND') {
-    return {
-      icon: 'refund',
-      cls: 'notif-type-refund',
-    };
-  }
-  if (t === 'ANNOUNCEMENT' || t === 'BROADCAST') {
-    return {
-      icon: 'radio',
-      cls: 'notif-type-announcement',
-    };
-  }
-  return {
-    icon: 'bell',
-    cls: 'notif-type-default',
-  };
-};
 
 // Clean title from emojis if present for neat aesthetic
 const cleanNotifTitle = (title) => {
@@ -46,31 +19,25 @@ export const NotificationBell = ({ className = '' }) => {
   const { user, isAuthenticated } = useAuth();
   const { t } = useLanguage();
   const toast = useToast();
-  const navigate = useNavigate();
 
   const [notifications, setNotifications] = useState([]);
   const [showDropdown, setShowDropdown] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const dropdownRef = useRef(null);
 
-  // Fetch notifications
+  // Fetch notifications (deprioritized so primary view content renders first)
   const loadNotifications = async () => {
     if (!isAuthenticated) return;
     try {
-      setLoading(true);
       setError(null);
-      const res = await api.notifications.list();
+      const res = await api.notifications.list({ priority: 'low' });
       const list = Array.isArray(res) ? res : res?.notifications || [];
-      // Sort newest first
       const sorted = [...list].sort(
         (a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0)
       );
       setNotifications(sorted);
     } catch (err) {
       setError(err.message || 'Không thể tải thông báo');
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -79,12 +46,13 @@ export const NotificationBell = ({ className = '' }) => {
       setNotifications([]);
       return;
     }
-    loadNotifications();
+    const startTimer = setTimeout(loadNotifications, 250);
     const interval = setInterval(loadNotifications, 30000);
     const unsub = subscribeUserNotifications(user?.id, 'bell-notifications', (item) => {
       setNotifications((prev) => [item, ...prev]);
     });
     return () => {
+      clearTimeout(startTimer);
       clearInterval(interval);
       unsub();
     };
@@ -124,28 +92,12 @@ export const NotificationBell = ({ className = '' }) => {
     } catch {}
   };
 
-  const handleMarkAllRead = async () => {
-    try {
-      await api.notifications.markAllRead();
-      setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
-      toast.success('Đã đánh dấu tất cả thông báo là đã đọc', 'Hộp thư');
-    } catch {}
-  };
-
   const handleDeleteNotification = async (e, notifId) => {
     e.stopPropagation();
     try {
       await api.notifications.delete(notifId);
       setNotifications((prev) => prev.filter((n) => n.id !== notifId));
       toast.info('Đã xóa thông báo', 'Hộp thư');
-    } catch {}
-  };
-
-  const handleClearAll = async () => {
-    try {
-      await api.notifications.clearAll();
-      setNotifications([]);
-      toast.info('Đã xóa toàn bộ thông báo trong hộp thư', 'Hộp thư');
     } catch {}
   };
 
@@ -187,7 +139,7 @@ export const NotificationBell = ({ className = '' }) => {
             </div>
           </div>
 
-          {/* Body: Strictly 3 Most Recent Items */}
+          {/* Body: 5 Most Recent Items */}
           {error ? (
             <div className="notif-dropdown-empty text-center p-4">
               <p className="text-xs text-danger mb-2">{error}</p>
@@ -199,7 +151,6 @@ export const NotificationBell = ({ className = '' }) => {
             <div className="notif-dropdown-empty">
               <EmptyStateIllustration type="empty-notifications" size={88} />
               <p className="notif-empty-title">{t('nav.no_notifications', 'Chưa có thông báo mới nào')}</p>
-              <p className="notif-empty-desc">Bạn sẽ nhận thông báo khi có vé mới, restock hoặc tin từ sàn.</p>
             </div>
           ) : (
             <div className="notif-preview-list">

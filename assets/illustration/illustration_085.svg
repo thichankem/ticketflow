@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Professional Chef White Hat with Flambé Sauté Pan Flame">
+  <defs>
+    <linearGradient id="bg_085" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="flame_glow_085" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.75"/>
+      <stop offset="45%" stop-color="#f43f5e" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flame_grad_085" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="45%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="pan_steel_085" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="45%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="glow_085" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Culinary Kitchen Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_085)"/>
+  <circle cx="445" cy="400" r="280" fill="url(#flame_glow_085)"/>
+
+  <!-- Stainless Kitchen Prep Line -->
+  <rect x="0" y="625" width="800" height="175" fill="#021b1a" stroke="#14b8a6" stroke-width="2"/>
+
+  <!-- Tall Pleated Professional Chef Toque Hat (Left/Upper) -->
+  <g transform="translate(265, 250)">
+    <!-- Pleated Puffy Crown -->
+    <path d="M -85 40 C -135 20, -135 -65, -75 -85 C -55 -135, 55 -135, 75 -85 C 135 -65, 135 20, 85 40 Z" fill="#ffffff" stroke="#06b6d4" stroke-width="3"/>
+    <!-- Vertical Pleat Lines -->
+    <path d="M -45 -98 Q -42 -20, -48 40" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+    <path d="M 0 -112 L 0 40" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+    <path d="M 45 -98 Q 42 -20, 48 40" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+    <!-- Headband -->
+    <rect x="-86" y="38" width="172" height="58" rx="6" fill="#f8fafc" stroke="#14b8a6" stroke-width="2.5"/>
+    <line x1="-86" y1="68" x2="86" y2="68" stroke="#06b6d4" stroke-width="2" opacity="0.5"/>
+  </g>
+
+  <!-- Dramatic Flambé Flame Rising from Sauté Pan -->
+  <g transform="translate(475, 455)">
+    <!-- Outer Crimson/Amber Flame -->
+    <path d="M -115 20 C -145 -70, -75 -130, -45 -210 C -15 -145, 25 -245, 45 -290 C 80 -195, 145 -135, 115 20 Z" fill="url(#flame_grad_085)" filter="url(#glow_085)"/>
+    <!-- Inner White-Hot Core -->
+    <path d="M -65 20 C -75 -45, -25 -95, 10 -165 C 35 -95, 85 -55, 65 20 Z" fill="#ffffff" opacity="0.88"/>
+    <!-- Flying Sparks -->
+    <g fill="#fbbf24" filter="url(#glow_085)">
+      <circle cx="-90" cy="-185" r="5"/>
+      <circle cx="85" cy="-220" r="6"/>
+      <circle cx="15" cy="-315" r="5"/>
+      <circle cx="120" cy="-120" r="4"/>
+    </g>
+  </g>
+
+  <!-- Sauté Pan with Long Handle -->
+  <g transform="translate(475, 495)">
+    <!-- Long Handle -->
+    <rect x="-285" y="-12" width="170" height="22" rx="10" transform="rotate(-10)" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5"/>
+    <!-- Pan Bowl -->
+    <path d="M -135 -10 L 135 -10 L 105 55 Q 0 70, -105 55 Z" fill="url(#pan_steel_085)" stroke="#06b6d4" stroke-width="3"/>
+    <!-- Rim Highlight -->
+    <ellipse cx="0" cy="-10" rx="135" ry="18" fill="#0f172a" stroke="#ffffff" stroke-width="2.5"/>
+  </g>
+
+  <!-- Gas Burner Ring Under Pan -->
+  <g transform="translate(475, 595)">
+    <rect x="-140" y="15" width="280" height="16" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+    <g fill="#06b6d4" filter="url(#glow_085)">
+      <polygon points="-95,15 -85,-10 -75,15"/>
+      <polygon points="-45,15 -35,-12 -25,15"/>
+      <polygon points="-5,15 5,-14 15,15"/>
+      <polygon points="35,15 45,-12 55,15"/>
+      <polygon points="75,15 85,-10 95,15"/>
+    </g>
+  </g>
+</svg>

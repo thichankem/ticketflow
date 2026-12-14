@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Spectacular Midnight Fireworks Display over Festival Grounds">
+  <defs>
+    <linearGradient id="sky_126" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#050212"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="burst_gold_126" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#fbbf24" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow_126" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" rx="28" fill="url(#sky_126)"/>
+  <rect x="4" y="4" width="792" height="792" rx="25" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Night Stars -->
+  <g fill="#ffffff" opacity="0.65">
+    <circle cx="80" cy="80" r="1.5"/>
+    <circle cx="290" cy="60" r="2"/>
+    <circle cx="540" cy="70" r="1.5"/>
+    <circle cx="710" cy="95" r="2"/>
+    <circle cx="420" cy="120" r="1.5"/>
+  </g>
+
+  <!-- Left Cyan Firework Chrysanthemum Burst -->
+  <g transform="translate(205, 250)" filter="url(#glow_126)">
+    <circle cx="0" cy="0" r="78" fill="#06b6d4" opacity="0.16"/>
+    <g stroke="#06b6d4" stroke-width="3" stroke-linecap="round">
+      <line x1="0" y1="0" x2="0" y2="-115"/>
+      <line x1="0" y1="0" x2="0" y2="115"/>
+      <line x1="0" y1="0" x2="-115" y2="0"/>
+      <line x1="0" y1="0" x2="115" y2="0"/>
+      <line x1="0" y1="0" x2="-82" y2="-82"/>
+      <line x1="0" y1="0" x2="82" y2="-82"/>
+      <line x1="0" y1="0" x2="-82" y2="82"/>
+      <line x1="0" y1="0" x2="82" y2="82"/>
+      <line x1="0" y1="0" x2="-44" y2="-106"/>
+      <line x1="0" y1="0" x2="44" y2="-106"/>
+      <line x1="0" y1="0" x2="-106" y2="-44"/>
+      <line x1="0" y1="0" x2="106" y2="-44"/>
+    </g>
+    <g fill="#ffffff">
+      <circle cx="0" cy="-118" r="4"/>
+      <circle cx="85" cy="-85" r="4"/>
+      <circle cx="118" cy="0" r="4"/>
+      <circle cx="-85" cy="-85" r="4"/>
+      <circle cx="-118" cy="0" r="4"/>
+      <circle cx="0" cy="0" r="8" fill="#67e8f9"/>
+    </g>
+  </g>
+
+  <!-- Center Hero Golden & Coral Grand Burst -->
+  <g transform="translate(425, 200)" filter="url(#glow_126)">
+    <circle cx="0" cy="0" r="145" fill="url(#burst_gold_126)" opacity="0.45"/>
+    <g stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round">
+      <line x1="0" y1="0" x2="0" y2="-145"/>
+      <line x1="0" y1="0" x2="0" y2="145"/>
+      <line x1="0" y1="0" x2="-145" y2="0"/>
+      <line x1="0" y1="0" x2="145" y2="0"/>
+      <line x1="0" y1="0" x2="-102" y2="-102"/>
+      <line x1="0" y1="0" x2="102" y2="-102"/>
+      <line x1="0" y1="0" x2="-102" y2="102"/>
+      <line x1="0" y1="0" x2="102" y2="102"/>
+    </g>
+    <g stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round">
+      <line x1="0" y1="0" x2="-55" y2="-135"/>
+      <line x1="0" y1="0" x2="55" y2="-135"/>
+      <line x1="0" y1="0" x2="-135" y2="-55"/>
+      <line x1="0" y1="0" x2="135" y2="-55"/>
+      <line x1="0" y1="0" x2="-135" y2="55"/>
+      <line x1="0" y1="0" x2="135" y2="55"/>
+      <line x1="0" y1="0" x2="-55" y2="135"/>
+      <line x1="0" y1="0" x2="55" y2="135"/>
+    </g>
+    <circle cx="0" cy="0" r="10" fill="#ffffff"/>
+  </g>
+
+  <!-- Right Teal & Magenta Peony Burst -->
+  <g transform="translate(625, 315)" filter="url(#glow_126)">
+    <circle cx="0" cy="0" r="90" fill="#14b8a6" opacity="0.16"/>
+    <g stroke="#14b8a6" stroke-width="2.8" stroke-linecap="round">
+      <line x1="0" y1="0" x2="0" y2="-95"/>
+      <line x1="0" y1="0" x2="0" y2="95"/>
+      <line x1="0" y1="0" x2="-95" y2="0"/>
+      <line x1="0" y1="0" x2="95" y2="0"/>
+      <line x1="0" y1="0" x2="-68" y2="-68"/>
+      <line x1="0" y1="0" x2="68" y2="-68"/>
+      <line x1="0" y1="0" x2="-68" y2="68"/>
+      <line x1="0" y1="0" x2="68" y2="68"/>
+    </g>
+    <circle cx="0" cy="-98" r="4" fill="#fbbf24"/>
+    <circle cx="98" cy="0" r="4" fill="#fbbf24"/>
+    <circle cx="-98" cy="0" r="4" fill="#fbbf24"/>
+    <circle cx="0" cy="0" r="7" fill="#ffffff"/>
+  </g>
+
+  <!-- Rising Rocket Trails -->
+  <path d="M 380 580 Q 395 400 425 200" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 6" opacity="0.6"/>
+  <path d="M 225 585 Q 215 415 205 250" fill="none" stroke="#06b6d4" stroke-width="2" stroke-dasharray="5 6" opacity="0.5"/>
+
+  <!-- Festival Grounds Horizon: Main Stage, Tents, Ferris Wheel Silhouette -->
+  <g fill="#070a14">
+    <path d="M 0 620 L 85 570 L 170 620 L 280 620 L 280 555 L 520 555 L 520 620 L 630 620 L 710 565 L 800 620 L 800 800 L 0 800 Z"/>
+  </g>
+  <!-- Illuminated Stage Arch & Crowd Lights -->
+  <rect x="280" y="555" width="240" height="65" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+  <rect x="315" y="570" width="170" height="36" rx="4" fill="#083344" stroke="#fbbf24" stroke-width="1.5"/>
+  <polygon points="315,570 250,430 330,430" fill="#06b6d4" opacity="0.12"/>
+  <polygon points="485,570 470,430 550,430" fill="#f43f5e" opacity="0.12"/>
+
+  <!-- Crowd Silhouettes & Glowing Wristbands -->
+  <g fill="#020617">
+    <circle cx="90" cy="690" r="16"/><rect x="74" y="706" width="32" height="94" rx="8"/>
+    <circle cx="170" cy="680" r="18"/><rect x="152" y="698" width="36" height="102" rx="8"/>
+    <circle cx="260" cy="695" r="16"/><rect x="244" y="711" width="32" height="89" rx="8"/>
+    <circle cx="350" cy="684" r="18"/><rect x="332" y="702" width="36" height="98" rx="8"/>
+    <circle cx="445" cy="690" r="17"/><rect x="428" y="707" width="34" height="93" rx="8"/>
+    <circle cx="540" cy="682" r="18"/><rect x="522" y="700" width="36" height="100" rx="8"/>
+    <circle cx="635" cy="692" r="16"/><rect x="619" y="708" width="32" height="92" rx="8"/>
+    <circle cx="720" cy="686" r="17"/><rect x="703" y="703" width="34" height="97" rx="8"/>
+  </g>
+  <g filter="url(#glow_126)">
+    <circle cx="152" cy="660" r="4" fill="#06b6d4"/>
+    <circle cx="330" cy="662" r="4" fill="#fbbf24"/>
+    <circle cx="520" cy="658" r="4" fill="#f43f5e"/>
+    <circle cx="700" cy="664" r="4" fill="#14b8a6"/>
+  </g>
+</svg>

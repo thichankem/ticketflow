@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Retro Jukebox with Neon Curved Tube Lighting">
+  <defs>
+    <linearGradient id="bg020" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#05020a"/>
+    </linearGradient>
+    <radialGradient id="jukeboxGlow020" cx="50%" cy="45%" r="48%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.4"/>
+      <stop offset="45%" stop-color="#06b6d4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="woodCabinet020" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#451a03"/>
+      <stop offset="50%" stop-color="#78350f"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+    <linearGradient id="neonArch020" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+    <filter id="glow020" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg020)"/>
+  <rect width="800" height="800" rx="28" fill="url(#jukeboxGlow020)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.35"/>
+
+  <!-- Checkered Diner Floor Reflection -->
+  <g id="floor020">
+    <ellipse cx="400" cy="705" rx="290" ry="45" fill="#090514" stroke="#06b6d4" stroke-width="2" opacity="0.6"/>
+  </g>
+
+  <!-- Retro Jukebox Cabinet -->
+  <g id="jukebox020">
+    <!-- Outer Wooden Arch Frame -->
+    <path d="M 210 695 L 210 290 A 190 190 0 0 1 590 290 L 590 695 Z" fill="url(#woodCabinet020)" stroke="#fbbf24" stroke-width="3"/>
+
+    <!-- Glowing Outer Neon Curved Tube -->
+    <path d="M 230 675 L 230 295 A 170 170 0 0 1 570 295 L 570 675" fill="none" stroke="url(#neonArch020)" stroke-width="16" stroke-linecap="round" filter="url(#glow020)"/>
+    <!-- Inner Bubble Tube Segments -->
+    <path d="M 252 670 L 252 298 A 148 148 0 0 1 548 298 L 548 670" fill="none" stroke="#06b6d4" stroke-width="7" filter="url(#glow020)"/>
+
+    <!-- Upper Glass Window Showing Spinning Vinyl & Tonearm -->
+    <path d="M 272 340 L 272 295 A 128 128 0 0 1 528 295 L 528 340 Z" fill="#090514" stroke="#fbbf24" stroke-width="3"/>
+    <!-- Vinyl Record Inside Display -->
+    <circle cx="400" cy="272" r="56" fill="#020617" stroke="#334155" stroke-width="2"/>
+    <circle cx="400" cy="272" r="42" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+    <circle cx="400" cy="272" r="18" fill="#f43f5e"/>
+    <circle cx="400" cy="272" r="5" fill="#fef3c7"/>
+    <!-- Tonearm -->
+    <line x1="472" y1="225" x2="430" y2="275" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Title Strip Selection Window & Coin Slot -->
+    <rect x="272" y="362" width="256" height="92" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5"/>
+    <rect x="288" y="376" width="104" height="24" rx="3" fill="#fef3c7"/>
+    <rect x="408" y="376" width="104" height="24" rx="3" fill="#cffafe"/>
+    <rect x="288" y="412" width="104" height="24" rx="3" fill="#ffe4e6"/>
+    <rect x="408" y="412" width="104" height="24" rx="3" fill="#fef3c7"/>
+    <!-- Selector Push Buttons -->
+    <g fill="#f43f5e" stroke="#fbbf24" stroke-width="1.5">
+      <rect x="292" y="464" width="26" height="16" rx="3"/>
+      <rect x="328" y="464" width="26" height="16" rx="3" fill="#06b6d4"/>
+      <rect x="364" y="464" width="26" height="16" rx="3"/>
+      <rect x="400" y="464" width="26" height="16" rx="3" fill="#14b8a6"/>
+      <rect x="436" y="464" width="26" height="16" rx="3"/>
+      <rect x="472" y="464" width="26" height="16" rx="3" fill="#fbbf24"/>
+    </g>
+
+    <!-- Lower Art-Deco Chrome Speaker Grille -->
+    <rect x="272" y="498" width="256" height="168" rx="10" fill="#090514" stroke="#fbbf24" stroke-width="3"/>
+    <!-- Illuminated Grille Ribs & Peacock Fan -->
+    <path d="M 400 664 L 290 520 M 400 664 L 340 508 M 400 664 L 400 505 M 400 664 L 460 508 M 400 664 L 510 520" stroke="#fbbf24" stroke-width="4" opacity="0.85"/>
+    <circle cx="400" cy="592" r="46" fill="none" stroke="#f43f5e" stroke-width="4" filter="url(#glow020)"/>
+    <circle cx="400" cy="592" r="24" fill="#14b8a6" opacity="0.7" filter="url(#glow020)"/>
+    <!-- Chrome Base Trim -->
+    <rect x="198" y="684" width="404" height="20" rx="5" fill="#94a3b8" stroke="#f8fafc" stroke-width="1.5"/>
+  </g>
+
+  <!-- Floating Retro Music Notes & Neon Sparkles -->
+  <g fill="#06b6d4" filter="url(#glow020)">
+    <circle cx="145" cy="240" r="4"/>
+    <circle cx="655" cy="220" r="4" fill="#f43f5e"/>
+    <path d="M 140 360 L 140 315 L 168 308 L 168 352" fill="none" stroke="#fbbf24" stroke-width="3"/>
+    <circle cx="134" cy="362" r="5" fill="#fbbf24"/>
+    <circle cx="162" cy="354" r="5" fill="#fbbf24"/>
+  </g>
+</svg>

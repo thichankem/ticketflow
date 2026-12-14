@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="n004-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140606" />
+      <stop offset="50%" stop-color="#2a0d0d" />
+      <stop offset="100%" stop-color="#45110d" />
+    </linearGradient>
+    <linearGradient id="n004-fire" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="50%" stop-color="#f97316" />
+      <stop offset="100%" stop-color="#eab308" />
+    </linearGradient>
+    <radialGradient id="n004-flare" cx="80%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.35" />
+      <stop offset="70%" stop-color="#140606" stop-opacity="0" />
+    </radialGradient>
+    <filter id="n004-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.8" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#n004-bg)" />
+  <rect width="1200" height="675" fill="url(#n004-flare)" />
+
+  <!-- Pyrotechnics, Lightning & Stage Sparks -->
+  <g opacity="0.4">
+    <!-- Lightning bolt -->
+    <polygon points="980,60 930,220 970,220 910,380 1020,190 970,190 1020,60" fill="url(#n004-fire)" />
+    <!-- Sparks and ember rings -->
+    <circle cx="950" cy="240" r="160" fill="none" stroke="#f97316" stroke-width="1.5" stroke-dasharray="8 8" />
+    <circle cx="950" cy="240" r="110" fill="none" stroke="#ef4444" stroke-width="2" />
+    <circle cx="850" cy="140" r="6" fill="#facc15" />
+    <circle cx="1070" cy="190" r="8" fill="#f97316" />
+    <circle cx="1020" cy="340" r="5" fill="#ef4444" />
+    <circle cx="890" cy="300" r="7" fill="#facc15" />
+  </g>
+
+  <!-- Tag Pill -->
+  <g transform="translate(80, 70)">
+    <rect width="180" height="34" rx="17" fill="#300d0d" stroke="#ef4444" stroke-width="1.5" />
+    <circle cx="20" cy="17" r="4" fill="#f97316" />
+    <text x="100" y="22" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">ROCK &amp; METAL</text>
+    <text x="210" y="22" fill="#9ca3af" font-family="system-ui, sans-serif" font-size="14" font-weight="500">
+      NOV 21, 2026 • ARENA TOUR
+    </text>
+  </g>
+
+  <!-- Headline -->
+  <g transform="translate(80, 160)" filter="url(#n004-shadow)">
+    <text x="0" y="48" fill="#ffffff" font-family="system-ui, sans-serif" font-size="46" font-weight="900" letter-spacing="-0.5">
+      Heavy Metal Thunder:
+    </text>
+    <text x="0" y="108" fill="url(#n004-fire)" font-family="system-ui, sans-serif" font-size="46" font-weight="900" letter-spacing="-0.5">
+      Apex Predator Arena Assault
+    </text>
+  </g>
+
+  <!-- Description -->
+  <g transform="translate(80, 310)">
+    <text x="0" y="24" fill="#f3f4f6" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+      Multi-platinum metal titans reveal 32-city stadium tour featuring
+    </text>
+    <text x="0" y="56" fill="#f3f4f6" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+      monstrous stage pyrotechnics, hydraulic drum risers, and guest vocalists.
+    </text>
+  </g>
+
+  <!-- Highlights -->
+  <g transform="translate(80, 420)">
+    <rect width="210" height="42" rx="8" fill="#2d0f0f" stroke="#ef4444" stroke-width="1" />
+    <text x="105" y="26" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="0.5" text-anchor="middle">
+      32 NORTH AMERICAN CITIES
+    </text>
+
+    <g transform="translate(230, 0)">
+      <rect width="190" height="42" rx="8" fill="#2d0f0f" stroke="#ef4444" stroke-width="1" />
+      <text x="95" y="26" fill="#facc15" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="0.5" text-anchor="middle">
+        PRESALE THIS FRIDAY
+      </text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <g transform="translate(80, 560)">
+    <line x1="0" y1="0" x2="1040" y2="0" stroke="#4b1717" stroke-width="1" />
+    <text x="0" y="42" fill="#ef4444" font-family="system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="1">
+      HEAVY MUSIC PULSE
+    </text>
+    <text x="210" y="42" fill="#9ca3af" font-family="system-ui, sans-serif" font-size="14">
+      |  Tour Alert
+    </text>
+
+    <g transform="translate(940, 22)">
+      <rect x="0" y="0" width="100" height="28" rx="6" fill="#321010" />
+      <text x="50" y="18" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1" text-anchor="middle">TICKETFLOW</text>
+    </g>
+  </g>
+</svg>

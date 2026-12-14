@@ -1,0 +1,80 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<<
+  /Type /Catalog
+  /Pages 2 0 R
+>>
+endobj
+2 0 obj
+<<
+  /Type /Pages
+  /Kids [3 0 R]
+  /Count 1
+>>
+endobj
+3 0 obj
+<<
+  /Type /Page
+  /Parent 2 0 R
+  /MediaBox [0 0 612 792]
+  /Resources <<
+    /Font <<
+      /F1 4 0 R
+      /F2 5 0 R
+    >>
+  >>
+  /Contents 6 0 R
+>>
+endobj
+4 0 obj
+<<
+  /Type /Font
+  /Subtype /Type1
+  /BaseFont /Helvetica
+>>
+endobj
+5 0 obj
+<<
+  /Type /Font
+  /Subtype /Type1
+  /BaseFont /Helvetica-Bold
+>>
+endobj
+6 0 obj
+<<
+  /Length 750
+>>
+stream
+q
+0.50 0.12 0.18 RG 2 w 30 30 552 732 re S
+0.82 0.68 0.21 RG 1 w 36 36 540 720 re S
+0.50 0.12 0.18 rg 50 680 512 40 re f
+BT /F2 18 Tf 1 1 1 rg 80 695 Td (CERTIFICATE OF COMPLETION) Tj ET
+BT /F1 11 Tf 0.2 0.2 0.2 rg 80 640 Td (This certifies that) Tj ET
+BT /F2 20 Tf 0.50 0.12 0.18 rg 80 610 Td (Alex Mercer) Tj ET
+BT /F1 11 Tf 0.2 0.2 0.2 rg 80 575 Td (has successfully completed the advanced program in) Tj ET
+BT /F2 15 Tf 0.1 0.1 0.1 rg 80 550 Td (Advanced Distributed Systems) Tj ET
+BT /F1 10 Tf 0.3 0.3 0.3 rg 80 510 Td (Accredited Hours: 40 CPE  |  Date: 2026-11-20) Tj ET
+BT /F1 10 Tf 0.3 0.3 0.3 rg 80 490 Td (Certificate ID: CERT-2026-DISTRIB-101) Tj ET
+Q
+% ...................................................................................
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000019 00000 n 
+0000000072 00000 n 
+0000000135 00000 n 
+0000000303 00000 n 
+0000000379 00000 n 
+0000000460 00000 n 
+trailer
+<<
+  /Size 7
+  /Root 1 0 R
+>>
+startxref
+1262
+%%EOF

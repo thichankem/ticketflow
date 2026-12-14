@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-048" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#02141a" />
+      <stop offset="50%" stop-color="#062b33" />
+      <stop offset="100%" stop-color="#0e3f42" />
+    </linearGradient>
+    <linearGradient id="orange-teal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14b8a6" />
+      <stop offset="100%" stop-color="#f97316" />
+    </linearGradient>
+    <filter id="shadow-048" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg-048)" />
+
+  <!-- Robotic Arm & Sensor Telemetry Vector Graphic -->
+  <g transform="translate(850, 330)" opacity="0.85">
+    <!-- Telemetry circles -->
+    <circle cx="0" cy="0" r="140" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="4 8" fill="none" opacity="0.4" />
+    <!-- Robotic Joint 1 (Base) -->
+    <circle cx="-60" cy="80" r="26" fill="#0f766e" stroke="#2dd4bf" stroke-width="2.5" />
+    <!-- Arm segment 1 -->
+    <line x1="-60" y1="80" x2="10" y2="-20" stroke="#f97316" stroke-width="8" stroke-linecap="round" />
+    <!-- Robotic Joint 2 -->
+    <circle cx="10" cy="-20" r="20" fill="#c2410c" stroke="#fb923c" stroke-width="2.5" />
+    <!-- Arm segment 2 -->
+    <line x1="10" y1="-20" x2="80" y2="-90" stroke="#14b8a6" stroke-width="6" stroke-linecap="round" />
+    <!-- Gripper head -->
+    <circle cx="80" cy="-90" r="14" fill="#042f2e" stroke="#2dd4bf" stroke-width="2" />
+    <path d="M 80,-90 L 110,-120 M 80,-90 L 120,-80" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" />
+    <!-- Laser scanner beam -->
+    <polygon points="110,-120 120,-80 180,-70 170,-130" fill="#f97316" opacity="0.25" />
+  </g>
+
+  <!-- Category Badge -->
+  <g transform="translate(100, 95)">
+    <rect width="210" height="38" rx="19" fill="#042f2e" stroke="url(#orange-teal)" stroke-width="1.5" />
+    <circle cx="24" cy="19" r="6" fill="#f97316" />
+    <text x="117" y="24" fill="#2dd4bf" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="2" text-anchor="middle">ROBOTICS EXPO 2026</text>
+  </g>
+
+  <!-- Headline & Subtitle -->
+  <text x="100" y="210" fill="#ffffff" font-family="system-ui, sans-serif" font-size="52" font-weight="800" filter="url(#shadow-048)">
+    Robotics &amp; Autonomous Systems
+  </text>
+  <text x="100" y="275" fill="#2dd4bf" font-family="system-ui, sans-serif" font-size="44" font-weight="700" filter="url(#shadow-048)">
+    Humanoids &amp; Spatial Vision AI
+  </text>
+
+  <text x="100" y="340" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="22" font-weight="400">
+    Leading robotics labs showcase bipedal agile locomotion, vision-language-action
+  </text>
+  <text x="100" y="375" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="22" font-weight="400">
+    embodied models, and industrial collaborative manipulation robots.
+  </text>
+
+  <!-- Info Strip -->
+  <g transform="translate(100, 480)">
+    <rect width="520" height="70" rx="14" fill="#042024" stroke="#115e59" stroke-width="1.5" />
+    <text x="35" y="42" fill="#2dd4bf" font-family="system-ui, sans-serif" font-size="16" font-weight="bold">BOT</text>
+    <text x="80" y="32" fill="#99f6e4" font-family="system-ui, sans-serif" font-size="13" font-weight="600">EXPO CONVENTION DATES</text>
+    <text x="80" y="52" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="700">AUG 25–28, 2026 • TOKYO BIG SIGHT, JAPAN</text>
+  </g>
+
+  <g transform="translate(100, 580)">
+    <rect width="180" height="34" rx="17" fill="#431407" stroke="#f97316" stroke-width="1" />
+    <circle cx="20" cy="17" r="5" fill="#f97316" />
+    <text x="100" y="22" fill="#ffedd5" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">LIVE DEMOS SCHEDULED</text>
+  </g>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b088-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080c14" />
+      <stop offset="50%" stop-color="#121b2b" />
+      <stop offset="100%" stop-color="#18273d" />
+    </linearGradient>
+    <linearGradient id="b088-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#67e8f9" />
+      <stop offset="100%" stop-color="#a5b4fc" />
+    </linearGradient>
+    <filter id="b088-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b088-bg)" />
+
+  <!-- Ghostly Forest & Spectral Veil of the Wilis -->
+  <g opacity="0.3" stroke="url(#b088-accent)" fill="none" stroke-width="1.8">
+    <!-- Forest tree trunks -->
+    <line x1="820" y1="60" x2="820" y2="340" stroke-width="3" />
+    <line x1="900" y1="80" x2="900" y2="340" stroke-width="2" />
+    <line x1="1060" y1="60" x2="1060" y2="340" stroke-width="3" />
+    <line x1="1140" y1="90" x2="1140" y2="340" stroke-width="2" />
+    <!-- Ethereal moonlight veil curve -->
+    <path d="M780 200 C880 140, 1020 140, 1120 200" stroke-width="2.5" stroke-dasharray="6 3" />
+    <ellipse cx="980" cy="190" rx="60" ry="25" stroke="#67e8f9" stroke-width="1.5" />
+    <!-- Floating crescent moon -->
+    <path d="M1020 90 A 25 25 0 0 0 1020 135 A 32 32 0 0 1 1020 90 Z" fill="#67e8f9" stroke="none" />
+  </g>
+
+  <g transform="translate(80, 50)">
+    <rect width="180" height="30" rx="15" fill="#101928" stroke="url(#b088-accent)" stroke-width="1.5" />
+    <text x="90" y="20" fill="#a5f3fc" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">ROMANTIC BALLET</text>
+  </g>
+
+  <text x="80" y="142" fill="#ffffff" font-family="system-ui, sans-serif" font-size="42" font-weight="800" filter="url(#b088-shadow)">
+    Giselle Romantic Ballet
+  </text>
+  <text x="80" y="185" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="19" font-weight="400">
+    Spectral Wilis, Ghostly Moonlit Groves &amp; The Triumph of Eternal Love
+  </text>
+
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#64748b" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      📅 MAR 12-16, 2027   📍 SYDNEY OPERA HOUSE, AUSTRALIA
+    </text>
+  </g>
+
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b088-accent)" />
+    <text x="95" y="29" fill="#080c14" font-family="system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="0.5" text-anchor="middle">
+      BOOK TICKETS
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="130" height="46" rx="8" fill="#121b2a" stroke="#253852" stroke-width="1.5" />
+    <text x="65" y="18" fill="#6a86ab" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">SEATS FROM</text>
+    <text x="65" y="36" fill="#67e8f9" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">AUD $135</text>
+  </g>
+
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#090d16" stroke="#1e293b" stroke-width="1" />
+    <text x="0" y="16" fill="#64748b" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">TICKETFLOW</text>
+  </g>
+</svg>

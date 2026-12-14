@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Graduation Mortarboard Cap Tossed High into the Air">
+  <defs>
+    <linearGradient id="bg_142" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="grad_halo_142" cx="50%" cy="40%" r="46%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#06b6d4" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow_142" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" rx="28" fill="url(#bg_142)"/>
+  <rect width="800" height="800" rx="28" fill="url(#grad_halo_142)"/>
+  <rect x="4" y="4" width="792" height="792" rx="25" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Upward Motion Arcs & Celebration Confetti -->
+  <g fill="none" stroke="#06b6d4" stroke-width="3" stroke-linecap="round" opacity="0.55">
+    <path d="M 275 595 Q 250 480 315 390" stroke-dasharray="10 8"/>
+    <path d="M 525 595 Q 550 480 485 390" stroke-dasharray="10 8"/>
+    <path d="M 400 620 L 400 475" stroke="#fbbf24" stroke-dasharray="8 8"/>
+  </g>
+
+  <!-- Secondary Tossed Graduation Caps in Background -->
+  <g transform="translate(155, 295) rotate(-28) scale(0.45)" opacity="0.75">
+    <polygon points="0,-60 155,0 0,60 -155,0" fill="#0f172a" stroke="#14b8a6" stroke-width="4"/>
+    <path d="M -75 30 L -75 75 Q 0 105 75 75 L 75 30 Z" fill="#1e293b" stroke="#14b8a6" stroke-width="3"/>
+    <path d="M 0 0 L 95 24 L 115 95" fill="none" stroke="#fbbf24" stroke-width="6"/>
+  </g>
+  <g transform="translate(645, 275) rotate(24) scale(0.48)" opacity="0.75">
+    <polygon points="0,-60 155,0 0,60 -155,0" fill="#0f172a" stroke="#06b6d4" stroke-width="4"/>
+    <path d="M -75 30 L -75 75 Q 0 105 75 75 L 75 30 Z" fill="#1e293b" stroke="#06b6d4" stroke-width="3"/>
+    <path d="M 0 0 L -95 24 L -115 95" fill="none" stroke="#fbbf24" stroke-width="6"/>
+  </g>
+
+  <!-- Hero Tossed Mortarboard Cap -->
+  <g transform="translate(400, 290) rotate(-14)">
+    <!-- Skullcap Base -->
+    <path d="M -112 24 L -112 105 Q 0 148 112 105 L 112 24 Z" fill="#0f172a" stroke="#06b6d4" stroke-width="3"/>
+    <path d="M -112 90 Q 0 132 112 90" fill="none" stroke="#fbbf24" stroke-width="2" opacity="0.65"/>
+
+    <!-- Square Diamond Board -->
+    <polygon points="0,-95 220,0 0,95 -220,0" fill="#1e293b" stroke="#06b6d4" stroke-width="4" filter="url(#glow_142)"/>
+    <polygon points="0,-82 195,0 0,82 -195,0" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+
+    <!-- Golden Button & Swinging Tassel with 2026 Charm -->
+    <circle cx="0" cy="0" r="14" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/>
+    <path d="M 0 0 Q 115 10 155 115" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" filter="url(#glow_142)"/>
+    <!-- Tassel Fringe -->
+    <g transform="translate(155, 115) rotate(12)">
+      <rect x="-12" y="0" width="24" height="58" rx="6" fill="#fbbf24" stroke="#fef3c7" stroke-width="1.5"/>
+      <line x1="-6" y1="12" x2="-6" y2="54" stroke="#92400e" stroke-width="2"/>
+      <line x1="0" y1="12" x2="0" y2="54" stroke="#92400e" stroke-width="2"/>
+      <line x1="6" y1="12" x2="6" y2="54" stroke="#92400e" stroke-width="2"/>
+      <!-- Year Charm -->
+      <rect x="-18" y="-12" width="36" height="16" rx="4" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+      <text x="0" y="-1" font-family="system-ui, sans-serif" font-size="8" font-weight="900" fill="#fbbf24" text-anchor="middle">2026</text>
+    </g>
+  </g>
+
+  <!-- Floating Gold & Cyan Confetti Stars -->
+  <g fill="#fbbf24" filter="url(#glow_142)">
+    <rect x="215" y="135" width="12" height="12" transform="rotate(24 221 141)"/>
+    <rect x="565" y="145" width="12" height="12" fill="#06b6d4" transform="rotate(-18 571 151)"/>
+    <rect x="255" y="455" width="10" height="10" fill="#f43f5e" transform="rotate(35 260 460)"/>
+    <rect x="520" y="475" width="12" height="12" fill="#14b8a6" transform="rotate(15 526 481)"/>
+    <circle cx="320" cy="110" r="5"/>
+    <circle cx="485" cy="105" r="5" fill="#06b6d4"/>
+  </g>
+
+  <!-- Raised Graduating Silhouettes Below -->
+  <g fill="#020617" stroke="#14b8a6" stroke-width="1.5">
+    <circle cx="240" cy="695" r="24"/>
+    <path d="M 205 725 L 275 725 L 285 800 L 195 800 Z"/>
+    <line x1="212" y1="730" x2="185" y2="625" stroke="#020617" stroke-width="16" stroke-linecap="round"/>
+
+    <circle cx="400" cy="680" r="26"/>
+    <path d="M 362 712 L 438 712 L 448 800 L 352 800 Z"/>
+    <line x1="370" y1="716" x2="345" y2="600" stroke="#020617" stroke-width="16" stroke-linecap="round"/>
+    <line x1="430" y1="716" x2="455" y2="600" stroke="#020617" stroke-width="16" stroke-linecap="round"/>
+
+    <circle cx="560" cy="695" r="24"/>
+    <path d="M 525 725 L 595 725 L 605 800 L 515 800 Z"/>
+    <line x1="588" y1="730" x2="615" y2="625" stroke="#020617" stroke-width="16" stroke-linecap="round"/>
+  </g>
+</svg>

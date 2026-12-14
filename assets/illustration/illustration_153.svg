@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Vintage Terrestrial Globe with Brass Meridian Ring">
+  <defs>
+    <linearGradient id="bgGrad153" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="40%" stop-color="#140a2b"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <radialGradient id="brassGlow153" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.3"/>
+      <stop offset="60%" stop-color="#d97706" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brassGrad153" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="30%" stop-color="#f59e0b"/>
+      <stop offset="70%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <radialGradient id="oceanGrad153" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#0e7490"/>
+      <stop offset="50%" stop-color="#155e75"/>
+      <stop offset="85%" stop-color="#083344"/>
+      <stop offset="100%" stop-color="#021a24"/>
+    </radialGradient>
+    <linearGradient id="woodBase153" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#451a03"/>
+      <stop offset="40%" stop-color="#78350f"/>
+      <stop offset="70%" stop-color="#92400e"/>
+      <stop offset="100%" stop-color="#3b1302"/>
+    </linearGradient>
+    <clipPath id="globeClip153">
+      <circle cx="400" cy="360" r="175"/>
+    </clipPath>
+    <filter id="goldGlow153" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bgGrad153)"/>
+  <circle cx="400" cy="380" r="280" fill="url(#brassGlow153)"/>
+
+  <!-- Celestial Coordinate Rings in Background -->
+  <g stroke="#38bdf8" stroke-width="1" stroke-opacity="0.2" fill="none">
+    <circle cx="400" cy="360" r="240" stroke-dasharray="6 6"/>
+    <circle cx="400" cy="360" r="270" stroke-dasharray="2 4"/>
+    <line x1="120" y1="360" x2="680" y2="360"/>
+    <line x1="400" y1="80" x2="400" y2="640"/>
+  </g>
+
+  <!-- Compass Rose Accents -->
+  <g transform="translate(640, 160)" stroke="#fbbf24" stroke-width="1.5" opacity="0.6">
+    <circle cx="0" cy="0" r="35" fill="none" stroke-dasharray="4 4"/>
+    <polygon points="0,-45 8,-10 0,0 -8,-10" fill="#fbbf24"/>
+    <polygon points="45,0 10,8 0,0 10,-8" fill="#d97706"/>
+    <polygon points="0,45 -8,10 0,0 8,10" fill="#78350f"/>
+    <polygon points="-45,0 -10,-8 0,0 -10,8" fill="#d97706"/>
+  </g>
+
+  <!-- Globe Pedestal Base (Turned Wood & Brass Trim) -->
+  <ellipse cx="400" cy="720" rx="160" ry="24" fill="#020617" opacity="0.7"/>
+  <!-- Tiered Wood Base -->
+  <path d="M 270 705 C 270 690, 530 690, 530 705 L 510 670 C 510 660, 290 660, 290 670 Z" fill="url(#woodBase153)" stroke="#78350f" stroke-width="2"/>
+  <ellipse cx="400" cy="670" rx="110" ry="16" fill="url(#woodBase153)" stroke="#fbbf24" stroke-width="1.5"/>
+  <rect x="375" y="580" width="50" height="90" rx="6" fill="url(#woodBase153)" stroke="#451a03" stroke-width="2"/>
+  <!-- Brass Collars on Spindle -->
+  <ellipse cx="400" cy="660" rx="60" ry="9" fill="url(#brassGrad153)"/>
+  <ellipse cx="400" cy="590" rx="45" ry="8" fill="url(#brassGrad153)"/>
+  <circle cx="400" cy="570" r="16" fill="url(#brassGrad153)" stroke="#fef08a" stroke-width="1"/>
+
+  <!-- Brass Half-Meridian Calibrated Arc (Arm) -->
+  <!-- Back / Shadow arc -->
+  <path d="M 320 145 A 225 225 0 0 0 320 575" fill="none" stroke="#78350f" stroke-width="20" stroke-linecap="round"/>
+  <!-- Front golden arc -->
+  <path d="M 320 145 A 225 225 0 0 0 320 575" fill="none" stroke="url(#brassGrad153)" stroke-width="14" stroke-linecap="round" filter="url(#goldGlow153)"/>
+  <!-- Degree Calibrations on Meridian -->
+  <path d="M 320 145 A 225 225 0 0 0 320 575" fill="none" stroke="#451a03" stroke-width="14" stroke-dasharray="2 10" stroke-linecap="butt"/>
+
+  <!-- Axis Spindle Rod through Globe -->
+  <line x1="310" y1="130" x2="490" y2="590" stroke="url(#brassGrad153)" stroke-width="8" stroke-linecap="round"/>
+  <!-- Top Finial -->
+  <circle cx="310" cy="130" r="14" fill="url(#brassGrad153)" stroke="#fef08a" stroke-width="1.5" filter="url(#goldGlow153)"/>
+  <polygon points="310,105 315,120 305,120" fill="url(#brassGrad153)"/>
+
+  <!-- TERRESTRIAL SPHERE (Tilted Group) -->
+  <g id="GlobeSphere">
+    <!-- Globe Base Shading Sphere -->
+    <circle cx="400" cy="360" r="175" fill="url(#oceanGrad153)" stroke="#0e7490" stroke-width="3"/>
+
+    <!-- Clipped Continent Features and Graticules -->
+    <g clip-path="url(#globeClip153)">
+      <!-- Latitude Parallels (Ellipses) -->
+      <g stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.4" fill="none">
+        <ellipse cx="400" cy="270" rx="145" ry="32"/>
+        <ellipse cx="400" cy="320" rx="170" ry="38"/>
+        <!-- Equator -->
+        <ellipse cx="400" cy="360" rx="175" ry="42" stroke="#fbbf24" stroke-width="2" stroke-opacity="0.8"/>
+        <ellipse cx="400" cy="400" rx="170" ry="38"/>
+        <ellipse cx="400" cy="450" rx="145" ry="32"/>
+      </g>
+      <!-- Longitude Meridians (Curved Paths) -->
+      <g stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.4" fill="none">
+        <ellipse cx="400" cy="360" rx="50" ry="175"/>
+        <ellipse cx="400" cy="360" rx="110" ry="175"/>
+      </g>
+
+      <!-- Stylized Continents & Landmasses -->
+      <!-- Europe & Africa -->
+      <path d="M 380 260 C 400 240, 430 250, 440 280 C 450 300, 430 320, 440 350 C 450 380, 430 420, 410 460 C 380 440, 360 410, 370 380 C 375 350, 360 320, 370 290 Z" 
+            fill="#10b981" fill-opacity="0.85" stroke="#059669" stroke-width="2"/>
+      <!-- Americas (Western Edge) -->
+      <path d="M 250 250 C 280 240, 310 270, 300 310 C 290 330, 270 340, 280 370 C 290 400, 280 440, 260 460 C 240 440, 230 380, 235 320 Z" 
+            fill="#10b981" fill-opacity="0.85" stroke="#059669" stroke-width="2"/>
+      <!-- Asia & Islands (Eastern Edge) -->
+      <path d="M 470 250 C 510 240, 550 260, 560 300 C 550 330, 520 340, 510 380 C 490 370, 470 340, 480 300 Z" 
+            fill="#10b981" fill-opacity="0.85" stroke="#059669" stroke-width="2"/>
+      <circle cx="530" cy="420" r="18" fill="#10b981" fill-opacity="0.85"/>
+      <circle cx="510" cy="450" r="10" fill="#10b981" fill-opacity="0.85"/>
+
+      <!-- Sphere Atmospheric Rim Lighting & Shadow -->
+      <ellipse cx="360" cy="320" rx="160" ry="140" fill="#ffffff" opacity="0.08"/>
+      <path d="M 400 185 A 175 175 0 0 1 575 360 A 175 175 0 0 1 400 535 C 470 510, 520 440, 520 360 C 520 280, 470 210, 400 185 Z" fill="#020617" opacity="0.45"/>
+    </g>
+  </g>
+
+  <!-- Brass Bottom Axis Mount & Pivot -->
+  <circle cx="490" cy="590" r="12" fill="url(#brassGrad153)" stroke="#fef08a" stroke-width="1.5" filter="url(#goldGlow153)"/>
+
+  <!-- Informative Brass Plaque at Base -->
+  <g transform="translate(300, 715)">
+    <rect width="200" height="34" rx="4" fill="#1e293b" stroke="url(#brassGrad153)" stroke-width="2"/>
+    <text x="100" y="22" fill="#fbbf24" font-family="serif" font-size="14" font-weight="bold" text-anchor="middle" letter-spacing="2">TERRA ANTIQUA</text>
+  </g>
+</svg>

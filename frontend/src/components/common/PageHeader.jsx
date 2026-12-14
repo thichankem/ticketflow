@@ -1,51 +1,62 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Icon } from '../ui/Icon';
 
 /**
- * Standardized PageHeader component with title, description, and primary/secondary actions.
+ * Standardized PageHeader component with optional breadcrumbs, back link, icon, badge, and actions.
  */
 export const PageHeader = ({
   title,
   subtitle,
+  icon = null,
+  iconClass = 'text-primary',
+  idTag = null,
   badge,
+  breadcrumbs = null,
+  backTo = null,
+  backLabel = 'Quay lại',
   actions,
   children,
   className = '',
 }) => {
   return (
-    <div
-      className={`page-header-container ${className}`}
-      style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'flex-start',
-        flexWrap: 'wrap',
-        gap: '1rem',
-        marginBottom: '1.5rem',
-      }}
-    >
-      <div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <h1 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 700 }}>{title}</h1>
+    <header className={`page-header-container ${className}`.trim()}>
+      <div className="page-header-main">
+        {Array.isArray(breadcrumbs) && breadcrumbs.length > 0 && (
+          <nav className="tf-breadcrumbs" aria-label="Breadcrumb">
+            {breadcrumbs.map((crumb, idx) => (
+              <React.Fragment key={crumb.label || idx}>
+                {idx > 0 && <span aria-hidden="true">/</span>}
+                {crumb.to ? (
+                  <Link to={crumb.to}>{crumb.label}</Link>
+                ) : (
+                  <span className="tf-breadcrumb-current">{crumb.label}</span>
+                )}
+              </React.Fragment>
+            ))}
+          </nav>
+        )}
+
+        <div className="page-header-title-row">
+          {backTo && (
+            <Link to={backTo} className="btn btn-sm btn-ghost" title={backLabel} aria-label={backLabel}>
+              <Icon name="arrow-left" size="sm" ariaHidden />
+            </Link>
+          )}
+          <h1 className="page-header-title flex items-center gap-xs">
+            {icon && <Icon name={icon} size="lg" className={iconClass} ariaHidden />}
+            <span>{title}</span>
+          </h1>
+          {idTag && <span className="tf-id-chip">{idTag}</span>}
           {badge}
         </div>
-        {subtitle && (
-          <p className="text-muted" style={{ margin: '0.35rem 0 0 0', fontSize: '0.95rem' }}>
-            {subtitle}
-          </p>
-        )}
+
+        {subtitle && <p className="page-header-subtitle">{subtitle}</p>}
         {children}
       </div>
 
-      {actions && (
-        <div
-          className="page-header-actions"
-          style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}
-        >
-          {actions}
-        </div>
-      )}
-    </div>
+      {actions && <div className="page-header-actions">{actions}</div>}
+    </header>
   );
 };
 
@@ -58,9 +69,9 @@ export const KpiStatGrid = ({ cards = [] }) => (
             <Icon name={c.icon} size="lg" ariaHidden />
           </div>
         </div>
-        <span className="muted text-xs font-medium block">{c.title}</span>
+        <span className="muted text-xs font-medium d-block">{c.title}</span>
         <div className="flex items-baseline gap-2 my-1">
-          <strong className={`text-2xl md:text-3xl ${c.valueCls || 'text-main'} font-extrabold tracking-tight tabular-nums`}>
+          <strong className={`text-2xl ${c.valueCls || 'text-main'} font-extrabold tabular-nums`} title={c.valueTitle}>
             {c.value}
           </strong>
           {c.unit && <span className="text-xs text-muted font-medium">{c.unit}</span>}
@@ -140,9 +151,9 @@ export const ChartCard = ({
     <Tag className="card chart-container-card" style={{ contentVisibility: 'auto', containIntrinsicSize: `auto ${minHeight}px` }}>
       <div className="flex justify-between items-start flex-wrap mb-sm gap-sm">
         <div>
-          <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+          <div className="flex items-center gap-2 mb-xs flex-wrap">
             {icon && <Icon name={icon} size="sm" className={iconClass} ariaHidden />}
-            <Heading className="panel-title mb-0 text-base font-bold text-slate-900 dark:text-slate-100">{title}</Heading>
+            <Heading className="panel-title mb-0 text-base font-bold text-main">{title}</Heading>
             {headerLeftExtra}
           </div>
           {legend.length > 0 && (

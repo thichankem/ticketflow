@@ -24,5 +24,3 @@ export function handleUploadMiddleware(req, res, next) {
     return next();
   }
 }
-
-export default handleUploadMiddleware;

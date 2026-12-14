@@ -1,7 +1,7 @@
 import bcrypt from 'bcryptjs';
 import { query } from '../config/db.js';
 import { isUserActiveOnline, activeUserSessions } from '../middleware/auth.middleware.js';
-import { httpError } from '../utils/http.js';
+import { httpError, provisionUserAccount } from '../utils/http.js';
 import auditService from './audit.service.js';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -29,7 +29,7 @@ const formatAdminUser = (u, includeOnline = false) => {
   return base;
 };
 
-export class AdminService {
+class AdminService {
   async getStats() {
     const res = await query(`
       SELECT
@@ -37,15 +37,17 @@ export class AdminService {
         (SELECT COUNT(*) FROM events WHERE deleted_at IS NULL AND UPPER(status) != 'DRAFT') AS total_events,
         (SELECT COUNT(*) FROM events WHERE deleted_at IS NULL AND UPPER(status) IN ('LIVE', 'OPEN', 'PUBLISHED')) AS open_events,
         (SELECT COUNT(*) FROM orders) AS total_orders,
-        (SELECT COALESCE(SUM(total_gross), 0) FROM orders WHERE status = 'COMPLETED') AS total_revenue
+        (SELECT COALESCE(SUM(total_gross), 0) FROM orders WHERE status IN ('COMPLETED', 'PAID')) AS total_revenue
     `);
     const r = res.rows?.[0] || {};
+    const totalRevenue = Number(r.total_revenue || 0);
     return {
       total_users: Number(r.total_users || 0),
       total_events: Number(r.total_events || 0),
       open_events: Number(r.open_events || 0),
       total_orders: Number(r.total_orders || 0),
-      total_revenue: Number(r.total_revenue || 0),
+      total_revenue: totalRevenue,
+      platform_fee: Math.round(totalRevenue * 0.1),
     };
   }
 
@@ -54,7 +56,7 @@ export class AdminService {
     return (res.rows || []).map((u) => formatAdminUser(u, true));
   }
 
-  async adminCreateUser({ name, email, password, phone, role = 'ATTENDEE', is_active = true }) {
+  async adminCreateUser({ name, email, password, phone, role = 'ATTENDEE' }) {
     if (!email || typeof email !== 'string') throw httpError(400, 'Valid email address is required');
     const normalizedEmail = email.toLowerCase().trim();
     if (!EMAIL_REGEX.test(normalizedEmail)) throw httpError(400, 'Invalid email format');
@@ -77,26 +79,19 @@ export class AdminService {
     );
     const u = res.rows[0];
     u.name = u.first_name || u.email;
-    u.is_active = is_active !== false;
 
     try {
-      const accRes = await query(
-        `INSERT INTO accounts (name, email, short_id, currency_code, timezone, created_at, updated_at) VALUES ($1, $2, $3, 'VND', 'UTC', NOW(), NOW()) RETURNING id`,
-        [u.name, normalizedEmail, `acc_${Date.now()}`]
-      );
-      if (accRes.rowCount > 0) {
-        u.account_id = Number(accRes.rows[0].id);
-        await query('UPDATE users SET account_id = $1 WHERE id = $2', [u.account_id, u.id]);
-        await query(
-          `INSERT INTO account_users (account_id, user_id, role, is_account_owner, status) VALUES ($1, $2, $3, true, 'ACTIVE')`,
-          [u.account_id, u.id, validRole]
-        );
-      }
+      u.account_id = await provisionUserAccount(query, {
+        userId: u.id,
+        name: u.name,
+        email: normalizedEmail,
+        role: validRole,
+      });
     } catch {}
     return u;
   }
 
-  async adminUpdateUser(userId, { name, email, phone, role, is_active }) {
+  async adminUpdateUser(userId, { name, email, phone, role }) {
     const numId = Number(userId);
     if (role?.toUpperCase() === 'ADMIN') throw httpError(403, 'Administrators cannot assign another user as administrator (ADMIN)');
 
@@ -116,7 +111,7 @@ export class AdminService {
     if (res.rowCount === 0) throw httpError(404, 'User not found');
 
     const updated = formatAdminUser(res.rows[0]);
-    auditService.logAction({ action: 'USER_UPDATED', targetType: 'USER', targetId: numId, newValues: { name, email, phone, role, is_active } }).catch(() => {});
+    auditService.logAction({ action: 'USER_UPDATED', targetType: 'USER', targetId: numId, newValues: { name, email, phone, role } }).catch(() => {});
     return updated;
   }
 
@@ -164,10 +159,6 @@ export class AdminService {
     if (res.rowCount === 0) throw httpError(404, 'User not found');
     auditService.logAction({ action: 'USER_DELETED', targetType: 'USER', targetId: numId }).catch(() => {});
     return { success: true, message: 'User deleted successfully' };
-  }
-
-  async getAuditLogs(options = {}) {
-    return auditService.getLogs(options);
   }
 }
 

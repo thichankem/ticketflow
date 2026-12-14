@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="n027-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1a0f" />
+      <stop offset="50%" stop-color="#14361c" />
+      <stop offset="100%" stop-color="#1f5429" />
+    </linearGradient>
+    <linearGradient id="n027-rio" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22c55e" />
+      <stop offset="50%" stop-color="#eab308" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+    <radialGradient id="n027-glow" cx="80%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#eab308" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#0a1a0f" stop-opacity="0" />
+    </radialGradient>
+    <filter id="n027-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.8" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#n027-bg)" />
+  <rect width="1200" height="675" fill="url(#n027-glow)" />
+
+  <!-- Carnival Feather Plumes & Drum Patterns -->
+  <g opacity="0.4">
+    <!-- Plume arcs -->
+    <path d="M 850,380 C 860,180 940,120 1020,100" stroke="#eab308" stroke-width="3" fill="none" />
+    <path d="M 880,380 C 910,200 1000,160 1080,140" stroke="#22c55e" stroke-width="3" fill="none" />
+    <path d="M 820,380 C 820,240 880,180 950,170" stroke="#a855f7" stroke-width="2.5" fill="none" />
+    <!-- Drum motif -->
+    <ellipse cx="980" cy="300" rx="90" ry="30" fill="none" stroke="#eab308" stroke-width="2" />
+    <line x1="890" y1="300" x2="890" y2="380" stroke="#eab308" stroke-width="2" />
+    <line x1="1070" y1="300" x2="1070" y2="380" stroke="#eab308" stroke-width="2" />
+    <circle cx="940" cy="180" r="8" fill="#facc15" />
+    <circle cx="1040" cy="220" r="10" fill="#22c55e" />
+  </g>
+
+  <!-- Tag Pill -->
+  <g transform="translate(80, 70)">
+    <rect width="170" height="34" rx="17" fill="#153b1e" stroke="#22c55e" stroke-width="1.5" />
+    <circle cx="20" cy="17" r="4" fill="#eab308" />
+    <text x="95" y="22" fill="#86efac" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">CARNIVAL SOUND</text>
+    <text x="200" y="22" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="14" font-weight="500">
+      OCT 29, 2026 • SAMBADROME
+    </text>
+  </g>
+
+  <!-- Headline -->
+  <g transform="translate(80, 160)" filter="url(#n027-shadow)">
+    <text x="0" y="48" fill="#ffffff" font-family="system-ui, sans-serif" font-size="46" font-weight="900" letter-spacing="-0.5">
+      Rio Carnival Sound Festival:
+    </text>
+    <text x="0" y="108" fill="url(#n027-rio)" font-family="system-ui, sans-serif" font-size="46" font-weight="900" letter-spacing="-0.5">
+      Sambadrome Beats &amp; Samba Reggae
+    </text>
+  </g>
+
+  <!-- Description -->
+  <g transform="translate(80, 310)">
+    <text x="0" y="24" fill="#dcfce7" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+      Over 40 batucada percussion ensembles and international bass producers
+    </text>
+    <text x="0" y="56" fill="#dcfce7" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+      converge on Rio de Janeiro for a vibrant 72-hour non-stop rhythm festival.
+    </text>
+  </g>
+
+  <!-- Highlights -->
+  <g transform="translate(80, 420)">
+    <rect width="220" height="42" rx="8" fill="#1b4d2a" stroke="#22c55e" stroke-width="1" />
+    <text x="110" y="26" fill="#86efac" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="0.5" text-anchor="middle">
+      72-HOUR MARATHON
+    </text>
+
+    <g transform="translate(240, 0)">
+      <rect width="180" height="42" rx="8" fill="#1b4d2a" stroke="#22c55e" stroke-width="1" />
+      <text x="90" y="26" fill="#fde047" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="0.5" text-anchor="middle">
+        RIO DE JANEIRO
+      </text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <g transform="translate(80, 560)">
+    <line x1="0" y1="0" x2="1040" y2="0" stroke="#1f6834" stroke-width="1" />
+    <text x="0" y="42" fill="#22c55e" font-family="system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="1">
+      SOUTH AMERICAN MUSIC DESK
+    </text>
+    <text x="260" y="42" fill="#86efac" opacity="0.8" font-family="system-ui, sans-serif" font-size="14">
+      |  Carnival Special
+    </text>
+
+    <g transform="translate(940, 22)">
+      <rect x="0" y="0" width="100" height="28" rx="6" fill="#194c28" />
+      <text x="50" y="18" fill="#86efac" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1" text-anchor="middle">TICKETFLOW</text>
+    </g>
+  </g>
+</svg>

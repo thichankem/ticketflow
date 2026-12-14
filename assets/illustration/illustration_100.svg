@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Multi-Tiered Champagne Coupe Glass Celebration Fountain">
+  <defs>
+    <linearGradient id="bg_100" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="champagne_glow_100" cx="50%" cy="42%" r="52%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="liquid_gold_100" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="60%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <filter id="glow_100" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Gala Ballroom Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_100)"/>
+  <circle cx="400" cy="360" r="320" fill="url(#champagne_glow_100)"/>
+
+  <!-- Festive Golden Sparkles & Effervescent Stars -->
+  <g fill="#fbbf24" filter="url(#glow_100)">
+    <circle cx="150" cy="180" r="5"/><circle cx="650" cy="180" r="5"/>
+    <circle cx="215" cy="115" r="4"/><circle cx="585" cy="115" r="4"/>
+    <circle cx="120" cy="380" r="4"/><circle cx="680" cy="380" r="4"/>
+    <polygon points="400,65 405,85 425,90 405,95 400,115 395,95 375,90 395,85" fill="#ffffff"/>
+  </g>
+
+  <!-- Banquet Table Pedestal -->
+  <rect x="115" y="645" width="570" height="24" rx="8" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/>
+  <rect x="135" y="669" width="530" height="105" fill="#0f172a" stroke="#14b8a6" stroke-width="2"/>
+
+  <!-- Cascading Champagne Overflow Streams -->
+  <g stroke="#fbbf24" stroke-width="4" stroke-linecap="round" opacity="0.85" filter="url(#glow_100)">
+    <path d="M 355 245 Q 320 275, 325 320"/>
+    <path d="M 445 245 Q 480 275, 475 320"/>
+    <path d="M 295 365 Q 255 405, 255 445"/>
+    <path d="M 505 365 Q 545 405, 545 445"/>
+    <path d="M 225 490 Q 190 530, 195 570"/>
+    <path d="M 575 490 Q 610 530, 605 570"/>
+  </g>
+
+  <!-- Tier 4 (Bottom Row - 4 Coupe Glasses) -->
+  <g>
+    <!-- Glass 1 (x=205) -->
+    <g transform="translate(205, 570)">
+      <ellipse cx="0" cy="72" rx="28" ry="6" fill="#e2e8f0" opacity="0.7"/>
+      <line x1="0" y1="22" x2="0" y2="72" stroke="#ffffff" stroke-width="4"/>
+      <path d="M -46 -18 L 46 -18 C 46 14, 24 24, 0 24 C -24 24, -46 14, -46 -18 Z" fill="#06b6d4" fill-opacity="0.16" stroke="#ffffff" stroke-width="2.5"/>
+      <path d="M -41 -6 L 41 -6 C 38 12, 20 20, 0 20 C -20 20, -38 12, -41 -6 Z" fill="url(#liquid_gold_100)"/>
+    </g>
+    <!-- Glass 2 (x=335) -->
+    <g transform="translate(335, 570)">
+      <ellipse cx="0" cy="72" rx="28" ry="6" fill="#e2e8f0" opacity="0.7"/>
+      <line x1="0" y1="22" x2="0" y2="72" stroke="#ffffff" stroke-width="4"/>
+      <path d="M -46 -18 L 46 -18 C 46 14, 24 24, 0 24 C -24 24, -46 14, -46 -18 Z" fill="#06b6d4" fill-opacity="0.16" stroke="#ffffff" stroke-width="2.5"/>
+      <path d="M -41 -6 L 41 -6 C 38 12, 20 20, 0 20 C -20 20, -38 12, -41 -6 Z" fill="url(#liquid_gold_100)"/>
+    </g>
+    <!-- Glass 3 (x=465) -->
+    <g transform="translate(465, 570)">
+      <ellipse cx="0" cy="72" rx="28" ry="6" fill="#e2e8f0" opacity="0.7"/>
+      <line x1="0" y1="22" x2="0" y2="72" stroke="#ffffff" stroke-width="4"/>
+      <path d="M -46 -18 L 46 -18 C 46 14, 24 24, 0 24 C -24 24, -46 14, -46 -18 Z" fill="#06b6d4" fill-opacity="0.16" stroke="#ffffff" stroke-width="2.5"/>
+      <path d="M -41 -6 L 41 -6 C 38 12, 20 20, 0 20 C -20 20, -38 12, -41 -6 Z" fill="url(#liquid_gold_100)"/>
+    </g>
+    <!-- Glass 4 (x=595) -->
+    <g transform="translate(595, 570)">
+      <ellipse cx="0" cy="72" rx="28" ry="6" fill="#e2e8f0" opacity="0.7"/>
+      <line x1="0" y1="22" x2="0" y2="72" stroke="#ffffff" stroke-width="4"/>
+      <path d="M -46 -18 L 46 -18 C 46 14, 24 24, 0 24 C -24 24, -46 14, -46 -18 Z" fill="#06b6d4" fill-opacity="0.16" stroke="#ffffff" stroke-width="2.5"/>
+      <path d="M -41 -6 L 41 -6 C 38 12, 20 20, 0 20 C -20 20, -38 12, -41 -6 Z" fill="url(#liquid_gold_100)"/>
+    </g>
+  </g>
+
+  <!-- Tier 3 (3 Coupe Glasses) -->
+  <g>
+    <g transform="translate(270, 445)">
+      <ellipse cx="0" cy="72" rx="28" ry="6" fill="#e2e8f0" opacity="0.7"/>
+      <line x1="0" y1="22" x2="0" y2="72" stroke="#ffffff" stroke-width="4"/>
+      <path d="M -46 -18 L 46 -18 C 46 14, 24 24, 0 24 C -24 24, -46 14, -46 -18 Z" fill="#06b6d4" fill-opacity="0.16" stroke="#ffffff" stroke-width="2.5"/>
+      <path d="M -41 -6 L 41 -6 C 38 12, 20 20, 0 20 C -20 20, -38 12, -41 -6 Z" fill="url(#liquid_gold_100)"/>
+    </g>
+    <g transform="translate(400, 445)">
+      <ellipse cx="0" cy="72" rx="28" ry="6" fill="#e2e8f0" opacity="0.7"/>
+      <line x1="0" y1="22" x2="0" y2="72" stroke="#ffffff" stroke-width="4"/>
+      <path d="M -46 -18 L 46 -18 C 46 14, 24 24, 0 24 C -24 24, -46 14, -46 -18 Z" fill="#06b6d4" fill-opacity="0.16" stroke="#ffffff" stroke-width="2.5"/>
+      <path d="M -41 -6 L 41 -6 C 38 12, 20 20, 0 20 C -20 20, -38 12, -41 -6 Z" fill="url(#liquid_gold_100)"/>
+    </g>
+    <g transform="translate(530, 445)">
+      <ellipse cx="0" cy="72" rx="28" ry="6" fill="#e2e8f0" opacity="0.7"/>
+      <line x1="0" y1="22" x2="0" y2="72" stroke="#ffffff" stroke-width="4"/>
+      <path d="M -46 -18 L 46 -18 C 46 14, 24 24, 0 24 C -24 24, -46 14, -46 -18 Z" fill="#06b6d4" fill-opacity="0.16" stroke="#ffffff" stroke-width="2.5"/>
+      <path d="M -41 -6 L 41 -6 C 38 12, 20 20, 0 20 C -20 20, -38 12, -41 -6 Z" fill="url(#liquid_gold_100)"/>
+    </g>
+  </g>
+
+  <!-- Tier 2 (2 Coupe Glasses) -->
+  <g>
+    <g transform="translate(335, 320)">
+      <ellipse cx="0" cy="72" rx="28" ry="6" fill="#e2e8f0" opacity="0.7"/>
+      <line x1="0" y1="22" x2="0" y2="72" stroke="#ffffff" stroke-width="4"/>
+      <path d="M -46 -18 L 46 -18 C 46 14, 24 24, 0 24 C -24 24, -46 14, -46 -18 Z" fill="#06b6d4" fill-opacity="0.16" stroke="#ffffff" stroke-width="2.5"/>
+      <path d="M -41 -6 L 41 -6 C 38 12, 20 20, 0 20 C -20 20, -38 12, -41 -6 Z" fill="url(#liquid_gold_100)"/>
+    </g>
+    <g transform="translate(465, 320)">
+      <ellipse cx="0" cy="72" rx="28" ry="6" fill="#e2e8f0" opacity="0.7"/>
+      <line x1="0" y1="22" x2="0" y2="72" stroke="#ffffff" stroke-width="4"/>
+      <path d="M -46 -18 L 46 -18 C 46 14, 24 24, 0 24 C -24 24, -46 14, -46 -18 Z" fill="#06b6d4" fill-opacity="0.16" stroke="#ffffff" stroke-width="2.5"/>
+      <path d="M -41 -6 L 41 -6 C 38 12, 20 20, 0 20 C -20 20, -38 12, -41 -6 Z" fill="url(#liquid_gold_100)"/>
+    </g>
+  </g>
+
+  <!-- Tier 1 (Apex Coupe Glass & Pouring Stream) -->
+  <g transform="translate(400, 195)">
+    <ellipse cx="0" cy="72" rx="28" ry="6" fill="#e2e8f0" opacity="0.7"/>
+    <line x1="0" y1="22" x2="0" y2="72" stroke="#ffffff" stroke-width="4"/>
+    <path d="M -48 -18 L 48 -18 C 48 14, 24 24, 0 24 C -24 24, -48 14, -48 -18 Z" fill="#06b6d4" fill-opacity="0.18" stroke="#ffffff" stroke-width="3"/>
+    <path d="M -43 -8 L 43 -8 C 40 12, 20 20, 0 20 C -20 20, -40 12, -43 -8 Z" fill="url(#liquid_gold_100)" filter="url(#glow_100)"/>
+  </g>
+
+  <!-- Tilted Champagne Bottle Pouring Into Apex Glass -->
+  <g transform="translate(525, 110) rotate(-132)">
+    <rect x="-24" y="-60" width="48" height="90" rx="14" fill="#0f766e" stroke="#fbbf24" stroke-width="2.5"/>
+    <polygon points="-24,-60 24,-60 12,-115 -12,-115" fill="#0f766e" stroke="#fbbf24" stroke-width="2"/>
+    <rect x="-12" y="-130" width="24" height="18" fill="#fbbf24"/>
+    <rect x="-18" y="-32" width="36" height="32" rx="3" fill="#fbbf24"/>
+  </g>
+  <path d="M 426 168 Q 405 175, 400 185" fill="none" stroke="#fef08a" stroke-width="6" stroke-linecap="round" filter="url(#glow_100)"/>
+</svg>

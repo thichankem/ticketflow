@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Festival Sound Engineer 64-Channel Audio Mixing Console">
+  <defs>
+    <linearGradient id="bg013" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#021b1a"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#050814"/>
+    </linearGradient>
+    <radialGradient id="consoleGlow013" cx="50%" cy="55%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.3"/>
+      <stop offset="55%" stop-color="#14b8a6" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#021b1a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="deskSurface013" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <filter id="glow013" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg013)"/>
+  <rect width="800" height="800" rx="28" fill="url(#consoleGlow013)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.35"/>
+
+  <!-- Distant Festival Stage & Laser Haze Above Console -->
+  <g id="distantStage013" opacity="0.65">
+    <rect x="90" y="90" width="620" height="190" rx="12" fill="#090514" stroke="#312e81" stroke-width="2"/>
+    <polygon points="200,100 120,270 280,270" fill="#06b6d4" opacity="0.16"/>
+    <polygon points="400,100 310,270 490,270" fill="#f43f5e" opacity="0.16"/>
+    <polygon points="600,100 520,270 680,270" fill="#14b8a6" opacity="0.16"/>
+    <line x1="120" y1="255" x2="680" y2="255" stroke="#06b6d4" stroke-width="2" opacity="0.5"/>
+  </g>
+
+  <!-- Dual Digital Meter Bridge Screens -->
+  <g id="meterScreens013">
+    <!-- Left Screen (RTA Spectrum) -->
+    <rect x="135" y="215" width="235" height="115" rx="8" fill="#020617" stroke="#06b6d4" stroke-width="2.5"/>
+    <g fill="#06b6d4" opacity="0.9">
+      <rect x="152" y="275" width="12" height="40" rx="2"/>
+      <rect x="172" y="255" width="12" height="60" rx="2"/>
+      <rect x="192" y="240" width="12" height="75" rx="2" fill="#14b8a6"/>
+      <rect x="212" y="260" width="12" height="55" rx="2" fill="#14b8a6"/>
+      <rect x="232" y="232" width="12" height="83" rx="2" fill="#fbbf24"/>
+      <rect x="252" y="248" width="12" height="67" rx="2" fill="#fbbf24"/>
+      <rect x="272" y="228" width="12" height="87" rx="2" fill="#f43f5e"/>
+      <rect x="292" y="252" width="12" height="63" rx="2"/>
+      <rect x="312" y="268" width="12" height="47" rx="2"/>
+      <rect x="332" y="282" width="12" height="33" rx="2"/>
+    </g>
+
+    <!-- Right Screen (Channel Routing Matrix & Waveforms) -->
+    <rect x="430" y="215" width="235" height="115" rx="8" fill="#020617" stroke="#14b8a6" stroke-width="2.5"/>
+    <path d="M 445 270 Q 475 230 505 270 T 565 270 T 625 270 T 652 270" fill="none" stroke="#14b8a6" stroke-width="3" filter="url(#glow013)"/>
+    <path d="M 445 292 Q 475 315 505 292 T 565 292 T 625 292 T 652 292" fill="none" stroke="#f43f5e" stroke-width="2"/>
+    <text x="448" y="238" fill="#06b6d4" font-family="monospace" font-size="13" font-weight="bold">CH 01-64 LIVE</text>
+  </g>
+
+  <!-- 64-Channel Mixing Console Chassis (Isometric Perspective) -->
+  <g id="mixingConsole013">
+    <polygon points="85,330 715,330 765,705 35,705" fill="url(#deskSurface013)" stroke="#334155" stroke-width="3"/>
+    <!-- Padded Armrest Bar -->
+    <rect x="35" y="690" width="730" height="28" rx="10" fill="#090514" stroke="#475569" stroke-width="2"/>
+
+    <!-- Upper Channel Strip EQ Knobs Bank (3 rows x 16 visible banks representing 64 ch) -->
+    <g id="knobMatrix013">
+      <!-- Row 1 (Gain - Cyan) -->
+      <g fill="#0f172a" stroke="#06b6d4" stroke-width="1.8">
+        <circle cx="120" cy="360" r="6"/><circle cx="156" cy="360" r="6"/><circle cx="192" cy="360" r="6"/><circle cx="228" cy="360" r="6"/>
+        <circle cx="264" cy="360" r="6"/><circle cx="300" cy="360" r="6"/><circle cx="336" cy="360" r="6"/><circle cx="372" cy="360" r="6"/>
+        <circle cx="428" cy="360" r="6"/><circle cx="464" cy="360" r="6"/><circle cx="500" cy="360" r="6"/><circle cx="536" cy="360" r="6"/>
+        <circle cx="572" cy="360" r="6"/><circle cx="608" cy="360" r="6"/><circle cx="644" cy="360" r="6"/><circle cx="680" cy="360" r="6"/>
+      </g>
+      <!-- Row 2 (EQ - Amber) -->
+      <g fill="#0f172a" stroke="#fbbf24" stroke-width="1.8">
+        <circle cx="116" cy="392" r="6"/><circle cx="153" cy="392" r="6"/><circle cx="190" cy="392" r="6"/><circle cx="227" cy="392" r="6"/>
+        <circle cx="264" cy="392" r="6"/><circle cx="301" cy="392" r="6"/><circle cx="338" cy="392" r="6"/><circle cx="375" cy="392" r="6"/>
+        <circle cx="425" cy="392" r="6"/><circle cx="462" cy="392" r="6"/><circle cx="499" cy="392" r="6"/><circle cx="536" cy="392" r="6"/>
+        <circle cx="573" cy="392" r="6"/><circle cx="610" cy="392" r="6"/><circle cx="647" cy="392" r="6"/><circle cx="684" cy="392" r="6"/>
+      </g>
+      <!-- Row 3 (Aux / Mute Buttons - Rose/Teal) -->
+      <g>
+        <rect x="108" y="418" width="12" height="10" rx="2" fill="#f43f5e" filter="url(#glow013)"/>
+        <rect x="146" y="418" width="12" height="10" rx="2" fill="#14b8a6"/>
+        <rect x="184" y="418" width="12" height="10" rx="2" fill="#14b8a6"/>
+        <rect x="222" y="418" width="12" height="10" rx="2" fill="#f43f5e" filter="url(#glow013)"/>
+        <rect x="260" y="418" width="12" height="10" rx="2" fill="#14b8a6"/>
+        <rect x="298" y="418" width="12" height="10" rx="2" fill="#14b8a6"/>
+        <rect x="336" y="418" width="12" height="10" rx="2" fill="#fbbf24"/>
+        <rect x="374" y="418" width="12" height="10" rx="2" fill="#14b8a6"/>
+        <rect x="420" y="418" width="12" height="10" rx="2" fill="#14b8a6"/>
+        <rect x="458" y="418" width="12" height="10" rx="2" fill="#f43f5e" filter="url(#glow013)"/>
+        <rect x="496" y="418" width="12" height="10" rx="2" fill="#14b8a6"/>
+        <rect x="534" y="418" width="12" height="10" rx="2" fill="#14b8a6"/>
+        <rect x="572" y="418" width="12" height="10" rx="2" fill="#fbbf24"/>
+        <rect x="610" y="418" width="12" height="10" rx="2" fill="#14b8a6"/>
+        <rect x="648" y="418" width="12" height="10" rx="2" fill="#f43f5e" filter="url(#glow013)"/>
+        <rect x="686" y="418" width="12" height="10" rx="2" fill="#14b8a6"/>
+      </g>
+    </g>
+
+    <!-- Motorized Fader Tracks & Fader Caps -->
+    <g id="faderBank013">
+      <!-- Fader Slots -->
+      <g stroke="#020617" stroke-width="5" stroke-linecap="round">
+        <line x1="108" y1="470" x2="92" y2="660"/>
+        <line x1="146" y1="470" x2="132" y2="660"/>
+        <line x1="184" y1="470" x2="172" y2="660"/>
+        <line x1="222" y1="470" x2="212" y2="660"/>
+        <line x1="260" y1="470" x2="252" y2="660"/>
+        <line x1="298" y1="470" x2="292" y2="660"/>
+        <line x1="336" y1="470" x2="332" y2="660"/>
+        <line x1="374" y1="470" x2="372" y2="660"/>
+        <!-- Master Bus Center Divider -->
+        <line x1="418" y1="470" x2="418" y2="660"/>
+        <line x1="456" y1="470" x2="458" y2="660"/>
+        <line x1="494" y1="470" x2="498" y2="660"/>
+        <line x1="532" y1="470" x2="538" y2="660"/>
+        <line x1="570" y1="470" x2="578" y2="660"/>
+        <line x1="608" y1="470" x2="618" y2="660"/>
+        <line x1="646" y1="470" x2="658" y2="660"/>
+        <line x1="684" y1="470" x2="698" y2="660"/>
+      </g>
+
+      <!-- Glowing Fader Caps -->
+      <rect x="88" y="545" width="24" height="14" rx="2" fill="#e2e8f0" stroke="#06b6d4" stroke-width="2"/>
+      <rect x="128" y="510" width="24" height="14" rx="2" fill="#e2e8f0" stroke="#06b6d4" stroke-width="2"/>
+      <rect x="168" y="495" width="24" height="14" rx="2" fill="#e2e8f0" stroke="#06b6d4" stroke-width="2"/>
+      <rect x="208" y="560" width="24" height="14" rx="2" fill="#e2e8f0" stroke="#06b6d4" stroke-width="2"/>
+      <rect x="248" y="520" width="24" height="14" rx="2" fill="#e2e8f0" stroke="#14b8a6" stroke-width="2"/>
+      <rect x="288" y="485" width="24" height="14" rx="2" fill="#e2e8f0" stroke="#14b8a6" stroke-width="2"/>
+      <rect x="328" y="535" width="24" height="14" rx="2" fill="#e2e8f0" stroke="#14b8a6" stroke-width="2"/>
+      <rect x="368" y="505" width="24" height="14" rx="2" fill="#fbbf24" stroke="#ffffff" stroke-width="1.5"/>
+
+      <!-- Master Stereo Faders -->
+      <rect x="406" y="490" width="24" height="16" rx="2" fill="#f43f5e" stroke="#ffffff" stroke-width="2" filter="url(#glow013)"/>
+      <rect x="445" y="490" width="24" height="16" rx="2" fill="#f43f5e" stroke="#ffffff" stroke-width="2" filter="url(#glow013)"/>
+
+      <rect x="484" y="540" width="24" height="14" rx="2" fill="#e2e8f0" stroke="#14b8a6" stroke-width="2"/>
+      <rect x="523" y="570" width="24" height="14" rx="2" fill="#e2e8f0" stroke="#14b8a6" stroke-width="2"/>
+      <rect x="562" y="515" width="24" height="14" rx="2" fill="#e2e8f0" stroke="#06b6d4" stroke-width="2"/>
+      <rect x="601" y="498" width="24" height="14" rx="2" fill="#e2e8f0" stroke="#06b6d4" stroke-width="2"/>
+      <rect x="640" y="555" width="24" height="14" rx="2" fill="#e2e8f0" stroke="#06b6d4" stroke-width="2"/>
+      <rect x="679" y="530" width="24" height="14" rx="2" fill="#fbbf24" stroke="#ffffff" stroke-width="1.5"/>
+    </g>
+
+    <!-- LED VU Level Bars Center -->
+    <g id="vuMeters013">
+      <rect x="394" y="348" width="8" height="105" rx="2" fill="#020617"/>
+      <rect x="394" y="385" width="8" height="68" rx="2" fill="#14b8a6"/>
+      <rect x="394" y="368" width="8" height="17" rx="1" fill="#fbbf24"/>
+      <rect x="394" y="355" width="8" height="12" rx="1" fill="#f43f5e"/>
+
+      <rect x="406" y="348" width="8" height="105" rx="2" fill="#020617"/>
+      <rect x="406" y="380" width="8" height="73" rx="2" fill="#14b8a6"/>
+      <rect x="406" y="365" width="8" height="15" rx="1" fill="#fbbf24"/>
+      <rect x="406" y="352" width="8" height="12" rx="1" fill="#f43f5e"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-197" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="50%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    <radialGradient id="glow-197" cx="72%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.32" />
+      <stop offset="60%" stop-color="#94a3b8" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="lens-197" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#ea580c" />
+    </linearGradient>
+    <filter id="shadow-197" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.7" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bg-197)" />
+  <rect width="1200" height="675" fill="url(#glow-197)" />
+
+  <!-- Photojournalism Camera Viewfinder & Shutter Blades Artwork (Right) -->
+  <g transform="translate(660, 45)" filter="url(#shadow-197)">
+    <!-- Viewfinder Brackets -->
+    <g stroke="#f59e0b" stroke-width="3" fill="none">
+      <!-- Top-Left Bracket -->
+      <path d="M 40,80 L 40,40 L 80,40" />
+      <!-- Top-Right Bracket -->
+      <path d="M 380,40 L 420,40 L 420,80" />
+      <!-- Bottom-Left Bracket -->
+      <path d="M 40,380 L 40,420 L 80,420" />
+      <!-- Bottom-Right Bracket -->
+      <path d="M 380,420 L 420,420 L 420,380" />
+
+      <!-- Center Crosshairs -->
+      <line x1="210" y1="230" x2="250" y2="230" stroke-width="2" />
+      <line x1="230" y1="210" x2="230" y2="250" stroke-width="2" />
+    </g>
+
+    <!-- Mechanical Shutter Diaphragm / Iris Blades -->
+    <g transform="translate(130, 130)">
+      <circle cx="100" cy="100" r="90" fill="#0f172a" stroke="url(#lens-197)" stroke-width="3.5" />
+      <circle cx="100" cy="100" r="45" fill="#020617" stroke="#94a3b8" stroke-width="1.5" />
+
+      <!-- Shutter Blades Lines -->
+      <g stroke="#fde047" stroke-width="2" opacity="0.6">
+        <line x1="100" y1="10" x2="160" y2="60" />
+        <line x1="190" y1="100" x2="140" y2="160" />
+        <line x1="100" y1="190" x2="40" y2="140" />
+        <line x1="10" y1="100" x2="60" y2="40" />
+      </g>
+    </g>
+
+    <!-- Exposure Telemetry Display -->
+    <g fill="#94a3b8" font-family="system-ui, monospace" font-size="12" font-weight="700">
+      <text x="60" y="70">1/1000s</text>
+      <text x="140" y="70">f/2.8</text>
+      <text x="210" y="70">ISO 800</text>
+      <text x="360" y="70" fill="#ef4444">● REC</text>
+    </g>
+  </g>
+
+  <!-- Editorial Info & Headline Block (Left) -->
+  <g transform="translate(80, 80)">
+    <!-- Badge -->
+    <g>
+      <rect width="210" height="36" rx="18" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" />
+      <circle cx="22" cy="18" r="5" fill="#f59e0b" />
+      <text x="36" y="23" fill="#fef3c7" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2">PHOTOJOURNALISM</text>
+    </g>
+
+    <!-- Sub-tag -->
+    <text x="0" y="80" fill="#f59e0b" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" letter-spacing="3">WORLD PRESS PHOTO EXPO</text>
+
+    <!-- Headline -->
+    <text x="0" y="150" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" filter="url(#shadow-197)">
+      <tspan x="0" dy="0">World Press Photo</tspan>
+      <tspan x="0" dy="54">Exhibition Celebrates</tspan>
+      <tspan x="0" dy="54" fill="url(#lens-197)">Human Resilience</tspan>
+    </text>
+
+    <!-- Synopsis -->
+    <text x="0" y="340" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="400">
+      <tspan x="0" dy="0">Amsterdam's historic De Nieuwe Kerk reveals breathtaking</tspan>
+      <tspan x="0" dy="28">unfiltered visual chronicles from over 80 international photographers.</tspan>
+    </text>
+
+    <!-- Footer Metadata -->
+    <g transform="translate(0, 420)">
+      <line x1="0" y1="0" x2="480" y2="0" stroke="#334155" stroke-width="1" opacity="0.6" />
+      <circle cx="10" cy="30" r="4" fill="#f59e0b" />
+      <text x="24" y="34" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1">4 MIN READ • PHOTOJOURNALISM REVIEW</text>
+    </g>
+  </g>
+</svg>

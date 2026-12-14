@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="n085-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c18" />
+      <stop offset="50%" stop-color="#141c38" />
+      <stop offset="100%" stop-color="#2a1205" />
+    </linearGradient>
+    <linearGradient id="n085-orange" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ea580c" />
+      <stop offset="50%" stop-color="#f97316" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+    <linearGradient id="n085-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#n085-bg)" />
+
+  <!-- Hardwood Court Floor Vector Perspective -->
+  <g opacity="0.2" stroke="#f59e0b" stroke-width="2" fill="none">
+    <!-- Key / Paint area -->
+    <polygon points="680,240 1140,240 1180,640 580,640" />
+    <circle cx="880" cy="640" r="150" />
+    <line x1="880" y1="240" x2="880" y2="440" />
+    <ellipse cx="880" cy="440" rx="90" ry="40" />
+  </g>
+
+  <!-- Stylized Backboard, Rim & Basketball Vector -->
+  <g transform="translate(860, 140)" opacity="0.85">
+    <!-- Backboard -->
+    <rect x="60" y="40" width="220" height="150" rx="8" fill="none" stroke="#ffffff" stroke-width="5" />
+    <rect x="120" y="90" width="100" height="75" fill="none" stroke="#f97316" stroke-width="4" />
+    <!-- Rim -->
+    <ellipse cx="170" cy="165" rx="50" ry="12" fill="none" stroke="#ea580c" stroke-width="6" />
+    <!-- Net lines -->
+    <path d="M 125 165 L 140 220 L 170 240 L 200 220 L 215 165" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.7" />
+    <path d="M 140 165 L 155 220 L 185 220 L 200 165" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.7" />
+    <!-- Basketball Silhouette -->
+    <circle cx="170" cy="95" r="45" fill="url(#n085-orange)" />
+    <path d="M 125 95 Q 170 85 215 95" fill="none" stroke="#000000" stroke-width="3" opacity="0.6" />
+    <path d="M 170 50 Q 155 95 170 140" fill="none" stroke="#000000" stroke-width="3" opacity="0.6" />
+    <path d="M 140 60 Q 175 95 140 130" fill="none" stroke="#000000" stroke-width="2.5" opacity="0.6" />
+    <path d="M 200 60 Q 165 95 200 130" fill="none" stroke="#000000" stroke-width="2.5" opacity="0.6" />
+  </g>
+
+  <!-- Category & Status Badge -->
+  <g transform="translate(80, 75)">
+    <rect width="210" height="36" rx="18" fill="#ea580c" fill-opacity="0.2" stroke="#ea580c" stroke-width="1.5" />
+    <circle cx="20" cy="18" r="5" fill="#f97316" />
+    <text x="115" y="23" fill="#fdba74" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" letter-spacing="1.5" text-anchor="middle">CONTINENTAL BASKETBALL</text>
+  </g>
+
+  <g transform="translate(305, 75)">
+    <rect width="150" height="36" rx="18" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.2" />
+    <text x="75" y="23" fill="#93c5fd" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" text-anchor="middle">CHAMPIONS CUP</text>
+  </g>
+
+  <!-- Headline -->
+  <text x="80" y="195" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="900" letter-spacing="-0.5">
+    Euro Basketball Final Four
+  </text>
+  <text x="80" y="255" fill="url(#n085-orange)" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800">
+    Title Clashes at Uber Arena
+  </text>
+
+  <!-- Lead Paragraph -->
+  <text x="80" y="320" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400">
+    Four powerhouse franchises arrive in Berlin for a weekend of buzzer-beaters and rim-rattling dunks.
+  </text>
+  <text x="80" y="355" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400">
+    MVP award announcements and lower-bowl VIP court packages now officially open.
+  </text>
+
+  <!-- Matchup Card -->
+  <g transform="translate(80, 415)">
+    <rect width="700" height="135" rx="16" fill="#0d1424" fill-opacity="0.85" stroke="#1f2c4c" stroke-width="1.5" />
+
+    <g transform="translate(40, 45)">
+      <text x="0" y="0" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">BERLIN ALBATROSS</text>
+      <text x="0" y="24" fill="#fbbf24" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">HOST CITY SEED</text>
+    </g>
+
+    <circle cx="280" cy="52" r="22" fill="#1b253e" stroke="#f97316" stroke-width="1.5" />
+    <text x="280" y="58" fill="#f97316" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="900" text-anchor="middle">VS</text>
+
+    <g transform="translate(340, 45)">
+      <text x="0" y="0" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">ATHENS PANTHERS</text>
+      <text x="0" y="24" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">DEFENDING CHAMPION</text>
+    </g>
+
+    <line x1="530" y1="20" x2="530" y2="115" stroke="#1f2c4c" stroke-width="1.5" />
+    <g transform="translate(555, 48)">
+      <text x="0" y="0" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800">FRI-SUN, MAY 22-24</text>
+      <text x="0" y="22" fill="#fbbf24" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">BERLIN UBER ARENA</text>
+      <text x="0" y="44" fill="#4ade80" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">FINAL FOUR PASSES</text>
+    </g>
+  </g>
+
+  <!-- TicketFlow Brand Bottom Bar -->
+  <g transform="translate(80, 605)">
+    <rect width="180" height="34" rx="8" fill="#f97316" />
+    <text x="90" y="22" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="1" text-anchor="middle">GET ARENA SEATS</text>
+  </g>
+
+  <text x="1120" y="626" fill="#f59e0b" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1.5" text-anchor="end">
+    TICKETFLOW BASKETBALL #085
+  </text>
+</svg>

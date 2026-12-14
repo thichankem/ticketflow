@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="International Kite Festival Sky Filled with Giant Delta Kites">
+  <defs>
+    <linearGradient id="sky_132" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <filter id="glow_132" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" rx="28" fill="url(#sky_132)"/>
+  <rect x="4" y="4" width="792" height="792" rx="25" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Sweeping Wind Ribbons & Horizon -->
+  <g fill="none" stroke="#06b6d4" stroke-width="2" opacity="0.22" stroke-linecap="round">
+    <path d="M 40 165 Q 240 115 480 185 T 760 140"/>
+    <path d="M 70 390 Q 310 340 540 410 T 750 375"/>
+  </g>
+  <path d="M 0 675 Q 250 635 520 675 Q 680 695 800 660 L 800 800 L 0 800 Z" fill="#021b1a"/>
+  <path d="M 0 715 Q 360 685 800 720 L 800 800 L 0 800 Z" fill="#090d16"/>
+
+  <!-- Distant Small Delta Kite (Upper Left) -->
+  <g transform="translate(170, 195) rotate(-18)">
+    <path d="M 20 80 Q 45 140 15 210 Q -15 265 15 310" fill="none" stroke="#14b8a6" stroke-width="3" stroke-dasharray="10 6"/>
+    <polygon points="0,-70 -75,45 0,25" fill="#14b8a6" stroke="#ffffff" stroke-width="1.5"/>
+    <polygon points="0,-70 75,45 0,25" fill="#06b6d4" stroke="#ffffff" stroke-width="1.5"/>
+    <line x1="0" y1="-70" x2="0" y2="25" stroke="#ffffff" stroke-width="2"/>
+  </g>
+
+  <!-- Right Giant Amber & Coral Delta Kite -->
+  <g transform="translate(610, 255) rotate(16)">
+    <!-- Flowing Dual Tails -->
+    <path d="M -25 55 Q -55 150 -10 230 Q 25 290 -20 350" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 25 55 Q 65 145 15 235 Q -25 295 20 355" fill="none" stroke="#f43f5e" stroke-width="5" stroke-linecap="round"/>
+    <!-- Delta Wings -->
+    <polygon points="0,-105 -115,60 0,32" fill="#f43f5e" stroke="#ffffff" stroke-width="2"/>
+    <polygon points="0,-105 115,60 0,32" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/>
+    <polygon points="0,-55 -65,45 0,32" fill="#0f172a" opacity="0.45"/>
+    <polygon points="0,-55 65,45 0,32" fill="#0f172a" opacity="0.35"/>
+    <line x1="0" y1="-105" x2="0" y2="32" stroke="#ffffff" stroke-width="3"/>
+    <line x1="-68" y1="-2" x2="68" y2="-2" stroke="#ffffff" stroke-width="2.5"/>
+  </g>
+
+  <!-- Hero Foreground Giant Neon Delta Kite (Center) -->
+  <g transform="translate(385, 310) rotate(-10)">
+    <!-- Long Flowing Ribbon Streamers -->
+    <path d="M 0 60 C -45 160, 45 240, -15 350" fill="none" stroke="#06b6d4" stroke-width="8" stroke-linecap="round" filter="url(#glow_132)"/>
+    <path d="M -65 78 C -105 165, -35 245, -80 340" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 65 78 C 105 165, 35 245, 80 340" fill="none" stroke="#f43f5e" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Wing Panels -->
+    <polygon points="0,-145 -165,85 0,48" fill="#06b6d4" stroke="#ffffff" stroke-width="3" filter="url(#glow_132)"/>
+    <polygon points="0,-145 165,85 0,48" fill="#14b8a6" stroke="#ffffff" stroke-width="3" filter="url(#glow_132)"/>
+    <!-- Inner Geometric Color Stripes -->
+    <polygon points="0,-145 -85,66 0,48" fill="#0f172a" opacity="0.5"/>
+    <polygon points="0,-145 85,66 0,48" fill="#fbbf24" opacity="0.85"/>
+    <polygon points="0,-82 -48,55 0,48 48,55" fill="#f43f5e" stroke="#ffffff" stroke-width="1.5"/>
+    <!-- Central Keel & Carbon Spars -->
+    <line x1="0" y1="-145" x2="0" y2="48" stroke="#ffffff" stroke-width="4"/>
+    <line x1="-102" y1="0" x2="102" y2="0" stroke="#ffffff" stroke-width="3"/>
+    <!-- Kite String Leading to Ground -->
+    <path d="M 0 15 Q -55 210 -145 415" fill="none" stroke="#e2e8f0" stroke-width="1.8" stroke-dasharray="4 4"/>
+  </g>
+
+  <!-- Ground Kite Flyer Silhouette & Spool -->
+  <g transform="translate(225, 695)" fill="#020617" stroke="#06b6d4" stroke-width="1.5">
+    <circle cx="0" cy="-42" r="12"/>
+    <path d="M -14 -26 L 14 -26 L 18 28 L -18 28 Z"/>
+    <circle cx="24" cy="-12" r="9" fill="#fbbf24" stroke="#ffffff"/>
+  </g>
+</svg>

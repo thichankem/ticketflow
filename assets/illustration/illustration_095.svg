@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Colorful Street Taco Stand with Cilantro, Lime, and Salsas">
+  <defs>
+    <linearGradient id="bg_095" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="taco_shell_095" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="60%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <filter id="glow_095" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fiesta Night Market Backdrop -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_095)"/>
+
+  <!-- Festive Papel Picado Banners -->
+  <path d="M 40 95 Q 400 155, 760 95" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+  <g>
+    <polygon points="105,106 165,114 135,165" fill="#f43f5e"/>
+    <polygon points="195,118 255,122 225,174" fill="#fbbf24"/>
+    <polygon points="285,124 345,126 315,178" fill="#06b6d4"/>
+    <polygon points="375,126 435,126 405,178" fill="#14b8a6"/>
+    <polygon points="465,124 525,122 495,174" fill="#f43f5e"/>
+    <polygon points="555,118 615,114 585,166" fill="#fbbf24"/>
+    <polygon points="645,110 705,104 675,158" fill="#06b6d4"/>
+  </g>
+
+  <!-- Taco Stand Frame & Striped Awning -->
+  <rect x="135" y="255" width="16" height="390" fill="#06b6d4"/>
+  <rect x="649" y="255" width="16" height="390" fill="#06b6d4"/>
+  <polygon points="105,210 695,210 725,275 75,275" fill="#f43f5e" stroke="#ffffff" stroke-width="2"/>
+  <polygon points="175,210 245,210 245,275 160,275" fill="#fbbf24"/>
+  <polygon points="325,210 395,210 395,275 320,275" fill="#14b8a6"/>
+  <polygon points="475,210 545,210 555,275 480,275" fill="#fbbf24"/>
+  <polygon points="625,210 675,210 695,275 635,275" fill="#14b8a6"/>
+
+  <!-- Neon "TACOS" Sign Hanging Under Canopy -->
+  <rect x="295" y="288" width="210" height="54" rx="10" fill="#0a051b" stroke="#fbbf24" stroke-width="3" filter="url(#glow_095)"/>
+  <text x="400" y="324" font-family="'Arial Black', sans-serif" font-size="28" fill="#06b6d4" text-anchor="middle" letter-spacing="4">TACOS</text>
+
+  <!-- Serving Counter & Base -->
+  <rect x="115" y="515" width="570" height="26" rx="5" fill="#fbbf24"/>
+  <rect x="135" y="541" width="530" height="150" fill="#0f172a" stroke="#14b8a6" stroke-width="3"/>
+  <rect x="165" y="565" width="470" height="102" rx="8" fill="#190a36" stroke="#f43f5e" stroke-width="2"/>
+  <text x="400" y="625" font-family="'Georgia', serif" font-size="24" font-weight="bold" fill="#fbbf24" text-anchor="middle" letter-spacing="3">STREET FIESTA</text>
+
+  <!-- Three Loaded Street Tacos on Tray (Hero Centerpiece on Counter) -->
+  <g transform="translate(400, 475)">
+    <!-- Metal Serving Tray -->
+    <rect x="-155" y="18" width="310" height="22" rx="8" fill="#cbd5e1" stroke="#06b6d4" stroke-width="2"/>
+    <!-- Taco 1 (Left) -->
+    <g transform="translate(-80, 0)">
+      <path d="M -45 20 A 45 48 0 0 1 45 20 Z" fill="url(#taco_shell_095)" stroke="#fef08a" stroke-width="2"/>
+      <circle cx="-18" cy="-18" r="10" fill="#14b8a6"/>
+      <circle cx="8" cy="-22" r="10" fill="#f43f5e"/>
+      <circle cx="24" cy="-12" r="9" fill="#84cc16"/>
+    </g>
+    <!-- Taco 2 (Center) -->
+    <g transform="translate(0, -6)">
+      <path d="M -48 26 A 48 52 0 0 1 48 26 Z" fill="url(#taco_shell_095)" stroke="#fef08a" stroke-width="2"/>
+      <circle cx="-20" cy="-18" r="11" fill="#f43f5e"/>
+      <circle cx="4" cy="-24" r="11" fill="#14b8a6"/>
+      <circle cx="24" cy="-14" r="10" fill="#ffffff"/>
+    </g>
+    <!-- Taco 3 (Right) -->
+    <g transform="translate(80, 0)">
+      <path d="M -45 20 A 45 48 0 0 1 45 20 Z" fill="url(#taco_shell_095)" stroke="#fef08a" stroke-width="2"/>
+      <circle cx="-18" cy="-16" r="10" fill="#84cc16"/>
+      <circle cx="8" cy="-20" r="10" fill="#f43f5e"/>
+      <circle cx="22" cy="-10" r="9" fill="#14b8a6"/>
+    </g>
+  </g>
+
+  <!-- Salsa Verde & Salsa Roja Bowls + Fresh Lime Wedges -->
+  <g transform="translate(185, 495)">
+    <path d="M -32 0 A 32 24 0 0 0 32 0 Z" fill="#0f172a" stroke="#ffffff" stroke-width="2"/>
+    <ellipse cx="0" cy="0" rx="30" ry="7" fill="#f43f5e"/>
+  </g>
+  <g transform="translate(615, 495)">
+    <path d="M -32 0 A 32 24 0 0 0 32 0 Z" fill="#0f172a" stroke="#ffffff" stroke-width="2"/>
+    <ellipse cx="0" cy="0" rx="30" ry="7" fill="#84cc16"/>
+  </g>
+  <!-- Lime Wedge -->
+  <path d="M 555 512 A 22 22 0 0 1 595 512 Z" fill="#84cc16" stroke="#ffffff" stroke-width="2"/>
+</svg>

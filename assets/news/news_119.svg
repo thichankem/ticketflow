@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="n119-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090518" />
+      <stop offset="50%" stop-color="#140c2e" />
+      <stop offset="100%" stop-color="#220b3b" />
+    </linearGradient>
+    <linearGradient id="n119-sc2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="50%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#facc15" />
+    </linearGradient>
+    <linearGradient id="n119-crystal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#n119-bg)" />
+
+  <!-- Sci-Fi Cosmic Orbit Lines & Hexagonal Command Grid -->
+  <g opacity="0.25" stroke="#a855f7" stroke-width="2" fill="none">
+    <ellipse cx="960" cy="300" rx="200" ry="80" stroke-dasharray="14 10" />
+    <ellipse cx="960" cy="300" rx="140" ry="50" stroke="#06b6d4" />
+    <polygon points="960,140 1080,210 1080,350 960,420 840,350 840,210" stroke="#facc15" stroke-width="2.5" />
+    <!-- Warp vector lines -->
+    <line x1="600" y1="200" x2="840" y2="280" stroke-dasharray="6 6" />
+    <line x1="600" y1="420" x2="840" y2="340" stroke-dasharray="6 6" />
+  </g>
+
+  <!-- Protoss Pylon & Mineral Crystal Graphic -->
+  <g transform="translate(880, 160)" opacity="0.85">
+    <!-- Pylon Floating Crystal -->
+    <polygon points="80,20 120,80 80,180 40,80" fill="url(#n119-crystal)" stroke="#bae6fd" stroke-width="4" />
+    <!-- Center energy core -->
+    <polygon points="80,50 100,80 80,130 60,80" fill="#ffffff" opacity="0.7" />
+    
+    <!-- Outer Floating Rings & Pylon Struts -->
+    <path d="M 10 90 Q 80 40 150 90" fill="none" stroke="#facc15" stroke-width="4" />
+    <path d="M 10 120 Q 80 170 150 120" fill="none" stroke="#facc15" stroke-width="4" />
+    <line x1="80" y1="180" x2="80" y2="240" stroke="#06b6d4" stroke-width="6" stroke-linecap="round" />
+
+    <!-- Mineral Clusters base -->
+    <polygon points="30,220 50,190 70,230" fill="#38bdf8" stroke="#bae6fd" stroke-width="2" />
+    <polygon points="90,230 110,185 130,225" fill="#38bdf8" stroke="#bae6fd" stroke-width="2" />
+  </g>
+
+  <!-- Category & Badges -->
+  <g transform="translate(80, 75)">
+    <rect width="180" height="36" rx="6" fill="#06b6d4" fill-opacity="0.25" stroke="#06b6d4" stroke-width="1.5" />
+    <circle cx="20" cy="18" r="5" fill="#06b6d4" />
+    <text x="100" y="23" fill="#a5f3fc" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" letter-spacing="1.5" text-anchor="middle">STARCRAFT II ESPORTS</text>
+  </g>
+
+  <g transform="translate(275, 75)">
+    <rect width="170" height="36" rx="6" fill="#facc15" fill-opacity="0.2" stroke="#facc15" stroke-width="1.2" />
+    <text x="85" y="23" fill="#fef08a" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" text-anchor="middle">GALACTIC FINALS</text>
+  </g>
+
+  <!-- Headline -->
+  <text x="80" y="195" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="900" letter-spacing="-0.5">
+    StarCraft II World Championship
+  </text>
+  <text x="80" y="255" fill="url(#n119-sc2)" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800">
+    Spodek Arena Finals in Katowice
+  </text>
+
+  <!-- Lead Paragraph -->
+  <text x="80" y="320" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400">
+    Sixteen legendary Terran, Protoss, and Zerg tacticians clash in the cathedral of global real-time strategy.
+  </text>
+  <text x="80" y="355" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400">
+    Best-of-seven grand finals schedule, replay packs, and Spodek arena spectator tickets live.
+  </text>
+
+  <!-- Matchup Card -->
+  <g transform="translate(80, 415)">
+    <rect width="700" height="135" rx="12" fill="#120c24" fill-opacity="0.9" stroke="#2b1a52" stroke-width="1.5" />
+
+    <g transform="translate(40, 45)">
+      <text x="0" y="0" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="900">MARU (TERRAN)</text>
+      <text x="0" y="24" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">GSL LEGEND • 5-TIME CHAMP</text>
+    </g>
+
+    <circle cx="280" cy="52" r="22" fill="#1d1238" stroke="#06b6d4" stroke-width="2" />
+    <text x="280" y="58" fill="#facc15" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="900" text-anchor="middle">VS</text>
+
+    <g transform="translate(340, 45)">
+      <text x="0" y="0" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="900">SERRAL (ZERG)</text>
+      <text x="0" y="24" fill="#a855f7" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">REIGNING WORLD CHAMPION</text>
+    </g>
+
+    <line x1="530" y1="20" x2="530" y2="115" stroke="#2b1a52" stroke-width="1.5" />
+    <g transform="translate(555, 48)">
+      <text x="0" y="0" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800">SUN, MAR 1, 2026</text>
+      <text x="0" y="22" fill="#06b6d4" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">SPODEK ARENA, KATOWICE</text>
+      <text x="0" y="44" fill="#4ade80" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">ARENA SEATS CONFIRMED</text>
+    </g>
+  </g>
+
+  <!-- TicketFlow Brand Bottom Bar -->
+  <g transform="translate(80, 605)">
+    <rect width="180" height="34" rx="6" fill="#06b6d4" />
+    <text x="90" y="22" fill="#090518" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="1" text-anchor="middle">SPODEK PASSES</text>
+  </g>
+
+  <text x="1120" y="626" fill="#06b6d4" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1.5" text-anchor="end">
+    TICKETFLOW STARCRAFT #119
+  </text>
+</svg>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Illuminated Giant Ferris Wheel against Twilight Sky">
+  <defs>
+    <linearGradient id="sky_121" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="85%" stop-color="#4c0519" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="wheel_glow_121" cx="50%" cy="42%" r="45%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#f43f5e" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow_121" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" rx="28" fill="url(#sky_121)"/>
+  <rect width="800" height="800" rx="28" fill="url(#wheel_glow_121)"/>
+  <rect x="4" y="4" width="792" height="792" rx="25" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Twilight Stars & Crescent Moon -->
+  <g fill="#ffffff" opacity="0.75">
+    <circle cx="95" cy="95" r="2"/>
+    <circle cx="165" cy="145" r="1.5"/>
+    <circle cx="245" cy="75" r="2.5"/>
+    <circle cx="585" cy="85" r="2"/>
+    <circle cx="675" cy="140" r="2.5"/>
+    <circle cx="725" cy="210" r="1.5"/>
+    <circle cx="115" cy="240" r="2"/>
+  </g>
+  <path d="M 655 100 A 26 26 0 1 0 688 134 A 20 20 0 1 1 655 100 Z" fill="#fbbf24" opacity="0.85"/>
+
+  <!-- Distant Fairground Skyline & Carnival Lights -->
+  <path d="M 0 660 L 70 610 L 140 660 L 210 620 L 280 660 L 520 660 L 600 615 L 680 660 L 750 625 L 800 660 L 800 800 L 0 800 Z" fill="#090d16"/>
+  <rect x="0" y="660" width="800" height="140" fill="#040812"/>
+  <line x1="0" y1="660" x2="800" y2="660" stroke="#14b8a6" stroke-width="2" opacity="0.5"/>
+
+  <!-- Steel A-Frame Support Legs -->
+  <polygon points="400,340 235,685 265,685 400,375" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <polygon points="400,340 565,685 535,685 400,375" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <rect x="215" y="680" width="370" height="24" rx="6" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+
+  <!-- Ferris Wheel Spokes & Neon Rings -->
+  <g transform="translate(400, 340)">
+    <!-- Outer Rim & Inner Neon Rings -->
+    <circle cx="0" cy="0" r="245" fill="none" stroke="#06b6d4" stroke-width="6" filter="url(#glow_121)"/>
+    <circle cx="0" cy="0" r="228" fill="none" stroke="#f43f5e" stroke-width="3"/>
+    <circle cx="0" cy="0" r="165" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="10 8"/>
+    <circle cx="0" cy="0" r="90" fill="none" stroke="#14b8a6" stroke-width="2"/>
+
+    <!-- 12 Radial Illuminated Spokes -->
+    <g stroke="#38bdf8" stroke-width="2" opacity="0.75">
+      <line x1="0" y1="-245" x2="0" y2="245"/>
+      <line x1="-245" y1="0" x2="245" y2="0"/>
+      <line x1="-122" y1="-212" x2="122" y2="212"/>
+      <line x1="122" y1="-212" x2="-122" y2="212"/>
+      <line x1="-212" y1="-122" x2="212" y2="122"/>
+      <line x1="212" y1="-122" x2="-212" y2="122"/>
+    </g>
+
+    <!-- 12 Passenger Gondolas Hanging Upright -->
+    <g>
+      <g transform="translate(0, -245)"><line x1="0" y1="0" x2="0" y2="12" stroke="#cbd5e1" stroke-width="2"/><rect x="-16" y="12" width="32" height="24" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/><rect x="-10" y="16" width="20" height="8" rx="2" fill="#fbbf24"/></g>
+      <g transform="translate(122, -212)"><line x1="0" y1="0" x2="0" y2="12" stroke="#cbd5e1" stroke-width="2"/><rect x="-16" y="12" width="32" height="24" rx="6" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/><rect x="-10" y="16" width="20" height="8" rx="2" fill="#06b6d4"/></g>
+      <g transform="translate(212, -122)"><line x1="0" y1="0" x2="0" y2="12" stroke="#cbd5e1" stroke-width="2"/><rect x="-16" y="12" width="32" height="24" rx="6" fill="#0f172a" stroke="#f43f5e" stroke-width="2"/><rect x="-10" y="16" width="20" height="8" rx="2" fill="#f43f5e"/></g>
+      <g transform="translate(245, 0)"><line x1="0" y1="0" x2="0" y2="12" stroke="#cbd5e1" stroke-width="2"/><rect x="-16" y="12" width="32" height="24" rx="6" fill="#0f172a" stroke="#14b8a6" stroke-width="2"/><rect x="-10" y="16" width="20" height="8" rx="2" fill="#14b8a6"/></g>
+      <g transform="translate(212, 122)"><line x1="0" y1="0" x2="0" y2="12" stroke="#cbd5e1" stroke-width="2"/><rect x="-16" y="12" width="32" height="24" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/><rect x="-10" y="16" width="20" height="8" rx="2" fill="#fbbf24"/></g>
+      <g transform="translate(122, 212)"><line x1="0" y1="0" x2="0" y2="12" stroke="#cbd5e1" stroke-width="2"/><rect x="-16" y="12" width="32" height="24" rx="6" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/><rect x="-10" y="16" width="20" height="8" rx="2" fill="#06b6d4"/></g>
+      <g transform="translate(0, 245)"><line x1="0" y1="0" x2="0" y2="12" stroke="#cbd5e1" stroke-width="2"/><rect x="-16" y="12" width="32" height="24" rx="6" fill="#0f172a" stroke="#f43f5e" stroke-width="2"/><rect x="-10" y="16" width="20" height="8" rx="2" fill="#f43f5e"/></g>
+      <g transform="translate(-122, 212)"><line x1="0" y1="0" x2="0" y2="12" stroke="#cbd5e1" stroke-width="2"/><rect x="-16" y="12" width="32" height="24" rx="6" fill="#0f172a" stroke="#14b8a6" stroke-width="2"/><rect x="-10" y="16" width="20" height="8" rx="2" fill="#14b8a6"/></g>
+      <g transform="translate(-212, 122)"><line x1="0" y1="0" x2="0" y2="12" stroke="#cbd5e1" stroke-width="2"/><rect x="-16" y="12" width="32" height="24" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/><rect x="-10" y="16" width="20" height="8" rx="2" fill="#fbbf24"/></g>
+      <g transform="translate(-245, 0)"><line x1="0" y1="0" x2="0" y2="12" stroke="#cbd5e1" stroke-width="2"/><rect x="-16" y="12" width="32" height="24" rx="6" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/><rect x="-10" y="16" width="20" height="8" rx="2" fill="#06b6d4"/></g>
+      <g transform="translate(-212, -122)"><line x1="0" y1="0" x2="0" y2="12" stroke="#cbd5e1" stroke-width="2"/><rect x="-16" y="12" width="32" height="24" rx="6" fill="#0f172a" stroke="#f43f5e" stroke-width="2"/><rect x="-10" y="16" width="20" height="8" rx="2" fill="#f43f5e"/></g>
+      <g transform="translate(-122, -212)"><line x1="0" y1="0" x2="0" y2="12" stroke="#cbd5e1" stroke-width="2"/><rect x="-16" y="12" width="32" height="24" rx="6" fill="#0f172a" stroke="#14b8a6" stroke-width="2"/><rect x="-10" y="16" width="20" height="8" rx="2" fill="#14b8a6"/></g>
+    </g>
+
+    <!-- Center Illuminated Hub Star -->
+    <circle cx="0" cy="0" r="38" fill="#0f172a" stroke="#fbbf24" stroke-width="4" filter="url(#glow_121)"/>
+    <circle cx="0" cy="0" r="18" fill="#f43f5e"/>
+    <circle cx="0" cy="0" r="7" fill="#ffffff"/>
+  </g>
+
+  <!-- Ground Fairground String Lights -->
+  <g fill="#fbbf24" filter="url(#glow_121)">
+    <circle cx="90" cy="660" r="4"/>
+    <circle cx="150" cy="660" r="4" fill="#06b6d4"/>
+    <circle cx="210" cy="660" r="4"/>
+    <circle cx="590" cy="660" r="4"/>
+    <circle cx="650" cy="660" r="4" fill="#f43f5e"/>
+    <circle cx="710" cy="660" r="4"/>
+  </g>
+</svg>

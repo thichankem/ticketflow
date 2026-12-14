@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Fabric Festival Wristband with Contactless RFID Chip Clasp">
+  <defs>
+    <linearGradient id="bgGrad183" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="rfidGlow183" cx="50%" cy="48%" r="54%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.3"/>
+      <stop offset="55%" stop-color="#06b6d4" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fabricFront183" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="35%" stop-color="#fbbf24"/>
+      <stop offset="70%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="fabricBack183" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#881337"/>
+      <stop offset="50%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#155e75"/>
+    </linearGradient>
+    <filter id="shadow183" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000000" flood-opacity="0.75"/>
+    </filter>
+    <filter id="glow183" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bgGrad183)"/>
+  <circle cx="400" cy="390" r="350" fill="url(#rfidGlow183)"/>
+
+  <!-- Contactless NFC Radio Wave Ripples -->
+  <g fill="none" stroke="#06b6d4" stroke-width="3" stroke-linecap="round" opacity="0.55" filter="url(#glow183)">
+    <path d="M 480 285 A 60 60 0 0 1 540 345"/>
+    <path d="M 480 250 A 95 95 0 0 1 575 345" opacity="0.75"/>
+    <path d="M 480 215 A 130 130 0 0 1 610 345" opacity="0.5"/>
+  </g>
+
+  <!-- FESTIVAL FABRIC WRISTBAND LOOP -->
+  <g transform="translate(95, 165)" filter="url(#shadow183)">
+    <!-- Back Woven Strap Loop -->
+    <path d="M 75 185 C 75 65, 535 65, 535 185 C 535 280, 450 325, 305 325 C 160 325, 75 280, 75 185 Z" fill="none" stroke="url(#fabricBack183)" stroke-width="76"/>
+
+    <!-- Front Woven Strap Band -->
+    <path d="M 75 185 C 75 295, 180 335, 305 335 C 430 335, 535 295, 535 185" fill="none" stroke="url(#fabricFront183)" stroke-width="82" stroke-linecap="round"/>
+
+    <!-- Woven Pattern Stitching & Festival Stripes Along Front Band -->
+    <path d="M 95 215 C 125 300, 210 335, 305 335 C 400 335, 485 300, 515 215" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="10 6" opacity="0.7"/>
+    <path d="M 115 245 C 160 315, 230 348, 305 348 C 380 348, 450 315, 495 245" fill="none" stroke="#0f172a" stroke-width="3" stroke-dasharray="6 8" opacity="0.5"/>
+
+    <!-- Loose Tail Ends Hanging Below Clasp -->
+    <path d="M 275 345 L 235 485 L 275 495 L 305 360 Z" fill="#f43f5e" stroke="#fda4af" stroke-width="2"/>
+    <path d="M 335 345 L 385 485 L 345 495 L 305 360 Z" fill="#06b6d4" stroke="#67e8f9" stroke-width="2"/>
+
+    <!-- Festival Name Woven on Band -->
+    <g transform="translate(305, 318)">
+      <rect x="-112" y="-18" width="224" height="32" rx="16" fill="#0f172a" opacity="0.88"/>
+      <text x="0" y="3" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" letter-spacing="3">SOLSTICE FEST 2026</text>
+    </g>
+
+    <!-- CONTACTLESS RFID CHIP CLASP SLIDER (Center) -->
+    <g transform="translate(215, 220)">
+      <!-- Security Barrel Lock -->
+      <rect x="42" y="128" width="96" height="38" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
+      <circle cx="62" cy="147" r="5" fill="#fbbf24"/>
+      <circle cx="118" cy="147" r="5" fill="#fbbf24"/>
+
+      <!-- Main RFID Smart Tag Housing -->
+      <rect width="180" height="128" rx="22" fill="#0f172a" stroke="#06b6d4" stroke-width="4"/>
+      <rect x="12" y="12" width="156" height="104" rx="14" fill="#020617" stroke="#14b8a6" stroke-width="1.5"/>
+
+      <!-- Gold EMV / RFID Antenna Coil Graphic -->
+      <rect x="26" y="32" width="54" height="44" rx="8" fill="#fbbf24" stroke="#fef3c7" stroke-width="2"/>
+      <line x1="26" y1="48" x2="80" y2="48" stroke="#78350f" stroke-width="2"/>
+      <line x1="26" y1="60" x2="80" y2="60" stroke="#78350f" stroke-width="2"/>
+      <line x1="45" y1="32" x2="45" y2="76" stroke="#78350f" stroke-width="2"/>
+      <line x1="61" y1="32" x2="61" y2="76" stroke="#78350f" stroke-width="2"/>
+
+      <!-- Contactless Wave Icon & VIP Text -->
+      <g transform="translate(115, 54)" fill="none" stroke="#06b6d4" stroke-width="3.5" stroke-linecap="round">
+        <path d="M -8 -12 A 16 16 0 0 1 -8 12"/>
+        <path d="M 2 -18 A 24 24 0 0 1 2 18"/>
+        <path d="M 12 -24 A 32 32 0 0 1 12 24"/>
+      </g>
+      <text x="90" y="102" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle" letter-spacing="2">RFID • CASHLESS</text>
+    </g>
+  </g>
+</svg>

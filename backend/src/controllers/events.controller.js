@@ -4,7 +4,12 @@ import storageService from '../services/storage.service.js';
 import ordersService from '../services/orders.service.js';
 import notificationsService from '../services/notifications.service.js';
 import announcementsService from '../services/announcements.service.js';
-import { asyncHandler, httpError, sendXlsx } from '../utils/http.js';
+import { asyncHandler, extractUploadPayload, sendXlsx } from '../utils/http.js';
+
+function extractVisitorKey(req) {
+  const raw = req.headers['x-visitor-id'] || req.headers['x-session-id'] || req.query?.visitor_id || req.ip || null;
+  return raw ? String(raw).trim() : null;
+}
 
 export default {
   list: asyncHandler(async (_req, res) => res.status(200).json({ events: await eventsService.listEvents() })),
@@ -12,7 +17,9 @@ export default {
   getById: asyncHandler(async (req, res) => {
     const event = await eventsService.getEventById(req.params.id, req.user);
     if (!event) return res.status(404).json({ error: 'Event not found' });
-    recommendationService.trackView(req.user?.id || req.ip, req.params.id);
+    await recommendationService
+      .trackView({ userId: req.user?.id || null, visitorKey: extractVisitorKey(req), eventId: req.params.id })
+      .catch(() => {});
     return res.status(200).json({ event });
   }),
 
@@ -33,46 +40,30 @@ export default {
 
   organizerDashboard: asyncHandler(async (req, res) => res.status(200).json({ events: await eventsService.getOrganizerDashboard(req.user) })),
 
-  getOrganizerFinance: asyncHandler(async (req, res) => {
-    const data = await eventsService.getOrganizerFinance(req.user, {
-      event_id: req.query.event_id,
-      provider: req.query.provider,
-    });
-    return res.status(200).json(data);
-  }),
-
-  updateOrganizerPayoutSettings: asyncHandler(async (req, res) => {
-    const data = await eventsService.updateOrganizerPayoutSettings(req.user, req.body);
-    return res.status(200).json(data);
-  }),
-
   recommendations: asyncHandler(async (req, res) => {
-    const { current_id, category, tags, province, limit } = req.query;
-    const parsedTags = typeof tags === 'string' ? tags.split(',') : (Array.isArray(tags) ? tags : []);
-    const recommendations = await recommendationService.getRecommendations({
-      userId: req.user ? req.user.id : (req.query.user_id || req.ip),
+    const { current_id, category, tags, province, limit, mode, user_id, visitor_id } = req.query;
+    const parsedTags = typeof tags === 'string'
+      ? tags.split(',').map((t) => t.trim()).filter(Boolean)
+      : (Array.isArray(tags) ? tags : []);
+    const { recommendations, meta } = await recommendationService.recommendWithMeta({
+      userId: req.user ? req.user.id : (user_id || null),
+      visitorKey: visitor_id || extractVisitorKey(req),
+      mode,
       currentEventId: current_id,
       category,
       tags: parsedTags,
       userProvince: province,
-      limit: limit ? parseInt(limit, 10) : 6,
+      limit: limit ? parseInt(limit, 10) : undefined,
     });
-    return res.status(200).json({ recommendations });
-  }),
-
-  trackView: asyncHandler(async (req, res) => {
-    recommendationService.trackView(req.user ? req.user.id : (req.body.user_id || req.ip), req.params.id);
-    return res.status(200).json({ tracked: true });
+    return res.status(200).json({ recommendations, algorithm: meta.algorithm, meta });
   }),
 
   uploadImage: asyncHandler(async (req, res) => {
-    const fileData = req.file ? req.file.buffer : req.body.fileData;
-    if (!fileData) return res.status(400).json({ error: 'Image data (uploaded file or fileData) is required.' });
-
+    const { fileData, fileName, mimeType } = extractUploadPayload(req, 'image.webp');
     const result = await storageService.uploadEventImage({
       fileData,
-      fileName: req.file?.originalname || req.body.fileName || 'image.webp',
-      mimeType: req.file?.mimetype || req.body.mimeType || 'image/webp',
+      fileName,
+      mimeType,
       eventId: req.params?.id || req.body?.eventId,
       mediaType: req.body?.mediaType || req.params?.type || 'cover',
       user: req.user,
@@ -98,60 +89,6 @@ export default {
       user: req.user,
     });
     return res.status(200).json({ success: true, message: 'Image deleted successfully', ...result });
-  }),
-
-  uploadAttachment: asyncHandler(async (req, res) => {
-    const { id } = req.params;
-    let attachmentData;
-    if (req.file) {
-      const uploadResult = await storageService.uploadFile('event-docs', req.file.buffer, req.file.originalname, req.file.mimetype, req.user);
-      attachmentData = { filename: req.file.originalname, url: uploadResult.url, size: req.file.size };
-    } else if (req.body.filename || req.body.url) {
-      attachmentData = {
-        filename: req.body.filename || 'document.pdf',
-        url: req.body.url || `/api/events/${id}/attachments/${Date.now()}`,
-        size: req.body.size || 0,
-      };
-    } else {
-      return res.status(400).json({ error: 'Uploaded file or attachment details required' });
-    }
-
-    const attachment = await eventsService.addAttachment(id, attachmentData, req.user);
-    return res.status(201).json({ message: 'Event PDF document uploaded successfully', attachment });
-  }),
-
-  getAttachment: asyncHandler(async (req, res) => {
-    const { id, attachmentId } = req.params;
-    const event = await eventsService.getEventById(id);
-    if (!event) return res.status(404).json({ error: 'Event not found' });
-
-    const att = (event.pdf_attachments || []).find((a) => a.id === attachmentId || a.filename === attachmentId);
-    if (!att) throw httpError(404, 'Attachment not found');
-
-    if (att.url?.startsWith('http')) return res.redirect(302, att.url);
-    if (att.storage_path) {
-      try {
-        const signed = await storageService.createSignedUrl('event-docs', att.storage_path, 3600);
-        if (signed?.signedUrl) return res.redirect(302, signed.signedUrl);
-      } catch {}
-    }
-
-    const docIndex = String(((Number(id) - 1) % 200) + 1 || 1).padStart(3, '0');
-    const supabaseDocUrl = storageService.getPublicUrl('event-docs', `catalog/documents/document_${docIndex}.pdf`);
-    if (supabaseDocUrl) return res.redirect(302, supabaseDocUrl);
-    throw httpError(404, 'Attachment file not found in storage');
-  }),
-
-  listAttachments: asyncHandler(async (req, res) => res.json({ attachments: await eventsService.getAttachments(req.params.id, req.user) })),
-
-  updateAttachment: asyncHandler(async (req, res) => {
-    const attachment = await eventsService.updateAttachment(req.params.id, req.params.attachmentId, req.body, req.user);
-    return res.json({ message: 'Attachment updated successfully', attachment });
-  }),
-
-  deleteAttachment: asyncHandler(async (req, res) => {
-    await eventsService.deleteAttachment(req.params.id, req.params.attachmentId, req.user);
-    return res.json({ message: 'Attachment deleted successfully' });
   }),
 
   getNotifications: asyncHandler(async (req, res) => res.status(200).json({ notifications: await notificationsService.getUserNotifications(req.user.id) })),

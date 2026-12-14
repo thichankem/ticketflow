@@ -20,6 +20,11 @@ export default {
     return res.status(200).json({ post });
   }),
 
+  related: asyncHandler(async (req, res) => {
+    const { posts, meta } = await newsService.getRelatedPosts(req.params.id, { limit: req.query.limit });
+    return res.status(200).json({ posts, algorithm: meta.algorithm, meta });
+  }),
+
   create: asyncHandler(async (req, res) => {
     const post = await newsService.createPost(req.body, req.user);
     return res.status(201).json({ success: true, post });

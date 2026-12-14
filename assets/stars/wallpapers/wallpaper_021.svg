@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="wp_bg_21" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064E3B" />
+      <stop offset="45%" stop-color="#022C22" />
+      <stop offset="100%" stop-color="#041B15" />
+    </linearGradient>
+
+    <radialGradient id="spotlight_core_21" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.45" />
+      <stop offset="50%" stop-color="#10B981" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#041B15" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Deep Atmosphere Canvas -->
+  <rect width="1920" height="1080" fill="url(#wp_bg_21)" />
+
+  <!-- Atmospheric Spotlight Glow Core -->
+  <rect width="1920" height="1080" fill="url(#spotlight_core_21)" />
+
+  <!-- Thematic Scene Geometry -->
+  
+        <!-- Stadium Overhead Trusses & Concert Spotlights -->
+        <path d="M0,0 L1920,0 L1920,120 L0,120 Z" fill="#0B0F19" />
+        <line x1="0" y1="120" x2="1920" y2="120" stroke="#0D9488" stroke-width="6" />
+        <!-- Truss Grids -->
+        <path d="M100,0 L150,120 M200,0 L250,120 M300,0 L350,120 M400,0 L450,120 M500,0 L550,120 M1400,0 L1450,120 M1500,0 L1550,120 M1600,0 L1650,120 M1700,0 L1750,120 M1800,0 L1850,120" stroke="#34D399" stroke-width="2" opacity="0.4" />
+        <!-- Massive Laser Spotlight Beams criss-crossing -->
+        <polygon points="350,120 0,900 120,1080 400,120" fill="#10B981" opacity="0.25" />
+        <polygon points="650,120 200,1080 380,1080 700,120" fill="#34D399" opacity="0.28" />
+        <polygon points="960,120 800,1080 1120,1080 960,120" fill="#0D9488" opacity="0.32" />
+        <polygon points="1270,120 1540,1080 1720,1080 1220,120" fill="#34D399" opacity="0.28" />
+        <polygon points="1570,120 1800,1080 1920,900 1520,120" fill="#10B981" opacity="0.25" />
+        <!-- Huge Stage LED Screen in center -->
+        <rect x="560" y="380" width="800" height="420" rx="24" fill="#022C22" stroke="#10B981" stroke-width="8" />
+        <circle cx="960" cy="590" r="140" fill="none" stroke="#34D399" stroke-width="4" stroke-dasharray="14,10" />
+        <polygon points="960,510 1030,630 890,630" fill="#34D399" opacity="0.75" />
+        <!-- Front Stage Deck -->
+        <polygon points="380,800 1540,800 1720,1080 200,1080" fill="#05070D" stroke="#0D9488" stroke-width="4" />
+        <!-- Cheering Crowd Hands Silhouette in Foreground -->
+        <g fill="#020408">
+            <path d="M0,1080 L0,940 C80,920 140,960 220,930 C280,950 340,910 420,940 C500,900 580,950 680,920 C760,950 840,890 960,930 C1080,890 1160,950 1240,920 C1340,950 1420,900 1500,940 C1580,910 1640,950 1700,930 C1780,960 1840,920 1920,940 L1920,1080 Z" />
+            <!-- Upraised Hands & Phones -->
+            <rect x="180" y="870" width="14" height="60" rx="7" />
+            <rect x="360" y="850" width="16" height="70" rx="8" />
+            <rect x="520" y="860" width="14" height="65" rx="7" />
+            <rect x="740" y="840" width="16" height="80" rx="8" />
+            <rect x="940" y="830" width="20" height="90" rx="10" />
+            <rect x="1140" y="840" width="16" height="80" rx="8" />
+            <rect x="1380" y="850" width="18" height="75" rx="9" />
+            <rect x="1600" y="865" width="15" height="65" rx="7" />
+            <rect x="1780" y="875" width="14" height="60" rx="7" />
+            <!-- Glowing Mobile Screen Dots in Crowd -->
+            <circle cx="187" cy="860" r="5" fill="#FFFFFF" />
+            <circle cx="368" cy="840" r="5" fill="#34D399" />
+            <circle cx="748" cy="830" r="6" fill="#FFFFFF" />
+            <circle cx="950" cy="818" r="6" fill="#10B981" />
+            <circle cx="1148" cy="828" r="6" fill="#FFFFFF" />
+            <circle cx="1389" cy="838" r="5" fill="#34D399" />
+        </g>
+        
+
+  <!-- Lower Branding Header Badge -->
+  <g transform="translate(100, 1000)">
+    <rect x="0" y="-36" width="460" height="54" rx="27" fill="rgba(15, 23, 42, 0.85)" stroke="#34D399" stroke-width="2.5" />
+    <circle cx="32" cy="-9" r="14" fill="#10B981" />
+    <text x="60" y="-2" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF" letter-spacing="1">
+      WALLPAPER-021 • MEGA STADIUM LIVE STAGE
+    </text>
+  </g>
+
+  <!-- Upper Official Watermark -->
+  <g transform="translate(1820, 60)">
+    <text x="0" y="0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#34D399" text-anchor="end" opacity="0.8" letter-spacing="2">
+      TICKETFLOW EXCLUSIVE STAR SERIES
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b024-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050a1c" />
+      <stop offset="50%" stop-color="#0d1b3e" />
+      <stop offset="100%" stop-color="#241147" />
+    </linearGradient>
+    <linearGradient id="b024-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+    <filter id="b024-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.7" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b024-bg)" />
+
+  <!-- Thematic Ambient Vector Art: Euphoric Trance Beam Rays & Pyramid Apex -->
+  <g opacity="0.35" fill="none">
+    <!-- Beam Pyramid -->
+    <polygon points="1020,50 820,380 1220,380" stroke="#38bdf8" stroke-width="2" />
+    <polygon points="1020,90 870,360 1170,360" stroke="#a855f7" stroke-width="1.5" />
+    <line x1="1020" y1="50" x2="1020" y2="380" stroke="#38bdf8" stroke-width="2" />
+    <circle cx="1020" cy="50" r="16" fill="#38bdf8" />
+    <!-- Radiating Trance Arcs -->
+    <path d="M 720,200 A 300,300 0 0,1 1020,50" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="6 4" />
+    <path d="M 760,240 A 260,260 0 0,1 1020,50" stroke="#38bdf8" stroke-width="1.5" />
+  </g>
+
+  <!-- Category Badge -->
+  <g transform="translate(80, 55)">
+    <rect width="180" height="32" rx="16" fill="#0f172a" stroke="url(#b024-accent)" stroke-width="1.5" />
+    <circle cx="20" cy="16" r="4" fill="#38bdf8" />
+    <text x="100" y="21" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">TRANCE EUPHORIA</text>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="80" y="145" fill="#ffffff" font-family="system-ui, sans-serif" font-size="42" font-weight="800" filter="url(#b024-shadow)">
+    Trance State of Mind
+  </text>
+  <text x="80" y="188" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+    138 BPM Uplifting Anthems, Vocal Breakdowns &amp; Laser Spectacle
+  </text>
+
+  <!-- Date & Location -->
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      OCT 10, 2026 • 9:00 PM   |   Zenith Dome, Tokyo, Japan
+    </text>
+  </g>
+
+  <!-- CTA Button & Price Badge -->
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b024-accent)" />
+    <text x="95" y="29" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1" text-anchor="middle">
+      BOOK TICKETS
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="130" height="46" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1" />
+    <text x="65" y="19" fill="#64748b" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">FROM</text>
+    <text x="65" y="37" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">¥8,500</text>
+  </g>
+
+  <!-- TicketFlow Brand Watermark -->
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1" />
+    <text x="0" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1" text-anchor="middle">
+      TICKETFLOW
+    </text>
+  </g>
+</svg>

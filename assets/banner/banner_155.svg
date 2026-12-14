@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b155-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="b155-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+    <linearGradient id="b155-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <filter id="b155-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b155-bg)" />
+
+  <!-- Thematic Product Roadmap & Metric Vector Art -->
+  <g transform="translate(740, 60)" opacity="0.85">
+    <!-- Roadmap Milestone Axis -->
+    <line x1="20" y1="260" x2="400" y2="260" stroke="#334155" stroke-width="2" />
+    <!-- Velocity Curve -->
+    <path d="M 20,240 C 90,220 140,150 200,160 S 290,70 380,40" stroke="url(#b155-accent)" stroke-width="3" fill="none" />
+    <path d="M 20,240 C 90,220 140,150 200,160 S 290,70 380,40 L 380,260 L 20,260 Z" fill="url(#b155-accent)" fill-opacity="0.08" />
+
+    <!-- Milestone Pin Points -->
+    <circle cx="20" cy="240" r="5" fill="#34d399" />
+    <circle cx="200" cy="160" r="6" fill="#fbbf24" stroke="#0f172a" stroke-width="2" />
+    <circle cx="380" cy="40" r="8" fill="#10b981" stroke="#ffffff" stroke-width="2" />
+
+    <!-- Kanban Feature Cards -->
+    <g transform="translate(60, 40)">
+      <rect width="105" height="50" rx="6" fill="#0f172a" stroke="#047857" stroke-width="1.5" />
+      <line x1="10" y1="16" x2="70" y2="16" stroke="#34d399" stroke-width="3" stroke-linecap="round" />
+      <line x1="10" y1="28" x2="90" y2="28" stroke="#64748b" stroke-width="2" stroke-linecap="round" />
+      <circle cx="90" cy="16" r="3" fill="#fbbf24" />
+    </g>
+    <g transform="translate(190, 80)">
+      <rect width="115" height="56" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="1.5" />
+      <line x1="10" y1="16" x2="80" y2="16" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" />
+      <line x1="10" y1="28" x2="100" y2="28" stroke="#64748b" stroke-width="2" stroke-linecap="round" />
+      <rect x="10" y="38" width="35" height="8" rx="2" fill="#064e3b" />
+      <text x="18" y="45" fill="#34d399" font-family="monospace" font-size="8">DEV</text>
+    </g>
+    <g transform="translate(120, 160)">
+      <rect width="125" height="50" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+      <line x1="10" y1="16" x2="90" y2="16" stroke="#34d399" stroke-width="3" stroke-linecap="round" />
+      <line x1="10" y1="28" x2="75" y2="28" stroke="#64748b" stroke-width="2" stroke-linecap="round" />
+    </g>
+  </g>
+
+  <!-- Category Pill Badge -->
+  <g transform="translate(80, 50)">
+    <rect width="230" height="32" rx="16" fill="#064e3b" stroke="#34d399" stroke-width="1.5" />
+    <circle cx="20" cy="16" r="5" fill="#34d399" />
+    <text x="125" y="21" fill="#ecfdf5" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">LEADERSHIP BOOTCAMP</text>
+  </g>
+
+  <!-- Event Title & Subtitle -->
+  <text x="80" y="140" fill="#ffffff" font-family="system-ui, sans-serif" font-size="38" font-weight="800" filter="url(#b155-shadow)">
+    FULL-STACK PRODUCT MANAGEMENT
+  </text>
+  <text x="80" y="185" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+    From PRD discovery to high-velocity release cycles, unit economics &amp; OKR strategy
+  </text>
+
+  <!-- Metadata -->
+  <g transform="translate(80, 230)">
+    <rect width="440" height="28" rx="6" fill="#0f172a" opacity="0.75" />
+    <text x="14" y="19" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14" font-weight="500">
+      📅 DEC 10, 2026   📍 INNOVATION DOCK, SAN FRANCISCO
+    </text>
+  </g>
+
+  <!-- CTA Button & Price Badge -->
+  <g transform="translate(80, 285)">
+    <rect width="200" height="46" rx="8" fill="url(#b155-accent)" />
+    <text x="100" y="29" fill="#064e3b" font-family="system-ui, sans-serif" font-size="15" font-weight="800" text-anchor="middle">
+      APPLY FOR SEAT
+    </text>
+  </g>
+  <g transform="translate(295, 285)">
+    <rect width="130" height="46" rx="8" fill="#0f172a" stroke="#047857" stroke-width="1.5" />
+    <text x="65" y="18" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">TUITION</text>
+    <text x="65" y="37" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">$450 USD</text>
+  </g>
+
+  <!-- TicketFlow Branding -->
+  <g transform="translate(1080, 350)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#0f172a" stroke="#047857" stroke-width="1" />
+    <text x="0" y="16" fill="#34d399" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+      TICKETFLOW
+    </text>
+  </g>
+</svg>

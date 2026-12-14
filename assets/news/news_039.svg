@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="n039-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a0606" />
+      <stop offset="50%" stop-color="#330b0b" />
+      <stop offset="100%" stop-color="#521010" />
+    </linearGradient>
+    <linearGradient id="n039-flamenco" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+    <radialGradient id="n039-glow" cx="80%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#1a0606" stop-opacity="0" />
+    </radialGradient>
+    <filter id="n039-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.8" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#n039-bg)" />
+  <rect width="1200" height="675" fill="url(#n039-glow)" />
+
+  <!-- Flamenco Spanish Guitar & Swirling Shawl Curves -->
+  <g opacity="0.4" stroke="#f43f5e" fill="none">
+    <ellipse cx="980" cy="240" rx="100" ry="140" stroke-width="2" />
+    <circle cx="980" cy="240" r="45" stroke-width="2.5" stroke="#f59e0b" />
+    <!-- Rosette patterned ring -->
+    <circle cx="980" cy="240" r="60" stroke-width="1.5" stroke-dasharray="4 6" stroke="#fbbf24" />
+    <!-- Swirling dress curve -->
+    <path d="M 850,380 C 880,260 980,180 1100,220 C 1150,240 1160,320 1100,380" stroke-width="2.5" stroke="#f43f5e" />
+    <line x1="980" y1="80" x2="980" y2="400" stroke="#f59e0b" stroke-width="1.5" />
+  </g>
+
+  <!-- Tag Pill -->
+  <g transform="translate(80, 70)">
+    <rect width="180" height="34" rx="17" fill="#360e0e" stroke="#f43f5e" stroke-width="1.5" />
+    <circle cx="20" cy="17" r="4" fill="#fbbf24" />
+    <text x="100" y="22" fill="#fda4af" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">FLAMENCO FUSION</text>
+    <text x="210" y="22" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="14" font-weight="500">
+      OCT 17, 2026 • ANDALUSIAN RECORD
+    </text>
+  </g>
+
+  <!-- Headline -->
+  <g transform="translate(80, 160)" filter="url(#n039-shadow)">
+    <text x="0" y="48" fill="#ffffff" font-family="system-ui, sans-serif" font-size="46" font-weight="900" letter-spacing="-0.5">
+      Flamenco Fusion Sessions:
+    </text>
+    <text x="0" y="108" fill="url(#n039-flamenco)" font-family="system-ui, sans-serif" font-size="46" font-weight="900" letter-spacing="-0.5">
+      Passion &amp; Andalusia Guitar LP
+    </text>
+  </g>
+
+  <!-- Description -->
+  <g transform="translate(80, 310)">
+    <text x="0" y="24" fill="#fecdd3" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+      Master guitar virtuosos weave traditional bulerías and rumbas with modern
+    </text>
+    <text x="0" y="56" fill="#fecdd3" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+      cajón percussion, basslines, and emotive cante jondo vocals in Seville.
+    </text>
+  </g>
+
+  <!-- Highlights -->
+  <g transform="translate(80, 420)">
+    <rect width="210" height="42" rx="8" fill="#421414" stroke="#f43f5e" stroke-width="1" />
+    <text x="105" y="26" fill="#fda4af" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="0.5" text-anchor="middle">
+      RECORDED IN SEVILLE
+    </text>
+
+    <g transform="translate(230, 0)">
+      <rect width="180" height="42" rx="8" fill="#421414" stroke="#f43f5e" stroke-width="1" />
+      <text x="90" y="26" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="0.5" text-anchor="middle">
+        VIRTUOSO GUITAR
+      </text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <g transform="translate(80, 560)">
+    <line x1="0" y1="0" x2="1040" y2="0" stroke="#661818" stroke-width="1" />
+    <text x="0" y="42" fill="#f43f5e" font-family="system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="1">
+      IBERIAN MUSIC REVIEW
+    </text>
+    <text x="210" y="42" fill="#fca5a5" opacity="0.8" font-family="system-ui, sans-serif" font-size="14">
+      |  New Album Spotlight
+    </text>
+
+    <g transform="translate(940, 22)">
+      <rect x="0" y="0" width="100" height="28" rx="6" fill="#451414" />
+      <text x="50" y="18" fill="#fda4af" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1" text-anchor="middle">TICKETFLOW</text>
+    </g>
+  </g>
+</svg>

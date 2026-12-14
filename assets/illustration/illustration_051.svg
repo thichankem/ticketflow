@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Golf Course Putting Green with Flagstick and Sand Bunker">
+  <defs>
+    <linearGradient id="bg_grad_051" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a192f"/>
+      <stop offset="50%" stop-color="#071b1e"/>
+      <stop offset="100%" stop-color="#030b14"/>
+    </linearGradient>
+    <radialGradient id="sun_glow_051" cx="50%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0a192f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="green_grad_051" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="fairway_grad_051" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#022c22"/>
+    </linearGradient>
+    <linearGradient id="sand_grad_051" x1="0%" y1="0%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="50%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="flag_grad_051" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+    <linearGradient id="pole_grad_051" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <filter id="glow_051" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_grad_051)"/>
+  <rect width="800" height="800" rx="28" fill="url(#sun_glow_051)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="10 6" opacity="0.4"/>
+
+  <!-- Distant Pine Trees Horizon -->
+  <path d="M50 480 L70 420 L90 480 L110 410 L130 480 L160 400 L190 480 L220 430 L250 480 L550 480 L580 410 L610 480 L640 390 L670 480 L700 420 L730 480 L750 480 L750 520 L50 520 Z" fill="#022c22" opacity="0.6"/>
+
+  <!-- Fairway Terrain -->
+  <path d="M 0 460 Q 200 420, 450 470 T 800 450 L 800 800 L 0 800 Z" fill="url(#fairway_grad_051)"/>
+
+  <!-- Undulating Putting Green -->
+  <path d="M 120 560 C 180 500, 320 490, 480 510 C 640 530, 720 590, 700 660 C 680 730, 520 760, 360 750 C 200 740, 80 640, 120 560 Z" fill="url(#green_grad_051)" stroke="#34d399" stroke-width="2" opacity="0.95"/>
+
+  <!-- Mowed Green Grass Cut Rings (Elevation Contour Lines) -->
+  <path d="M 180 575 C 240 530, 360 520, 480 535 C 600 550, 660 600, 640 650 C 620 700, 500 720, 380 715 C 250 710, 150 630, 180 575 Z" fill="none" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.4"/>
+  <path d="M 260 595 C 310 560, 400 555, 490 565 C 570 575, 600 610, 585 645 C 570 680, 480 690, 400 685 C 310 680, 240 635, 260 595 Z" fill="none" stroke="#a7f3d0" stroke-width="1" opacity="0.3"/>
+
+  <!-- Sand Bunker -->
+  <path d="M 160 640 C 200 620, 280 630, 290 670 C 300 710, 240 740, 180 735 C 130 730, 110 680, 140 650 C 145 645, 152 642, 160 640 Z" fill="url(#sand_grad_051)" stroke="#b45309" stroke-width="3"/>
+  <!-- Bunker Sand Rake Ripples -->
+  <path d="M 165 660 Q 210 650, 255 670" stroke="#78350f" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M 155 680 Q 205 670, 260 690" stroke="#78350f" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M 170 705 Q 210 695, 240 710" stroke="#78350f" stroke-width="2" fill="none" opacity="0.6"/>
+
+  <!-- Golf Hole Cup -->
+  <ellipse cx="480" cy="625" rx="22" ry="9" fill="#021a15" stroke="#10b981" stroke-width="2"/>
+  <ellipse cx="480" cy="625" rx="14" ry="5" fill="#010a08"/>
+
+  <!-- Flagstick Pole -->
+  <rect x="477.5" y="277.5" width="5" height="350" rx="2.5" fill="url(#pole_grad_051)"/>
+  <!-- Flagstick Cap Top -->
+  <circle cx="480" cy="275" r="7" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+
+  <!-- Triangular Championship Flag -->
+  <path d="M 480 285 L 360 330 L 480 375 Z" fill="url(#flag_grad_051)" filter="url(#glow_051)"/>
+  <!-- Flag Embroidery Number 18 -->
+  <text x="445" y="340" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#ffffff" text-anchor="middle">18</text>
+
+  <!-- Golf Ball Resting on Green with Drop Shadow -->
+  <ellipse cx="560" cy="642" rx="10" ry="5" fill="#011e18" opacity="0.7"/>
+  <circle cx="558" cy="638" r="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <!-- Ball Dimple Accents -->
+  <circle cx="556" cy="636" r="1" fill="#94a3b8"/>
+  <circle cx="559" cy="635" r="1" fill="#94a3b8"/>
+  <circle cx="558" cy="639" r="1" fill="#94a3b8"/>
+  <circle cx="561" cy="638" r="1" fill="#94a3b8"/>
+
+  <!-- Ball Trajectory Guideline -->
+  <path d="M 558 638 Q 520 632, 484 626" stroke="#06b6d4" stroke-width="2" stroke-dasharray="4 4" fill="none" opacity="0.8"/>
+
+  <!-- Ambient Glow Stars / Evening Fairway Lights -->
+  <circle cx="200" cy="180" r="2" fill="#38bdf8" opacity="0.8"/>
+  <circle cx="340" cy="120" r="2.5" fill="#38bdf8" opacity="0.9"/>
+  <circle cx="620" cy="160" r="2" fill="#34d399" opacity="0.8"/>
+  <circle cx="680" cy="220" r="1.5" fill="#fbbf24" opacity="0.7"/>
+  <circle cx="150" cy="260" r="1.5" fill="#ffffff" opacity="0.6"/>
+
+  <!-- Decorative Border Accents -->
+  <circle cx="40" cy="40" r="6" fill="#14b8a6" opacity="0.6"/>
+  <circle cx="760" cy="40" r="6" fill="#14b8a6" opacity="0.6"/>
+  <circle cx="40" cy="760" r="6" fill="#14b8a6" opacity="0.6"/>
+  <circle cx="760" cy="760" r="6" fill="#14b8a6" opacity="0.6"/>
+</svg>

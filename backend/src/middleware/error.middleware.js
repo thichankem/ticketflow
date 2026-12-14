@@ -11,5 +11,3 @@ export const centralizedErrorHandler = (err, req, res, next) => {
     ...(process.env.NODE_ENV !== 'production' && { stack: err.stack }),
   });
 };
-
-export default centralizedErrorHandler;

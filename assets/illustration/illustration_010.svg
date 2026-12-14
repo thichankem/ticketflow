@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Synth Wave Keyboard with Glowing Oscilloscope Waves">
+  <defs>
+    <linearGradient id="bg010" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a0319"/>
+      <stop offset="50%" stop-color="#180533"/>
+      <stop offset="100%" stop-color="#05010c"/>
+    </linearGradient>
+    <radialGradient id="synthSun" cx="50%" cy="32%" r="45%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#d946ef" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#0a0319" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="synthChassis" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a2342"/>
+      <stop offset="50%" stop-color="#151024"/>
+      <stop offset="100%" stop-color="#0b0814"/>
+    </linearGradient>
+    <linearGradient id="scopeScreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#082f49"/>
+      <stop offset="50%" stop-color="#0c4a6e"/>
+      <stop offset="100%" stop-color="#021a2d"/>
+    </linearGradient>
+    <filter id="glow010" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bg010)"/>
+  <rect width="800" height="800" rx="28" fill="url(#synthSun)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#d946ef" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.3"/>
+
+  <!-- Synthwave Perspective Cyber Grid (Lower Horizon) -->
+  <g id="cyberGrid" opacity="0.45">
+    <line x1="0" y1="360" x2="800" y2="360" stroke="#06b6d4" stroke-width="2"/>
+    <line x1="0" y1="390" x2="800" y2="390" stroke="#06b6d4" stroke-width="1.5"/>
+    <line x1="0" y1="430" x2="800" y2="430" stroke="#06b6d4" stroke-width="1.5"/>
+    <line x1="0" y1="480" x2="800" y2="480" stroke="#06b6d4" stroke-width="2"/>
+    <line x1="0" y1="540" x2="800" y2="540" stroke="#06b6d4" stroke-width="2"/>
+    <line x1="0" y1="620" x2="800" y2="620" stroke="#06b6d4" stroke-width="2.5"/>
+    <line x1="0" y1="720" x2="800" y2="720" stroke="#06b6d4" stroke-width="3"/>
+
+    <!-- Perspective vanishing lines meeting at center horizon (400, 360) -->
+    <line x1="400" y1="360" x2="-100" y2="800" stroke="#ec4899" stroke-width="1.5"/>
+    <line x1="400" y1="360" x2="100" y2="800" stroke="#ec4899" stroke-width="1.5"/>
+    <line x1="400" y1="360" x2="250" y2="800" stroke="#ec4899" stroke-width="1.5"/>
+    <line x1="400" y1="360" x2="400" y2="800" stroke="#ec4899" stroke-width="2"/>
+    <line x1="400" y1="360" x2="550" y2="800" stroke="#ec4899" stroke-width="1.5"/>
+    <line x1="400" y1="360" x2="700" y2="800" stroke="#ec4899" stroke-width="1.5"/>
+    <line x1="400" y1="360" x2="900" y2="800" stroke="#ec4899" stroke-width="1.5"/>
+  </g>
+
+  <!-- Glowing Neon Sun on Horizon -->
+  <circle cx="400" cy="280" r="110" fill="#f43f5e" filter="url(#glow010)"/>
+  <circle cx="400" cy="280" r="95" fill="#fbbf24"/>
+  <!-- Horizontal Blinds Cuts across Sun -->
+  <line x1="280" y1="240" x2="520" y2="240" stroke="#0a0319" stroke-width="5"/>
+  <line x1="280" y1="265" x2="520" y2="265" stroke="#0a0319" stroke-width="7"/>
+  <line x1="280" y1="295" x2="520" y2="295" stroke="#0a0319" stroke-width="9"/>
+  <line x1="280" y1="330" x2="520" y2="330" stroke="#0a0319" stroke-width="12"/>
+
+  <!-- Glowing CRT Oscilloscope Screen (Behind Synth) -->
+  <g id="oscilloscopeUnit" transform="translate(230, 110)">
+    <!-- Scope Outer Bezel -->
+    <rect x="0" y="0" width="340" height="200" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+    <!-- CRT Green/Cyan Screen Glass -->
+    <rect x="15" y="15" width="310" height="170" rx="8" fill="url(#scopeScreen)" stroke="#0284c7" stroke-width="2"/>
+    <!-- Reticle Grid Lines -->
+    <line x1="15" y1="100" x2="325" y2="100" stroke="#0284c7" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+    <line x1="170" y1="15" x2="170" y2="185" stroke="#0284c7" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+
+    <!-- Glowing Sound Waveforms (Oscilloscope Traces) -->
+    <!-- Cyan Sine Wave -->
+    <path d="M 20 100 Q 55 20 95 100 T 170 100 T 245 100 T 320 100" fill="none" stroke="#22d3ee" stroke-width="3.5" stroke-linecap="round" filter="url(#glow010)"/>
+    <!-- Pink Sawtooth / Pulse Wave -->
+    <path d="M 20 120 L 60 70 L 60 130 L 100 70 L 100 130 L 140 70 L 140 130 L 180 70 L 180 130 L 220 70 L 220 130 L 260 70 L 260 130 L 300 70 L 300 130" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-linejoin="round" opacity="0.8" filter="url(#glow010)"/>
+  </g>
+
+  <!-- Focal Subject: Retro Synthesizer Keyboard (Fore / Center) -->
+  <g id="synthesizerKeyboard">
+    <!-- Main Keyboard Chassis Case -->
+    <!-- Angled Isometric Console Surface -->
+    <polygon points="70,470 730,470 760,710 40,710" fill="url(#synthChassis)" stroke="#d946ef" stroke-width="3"/>
+
+    <!-- Wood Side Cheeks (Vintage Synth Walnut Sides) -->
+    <polygon points="40,710 70,470 50,470 20,710" fill="#78350f" stroke="#b45309" stroke-width="1.5"/>
+    <polygon points="730,470 760,710 780,710 750,470" fill="#78350f" stroke="#b45309" stroke-width="1.5"/>
+
+    <!-- Upper Control Panel (Sliders, Envelopes, Knobs) -->
+    <polygon points="85,480 715,480 725,565 75,565" fill="#130e24" stroke="#4338ca" stroke-width="1.5"/>
+
+    <!-- Pitch Bend & Mod Wheel Section (Left) -->
+    <rect x="90" y="580" width="45" height="110" rx="4" fill="#090514" stroke="#312e81" stroke-width="1.5"/>
+    <!-- Pitch Wheel -->
+    <rect x="100" y="595" width="10" height="40" rx="3" fill="#38bdf8" stroke="#ffffff" stroke-width="1" filter="url(#glow010)"/>
+    <!-- Mod Wheel -->
+    <rect x="118" y="615" width="10" height="40" rx="3" fill="#f43f5e" stroke="#ffffff" stroke-width="1" filter="url(#glow010)"/>
+
+    <!-- Control Sliders on Top Panel (VCF, VCA, LFO) -->
+    <g transform="translate(110, 490)">
+      <!-- Slider 1 -->
+      <line x1="20" y1="10" x2="20" y2="55" stroke="#312e81" stroke-width="3"/>
+      <rect x="14" y="22" width="12" height="8" rx="1" fill="#06b6d4"/>
+      <!-- Slider 2 -->
+      <line x1="50" y1="10" x2="50" y2="55" stroke="#312e81" stroke-width="3"/>
+      <rect x="44" y="38" width="12" height="8" rx="1" fill="#06b6d4"/>
+      <!-- Slider 3 -->
+      <line x1="80" y1="10" x2="80" y2="55" stroke="#312e81" stroke-width="3"/>
+      <rect x="74" y="15" width="12" height="8" rx="1" fill="#14b8a6"/>
+      <!-- Slider 4 -->
+      <line x1="110" y1="10" x2="110" y2="55" stroke="#312e81" stroke-width="3"/>
+      <rect x="104" y="30" width="12" height="8" rx="1" fill="#14b8a6"/>
+
+      <!-- Rotary Potentiometers (Knobs) -->
+      <circle cx="160" cy="30" r="10" fill="#1e1b4b" stroke="#f43f5e" stroke-width="2"/>
+      <circle cx="190" cy="30" r="10" fill="#1e1b4b" stroke="#f43f5e" stroke-width="2"/>
+      <circle cx="220" cy="30" r="10" fill="#1e1b4b" stroke="#fbbf24" stroke-width="2"/>
+      <circle cx="250" cy="30" r="10" fill="#1e1b4b" stroke="#fbbf24" stroke-width="2"/>
+
+      <!-- LED Patch Buttons (8 Program Banks) -->
+      <rect x="300" y="24" width="14" height="14" rx="2" fill="#ef4444" filter="url(#glow010)"/>
+      <rect x="325" y="24" width="14" height="14" rx="2" fill="#3b82f6"/>
+      <rect x="350" y="24" width="14" height="14" rx="2" fill="#3b82f6"/>
+      <rect x="375" y="24" width="14" height="14" rx="2" fill="#3b82f6"/>
+      <rect x="400" y="24" width="14" height="14" rx="2" fill="#22c55e" filter="url(#glow010)"/>
+      <rect x="425" y="24" width="14" height="14" rx="2" fill="#3b82f6"/>
+      <rect x="450" y="24" width="14" height="14" rx="2" fill="#3b82f6"/>
+      <rect x="475" y="24" width="14" height="14" rx="2" fill="#3b82f6"/>
+
+      <!-- Digital LCD Preset Screen -->
+      <rect x="510" y="16" width="65" height="32" rx="3" fill="#022c22" stroke="#10b981" stroke-width="1.5"/>
+      <text x="518" y="38" fill="#34d399" font-family="monospace" font-size="14" font-weight="bold">P-84</text>
+    </g>
+
+    <!-- Lower Key Bed (Piano Keys) -->
+    <!-- White Keys (3 Octaves) -->
+    <g id="synthWhiteKeys" transform="translate(150, 580)">
+      <rect x="0" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="23" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="46" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="69" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="92" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="115" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="138" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="161" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="184" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="207" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="230" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="253" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="276" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="299" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="322" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="345" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="368" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="391" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="414" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="437" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="460" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="483" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="506" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="529" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="552" y="0" width="22" height="115" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+    </g>
+
+    <!-- Black Keys -->
+    <g id="synthBlackKeys" fill="#090514" transform="translate(150, 580)">
+      <rect x="14" y="0" width="14" height="72" rx="2"/>
+      <rect x="37" y="0" width="14" height="72" rx="2"/>
+
+      <rect x="83" y="0" width="14" height="72" rx="2"/>
+      <rect x="106" y="0" width="14" height="72" rx="2"/>
+      <rect x="129" y="0" width="14" height="72" rx="2"/>
+
+      <rect x="175" y="0" width="14" height="72" rx="2"/>
+      <rect x="198" y="0" width="14" height="72" rx="2"/>
+
+      <rect x="244" y="0" width="14" height="72" rx="2"/>
+      <rect x="267" y="0" width="14" height="72" rx="2"/>
+      <rect x="290" y="0" width="14" height="72" rx="2"/>
+
+      <rect x="336" y="0" width="14" height="72" rx="2"/>
+      <rect x="359" y="0" width="14" height="72" rx="2"/>
+
+      <rect x="405" y="0" width="14" height="72" rx="2"/>
+      <rect x="428" y="0" width="14" height="72" rx="2"/>
+      <rect x="451" y="0" width="14" height="72" rx="2"/>
+
+      <rect x="497" y="0" width="14" height="72" rx="2"/>
+      <rect x="520" y="0" width="14" height="72" rx="2"/>
+    </g>
+  </g>
+
+  <!-- Floating Synth Wave Sparkles & Cyber Dust -->
+  <g opacity="0.8">
+    <circle cx="180" cy="220" r="3" fill="#06b6d4" filter="url(#glow010)"/>
+    <circle cx="620" cy="190" r="3" fill="#f43f5e" filter="url(#glow010)"/>
+    <circle cx="700" cy="310" r="2.5" fill="#fbbf24"/>
+    <circle cx="100" cy="330" r="2.5" fill="#ffffff"/>
+  </g>
+</svg>

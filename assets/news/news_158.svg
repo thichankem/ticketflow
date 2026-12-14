@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="n158-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140c04" />
+      <stop offset="50%" stop-color="#2b1a09" />
+      <stop offset="100%" stop-color="#4d2c0d" />
+    </linearGradient>
+
+    <!-- Egg Yolk Gold & Bolognese Amber Gradients -->
+    <linearGradient id="n158-pasta" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="50%" stop-color="#facc15" />
+      <stop offset="100%" stop-color="#eab308" />
+    </linearGradient>
+    <radialGradient id="n158-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#facc15" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#140c04" stop-opacity="0" />
+    </radialGradient>
+
+    <filter id="n158-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.75" />
+    </filter>
+  </defs>
+
+  <!-- Bolognese Kitchen & Golden Sfoglia Base -->
+  <rect width="1200" height="675" fill="url(#n158-bg)" />
+
+  <!-- Ambient Light -->
+  <circle cx="960" cy="280" r="300" fill="url(#n158-glow)" />
+
+  <!-- Wooden Table Flour Swirl Lines Background -->
+  <g opacity="0.12" stroke="#facc15" stroke-width="2" fill="none">
+    <path d="M 650,480 Q 820,380 980,480 T 1250,420" />
+    <circle cx="960" cy="280" r="220" stroke-dasharray="6 6" />
+  </g>
+
+  <!-- Left Content Column -->
+  <!-- Category Badge -->
+  <g transform="translate(80, 110)">
+    <rect width="215" height="38" rx="19" fill="#291807" stroke="url(#n158-pasta)" stroke-width="1.5" />
+    <circle cx="22" cy="19" r="5" fill="#facc15" />
+    <text x="120" y="24" fill="#fef9c3" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="2" text-anchor="middle">PASTA MASTERCLASS</text>
+  </g>
+
+  <!-- News Subhead / Date -->
+  <text x="80" y="180" fill="#facc15" font-family="system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="1.5">
+    NOVEMBER 5, 2027 • BOLOGNA SFOGLINA ACADEMY
+  </text>
+
+  <!-- Headline Title -->
+  <text x="80" y="240" fill="#ffffff" font-family="system-ui, sans-serif" font-size="44" font-weight="800" filter="url(#n158-shadow)">
+    <tspan x="80" dy="0">Art of Handmade Pasta:</tspan>
+    <tspan x="80" dy="56" fill="url(#n158-pasta)">Bologna Sfoglina Masters Roll</tspan>
+    <tspan x="80" dy="56">Translucent Silk Sfoglia Doughs</tspan>
+  </text>
+
+  <!-- Summary Description -->
+  <text x="80" y="440" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="19" font-weight="400">
+    <tspan x="80" dy="0">Master the giant wooden mattarello pin, thirty-egg hand-kneaded semolina sheets,</tspan>
+    <tspan x="80" dy="30">intricate hand-pinched tortellini closures, and silken tagliatelle cutting precision.</tspan>
+  </text>
+
+  <!-- Metadata Footer Bar -->
+  <g transform="translate(80, 520)">
+    <rect width="180" height="46" rx="8" fill="url(#n158-pasta)" />
+    <text x="90" y="28" fill="#422006" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1" text-anchor="middle">JOIN WORKSHOP →</text>
+
+    <rect x="200" y="0" width="130" height="46" rx="8" fill="#291807" stroke="#4a2a0d" stroke-width="1" />
+    <text x="265" y="19" fill="#fef08a" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">READ TIME</text>
+    <text x="265" y="37" fill="#facc15" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle">4 MINS</text>
+
+    <g transform="translate(350, 27)">
+      <circle cx="6" cy="-2" r="3" fill="#ea580c" />
+      <text x="16" y="2" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14" font-weight="500">Bologna, Emilia-Romagna, Italy</text>
+    </g>
+  </g>
+
+  <!-- Thematic Right-Hand Vector Artwork (Mattarello Rolling Pin, Sfoglia Sheet & Tortellini) -->
+  <g transform="translate(860, 150)" filter="url(#n158-shadow)">
+    <!-- Silk Egg Sfoglia Dough Sheet Rolling Out -->
+    <g transform="translate(20, 80)">
+      <!-- Unfurling Golden Yellow Dough Sheet -->
+      <path d="M 20,120 Q 90,80 180,90 Q 210,180 140,210 Q 60,190 20,120 Z" fill="#fde047" stroke="#eab308" stroke-width="2.5" />
+      <!-- Translucent Flour Dusting Overlay -->
+      <path d="M 30,130 Q 80,100 150,110" stroke="#fef3c7" stroke-width="4" stroke-dasharray="2 6" fill="none" opacity="0.8" />
+
+      <!-- Folded Handcrafted Tortellini Shapes -->
+      <!-- Tortellini 1 -->
+      <g transform="translate(60, 140)">
+        <path d="M 20,30 C 10,15 35,5 45,20 C 50,30 40,45 25,45 C 15,45 15,35 20,30 Z" fill="#eab308" stroke="#ca8a04" stroke-width="1.5" />
+        <circle cx="28" cy="28" r="4" fill="#ca8a04" />
+      </g>
+      <!-- Tortellini 2 -->
+      <g transform="translate(110, 120)">
+        <path d="M 20,30 C 10,15 35,5 45,20 C 50,30 40,45 25,45 C 15,45 15,35 20,30 Z" fill="#eab308" stroke="#ca8a04" stroke-width="1.5" />
+        <circle cx="28" cy="28" r="4" fill="#ca8a04" />
+      </g>
+    </g>
+
+    <!-- Long Wooden Mattarello Rolling Pin -->
+    <g transform="translate(20, 40) rotate(-25)">
+      <!-- Main Cylinder -->
+      <rect x="0" y="110" width="240" height="26" rx="10" fill="#b45309" stroke="#d97706" stroke-width="2.5" />
+      <ellipse cx="12" cy="123" rx="8" ry="13" fill="#78350f" />
+      <!-- Wood Grain Ring Streaks -->
+      <line x1="40" y1="110" x2="40" y2="136" stroke="#92400e" stroke-width="2" />
+      <line x1="90" y1="110" x2="90" y2="136" stroke="#92400e" stroke-width="2" />
+      <line x1="150" y1="110" x2="150" y2="136" stroke="#92400e" stroke-width="2" />
+      <line x1="200" y1="110" x2="200" y2="136" stroke="#92400e" stroke-width="2" />
+    </g>
+
+    <!-- Brass Fluted Pasta Cutting Wheel (Rotella Tagliapasta) -->
+    <g transform="translate(170, 70)">
+      <rect x="25" y="40" width="10" height="70" rx="3" fill="#78350f" />
+      <path d="M 30,40 L 30,15" stroke="#ca8a04" stroke-width="3" />
+      <!-- Fluted Brass Wheel -->
+      <circle cx="30" cy="15" r="14" fill="#facc15" stroke="#ca8a04" stroke-width="2" />
+      <polygon points="30,3 33,10 40,8 37,15 42,20 35,22 35,27 30,23 25,27 25,22 18,20 23,15 20,8 27,10" fill="#eab308" />
+    </g>
+  </g>
+
+  <!-- TicketFlow News Watermark Badge -->
+  <g transform="translate(1030, 595)">
+    <rect x="-80" y="-14" width="160" height="28" rx="6" fill="#1f1105" stroke="#4d2c0d" stroke-width="1" />
+    <text x="0" y="5" fill="#facc15" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">TICKETFLOW NEWS</text>
+  </g>
+</svg>

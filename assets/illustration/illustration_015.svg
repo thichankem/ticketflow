@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Outdoor Campfire Acoustic Jam with Wooden Benches">
+  <defs>
+    <linearGradient id="bg015" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="fireGlow015" cx="50%" cy="62%" r="45%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.55"/>
+      <stop offset="40%" stop-color="#f43f5e" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#021b1a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wood015" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#451a03"/>
+      <stop offset="50%" stop-color="#78350f"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+    <filter id="glow015" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg015)"/>
+  <rect width="800" height="800" rx="28" fill="url(#fireGlow015)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.35"/>
+
+  <!-- Starry Night Sky & Crescent Moon -->
+  <g id="nightSky015">
+    <path d="M 650 115 A 36 36 0 1 0 688 165 A 28 28 0 1 1 650 115 Z" fill="#fef3c7" filter="url(#glow015)"/>
+    <circle cx="140" cy="110" r="2" fill="#e2e8f0"/>
+    <circle cx="240" cy="85" r="2.5" fill="#06b6d4"/>
+    <circle cx="350" cy="130" r="2" fill="#ffffff"/>
+    <circle cx="480" cy="95" r="2.5" fill="#fbbf24"/>
+    <circle cx="570" cy="150" r="2" fill="#ffffff"/>
+    <circle cx="195" cy="180" r="1.8" fill="#14b8a6"/>
+  </g>
+
+  <!-- Pine Forest Silhouette Backdrop -->
+  <g id="pineTrees015" fill="#041218">
+    <polygon points="40,470 95,240 150,470"/>
+    <polygon points="110,470 175,205 240,470"/>
+    <polygon points="200,470 250,275 300,470"/>
+    <polygon points="500,470 555,265 610,470"/>
+    <polygon points="570,470 635,195 700,470"/>
+    <polygon points="655,470 715,245 775,470"/>
+  </g>
+
+  <!-- Overhead Festival String Lights -->
+  <g id="stringLights015">
+    <path d="M 95 250 Q 400 320 695 240" fill="none" stroke="#475569" stroke-width="2"/>
+    <circle cx="165" cy="268" r="5" fill="#fbbf24" filter="url(#glow015)"/>
+    <circle cx="245" cy="280" r="5" fill="#f43f5e" filter="url(#glow015)"/>
+    <circle cx="325" cy="288" r="5" fill="#fbbf24" filter="url(#glow015)"/>
+    <circle cx="405" cy="290" r="5" fill="#14b8a6" filter="url(#glow015)"/>
+    <circle cx="485" cy="284" r="5" fill="#fbbf24" filter="url(#glow015)"/>
+    <circle cx="565" cy="272" r="5" fill="#f43f5e" filter="url(#glow015)"/>
+    <circle cx="640" cy="255" r="5" fill="#fbbf24" filter="url(#glow015)"/>
+  </g>
+
+  <!-- Clearing Ground -->
+  <ellipse cx="400" cy="610" rx="360" ry="115" fill="#061a1c" stroke="#14b8a6" stroke-width="1.5" opacity="0.65"/>
+
+  <!-- Wooden Log Benches Flanking the Campfire -->
+  <g id="woodenBenches015">
+    <!-- Left Bench -->
+    <polygon points="90,545 255,500 270,530 105,575" fill="url(#wood015)" stroke="#b45309" stroke-width="2"/>
+    <rect x="115" y="570" width="16" height="42" rx="3" fill="#451a03"/>
+    <rect x="235" y="535" width="16" height="42" rx="3" fill="#451a03"/>
+    <!-- Right Bench -->
+    <polygon points="545,500 710,545 695,575 530,530" fill="url(#wood015)" stroke="#b45309" stroke-width="2"/>
+    <rect x="550" y="535" width="16" height="42" rx="3" fill="#451a03"/>
+    <rect x="670" y="570" width="16" height="42" rx="3" fill="#451a03"/>
+  </g>
+
+  <!-- Acoustic Guitar Resting Against Left Bench -->
+  <g id="acousticGuitar015" transform="translate(215, 485) rotate(16)">
+    <rect x="-7" y="-120" width="14" height="100" fill="#451a03" stroke="#92400e" stroke-width="1.5"/>
+    <rect x="-11" y="-145" width="22" height="28" rx="3" fill="#291002" stroke="#b45309" stroke-width="1.5"/>
+    <path d="M -28 -25 C -46 -15 -42 20 -26 30 C -48 45 -50 92 0 92 C 50 92 48 45 26 30 C 42 20 46 -15 28 -25 Z" fill="#92400e" stroke="#fbbf24" stroke-width="2"/>
+    <circle cx="0" cy="18" r="14" fill="#1c0a00" stroke="#fbbf24" stroke-width="2"/>
+    <rect x="-16" y="56" width="32" height="8" rx="2" fill="#291002"/>
+    <line x1="-3" y1="-120" x2="-3" y2="56" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="0" y1="-120" x2="0" y2="56" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="3" y1="-120" x2="3" y2="56" stroke="#e2e8f0" stroke-width="1"/>
+  </g>
+
+  <!-- Cajon Drum Box by Right Bench -->
+  <g id="cajon015" transform="translate(575, 495)">
+    <rect x="0" y="0" width="54" height="72" rx="5" fill="#78350f" stroke="#fbbf24" stroke-width="2"/>
+    <rect x="6" y="6" width="42" height="60" rx="2" fill="#92400e"/>
+    <circle cx="27" cy="40" r="11" fill="#1c0a00"/>
+  </g>
+
+  <!-- Central Campfire Ring, Logs & Roaring Flames -->
+  <g id="campfire015" transform="translate(400, 565)">
+    <!-- Stone Ring -->
+    <ellipse cx="-55" cy="25" rx="16" ry="10" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+    <ellipse cx="-25" cy="34" rx="18" ry="10" fill="#475569" stroke="#64748b" stroke-width="1.5"/>
+    <ellipse cx="10" cy="35" rx="18" ry="10" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+    <ellipse cx="45" cy="28" rx="17" ry="10" fill="#475569" stroke="#64748b" stroke-width="1.5"/>
+    <ellipse cx="64" cy="14" rx="14" ry="9" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+    <!-- Crossed Firewood Logs -->
+    <rect x="-52" y="2" width="104" height="16" rx="6" transform="rotate(14)" fill="#451a03" stroke="#92400e" stroke-width="1.5"/>
+    <rect x="-52" y="2" width="104" height="16" rx="6" transform="rotate(-16)" fill="#451a03" stroke="#92400e" stroke-width="1.5"/>
+    <!-- Multi-Layered Glowing Flame -->
+    <path d="M -38 10 C -45 -40 -10 -75 0 -118 C 12 -75 45 -40 38 10 Z" fill="#f43f5e" filter="url(#glow015)"/>
+    <path d="M -24 12 C -28 -25 -5 -55 0 -86 C 8 -55 28 -25 24 12 Z" fill="#fbbf24"/>
+    <path d="M -12 12 C -14 -12 0 -35 0 -52 C 4 -35 14 -12 12 12 Z" fill="#fef3c7"/>
+    <!-- Rising Embers -->
+    <circle cx="-18" cy="-130" r="3" fill="#fbbf24" filter="url(#glow015)"/>
+    <circle cx="15" cy="-152" r="2.5" fill="#f43f5e" filter="url(#glow015)"/>
+    <circle cx="-5" cy="-175" r="2" fill="#fef3c7"/>
+    <circle cx="28" cy="-120" r="2.5" fill="#fbbf24"/>
+  </g>
+
+  <!-- Floating Acoustic Musical Notes -->
+  <g stroke="#06b6d4" stroke-width="2.5" fill="none" opacity="0.85" filter="url(#glow015)">
+    <path d="M 320 390 L 320 350 L 346 344 L 346 384"/>
+    <circle cx="314" cy="392" r="5" fill="#06b6d4"/>
+    <circle cx="340" cy="386" r="5" fill="#06b6d4"/>
+    <path d="M 475 375 L 475 335 L 495 342"/>
+    <circle cx="469" cy="377" r="5" fill="#14b8a6" stroke="#14b8a6"/>
+  </g>
+</svg>

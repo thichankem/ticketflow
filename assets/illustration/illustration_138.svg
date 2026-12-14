@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Open-Air Beer Garden Wooden Picnic Benches under Trees">
+  <defs>
+    <linearGradient id="bg_138" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <filter id="glow_138" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" rx="28" fill="url(#bg_138)"/>
+  <rect x="4" y="4" width="792" height="792" rx="25" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Beer Garden Trees & Leafy Canopy Overhead -->
+  <rect x="55" y="185" width="42" height="390" fill="#291206" stroke="#78350f" stroke-width="2"/>
+  <rect x="703" y="185" width="42" height="390" fill="#291206" stroke="#78350f" stroke-width="2"/>
+  <g fill="#064e3b" stroke="#14b8a6" stroke-width="1.5">
+    <circle cx="115" cy="145" r="105"/>
+    <circle cx="245" cy="115" r="85"/>
+    <circle cx="555" cy="115" r="85"/>
+    <circle cx="685" cy="145" r="105"/>
+    <circle cx="400" cy="85" r="78" fill="#042f2e"/>
+  </g>
+
+  <!-- Overhead Festoon String Lights Draped Across Garden -->
+  <path d="M 95 215 Q 250 285 400 235 Q 550 285 705 215" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+  <g fill="#fbbf24" filter="url(#glow_138)">
+    <circle cx="155" cy="242" r="7"/>
+    <circle cx="220" cy="258" r="7"/>
+    <circle cx="285" cy="256" r="7"/>
+    <circle cx="345" cy="244" r="7"/>
+    <circle cx="455" cy="244" r="7"/>
+    <circle cx="515" cy="256" r="7"/>
+    <circle cx="580" cy="258" r="7"/>
+    <circle cx="645" cy="242" r="7"/>
+  </g>
+
+  <!-- Beer Garden Gravel Courtyard -->
+  <polygon points="0,545 800,545 800,800 0,800" fill="#090d16"/>
+  <line x1="0" y1="545" x2="800" y2="545" stroke="#14b8a6" stroke-width="2" opacity="0.45"/>
+
+  <!-- Background Wooden Picnic Bench -->
+  <g transform="translate(400, 505) scale(0.68)" opacity="0.72">
+    <rect x="-185" y="0" width="370" height="18" rx="4" fill="#78350f" stroke="#d97706" stroke-width="2"/>
+    <rect x="-245" y="42" width="490" height="14" rx="4" fill="#92400e"/>
+    <line x1="-150" y1="18" x2="-195" y2="95" stroke="#451a03" stroke-width="10"/>
+    <line x1="150" y1="18" x2="195" y2="95" stroke="#451a03" stroke-width="10"/>
+  </g>
+
+  <!-- Hero Foreground Wooden Picnic Table & Benches -->
+  <g transform="translate(400, 610)">
+    <ellipse cx="0" cy="108" rx="285" ry="26" fill="#020617" opacity="0.9"/>
+    <!-- Angled Support Legs -->
+    <line x1="-175" y1="-25" x2="-225" y2="105" stroke="#451a03" stroke-width="16" stroke-linecap="round"/>
+    <line x1="175" y1="-25" x2="225" y2="105" stroke="#451a03" stroke-width="16" stroke-linecap="round"/>
+    <line x1="-145" y1="-25" x2="-105" y2="105" stroke="#291206" stroke-width="14" stroke-linecap="round"/>
+    <line x1="145" y1="-25" x2="105" y2="105" stroke="#291206" stroke-width="14" stroke-linecap="round"/>
+
+    <!-- Side Benches -->
+    <rect x="-285" y="44" width="570" height="20" rx="5" fill="#78350f" stroke="#fbbf24" stroke-width="1.5"/>
+    <!-- Table Top Planks -->
+    <polygon points="-215,-44 215,-44 245,-12 -245,-12" fill="#92400e" stroke="#fbbf24" stroke-width="2"/>
+    <rect x="-245" y="-12" width="490" height="16" rx="4" fill="#451a03" stroke="#d97706" stroke-width="1.5"/>
+
+    <!-- Frosted Amber Craft Beer Steins on Table -->
+    <g transform="translate(-85, -44)">
+      <rect x="-18" y="-56" width="36" height="56" rx="5" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/>
+      <path d="M 18 -44 L 32 -44 L 32 -16 L 18 -16" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="0" cy="-56" rx="20" ry="9" fill="#ffffff"/>
+    </g>
+    <g transform="translate(85, -44)">
+      <rect x="-18" y="-56" width="36" height="56" rx="5" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/>
+      <path d="M -18 -44 L -32 -44 L -32 -16 L -18 -16" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="0" cy="-56" rx="20" ry="9" fill="#ffffff"/>
+    </g>
+    <!-- Soft Pretzel Plate Center -->
+    <ellipse cx="0" cy="-32" rx="34" ry="8" fill="#e2e8f0"/>
+    <path d="M -18 -34 C -24 -56, 24 -56, 18 -34 C 12 -26, -12 -26, -18 -34 Z" fill="#b45309" stroke="#fbbf24" stroke-width="2"/>
+  </g>
+</svg>

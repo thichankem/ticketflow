@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Will-Call Ticket Envelope Stamped Confirmed for Pickup">
+  <defs>
+    <linearGradient id="bgGrad191" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="willcallGlow191" cx="50%" cy="48%" r="54%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#14b8a6" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="envBody191" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="shadow191" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000000" flood-opacity="0.75"/>
+    </filter>
+    <filter id="glow191" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bgGrad191)"/>
+  <circle cx="400" cy="390" r="350" fill="url(#willcallGlow191)"/>
+
+  <!-- Will-Call Desk Surface -->
+  <polygon points="0,635 800,635 800,800 0,800" fill="#090d16"/>
+
+  <!-- PEEKING TICKETS INSIDE OPEN WILL-CALL ENVELOPE -->
+  <g transform="translate(135, 195) rotate(-5 265 200)" filter="url(#shadow191)">
+    <!-- Envelope Open Back Flap -->
+    <polygon points="0,120 265,0 530,120" fill="#334155" stroke="#fbbf24" stroke-width="2.5"/>
+
+    <!-- Two VIP Tickets Sticking Out of Top -->
+    <g transform="translate(55, 28) rotate(-6)">
+      <rect width="215" height="145" rx="8" fill="#06b6d4" stroke="#ffffff" stroke-width="2"/>
+      <rect x="12" y="14" width="191" height="32" rx="4" fill="#0f172a"/>
+      <text x="107" y="35" fill="#fbbf24" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">TICKET #1 • ORCHESTRA</text>
+      <text x="107" y="74" fill="#020617" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle">ROW C • SEAT 04</text>
+    </g>
+    <g transform="translate(240, 32) rotate(5)">
+      <rect width="215" height="145" rx="8" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/>
+      <rect x="12" y="14" width="191" height="32" rx="4" fill="#0f172a"/>
+      <text x="107" y="35" fill="#06b6d4" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">TICKET #2 • ORCHESTRA</text>
+      <text x="107" y="74" fill="#020617" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle">ROW C • SEAT 05</text>
+    </g>
+
+    <!-- Main Envelope Front Pocket -->
+    <rect x="0" y="120" width="530" height="315" rx="14" fill="url(#envBody191)" stroke="#06b6d4" stroke-width="3"/>
+    <!-- Inner Decorative Border -->
+    <rect x="16" y="136" width="498" height="283" rx="8" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
+
+    <!-- Top Header Strip -->
+    <rect x="34" y="154" width="215" height="34" rx="6" fill="#06b6d4"/>
+    <text x="141" y="177" fill="#020617" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" letter-spacing="2">WILL-CALL WINDOW</text>
+
+    <!-- Order Details & Recipient Name -->
+    <g transform="translate(34, 212)">
+      <text x="0" y="16" fill="#94a3b8" font-family="sans-serif" font-size="12" font-weight="bold">HOLD FOR PICKUP:</text>
+      <text x="0" y="50" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="bold" letter-spacing="1">JORDAN MERCER</text>
+      <text x="0" y="80" fill="#14b8a6" font-family="monospace" font-size="15" font-weight="bold">ORDER #TF-88241 • QTY: 2 PASSES</text>
+      <line x1="0" y1="98" x2="290" y2="98" stroke="#334155" stroke-width="2"/>
+      <text x="0" y="126" fill="#cbd5e1" font-family="sans-serif" font-size="13">PHOTO ID VERIFIED AT BOX OFFICE</text>
+      <!-- Barcode -->
+      <g transform="translate(0, 146)" fill="#e2e8f0">
+        <rect x="0" y="0" width="4" height="32"/><rect x="8" y="0" width="7" height="32"/><rect x="19" y="0" width="3" height="32"/>
+        <rect x="26" y="0" width="9" height="32"/><rect x="39" y="0" width="4" height="32"/><rect x="47" y="0" width="6" height="32"/>
+        <rect x="57" y="0" width="3" height="32"/><rect x="64" y="0" width="8" height="32"/><rect x="76" y="0" width="4" height="32"/>
+        <rect x="84" y="0" width="6" height="32"/><rect x="94" y="0" width="4" height="32"/><rect x="102" y="0" width="8" height="32"/>
+      </g>
+    </g>
+
+    <!-- BOLD ANGLED "CONFIRMED FOR PICKUP" INK STAMP -->
+    <g transform="translate(355, 285) rotate(-14)" filter="url(#glow191)">
+      <rect x="-105" y="-52" width="210" height="104" rx="12" fill="#090d16" fill-opacity="0.85" stroke="#14b8a6" stroke-width="5"/>
+      <rect x="-97" y="-44" width="194" height="88" rx="8" fill="none" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="6 3"/>
+      <text x="0" y="-10" fill="#14b8a6" font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle" letter-spacing="2">CONFIRMED</text>
+      <text x="0" y="16" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle" letter-spacing="2">FOR PICKUP</text>
+      <text x="0" y="34" fill="#fbbf24" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">★ READY ★</text>
+    </g>
+  </g>
+</svg>

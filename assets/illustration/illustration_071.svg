@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Puppet Theater Booth with Hand Marionettes">
+  <defs>
+    <linearGradient id="bg_071" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="60%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="stage_glow_071" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#f43f5e" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="curtain_071" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#881337"/>
+      <stop offset="40%" stop-color="#e11d48"/>
+      <stop offset="70%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#9f1239"/>
+    </linearGradient>
+    <linearGradient id="wood_071" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <linearGradient id="gold_071" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <filter id="glow_071" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_071)"/>
+  <circle cx="400" cy="340" r="320" fill="url(#stage_glow_071)"/>
+
+  <!-- Ambient Sparkles -->
+  <g fill="#06b6d4" opacity="0.55" filter="url(#glow_071)">
+    <circle cx="105" cy="140" r="3"/>
+    <circle cx="695" cy="160" r="3.5"/>
+    <circle cx="130" cy="650" r="2.5"/>
+    <circle cx="670" cy="630" r="3"/>
+  </g>
+
+  <!-- Puppet Theater Booth Frame -->
+  <rect x="145" y="120" width="510" height="580" rx="16" fill="#0f172a" stroke="url(#gold_071)" stroke-width="5"/>
+  <rect x="165" y="140" width="470" height="540" rx="10" fill="url(#wood_071)" stroke="#14b8a6" stroke-width="2" opacity="0.9"/>
+
+  <!-- Arch Marquee Top -->
+  <path d="M 130 130 Q 400 50, 670 130 L 660 170 L 140 170 Z" fill="#190a36" stroke="url(#gold_071)" stroke-width="4"/>
+  <text x="400" y="138" font-family="'Georgia', serif" font-size="22" font-weight="bold" fill="#fbbf24" text-anchor="middle" letter-spacing="4" filter="url(#glow_071)">MARIONETTE</text>
+
+  <!-- Stage Opening Backboard -->
+  <rect x="195" y="190" width="410" height="270" rx="8" fill="#0a051b" stroke="#fbbf24" stroke-width="2"/>
+  <rect x="205" y="200" width="390" height="250" fill="#190a36"/>
+
+  <!-- Stage Backdrop Stars & Moon -->
+  <circle cx="400" cy="260" r="34" fill="#fbbf24" opacity="0.2" filter="url(#glow_071)"/>
+  <path d="M 412 238 A 24 24 0 1 0 412 282 A 19 19 0 1 1 412 238 Z" fill="#fbbf24" filter="url(#glow_071)"/>
+  <g fill="#ffffff" opacity="0.8">
+    <circle cx="250" cy="235" r="2"/>
+    <circle cx="310" cy="220" r="2.5"/>
+    <circle cx="490" cy="225" r="2"/>
+    <circle cx="545" cy="245" r="2.5"/>
+    <circle cx="275" cy="290" r="1.5"/>
+    <circle cx="525" cy="295" r="1.5"/>
+  </g>
+
+  <!-- Marionette Control Crossbars & Strings -->
+  <g stroke="#06b6d4" stroke-width="1.2" opacity="0.7">
+    <line x1="305" y1="200" x2="305" y2="335"/>
+    <line x1="285" y1="200" x2="275" y2="365"/>
+    <line x1="325" y1="200" x2="335" y2="365"/>
+    <line x1="495" y1="200" x2="495" y2="325"/>
+    <line x1="475" y1="200" x2="465" y2="355"/>
+    <line x1="515" y1="200" x2="525" y2="355"/>
+  </g>
+
+  <!-- Left Hand Marionette (Jester / Harlequin) -->
+  <g transform="translate(305, 355)">
+    <!-- Robe / Tunic -->
+    <path d="M -26 20 L 26 20 L 34 85 L -34 85 Z" fill="#06b6d4" stroke="#ffffff" stroke-width="2"/>
+    <polygon points="0,20 -14,55 0,85 14,55" fill="#fbbf24" opacity="0.85"/>
+    <!-- Arms -->
+    <path d="M -22 25 L -38 52" stroke="#14b8a6" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 22 25 L 38 44" stroke="#14b8a6" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="-40" cy="54" r="6" fill="#fef08a"/>
+    <circle cx="40" cy="44" r="6" fill="#fef08a"/>
+    <!-- Collar -->
+    <polygon points="-22,20 -10,32 0,20 10,32 22,20" fill="#f43f5e"/>
+    <!-- Head -->
+    <circle cx="0" cy="0" r="21" fill="#fef08a" stroke="#fbbf24" stroke-width="2"/>
+    <circle cx="-7" cy="-3" r="2.8" fill="#0a051b"/>
+    <circle cx="7" cy="-3" r="2.8" fill="#0a051b"/>
+    <path d="M -7 6 Q 0 12, 7 6" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Jester Hat -->
+    <path d="M -20 -12 Q -28 -36, -8 -24 L 0 -42 L 8 -24 Q 28 -36, 20 -12 Z" fill="#f43f5e" stroke="#fbbf24" stroke-width="1.5"/>
+    <circle cx="-21" cy="-30" r="4" fill="#fbbf24"/>
+    <circle cx="0" cy="-44" r="4.5" fill="#fbbf24"/>
+    <circle cx="21" cy="-30" r="4" fill="#fbbf24"/>
+  </g>
+
+  <!-- Right Hand Marionette (Princess / Star Character) -->
+  <g transform="translate(495, 345)">
+    <!-- Gown -->
+    <path d="M -22 22 L 22 22 L 36 95 L -36 95 Z" fill="#f43f5e" stroke="#fef08a" stroke-width="2"/>
+    <path d="M -12 22 L 12 22 L 18 95 L -18 95 Z" fill="#fbbf24" opacity="0.35"/>
+    <!-- Arms -->
+    <path d="M -20 28 L -38 46" stroke="#fb7185" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 20 28 L 36 52" stroke="#fb7185" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="-40" cy="47" r="5.5" fill="#fef08a"/>
+    <circle cx="38" cy="54" r="5.5" fill="#fef08a"/>
+    <!-- Head -->
+    <circle cx="0" cy="0" r="20" fill="#fef08a" stroke="#fbbf24" stroke-width="2"/>
+    <path d="M -20 -4 Q -20 -24, 0 -24 Q 20 -24, 20 -4" fill="#14b8a6"/>
+    <circle cx="-7" cy="-2" r="2.5" fill="#0a051b"/>
+    <circle cx="7" cy="-2" r="2.5" fill="#0a051b"/>
+    <path d="M -6 7 Q 0 12, 6 7" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Crown -->
+    <polygon points="-13,-18 -9,-32 0,-23 9,-32 13,-18" fill="#fbbf24" stroke="#ffffff" stroke-width="1.2"/>
+  </g>
+
+  <!-- Velvet Side Curtains Framing Stage -->
+  <path d="M 195 190 L 255 190 Q 245 310, 210 450 L 195 450 Z" fill="url(#curtain_071)"/>
+  <path d="M 605 190 L 545 190 Q 555 310, 590 450 L 605 450 Z" fill="url(#curtain_071)"/>
+  <!-- Top Valance Scallops -->
+  <path d="M 195 190 Q 245 230, 295 190 Q 345 230, 400 190 Q 455 230, 505 190 Q 555 230, 605 190 L 605 182 L 195 182 Z" fill="#e11d48" stroke="#fbbf24" stroke-width="2"/>
+
+  <!-- Stage Sill / Ledge -->
+  <rect x="175" y="448" width="450" height="24" rx="6" fill="url(#gold_071)"/>
+  <rect x="180" y="452" width="440" height="8" rx="3" fill="#fef08a" opacity="0.5"/>
+
+  <!-- Lower Booth Skirt with Striped Theater Panel -->
+  <rect x="195" y="472" width="410" height="190" fill="#190a36" stroke="#14b8a6" stroke-width="2"/>
+  <g opacity="0.85">
+    <rect x="205" y="482" width="38" height="170" fill="#881337"/>
+    <rect x="281" y="482" width="38" height="170" fill="#881337"/>
+    <rect x="357" y="482" width="38" height="170" fill="#881337"/>
+    <rect x="433" y="482" width="38" height="170" fill="#881337"/>
+    <rect x="509" y="482" width="38" height="170" fill="#881337"/>
+    <rect x="565" y="482" width="30" height="170" fill="#881337"/>
+  </g>
+  <!-- Decorative Plaque on Lower Booth -->
+  <rect x="295" y="535" width="210" height="72" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>
+  <text x="400" y="568" font-family="'Georgia', serif" font-size="18" font-weight="bold" fill="#06b6d4" text-anchor="middle" letter-spacing="3">GRAND SHOW</text>
+  <text x="400" y="592" font-family="'Arial', sans-serif" font-size="12" fill="#fbbf24" text-anchor="middle" letter-spacing="2">ADMIT ONE • TONIGHT</text>
+
+  <!-- Footlights on Stage Ledge -->
+  <g fill="#fbbf24" filter="url(#glow_071)">
+    <circle cx="240" cy="448" r="5"/>
+    <circle cx="320" cy="448" r="5"/>
+    <circle cx="400" cy="448" r="5"/>
+    <circle cx="480" cy="448" r="5"/>
+    <circle cx="560" cy="448" r="5"/>
+  </g>
+
+  <!-- Floor Shadow -->
+  <ellipse cx="400" cy="712" rx="280" ry="18" fill="#021b1a" opacity="0.8"/>
+</svg>

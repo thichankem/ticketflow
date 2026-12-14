@@ -6,7 +6,7 @@ import { QrCodeSvg } from '../../utils/qr';
 
 const DEMO_BANKS = [
   { code: 'NCB', label: 'Thẻ ATM nội địa — NCB Bank (Thẻ test)', hint: '9704198526191432198 · NGUYEN VAN A · 07/15 · OTP 123456' },
-  { code: 'VNPAYQR', label: 'Ứng dụng ngân hàng quét VNPay-QR', hint: 'Quét mã xác thực thanh toán tức thì trong môi trường thử nghiệm' },
+  { code: 'VNPAYQR', label: 'Ứng dụng ngân hàng quét VNPay-QR', hint: 'Quét VNPay-QR' },
   { code: 'INTCARD', label: 'Thẻ thanh toán quốc tế (Visa / MasterCard / JCB)', hint: '4242 •••• •••• 4242 · 12/28 · CVV 123' },
 ];
 
@@ -106,8 +106,8 @@ export const PaymentGatewayModal = ({
         <div className="vnp-sim-body">
           <div className="vnp-sim-summary">
             <div className="vnp-sim-brand">
-              <span className="font-black text-base tracking-tight text-[#005baa]">Viet</span>
-              <span className="font-black text-base tracking-tight text-[#e11d48]">QR</span>
+              <span className="font-extrabold text-base" style={{ color: '#005baa' }}>Viet</span>
+              <span className="font-extrabold text-base" style={{ color: '#e11d48' }}>QR</span>
               <span className="vnp-sim-env-tag">{isPayOSLive ? 'AUTO WEBHOOK' : 'DYNAMIC QR'}</span>
             </div>
             <div className="vnp-sim-amount-box">
@@ -137,7 +137,7 @@ export const PaymentGatewayModal = ({
               <span className="vietqr-qr-caption">
                 {isPayOSLive
                   ? 'Hệ thống tự động kiểm tra mỗi 3 giây và chuyển màn hình vé ngay khi nhận được tiền.'
-                  : 'Quét bằng app Ngân hàng hoặc MoMo/ZaloPay'}
+                  : 'Quét mã VietQR bằng app Ngân hàng hoặc MoMo/ZaloPay'}
               </span>
             </div>
 

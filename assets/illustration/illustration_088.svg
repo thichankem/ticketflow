@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Tiered Celebration Cake with Floral Fondant Decorations">
+  <defs>
+    <linearGradient id="bg_088" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="cake_fondant_088" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="gold_088" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <filter id="glow_088" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Celebration Hall Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_088)"/>
+  <circle cx="400" cy="390" r="300" fill="#fbbf24" opacity="0.12" filter="url(#glow_088)"/>
+
+  <!-- Festive Confetti Sparkles -->
+  <g filter="url(#glow_088)">
+    <circle cx="145" cy="175" r="5" fill="#fbbf24"/>
+    <circle cx="655" cy="185" r="5" fill="#06b6d4"/>
+    <circle cx="195" cy="285" r="4" fill="#f43f5e"/>
+    <circle cx="605" cy="295" r="4" fill="#14b8a6"/>
+    <circle cx="240" cy="115" r="4" fill="#ffffff"/>
+    <circle cx="560" cy="120" r="4" fill="#fbbf24"/>
+  </g>
+
+  <!-- Pedestal Cake Stand -->
+  <g transform="translate(400, 625)">
+    <ellipse cx="0" cy="85" rx="95" ry="18" fill="url(#gold_088)"/>
+    <path d="M -22 15 L 22 15 L 34 85 L -34 85 Z" fill="url(#gold_088)"/>
+    <ellipse cx="0" cy="8" rx="220" ry="26" fill="url(#gold_088)" stroke="#ffffff" stroke-width="2"/>
+  </g>
+
+  <!-- Bottom Tier -->
+  <g transform="translate(400, 505)">
+    <rect x="-175" y="0" width="350" height="120" rx="12" fill="url(#cake_fondant_088)" stroke="#06b6d4" stroke-width="2"/>
+    <!-- Satin Ribbon Trim -->
+    <rect x="-175" y="96" width="350" height="20" fill="#f43f5e"/>
+    <!-- Scalloped Piping -->
+    <path d="M -175 18 Q -140 42, -105 18 Q -70 42, -35 18 Q 0 42, 35 18 Q 70 42, 105 18 Q 140 42, 175 18" fill="none" stroke="#fbbf24" stroke-width="4"/>
+  </g>
+
+  <!-- Middle Tier -->
+  <g transform="translate(400, 385)">
+    <rect x="-125" y="0" width="250" height="120" rx="12" fill="url(#cake_fondant_088)" stroke="#14b8a6" stroke-width="2"/>
+    <rect x="-125" y="96" width="250" height="20" fill="#14b8a6"/>
+    <!-- Gold Pearl Dots -->
+    <g fill="#fbbf24">
+      <circle cx="-90" cy="48" r="4.5"/><circle cx="-45" cy="48" r="4.5"/><circle cx="0" cy="48" r="4.5"/>
+      <circle cx="45" cy="48" r="4.5"/><circle cx="90" cy="48" r="4.5"/>
+    </g>
+  </g>
+
+  <!-- Top Tier -->
+  <g transform="translate(400, 275)">
+    <rect x="-82" y="0" width="164" height="110" rx="12" fill="url(#cake_fondant_088)" stroke="#fbbf24" stroke-width="2"/>
+    <rect x="-82" y="88" width="164" height="18" fill="#fbbf24"/>
+  </g>
+
+  <!-- Floral Fondant Decorations Cascading Down Tiers -->
+  <!-- Top Cluster -->
+  <g transform="translate(400, 265)">
+    <ellipse cx="-24" cy="6" rx="18" ry="8" transform="rotate(-25)" fill="#14b8a6"/>
+    <ellipse cx="24" cy="6" rx="18" ry="8" transform="rotate(25)" fill="#14b8a6"/>
+    <circle cx="0" cy="0" r="20" fill="#f43f5e" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="8" fill="#fbbf24"/>
+    <circle cx="-26" cy="12" r="14" fill="#fb7185"/>
+    <circle cx="26" cy="12" r="14" fill="#06b6d4"/>
+  </g>
+  <!-- Middle Left Rose Cluster -->
+  <g transform="translate(315, 455)">
+    <ellipse cx="-22" cy="-8" rx="18" ry="8" transform="rotate(-30)" fill="#14b8a6"/>
+    <circle cx="0" cy="0" r="22" fill="#f43f5e" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="8" fill="#fbbf24"/>
+    <circle cx="28" cy="12" r="15" fill="#fb7185"/>
+  </g>
+  <!-- Bottom Right Rose Cluster -->
+  <g transform="translate(505, 575)">
+    <ellipse cx="22" cy="-10" rx="20" ry="9" transform="rotate(25)" fill="#14b8a6"/>
+    <circle cx="0" cy="0" r="24" fill="#f43f5e" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="9" fill="#fbbf24"/>
+    <circle cx="-30" cy="10" r="16" fill="#06b6d4"/>
+  </g>
+
+  <!-- Lit Celebration Sparkler Topper -->
+  <rect x="397.5" y="172.5" width="5" height="75" rx="2.5" fill="url(#gold_088)"/>
+  <circle cx="400" cy="160" r="22" fill="#fbbf24" opacity="0.4" filter="url(#glow_088)"/>
+  <polygon points="400,125 406,154 435,160 406,166 400,195 394,166 365,160 394,154" fill="#ffffff" filter="url(#glow_088)"/>
+</svg>

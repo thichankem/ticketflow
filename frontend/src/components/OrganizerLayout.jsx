@@ -17,14 +17,6 @@ export const OrganizerLayout = ({ children }) => {
         <Icon name="newspaper" size="sm" ariaHidden />
         <span>{t('nav.organizer_news', 'Quản lý tin tức')}</span>
       </NavLink>
-      <NavLink to="/organizer/finance" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-        <Icon name="dollar-sign" size="sm" ariaHidden />
-        <span>Đối soát &amp; Dòng tiền</span>
-      </NavLink>
-      <NavLink to="/organizer/events/new" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-        <Icon name="plus" size="sm" ariaHidden />
-        <span>{t('nav.create_event', 'Tạo Sự Kiện')}</span>
-      </NavLink>
     </>
   );
 
@@ -38,14 +30,6 @@ export const OrganizerLayout = ({ children }) => {
         <Icon name="newspaper" size="sm" ariaHidden className="mr-2" />
         {t('nav.organizer_news', 'Quản lý tin tức')}
       </NavLink>
-      <NavLink to="/organizer/finance" className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}>
-        <Icon name="dollar-sign" size="sm" ariaHidden className="mr-2" />
-        Đối soát &amp; Dòng tiền
-      </NavLink>
-      <NavLink to="/organizer/events/new" className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}>
-        <Icon name="plus" size="sm" ariaHidden className="mr-2" />
-        {t('nav.create_event', 'Tạo Sự Kiện')}
-      </NavLink>
       <button type="button" className="drawer-link" onClick={openReport}>
         <Icon name="shield" size="sm" ariaHidden className="mr-2" />
         {t('nav.report_issue', 'Báo Cáo Sự Cố')}
@@ -57,7 +41,6 @@ export const OrganizerLayout = ({ children }) => {
     </>
   );
 
-  // Required contract markers: /profile, logout, isActive, end, /organizer, /organizer/events/new
   return (
     <PortalLayout
       portalKey="organizer"

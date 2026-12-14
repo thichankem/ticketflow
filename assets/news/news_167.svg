@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-167" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#150d03" />
+      <stop offset="50%" stop-color="#2a1b08" />
+      <stop offset="100%" stop-color="#0a0501" />
+    </linearGradient>
+    <radialGradient id="glow-167" cx="72%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.35" />
+      <stop offset="60%" stop-color="#b45309" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#150d03" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="amber-167" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fde68a" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <filter id="shadow-167" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.7" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bg-167)" />
+  <rect width="1200" height="675" fill="url(#glow-167)" />
+
+  <!-- Shakespeare Globe & Midsummer Moon Motif (Right) -->
+  <g transform="translate(660, 50)" filter="url(#shadow-167)">
+    <!-- Golden Midsummer Full Moon -->
+    <circle cx="240" cy="190" r="130" fill="url(#amber-167)" opacity="0.3" />
+    <circle cx="240" cy="190" r="110" stroke="#fde68a" stroke-width="2" fill="none" opacity="0.6" stroke-dasharray="8 6" />
+
+    <!-- Tudor Globe Theatre Octagonal Wooden Structure Silhouette -->
+    <g transform="translate(70, 160)">
+      <!-- Outer Octagonal Timber Frame -->
+      <polygon points="170,40 270,80 310,180 280,270 170,300 60,270 30,180 70,80" fill="#291505" stroke="url(#amber-167)" stroke-width="3" />
+      <!-- Inner Yard Open Sky -->
+      <polygon points="170,80 230,110 250,170 230,220 170,240 110,220 90,170 110,110" fill="#150d03" stroke="#d97706" stroke-width="2" />
+      <!-- Stage Canopy & Pillars -->
+      <polygon points="130,130 210,130 220,105 120,105" fill="#f59e0b" opacity="0.8" />
+      <line x1="135" y1="130" x2="135" y2="200" stroke="#fde68a" stroke-width="3" />
+      <line x1="205" y1="130" x2="205" y2="200" stroke="#fde68a" stroke-width="3" />
+      <!-- Globe Flag Flying on Top -->
+      <line x1="170" y1="40" x2="170" y2="0" stroke="#fde68a" stroke-width="2.5" />
+      <polygon points="170,0 210,12 170,24" fill="#fbbf24" />
+    </g>
+
+    <!-- Quill & Scroll Motif -->
+    <g transform="translate(100, 380)">
+      <path d="M 0,40 Q 60,20 120,50 Q 80,60 0,40 Z" fill="#fde68a" opacity="0.7" />
+      <path d="M 100,45 C 130,20 160,-20 190,-50 C 180,-30 165,10 140,35" stroke="#f59e0b" stroke-width="3" fill="none" stroke-linecap="round" />
+    </g>
+  </g>
+
+  <!-- Editorial Info & Headline Block (Left) -->
+  <g transform="translate(80, 80)">
+    <!-- Badge -->
+    <g>
+      <rect width="230" height="36" rx="18" fill="#291505" stroke="#f59e0b" stroke-width="1.5" />
+      <circle cx="22" cy="18" r="5" fill="#f59e0b" />
+      <text x="36" y="23" fill="#fef3c7" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2">SHAKESPEARE FESTIVAL</text>
+    </g>
+
+    <!-- Sub-tag -->
+    <text x="0" y="80" fill="#f59e0b" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" letter-spacing="3">HERITAGE CELEBRATION GALA</text>
+
+    <!-- Headline -->
+    <text x="0" y="150" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" filter="url(#shadow-167)">
+      <tspan x="0" dy="0">Globe Theatre Launches</tspan>
+      <tspan x="0" dy="54">Midnight Solstice Gala</tspan>
+      <tspan x="0" dy="54" fill="url(#amber-167)">Stagings on Bankside</tspan>
+    </text>
+
+    <!-- Synopsis -->
+    <text x="0" y="340" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="400">
+      <tspan x="0" dy="0">Open-air acoustic stagings illuminate timeless verse beneath</tspan>
+      <tspan x="0" dy="28">the starlit London sky in a memorable midsummer tribute.</tspan>
+    </text>
+
+    <!-- Footer Metadata -->
+    <g transform="translate(0, 420)">
+      <line x1="0" y1="0" x2="480" y2="0" stroke="#334155" stroke-width="1" opacity="0.6" />
+      <circle cx="10" cy="30" r="4" fill="#f59e0b" />
+      <text x="24" y="34" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1">3 MIN READ • CULTURAL BULLETIN</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Stage Sound and Lighting Equipment Flight Case Road Trunk">
+  <defs>
+    <linearGradient id="bgGrad195" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="stageGlow195" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#f43f5e" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="caseShell195" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="aluminumTrim195" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="50%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <filter id="shadow195" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000000" flood-opacity="0.8"/>
+    </filter>
+    <filter id="glow195" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bgGrad195)"/>
+  <circle cx="400" cy="380" r="350" fill="url(#stageGlow195)"/>
+
+  <!-- Backstage Load-In Floor -->
+  <polygon points="0,630 800,630 800,800 0,800" fill="#090d16"/>
+  <ellipse cx="400" cy="650" rx="300" ry="30" fill="#020617" opacity="0.85"/>
+
+  <!-- STAGE SOUND & LIGHTING FLIGHT CASE ROAD TRUNK -->
+  <g transform="translate(105, 195)" filter="url(#shadow195)">
+    <!-- Heavy-Duty Swivel Caster Wheels -->
+    <g transform="translate(45, 390)">
+      <rect x="0" y="0" width="44" height="14" fill="#64748b"/>
+      <circle cx="22" cy="34" r="24" fill="#0f172a" stroke="#06b6d4" stroke-width="4"/>
+      <circle cx="22" cy="34" r="8" fill="#fbbf24"/>
+    </g>
+    <g transform="translate(475, 390)">
+      <rect x="0" y="0" width="44" height="14" fill="#64748b"/>
+      <circle cx="22" cy="34" r="24" fill="#0f172a" stroke="#06b6d4" stroke-width="4"/>
+      <circle cx="22" cy="34" r="8" fill="#fbbf24"/>
+    </g>
+
+    <!-- 3D Top & Side Perspectives of Trunk -->
+    <polygon points="15,48 75,0 595,0 535,48" fill="#334155" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="535,48 595,0 595,342 535,390" fill="#0b1324" stroke="#64748b" stroke-width="2.5"/>
+
+    <!-- Main Front Textured ABS/Ply Trunk Face -->
+    <rect x="15" y="48" width="520" height="342" rx="10" fill="url(#caseShell195)" stroke="url(#aluminumTrim195)" stroke-width="8"/>
+
+    <!-- Lid Split Seam (Aluminum Tongue & Groove Valance) -->
+    <rect x="11" y="136" width="528" height="14" fill="url(#aluminumTrim195)"/>
+    <polygon points="539,136 598,90 598,104 539,150" fill="#64748b"/>
+
+    <!-- Reinforced Steel Ball Corners -->
+    <g fill="#cbd5e1" stroke="#334155" stroke-width="2">
+      <circle cx="18" cy="52" r="18"/>
+      <circle cx="532" cy="52" r="18"/>
+      <circle cx="18" cy="386" r="18"/>
+      <circle cx="532" cy="386" r="18"/>
+      <circle cx="592" cy="6" r="12"/>
+      <circle cx="592" cy="340" r="12"/>
+    </g>
+
+    <!-- Dual Recessed Butterfly Twist Latches -->
+    <g transform="translate(115, 110)">
+      <rect width="58" height="68" rx="6" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5"/>
+      <ellipse cx="29" cy="34" rx="16" ry="8" fill="#fbbf24"/>
+    </g>
+    <g transform="translate(375, 110)">
+      <rect width="58" height="68" rx="6" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5"/>
+      <ellipse cx="29" cy="34" rx="16" ry="8" fill="#fbbf24"/>
+    </g>
+
+    <!-- Side Spring-Loaded Carry Handle -->
+    <g transform="translate(555, 195)">
+      <rect width="26" height="68" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+      <rect x="8" y="14" width="10" height="40" rx="3" fill="#06b6d4"/>
+    </g>
+
+    <!-- Tour Stencil & Fragile Audio/DMX Label Plaque -->
+    <g transform="translate(75, 205)">
+      <rect width="400" height="145" rx="8" fill="#090d16" stroke="#fbbf24" stroke-width="2"/>
+      <!-- Yellow Hazard Stripe Top -->
+      <rect x="12" y="12" width="376" height="14" rx="3" fill="#fbbf24"/>
+      <text x="200" y="64" fill="#ffffff" font-family="sans-serif" font-size="24" font-weight="bold" text-anchor="middle" letter-spacing="3">FOH AUDIO &amp; DMX</text>
+      <text x="200" y="92" fill="#06b6d4" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" letter-spacing="2">STAGE PRODUCTION • CASE #12</text>
+      <rect x="105" y="106" width="190" height="24" rx="4" fill="#f43f5e"/>
+      <text x="200" y="122" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle" letter-spacing="2">FRAGILE • THIS SIDE UP ↑</text>
+    </g>
+  </g>
+
+  <!-- Coiled XLR / DMX Cable & Gaffer Tape Roll Next to Case (Foreground Right) -->
+  <g transform="translate(595, 560)" filter="url(#shadow195)">
+    <ellipse cx="45" cy="58" rx="42" ry="18" fill="none" stroke="#06b6d4" stroke-width="8"/>
+    <ellipse cx="45" cy="48" rx="42" ry="18" fill="none" stroke="#14b8a6" stroke-width="8"/>
+    <circle cx="45" cy="36" r="14" fill="#fbbf24"/>
+  </g>
+</svg>

@@ -1,44 +1,25 @@
 import crypto from 'node:crypto';
 import { query, withTransaction, releaseTickets } from '../config/db.js';
-import { memoryOrders, memoryAttendees } from '../data/order-store.js';
 import promosService from './promos.service.js';
-import gatewayAdapter, { PaymentGatewayService, formatVnpDate } from './gateway-adapter.js';
+import gatewayAdapter, { formatVnpDate } from './gateway-adapter.js';
 import mailService from './mail.service.js';
-import { httpError } from '../utils/http.js';
+import recommendationService from './recommendation.service.js';
+import { generateTicketBarcode, httpError } from '../utils/http.js';
+import { appCache } from '../utils/cache.js';
 
-export { gatewayAdapter, PaymentGatewayService };
-
-function _generateBarcode(orderId, attId) {
-  return `TKT-${orderId}-${attId}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
-}
-
-function _activateMemoryAttendees(order) {
-  if (!Array.isArray(order?.attendees)) return;
-  for (const a of order.attendees) {
-    a.status = 'ACTIVE';
-    if (!a.barcode || a.barcode.startsWith('PENDING') || a.barcode.startsWith('REDACTED')) {
-      a.barcode = _generateBarcode(order.id, a.id);
-    }
-    a.ticket_code = a.barcode;
-    a.qr_hash = a.barcode;
-    const memAtt = memoryAttendees.get(a.id);
-    if (memAtt) {
-      memAtt.status = 'ACTIVE';
-      memAtt.barcode = a.barcode;
-      memAtt.ticket_code = a.barcode;
-    }
-  }
-}
+export { gatewayAdapter };
 
 function _applyAndBuildLatePaymentResult(order, { payment_method, finalTxnId, providerTxnRef, payDate, bankCode }) {
-  order.status = 'EXPIRED_PAYMENT_PENDING_REFUND';
-  order.payment_status = 'LATE_PAYMENT_CAPTURED';
-  order.payment_gateway = payment_method;
-  order.payment_transaction_id = finalTxnId;
-  order.provider_txn_ref = providerTxnRef;
-  order.vnp_pay_date = payDate;
-  order.vnp_bank_code = bankCode;
-  order.inventory_released_at = new Date().toISOString();
+  Object.assign(order, {
+    status: 'EXPIRED_PAYMENT_PENDING_REFUND',
+    payment_status: 'LATE_PAYMENT_CAPTURED',
+    payment_gateway: payment_method,
+    payment_transaction_id: finalTxnId,
+    provider_txn_ref: providerTxnRef,
+    vnp_pay_date: payDate,
+    vnp_bank_code: bankCode,
+    inventory_released_at: order.inventory_released_at || new Date().toISOString(),
+  });
 
   return {
     success: false,
@@ -51,42 +32,42 @@ function _applyAndBuildLatePaymentResult(order, { payment_method, finalTxnId, pr
 }
 
 async function _loadOrder(numId, orderPublicId = null) {
-  let order = numId ? memoryOrders.get(numId) : null;
-  if (!order && numId) {
-    try {
-      const res = await query('SELECT * FROM orders WHERE id = $1', [numId]);
-      if (res.rowCount > 0) order = res.rows[0];
-    } catch {}
+  let row = null;
+  if (numId) {
+    const res = await query('SELECT * FROM orders WHERE id = $1 LIMIT 1', [numId]);
+    if (res.rowCount > 0) row = res.rows[0];
+  } else if (orderPublicId) {
+    const res = await query(
+      'SELECT * FROM orders WHERE public_id = $1 OR short_id = $1 OR provider_txn_ref = $1 LIMIT 1',
+      [orderPublicId]
+    );
+    if (res.rowCount > 0) row = res.rows[0];
   }
-  if (!order && orderPublicId) {
-    for (const o of memoryOrders.values()) {
-      if ([o.public_id, o.orderShortId, o.short_id, o.provider_txn_ref].includes(orderPublicId)) {
-        return o;
-      }
-    }
-    try {
-      const res = await query(
-        'SELECT * FROM orders WHERE public_id = $1 OR short_id = $1 OR provider_txn_ref = $1 LIMIT 1',
-        [orderPublicId]
-      );
-      if (res.rowCount > 0) order = res.rows[0];
-    } catch {}
-  }
-  return order;
+  if (!row) return null;
+
+  const itemsRes = await query('SELECT ticket_tier_id, quantity FROM order_items WHERE order_id = $1', [row.id]);
+  return {
+    ...row,
+    id: Number(row.id),
+    event_id: Number(row.event_id),
+    user_id: row.user_id ? Number(row.user_id) : null,
+    total_gross: Number(row.total_gross),
+    total: Number(row.total_gross),
+    items: itemsRes.rows || [],
+  };
 }
 
-/**
- * Cohesive Payment Domain Service
- * Encapsulates 100% online payment processing, standard VNPay gateway adapter,
- * webhook signature verification, atomic idempotency, and escrow ledger accounting.
- */
-export class PaymentService {
-  /**
-   * Initiates payment flow for an order.
-   * Free orders (total === 0) complete immediately.
-   * Paid orders (total > 0) transition to PENDING_PAYMENT and receive a signed gateway payment URL.
-   * Direct mark-paid without gateway confirmation is strictly prohibited in all modes.
-   */
+async function _activateOrderAttendees(client, orderId) {
+  const attRes = await client.query('SELECT id, barcode FROM attendees WHERE order_id = $1', [orderId]);
+  for (const a of attRes.rows) {
+    const bcode = !a.barcode || a.barcode.startsWith('PENDING') || a.barcode.startsWith('REDACTED')
+      ? generateTicketBarcode()
+      : a.barcode;
+    await client.query("UPDATE attendees SET status = 'ACTIVE', barcode = $1, updated_at = NOW() WHERE id = $2", [bcode, a.id]);
+  }
+}
+
+class PaymentService {
   async processPayment(
     orderId,
     { gateway = 'VNPAY', payment_method = null, user = null, sessionToken = null, ipAddr = '127.0.0.1' } = {},
@@ -94,24 +75,14 @@ export class PaymentService {
   ) {
     const numId = Number(orderId);
     if (!ordersService) {
-      const mod = await import('./orders.service.js');
-      ordersService = mod.default;
+      ordersService = (await import('./orders.service.js')).default;
     }
-    let order = memoryOrders.get(numId);
-    if (!order && ordersService) {
-      order = await ordersService.getOrderById(numId, user, sessionToken).catch(() => null);
-    }
-    if (!order) order = await _loadOrder(numId);
-    if (!order) throw httpError(404, 'Order not found');
 
-    // Ownership & Cryptographic Guest Session Verification (TF-P0-03, TF-V4-P1-01)
-    await ordersService.authorizeOrderAccess(order, user, sessionToken);
-
+    const order = await ordersService.getOrderById(numId, user, sessionToken);
     if (order.status === 'CANCELLED' || order.status === 'EXPIRED') {
-      throw httpError(400, 'Không thể thanh toán đơn hàng đã ' + (order.status === 'CANCELLED' ? 'hủy (cancelled)' : 'hết hạn (expired)'));
+      throw httpError(400, `Không thể thanh toán đơn hàng đã ${order.status === 'CANCELLED' ? 'hủy (cancelled)' : 'hết hạn (expired)'}`);
     }
 
-    // Reservation TTL check (TF-V4-F06)
     const reservedUntil = order.reserved_until || order.expires_at;
     if (reservedUntil && new Date(reservedUntil).getTime() < Date.now()) {
       throw httpError(400, 'Thời gian giữ vé đã hết hạn (Ticket hold time has expired). Please place a new reservation.');
@@ -123,7 +94,6 @@ export class PaymentService {
         status: 'COMPLETED',
         message: 'Online payment completed successfully',
         transaction_id: order.payment_transaction_id || `TXN-ALREADY-PAID-${order.id}`,
-        receipt_url: `/api/orders/${order.id}/receipt`,
         order,
       };
     }
@@ -132,39 +102,34 @@ export class PaymentService {
     if (selectedGateway === 'OFFLINE' || selectedGateway === 'CASH') {
       throw httpError(400, 'Only online payments are accepted (VietQR, VNPay, Card). Post-paid or cash methods are not supported.');
     }
-
     if (selectedGateway === 'PAYOS') selectedGateway = 'VIETQR';
-
     if (!['VNPAY', 'VIETQR', 'FREE'].includes(selectedGateway)) {
       throw httpError(400, `Phương thức thanh toán ${selectedGateway} chưa được hỗ trợ (Payment method is not supported).`);
     }
 
     const orderTotal = Number(order.total_gross || order.total || 0);
 
-    // Free order branch: 0 VND completes atomically within DB transaction (TF-V4-P1-02)
     if (orderTotal === 0) {
       const txnId = `FREE-${order.id}-${Date.now()}`;
-
       await withTransaction(async (client) => {
         await client.query(
           "UPDATE orders SET status = 'COMPLETED', payment_status = 'NO_PAYMENT_REQUIRED', payment_gateway = 'FREE', payment_transaction_id = $1, updated_at = NOW() WHERE id = $2",
           [txnId, numId]
         );
-        const attRes = await client.query('SELECT id, barcode FROM attendees WHERE order_id = $1', [numId]);
-        for (const a of attRes.rows) {
-          const bcode = !a.barcode || a.barcode.startsWith('PENDING') || a.barcode.startsWith('REDACTED')
-            ? _generateBarcode(order.id, a.id)
-            : a.barcode;
-          await client.query("UPDATE attendees SET status = 'ACTIVE', barcode = $1, updated_at = NOW() WHERE id = $2", [bcode, a.id]);
-        }
+        await _activateOrderAttendees(client, numId);
       });
 
-      order.status = 'COMPLETED';
-      order.payment_status = 'NO_PAYMENT_REQUIRED';
-      order.payment_gateway = 'FREE';
-      order.payment_transaction_id = txnId;
-      order.paid_at = new Date().toISOString();
-      _activateMemoryAttendees(order);
+      Object.assign(order, {
+        status: 'COMPLETED',
+        payment_status: 'NO_PAYMENT_REQUIRED',
+        payment_gateway: 'FREE',
+        payment_transaction_id: txnId,
+        paid_at: new Date().toISOString(),
+      });
+
+      if (order.user_id && order.event_id) {
+        await recommendationService.trackPurchase({ userId: order.user_id, eventId: order.event_id }).catch(() => {});
+      }
 
       mailService.sendOrderConfirmationEmail(order.id).catch(() => {});
 
@@ -173,13 +138,11 @@ export class PaymentService {
         status: 'COMPLETED',
         message: 'Free tickets confirmed successfully.',
         transaction_id: txnId,
-        receipt_url: `/api/orders/${order.id}/receipt`,
         email_configured: mailService.isConfigured(),
         order,
       };
     }
 
-    // Paid order branch: Generate signed payment intent + gateway payload (VIETQR or VNPAY)
     const intentId = `PI-${order.id}-${Date.now()}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
     const providerTxnRef = order.provider_txn_ref || order.orderShortId || order.short_id || `TF-ORD-${order.id}`;
 
@@ -221,16 +184,19 @@ export class PaymentService {
         }
       }
 
+      const storedRef = vietqrPayload.addInfo || providerTxnRef;
       await query(
         "UPDATE orders SET status = 'PENDING_PAYMENT', payment_status = 'PENDING', payment_gateway = 'VIETQR', payment_transaction_id = $1, provider_txn_ref = $2, updated_at = NOW() WHERE id = $3",
-        [resolvedIntentId, vietqrPayload.addInfo || providerTxnRef, numId]
+        [resolvedIntentId, storedRef, numId]
       );
 
-      order.status = 'PENDING_PAYMENT';
-      order.payment_status = 'PENDING';
-      order.payment_gateway = 'VIETQR';
-      order.payment_transaction_id = resolvedIntentId;
-      order.provider_txn_ref = vietqrPayload.addInfo || providerTxnRef;
+      Object.assign(order, {
+        status: 'PENDING_PAYMENT',
+        payment_status: 'PENDING',
+        payment_gateway: 'VIETQR',
+        payment_transaction_id: resolvedIntentId,
+        provider_txn_ref: storedRef,
+      });
 
       return {
         success: true,
@@ -252,26 +218,18 @@ export class PaymentService {
       ipAddr,
     });
 
-    try {
-      await query(
-        "UPDATE orders SET status = 'PENDING_PAYMENT', payment_status = 'PENDING', payment_gateway = $1, payment_transaction_id = $2, provider_txn_ref = $3, updated_at = NOW() WHERE id = $4",
-        [selectedGateway, intentId, providerTxnRef, numId]
-      );
-    } catch (dbErr) {
-      console.error('[processPayment] DB update failed:', dbErr.message);
-      throw dbErr;
-    }
+    await query(
+      "UPDATE orders SET status = 'PENDING_PAYMENT', payment_status = 'PENDING', payment_gateway = $1, payment_transaction_id = $2, provider_txn_ref = $3, updated_at = NOW() WHERE id = $4",
+      [selectedGateway, intentId, providerTxnRef, numId]
+    );
 
-    // Mutate in-memory order state strictly AFTER database update succeeds (V8-13)
-    order.status = 'PENDING_PAYMENT';
-    order.payment_status = 'PENDING';
-    order.payment_gateway = selectedGateway;
-    order.payment_transaction_id = intentId;
-    order.provider_txn_ref = providerTxnRef;
-
-    const gatewayMode = gatewayAdapter.isRealSandboxConfigured()
-      ? 'VNPAY_SANDBOX'
-      : 'LOCAL_GATEWAY_SIMULATOR';
+    Object.assign(order, {
+      status: 'PENDING_PAYMENT',
+      payment_status: 'PENDING',
+      payment_gateway: selectedGateway,
+      payment_transaction_id: intentId,
+      provider_txn_ref: providerTxnRef,
+    });
 
     return {
       success: true,
@@ -279,35 +237,28 @@ export class PaymentService {
       message: 'Payment request initialized. Please redirect to payment gateway.',
       payment_url: vnpayUrl,
       payment_intent_id: intentId,
-      gateway_mode: gatewayMode,
+      gateway_mode: gatewayAdapter.isRealSandboxConfigured() ? 'VNPAY_SANDBOX' : 'LOCAL_GATEWAY_SIMULATOR',
       email_configured: mailService.isConfigured(),
       order,
     };
   }
 
-  /**
-   * Processes verified payment webhook callback.
-   * Atomically locks order row, updates status, mints barcodes, and credits escrow ledger.
-   */
-  async handlePaymentWebhook(
-    {
-      order_id,
-      order_public_id,
-      payment_intent_id,
-      payment_method = 'VNPAY',
-      amount_paid,
-      signature,
-      status = 'SUCCESS',
-      vnp_pay_date = null,
-      vnp_bank_code = null,
-      vnp_txn_ref = null,
-      vnp_transaction_status = null,
-      transaction_status = null,
-      vnp_response_code = null,
-      response_code = null,
-    },
-    ordersService = null
-  ) {
+  async handlePaymentWebhook({
+    order_id,
+    order_public_id,
+    payment_intent_id,
+    payment_method = 'VNPAY',
+    amount_paid,
+    signature,
+    status = 'SUCCESS',
+    vnp_pay_date = null,
+    vnp_bank_code = null,
+    vnp_txn_ref = null,
+    vnp_transaction_status = null,
+    transaction_status = null,
+    vnp_response_code = null,
+    response_code = null,
+  }) {
     if (process.env.NODE_ENV === 'production' && !process.env.PAYMENT_WEBHOOK_SECRET) {
       throw httpError(500, '[FATAL] PAYMENT_WEBHOOK_SECRET must be configured in production');
     }
@@ -318,21 +269,19 @@ export class PaymentService {
       throw httpError(401, 'Invalid payment webhook signature');
     }
 
-    // V9-03 & V10-P0-01: Validate provider transaction status and response code
     const resolvedTxnStatus = vnp_transaction_status !== undefined ? vnp_transaction_status : transaction_status;
     const resolvedRespCode = vnp_response_code !== undefined ? vnp_response_code : response_code;
 
     if (status === 'SUCCESS') {
-      if (resolvedTxnStatus !== undefined && resolvedTxnStatus !== null && resolvedTxnStatus !== '00') {
+      if (resolvedTxnStatus != null && resolvedTxnStatus !== '00') {
         throw httpError(400, `Payment webhook rejected: transaction status '${resolvedTxnStatus}' indicates unconfirmed or failed transaction (must be '00')`);
       }
-      if (resolvedRespCode !== undefined && resolvedRespCode !== null && resolvedRespCode !== '00') {
+      if (resolvedRespCode != null && resolvedRespCode !== '00') {
         throw httpError(400, `Payment webhook rejected: response code '${resolvedRespCode}' indicates failure (must be '00')`);
       }
       if ((vnp_txn_ref || resolvedRespCode) && resolvedTxnStatus !== '00') {
         throw httpError(400, `Payment webhook rejected: missing or invalid vnp_transaction_status '${resolvedTxnStatus || 'MISSING'}' (must be '00')`);
       }
-      // 1. Mandatory amount_paid validation BEFORE order lookup or DB writes (V7-05)
       if (amount_paid == null || String(amount_paid).trim() === '' || isNaN(Number(amount_paid)) || Number(amount_paid) <= 0) {
         throw httpError(400, 'amount_paid is required and must be a positive numeric value for SUCCESS webhook');
       }
@@ -352,13 +301,15 @@ export class PaymentService {
       }
     }
 
-    // 2. Strict Idempotency & Terminal State Guards (V7-03)
     if (order.status === 'COMPLETED' || order.status === 'PAID') {
       return { success: true, duplicate: true, already_processed: true, message: 'Order already completed', order };
     }
     if (order.status === 'EXPIRED_PAYMENT_PENDING_REFUND' || order.payment_status === 'LATE_PAYMENT_CAPTURED') {
       return {
-        success: true, duplicate: true, already_processed: true, late_payment: true,
+        success: true,
+        duplicate: true,
+        already_processed: true,
+        late_payment: true,
         status: 'EXPIRED_PAYMENT_PENDING_REFUND',
         message: 'Late payment callback already recorded and queued for refund',
         order,
@@ -370,12 +321,10 @@ export class PaymentService {
 
     const payDate = vnp_pay_date ? formatVnpDate(vnp_pay_date) : formatVnpDate(new Date());
     const bankCode = vnp_bank_code || 'VNPAY';
-    const providerTxnRef = vnp_txn_ref || order.provider_txn_ref || order.orderShortId || order.short_id || `TF-ORD-${order.id}`;
+    const providerTxnRef = vnp_txn_ref || order.provider_txn_ref || order.short_id || `TF-ORD-${order.id}`;
 
-    // 3. Late payment captured after order was EXPIRED or CANCELLED (V6-06, V7-02, V7-03, V7-05, V8-03)
     if (status === 'SUCCESS' && (order.status === 'CANCELLED' || order.status === 'EXPIRED')) {
       const finalTxnId = expectedTotal > 0 ? String(payment_intent_id) : `FREE-${order.id}-${Date.now()}`;
-
       await withTransaction(async (client) => {
         const orderLock = await client.query('SELECT inventory_released_at FROM orders WHERE id = $1 FOR UPDATE', [order.id]);
         const alreadyReleased = orderLock.rowCount > 0 && Boolean(orderLock.rows[0].inventory_released_at);
@@ -383,7 +332,6 @@ export class PaymentService {
           orderId: order.id, expectedTotal, paymentMethod: payment_method, finalTxnId, providerTxnRef, payDate, bankCode, alreadyReleased,
         });
       });
-
       return _applyAndBuildLatePaymentResult(order, { payment_method, finalTxnId, providerTxnRef, payDate, bankCode });
     }
 
@@ -392,31 +340,20 @@ export class PaymentService {
     }
 
     if (status === 'FAILED') {
+      await withTransaction(async (client) => {
+        await client.query("UPDATE orders SET status = 'CANCELLED', payment_status = 'PAYMENT_FAILED', inventory_released_at = COALESCE(inventory_released_at, NOW()), updated_at = NOW() WHERE id = $1", [order.id]);
+        await client.query("UPDATE attendees SET status = 'CANCELLED', updated_at = NOW() WHERE order_id = $1", [order.id]);
+        if (!order.inventory_released_at && order.items?.length) {
+          await releaseTickets(client, order.items);
+        }
+        if (order.promo_code && order.event_id) {
+          await promosService.decrementUsage(order.event_id, order.promo_code, client).catch(() => {});
+        }
+      });
+      appCache.invalidatePrefix('events:');
+      appCache.invalidatePrefix('recs:');
       order.status = 'CANCELLED';
       order.payment_status = 'PAYMENT_FAILED';
-      try {
-        await query("UPDATE orders SET status = 'CANCELLED', payment_status = 'PAYMENT_FAILED', updated_at = NOW() WHERE id = $1", [order.id]);
-        await query("UPDATE attendees SET status = 'CANCELLED', updated_at = NOW() WHERE order_id = $1", [order.id]);
-      } catch {}
-
-      if (order.attendees && Array.isArray(order.attendees)) {
-        for (const a of order.attendees) {
-          a.status = 'CANCELLED';
-        }
-      }
-
-      if (order.items && Array.isArray(order.items)) {
-        try {
-          await withTransaction(async (client) => {
-            await releaseTickets(client, order.items);
-          });
-        } catch {}
-      }
-
-      if (order.promo_code && order.event_id) {
-        await promosService.decrementUsage(order.event_id, order.promo_code).catch(() => {});
-      }
-
       return { success: false, message: 'Payment failed callback processed and inventory released', order };
     }
 
@@ -426,7 +363,7 @@ export class PaymentService {
 
     await withTransaction(async (client) => {
       const lockRes = await client.query(
-        "SELECT id, status, payment_status, total_gross, event_id, reserved_until FROM orders WHERE id = $1 FOR UPDATE",
+        'SELECT id, status, payment_status, total_gross, event_id, reserved_until, inventory_released_at FROM orders WHERE id = $1 FOR UPDATE',
         [order.id]
       );
       if (lockRes.rowCount === 0) throw httpError(404, 'Order not found');
@@ -446,7 +383,7 @@ export class PaymentService {
 
       const isTerminal = dbOrder.status === 'CANCELLED' || dbOrder.status === 'EXPIRED';
       const isExpiredHold = dbOrder.reserved_until && new Date(dbOrder.reserved_until).getTime() < Date.now();
-      if (status === 'SUCCESS' && (isTerminal || isExpiredHold)) {
+      if (isTerminal || isExpiredHold) {
         await this._persistLatePaymentRefund(client, {
           orderId: order.id, expectedTotal, paymentMethod: payment_method, finalTxnId, providerTxnRef, payDate, bankCode,
           alreadyReleased: Boolean(dbOrder.inventory_released_at),
@@ -454,9 +391,7 @@ export class PaymentService {
         isLatePayment = true;
         return;
       }
-      if (isTerminal) throw httpError(409, `Cannot complete payment: Order is already ${dbOrder.status}`);
 
-      // STRICT STATE WHITELIST: Only RESERVED and PENDING_PAYMENT are allowed to complete payment! (V7-03)
       if (dbOrder.status !== 'RESERVED' && dbOrder.status !== 'PENDING_PAYMENT') {
         throw httpError(409, `Cannot complete payment: Order status ${dbOrder.status} is not eligible for payment completion`);
       }
@@ -471,7 +406,6 @@ export class PaymentService {
         [payment_method, finalTxnId, providerTxnRef, payDate, bankCode, order.id]
       );
 
-      // Record normalized payment transaction
       await client.query(
         `INSERT INTO payment_transactions (
            order_id, transaction_reference, provider, provider_txn_ref,
@@ -482,19 +416,8 @@ export class PaymentService {
         [order.id, finalTxnId, payment_method, providerTxnRef, expectedTotal, payDate, bankCode]
       ).catch(() => {});
 
-      // Activate attendees and mint valid barcodes
-      const attRes = await client.query('SELECT id, barcode FROM attendees WHERE order_id = $1', [order.id]);
-      for (const a of attRes.rows) {
-        const bcode = !a.barcode || a.barcode.startsWith('REDACTED') || a.barcode.startsWith('PENDING')
-          ? _generateBarcode(order.id, a.id)
-          : a.barcode;
-        await client.query(
-          "UPDATE attendees SET status = 'ACTIVE', barcode = $1, updated_at = NOW() WHERE id = $2",
-          [bcode, a.id]
-        );
-      }
+      await _activateOrderAttendees(client, order.id);
 
-      // Credit Escrow Account exactly once using event-configured commission rate (TF-V4-P1-06)
       if (expectedTotal > 0) {
         let commissionRate = 5.0;
         try {
@@ -528,17 +451,22 @@ export class PaymentService {
       return { success: true, already_processed: true, message: 'Order already completed in database', order };
     }
 
-    order.status = 'COMPLETED';
-    order.payment_status = 'PAYMENT_RECEIVED';
-    order.payment_gateway = payment_method;
-    order.payment_transaction_id = finalTxnId;
-    order.provider_txn_ref = providerTxnRef;
-    order.vnp_pay_date = payDate;
-    order.vnp_bank_code = bankCode;
-    order.paid_at = new Date().toISOString();
-    order.provider_ref_verified = true;
-    order.verification_source = 'AUTHENTICATED_GATEWAY_WEBHOOK';
-    _activateMemoryAttendees(order);
+    Object.assign(order, {
+      status: 'COMPLETED',
+      payment_status: 'PAYMENT_RECEIVED',
+      payment_gateway: payment_method,
+      payment_transaction_id: finalTxnId,
+      provider_txn_ref: providerTxnRef,
+      vnp_pay_date: payDate,
+      vnp_bank_code: bankCode,
+      paid_at: new Date().toISOString(),
+      provider_ref_verified: true,
+      verification_source: 'AUTHENTICATED_GATEWAY_WEBHOOK',
+    });
+
+    if (order.user_id && order.event_id) {
+      await recommendationService.trackPurchase({ userId: order.user_id, eventId: order.event_id }).catch(() => {});
+    }
 
     mailService.sendOrderConfirmationEmail(order.id).catch(() => {});
 
@@ -623,18 +551,15 @@ export class PaymentService {
     const payload = `${order.id}|${normalizedStatus}|${finalAmount}|${txnId}`;
     const signature = gatewayAdapter.signWebhookPayload(payload);
 
-    return this.handlePaymentWebhook(
-      {
-        order_id: order.id,
-        payment_intent_id: txnId,
-        payment_method: resolvedMethod,
-        amount_paid: finalAmount,
-        signature,
-        status: normalizedStatus,
-        vnp_bank_code: resolvedMethod === 'VIETQR' ? (bankCode || gatewayAdapter.getPlatformBankConfig().bankCode) : bankCode,
-      },
-      ordersService
-    );
+    return this.handlePaymentWebhook({
+      order_id: order.id,
+      payment_intent_id: txnId,
+      payment_method: resolvedMethod,
+      amount_paid: finalAmount,
+      signature,
+      status: normalizedStatus,
+      vnp_bank_code: resolvedMethod === 'VIETQR' ? (bankCode || gatewayAdapter.getPlatformBankConfig().bankCode) : bankCode,
+    });
   }
 
   async _persistLatePaymentRefund(client, { orderId, expectedTotal, paymentMethod, finalTxnId, providerTxnRef, payDate, bankCode, alreadyReleased }) {

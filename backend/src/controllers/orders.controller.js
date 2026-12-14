@@ -91,11 +91,6 @@ export default {
     return res.status(200).json(await ordersService.deleteAttendee(req.params.id, req.params.attendeeId, req.user));
   }),
 
-  checkInAttendee: asyncHandler(async (req, res) => {
-    const { barcode, ticket_code } = req.body;
-    return res.status(200).json(await ordersService.checkInAttendee(req.params.id, { barcode, ticket_code }, req.user));
-  }),
-
   getOrdersByEvent: asyncHandler(async (req, res) => {
     return res.status(200).json({ orders: await ordersService.getOrdersByEvent(req.params.id, req.user) });
   }),
@@ -238,7 +233,7 @@ export default {
     }));
 
     const wantsJson = req.headers.accept?.includes('application/json') || req.query?.response_mode === 'json';
-    if (!wantsJson && req.accepts('html')) return res.redirect(`/orders/${orderRef}/receipt?payment_status=${status}`);
+    if (!wantsJson && req.accepts('html')) return res.redirect(`/my-tickets?payment_status=${status}`);
     return res.status(200).json(result);
   }),
 
@@ -248,16 +243,7 @@ export default {
     return res.status(200).json(result);
   }),
 
-  getReceipt: asyncHandler(async (req, res) => {
-    const receipt = await ordersService.getDigitalReceipt(req.params.id, { user: req.user, sessionSecret: extractSessionToken(req) });
-    return res.status(200).json({ receipt, order: receipt.order || receipt });
-  }),
-
   getMyOrders: asyncHandler(async (req, res) => {
     return res.status(200).json({ orders: await ordersService.getUserOrders(req.user) });
-  }),
-
-  massRefund: asyncHandler(async (req, res) => {
-    return res.status(200).json(await ordersService.massRefundEvent(req.params.id, req.user));
   }),
 };

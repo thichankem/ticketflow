@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Film Director Clapperboard Slate Marked Scene 1 Take 1">
+  <defs>
+    <linearGradient id="bg_grad_067" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#02040a"/>
+    </linearGradient>
+    <linearGradient id="slate_body_067" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <radialGradient id="studio_light_067" cx="50%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.3"/>
+      <stop offset="60%" stop-color="#f43f5e" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#050814" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow_067" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#000000" flood-opacity="0.75"/>
+    </filter>
+    <filter id="neon_red_067" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Film Soundstage Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_grad_067)"/>
+  <rect width="800" height="800" rx="28" fill="url(#studio_light_067)"/>
+
+  <!-- Studio Grid & Overhead Light Truss in Background -->
+  <line x1="80" y1="120" x2="720" y2="120" stroke="#334155" stroke-width="4"/>
+  <line x1="80" y1="180" x2="720" y2="180" stroke="#334155" stroke-width="2"/>
+  <!-- Studio Spotlights with Barn Doors Hanging -->
+  <g transform="translate(140, 100)">
+    <rect x="-20" y="0" width="40" height="30" rx="4" fill="#1e293b"/>
+    <polygon points="-25,30 -40,65 -15,55" fill="#0f172a"/>
+    <polygon points="25,30 40,65 15,55" fill="#0f172a"/>
+    <ellipse cx="0" cy="30" rx="16" ry="6" fill="#38bdf8" opacity="0.8"/>
+  </g>
+  <g transform="translate(660, 100)">
+    <rect x="-20" y="0" width="40" height="30" rx="4" fill="#1e293b"/>
+    <polygon points="-25,30 -40,65 -15,55" fill="#0f172a"/>
+    <polygon points="25,30 40,65 15,55" fill="#0f172a"/>
+    <ellipse cx="0" cy="30" rx="16" ry="6" fill="#f43f5e" opacity="0.8"/>
+  </g>
+
+  <!-- THE CLAPPERBOARD SLATE (Center Hero Focus) -->
+  <g filter="url(#shadow_067)" transform="translate(400, 480)">
+    <!-- MAIN SLATE BOARD BODY -->
+    <rect x="-270" y="-120" width="540" height="360" rx="12" fill="url(#slate_body_067)" stroke="#64748b" stroke-width="3"/>
+
+    <!-- DIGITAL TIMECODE LED DISPLAY (Top of Board) -->
+    <rect x="-240" y="-105" width="480" height="45" rx="6" fill="#020617" stroke="#334155" stroke-width="1.5"/>
+    <text x="-210" y="-76" font-family="'Courier New', monospace" font-size="14" font-weight="bold" fill="#64748b">TC</text>
+    <text x="0" y="-74" font-family="'Courier New', monospace" font-size="28" font-weight="bold" fill="#ef4444" text-anchor="middle" filter="url(#neon_red_067)" letter-spacing="4">01:24:59:18</text>
+    <circle cx="215" cy="-82" r="5" fill="#10b981"/>
+
+    <!-- WHITE CHALKBOARD SLATE GRID LINES -->
+    <g stroke="#94a3b8" stroke-width="2">
+      <!-- Horizontal Separators -->
+      <line x1="-250" y1="-45" x2="250" y2="-45"/>
+      <line x1="-250" y1="65" x2="250" y2="65"/>
+      <line x1="-250" y1="140" x2="250" y2="140"/>
+      <!-- Vertical Separators -->
+      <line x1="-70" y1="-45" x2="-70" y2="65"/>
+      <line x1="90" y1="-45" x2="90" y2="65"/>
+      <line x1="0" y1="140" x2="0" y2="220"/>
+    </g>
+
+    <!-- SECTION 1: PRODUCTION TITLE -->
+    <text x="-240" y="-28" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#94a3b8">PRODUCTION</text>
+    <text x="-240" y="0" font-family="'Impact', 'Arial Black', sans-serif" font-size="22" font-weight="bold" fill="#ffffff" letter-spacing="2">TICKETFLOW CINEMA</text>
+
+    <!-- SECTION 2: SCENE, TAKE, ROLL (Large Chalk Numbers) -->
+    <!-- ROLL Box -->
+    <text x="-240" y="85" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#94a3b8">ROLL</text>
+    <text x="-160" y="125" font-family="'Impact', 'Arial Black', sans-serif" font-size="52" font-weight="900" fill="#38bdf8" text-anchor="middle">A 01</text>
+
+    <!-- SCENE Box -->
+    <text x="-55" y="85" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#94a3b8">SCENE</text>
+    <text x="10" y="130" font-family="'Impact', 'Arial Black', sans-serif" font-size="68" font-weight="900" fill="#ffffff" text-anchor="middle">1</text>
+
+    <!-- TAKE Box -->
+    <text x="105" y="85" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#94a3b8">TAKE</text>
+    <text x="170" y="130" font-family="'Impact', 'Arial Black', sans-serif" font-size="68" font-weight="900" fill="#fbbf24" text-anchor="middle">1</text>
+
+    <!-- SECTION 3: DIRECTOR & CAMERA -->
+    <text x="-240" y="160" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#94a3b8">DIRECTOR</text>
+    <text x="-240" y="185" font-family="'Arial Black', sans-serif" font-size="16" font-weight="bold" fill="#ffffff">C. NOLAN</text>
+
+    <text x="15" y="160" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#94a3b8">CAMERA</text>
+    <text x="15" y="185" font-family="'Arial Black', sans-serif" font-size="16" font-weight="bold" fill="#ffffff">ARRI ALEXA 65</text>
+
+    <!-- SECTION 4: DATE, SYNC, SOUND FILTER -->
+    <text x="-240" y="215" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#64748b">DATE: 2026-11-24</text>
+    <text x="-30" y="215" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#64748b">SOUND: SYNC (24 FPS)</text>
+    <text x="170" y="215" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#10b981">INT • NIGHT</text>
+
+    <!-- FIXED LOWER CLAPPER STICK (Attached to Slate Top) -->
+    <g transform="translate(-270, -170)">
+      <rect x="0" y="0" width="540" height="48" rx="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"/>
+      <!-- Diagonal White Stripes on Lower Stick -->
+      <polygon points="40,0 90,0 50,48 0,48" fill="#ffffff"/>
+      <polygon points="130,0 180,0 140,48 90,48" fill="#ffffff"/>
+      <polygon points="220,0 270,0 230,48 180,48" fill="#ffffff"/>
+      <polygon points="310,0 360,0 320,48 270,48" fill="#ffffff"/>
+      <polygon points="400,0 450,0 410,48 360,48" fill="#ffffff"/>
+      <polygon points="490,0 540,0 500,48 450,48" fill="#ffffff"/>
+    </g>
+
+    <!-- HINGED UPPER CLAPPER STICK (Snapped Open at ~20 Degree Angle) -->
+    <g transform="translate(-270, -170) rotate(-22)">
+      <!-- Heavy Steel Hinge Joint Pin on Left -->
+      <circle cx="15" cy="24" r="14" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+      <circle cx="15" cy="24" r="6" fill="#0f172a"/>
+
+      <!-- Clapper Stick Body -->
+      <rect x="0" y="-48" width="540" height="48" rx="6" fill="#0f172a" stroke="#ffffff" stroke-width="2"/>
+      <!-- Matching Chevrons / Stripes on Upper Stick -->
+      <polygon points="40,-48 90,-48 50,0 0,0" fill="#ffffff"/>
+      <polygon points="130,-48 180,-48 140,0 90,0" fill="#ffffff"/>
+      <polygon points="220,-48 270,-48 230,0 180,0" fill="#ffffff"/>
+      <polygon points="310,-48 360,-48 320,0 270,0" fill="#ffffff"/>
+      <polygon points="400,-48 450,-48 410,0 360,0" fill="#ffffff"/>
+      <polygon points="490,-48 540,-48 500,0 450,0" fill="#ffffff"/>
+    </g>
+  </g>
+
+  <!-- Frame Corners -->
+  <circle cx="40" cy="40" r="6" fill="#f43f5e" opacity="0.6"/>
+  <circle cx="760" cy="40" r="6" fill="#f43f5e" opacity="0.6"/>
+  <circle cx="40" cy="760" r="6" fill="#f43f5e" opacity="0.6"/>
+  <circle cx="760" cy="760" r="6" fill="#f43f5e" opacity="0.6"/>
+</svg>

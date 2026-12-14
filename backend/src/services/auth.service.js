@@ -1,20 +1,11 @@
 import bcrypt from 'bcryptjs';
 import { query } from '../config/db.js';
 import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from '../utils/token.js';
-import { httpError } from '../utils/http.js';
+import { httpError, provisionUserAccount } from '../utils/http.js';
 import starsService from './stars.service.js';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PASSWORD_COMPLEXITY = /(?=.*[a-zA-Z])(?=.*[0-9])/;
-
-export function isProduction() {
-  return process.env.NODE_ENV === 'production';
-}
-
-export function isDemoUsersAllowed() {
-  if (isProduction()) return false;
-  return process.env.ENABLE_DEMO_USERS === 'true' || process.env.NODE_ENV === 'test';
-}
 
 const buildAuthResult = (user) => {
   const tokenPayload = { id: user.id, email: user.email, role: user.role, account_id: user.account_id, type: 'access' };
@@ -54,16 +45,11 @@ class AuthService {
 
       if (!user.account_id) {
         try {
-          const accRes = await query(
-            `INSERT INTO accounts (name, email, short_id, currency_code, timezone, created_at, updated_at) VALUES ($1, $2, $3, 'VND', 'UTC', NOW(), NOW()) RETURNING id`,
-            [name || normalizedEmail, normalizedEmail, `acc_${Date.now()}`]
-          );
-          if (accRes.rowCount > 0) {
-            user.account_id = Number(accRes.rows[0].id);
-            await query('UPDATE users SET account_id = $1 WHERE id = $2', [user.account_id, user.id]);
-          } else {
-            user.account_id = Number(user.id) * 10;
-          }
+          user.account_id = (await provisionUserAccount(query, {
+            userId: user.id,
+            name: name || normalizedEmail,
+            email: normalizedEmail,
+          })) || Number(user.id) * 10;
         } catch {
           user.account_id = Number(user.id) * 10;
         }

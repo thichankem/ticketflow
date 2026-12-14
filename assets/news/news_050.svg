@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-050" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c0724" />
+      <stop offset="50%" stop-color="#190e3d" />
+      <stop offset="100%" stop-color="#2d1045" />
+    </linearGradient>
+    <linearGradient id="rose-violet" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+    <filter id="shadow-050" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.7" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg-050)" />
+
+  <!-- Mobile Device Silhouettes & Waves -->
+  <g transform="translate(850, 320)" opacity="0.85">
+    <!-- Phone frame 1 (Angled) -->
+    <rect x="-100" y="-120" width="130" height="230" rx="20" fill="#180b2c" stroke="#f43f5e" stroke-width="3" transform="rotate(-12)" />
+    <!-- Screen content lines inside phone 1 -->
+    <rect x="-85" y="-100" width="100" height="35" rx="6" fill="#f43f5e" opacity="0.25" transform="rotate(-12)" />
+    <rect x="-85" y="-55" width="60" height="12" rx="4" fill="#a855f7" opacity="0.5" transform="rotate(-12)" />
+
+    <!-- Phone frame 2 (Front) -->
+    <rect x="-20" y="-90" width="130" height="230" rx="20" fill="#250d3f" stroke="#a855f7" stroke-width="3" transform="rotate(8)" />
+    <!-- Dynamic island notch -->
+    <rect x="25" y="-80" width="40" height="10" rx="5" fill="#f43f5e" transform="rotate(8)" />
+    <circle cx="45" cy="100" r="12" fill="#a855f7" opacity="0.3" transform="rotate(8)" />
+    <circle cx="45" cy="100" r="6" fill="#f43f5e" transform="rotate(8)" />
+  </g>
+
+  <!-- Category Badge -->
+  <g transform="translate(100, 95)">
+    <rect width="210" height="38" rx="19" fill="#200d36" stroke="url(#rose-violet)" stroke-width="1.5" />
+    <circle cx="24" cy="19" r="6" fill="#f43f5e" />
+    <text x="117" y="24" fill="#f472b6" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="2" text-anchor="middle">MOBILE KEYNOTE 2026</text>
+  </g>
+
+  <!-- Headline & Subtitle -->
+  <text x="100" y="210" fill="#ffffff" font-family="system-ui, sans-serif" font-size="52" font-weight="800" filter="url(#shadow-050)">
+    Mobile Innovators Keynote
+  </text>
+  <text x="100" y="275" fill="#f43f5e" font-family="system-ui, sans-serif" font-size="44" font-weight="700" filter="url(#shadow-050)">
+    Cross-Platform &amp; On-Device AI
+  </text>
+
+  <text x="100" y="340" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="22" font-weight="400">
+    Unveiling next-gen declarative UI frameworks, offline neural accelerators,
+  </text>
+  <text x="100" y="375" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="22" font-weight="400">
+    and seamless zero-latency gestures for handheld and foldable devices.
+  </text>
+
+  <!-- Info Strip -->
+  <g transform="translate(100, 480)">
+    <rect width="520" height="70" rx="14" fill="#130926" stroke="#3b0764" stroke-width="1.5" />
+    <text x="35" y="42" fill="#f43f5e" font-family="system-ui, sans-serif" font-size="16" font-weight="bold">APP</text>
+    <text x="80" y="32" fill="#d8b4fe" font-family="system-ui, sans-serif" font-size="13" font-weight="600">KEYNOTE SCHEDULE</text>
+    <text x="80" y="52" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="700">OCT 05, 2026 • BILL GRAHAM CIVIC, SAN FRANCISCO</text>
+  </g>
+
+  <g transform="translate(100, 580)">
+    <rect width="180" height="34" rx="17" fill="#4c0519" stroke="#f43f5e" stroke-width="1" />
+    <circle cx="20" cy="17" r="5" fill="#f43f5e" />
+    <text x="100" y="22" fill="#fecdd3" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">WATCH LIVESTREAM</text>
+  </g>
+</svg>

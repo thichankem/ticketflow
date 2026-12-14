@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Vintage Commemorative Admission Ticket with Perforated Edge">
+  <defs>
+    <linearGradient id="bg_140" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="50%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <linearGradient id="ticket_face_140" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#042f2e"/>
+    </linearGradient>
+    <linearGradient id="gold_foil_140" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b45309"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <filter id="glow_140" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" rx="28" fill="url(#bg_140)"/>
+  <rect x="4" y="4" width="792" height="792" rx="25" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Background Shadow Ticket Copy -->
+  <g transform="translate(410, 415) rotate(8)" opacity="0.35">
+    <rect x="-290" y="-145" width="580" height="290" rx="16" fill="#020617" stroke="#06b6d4" stroke-width="2"/>
+  </g>
+
+  <!-- Hero Angled Commemorative Ticket -->
+  <g transform="translate(400, 400) rotate(-10)">
+    <!-- Ticket Body with Scalloped Corner & Stub Notches -->
+    <path d="M -295 -125
+             A 22 22 0 0 0 -273 -147
+             L 125 -147
+             A 18 18 0 0 0 161 -147
+             L 273 -147
+             A 22 22 0 0 0 295 -125
+             L 295 125
+             A 22 22 0 0 0 273 147
+             L 161 147
+             A 18 18 0 0 0 125 147
+             L -273 147
+             A 22 22 0 0 0 -295 125 Z"
+          fill="url(#ticket_face_140)" stroke="url(#gold_foil_140)" stroke-width="4" filter="url(#glow_140)"/>
+
+    <!-- Inner Ornamental Filigree Frame -->
+    <rect x="-268" y="-122" width="388" height="244" rx="10" fill="none" stroke="#06b6d4" stroke-width="2" stroke-dasharray="10 4"/>
+    <rect x="-258" y="-112" width="368" height="224" rx="6" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+
+    <!-- Perforated Tear Line Between Main Ticket and Stub -->
+    <line x1="143" y1="-125" x2="143" y2="125" stroke="#fbbf24" stroke-width="3" stroke-dasharray="8 10"/>
+
+    <!-- Vintage Header Ribbon & Stars -->
+    <rect x="-230" y="-92" width="312" height="34" rx="6" fill="#4c0519" stroke="#f43f5e" stroke-width="1.5"/>
+    <text x="-74" y="-70" font-family="system-ui, sans-serif" font-size="13" font-weight="900" fill="#fbbf24" text-anchor="middle" letter-spacing="3">★ ADMIT ONE • VIP ★</text>
+
+    <!-- Main Ticket Headline -->
+    <text x="-74" y="-8" font-family="system-ui, sans-serif" font-size="36" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="3">FESTIVAL</text>
+    <text x="-74" y="28" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#06b6d4" text-anchor="middle" letter-spacing="4">GRAND GALA</text>
+
+    <!-- Date / Gate / Row Metadata Boxes -->
+    <rect x="-230" y="50" width="96" height="44" rx="6" fill="#020617" stroke="#14b8a6" stroke-width="1.5"/>
+    <text x="-182" y="68" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#94a3b8" text-anchor="middle">GATE</text>
+    <text x="-182" y="86" font-family="monospace" font-size="15" font-weight="900" fill="#5eead4" text-anchor="middle">A-01</text>
+
+    <rect x="-122" y="50" width="96" height="44" rx="6" fill="#020617" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="-74" y="68" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#94a3b8" text-anchor="middle">ROW / SEAT</text>
+    <text x="-74" y="86" font-family="monospace" font-size="15" font-weight="900" fill="#fbbf24" text-anchor="middle">VIP 14</text>
+
+    <rect x="-14" y="50" width="96" height="44" rx="6" fill="#020617" stroke="#f43f5e" stroke-width="1.5"/>
+    <text x="34" y="68" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#94a3b8" text-anchor="middle">SERIAL</text>
+    <text x="34" y="86" font-family="monospace" font-size="14" font-weight="900" fill="#fda4af" text-anchor="middle">#0140</text>
+
+    <!-- Detachable Right Stub Area -->
+    <rect x="165" y="-108" width="104" height="216" rx="8" fill="#020617" stroke="#14b8a6" stroke-width="1.5"/>
+    <text x="217" y="-76" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#fbbf24" text-anchor="middle" letter-spacing="2">STUB</text>
+    <!-- Vertical Barcode Pattern on Stub -->
+    <g fill="#ffffff" transform="translate(185, -45)">
+      <rect x="0" y="0" width="6" height="100"/><rect x="10" y="0" width="3" height="100"/>
+      <rect x="17" y="0" width="8" height="100"/><rect x="29" y="0" width="4" height="100"/>
+      <rect x="37" y="0" width="6" height="100"/><rect x="47" y="0" width="3" height="100"/>
+      <rect x="54" y="0" width="9" height="100"/>
+    </g>
+    <text x="217" y="84" font-family="monospace" font-size="12" font-weight="800" fill="#06b6d4" text-anchor="middle">TF-1926</text>
+  </g>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b118-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a2318" />
+      <stop offset="50%" stop-color="#143e2b" />
+      <stop offset="100%" stop-color="#1b5a3e" />
+    </linearGradient>
+    <linearGradient id="b118-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22c55e" />
+      <stop offset="100%" stop-color="#4ade80" />
+    </linearGradient>
+    <linearGradient id="b118-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#eab308" />
+      <stop offset="100%" stop-color="#facc15" />
+    </linearGradient>
+    <filter id="b118-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b118-bg)" />
+
+  <!-- AgriTech Sprout, Precision Grid & Sensor Lines -->
+  <g opacity="0.25" transform="translate(700, 35)">
+    <!-- Soil Baseline -->
+    <path d="M 120 320 Q 300 300 480 320" fill="none" stroke="#eab308" stroke-width="2.5" />
+    <!-- Growing Plant Sprout Vector -->
+    <path d="M 300 310 C 300 240, 310 180, 280 120" fill="none" stroke="#4ade80" stroke-width="4" stroke-linecap="round" />
+    <!-- Left Leaf -->
+    <path d="M 295 210 C 230 190, 220 130, 290 160 Z" fill="#22c55e" />
+    <!-- Right Leaf -->
+    <path d="M 288 170 C 350 150, 360 90, 290 120 Z" fill="#4ade80" />
+    <!-- Top Young Bud -->
+    <path d="M 280 120 C 270 90, 290 80, 285 60 C 295 80, 310 90, 280 120 Z" fill="#facc15" />
+    <!-- Precision Drone / Sensor Ray Grids -->
+    <polygon points="360,60 410,45 460,60 410,75" fill="#1b5a3e" stroke="#4ade80" stroke-width="1.5" />
+    <circle cx="410" cy="60" r="4" fill="#facc15" />
+    <line x1="360" y1="60" x2="350" y2="40" stroke="#4ade80" stroke-width="1.5" />
+    <line x1="460" y1="60" x2="470" y2="40" stroke="#4ade80" stroke-width="1.5" />
+    <!-- Scanner cone downward -->
+    <line x1="410" y1="75" x2="320" y2="280" stroke="#4ade80" stroke-width="1" stroke-dasharray="3 3" />
+    <line x1="410" y1="75" x2="440" y2="290" stroke="#4ade80" stroke-width="1" stroke-dasharray="3 3" />
+  </g>
+
+  <!-- Category Pill Badge -->
+  <g transform="translate(80, 55)">
+    <rect width="180" height="32" rx="16" fill="#0d2b1f" stroke="url(#b118-accent)" stroke-width="1.5" />
+    <circle cx="20" cy="16" r="5" fill="#22c55e" />
+    <text x="34" y="21" fill="#bbf7d0" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">AGRITECH SUMMIT</text>
+  </g>
+
+  <!-- Typography Hierarchy -->
+  <text x="80" y="145" fill="#ffffff" font-family="system-ui, sans-serif" font-size="40" font-weight="800" filter="url(#b118-shadow)">
+    AgriTech &amp; Sustainable Food Capital
+  </text>
+  <text x="80" y="190" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="18" font-weight="400">
+    Vertical Hydroponic Farming, Gene Editing &amp; Precision Agriculture Investment
+  </text>
+
+  <!-- Metadata Badges -->
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      📅 OCT 12-14, 2026   📍 RAI Amsterdam, Netherlands
+    </text>
+  </g>
+
+  <!-- CTA & Pricing -->
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b118-accent)" />
+    <text x="95" y="29" fill="#052e16" font-family="system-ui, sans-serif" font-size="14" font-weight="800" text-anchor="middle">
+      BOOK TICKETS
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="130" height="46" rx="8" fill="#0d2b1f" stroke="#166534" stroke-width="1" />
+    <text x="65" y="20" fill="#64748b" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">FROM</text>
+    <text x="65" y="37" fill="#4ade80" font-family="system-ui, sans-serif" font-size="15" font-weight="700" text-anchor="middle">€550</text>
+  </g>
+
+  <!-- TicketFlow Branding -->
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#0d2b1f" stroke="#166534" stroke-width="1" />
+    <text x="0" y="16" fill="#bbf7d0" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">
+      TICKETFLOW
+    </text>
+  </g>
+</svg>

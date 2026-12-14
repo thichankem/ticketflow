@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Culinary Masterclass Demonstration Island Kitchen Counter">
+  <defs>
+    <linearGradient id="bg_091" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="hood_091" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="45%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="island_091" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <filter id="glow_091" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Culinary Studio Auditorium -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_091)"/>
+  <!-- Angled Overhead Demonstration Mirror -->
+  <polygon points="160,65 640,65 590,155 210,155" fill="#0f172a" stroke="#06b6d4" stroke-width="3"/>
+  <polygon points="180,75 620,75 580,145 220,145" fill="#190a36" opacity="0.8"/>
+
+  <!-- Stainless Steel Range Hood & Studio Spotlights -->
+  <rect x="355" y="155" width="90" height="55" fill="url(#hood_091)"/>
+  <polygon points="240,210 560,210 615,260 185,260" fill="url(#hood_091)" stroke="#06b6d4" stroke-width="2"/>
+  <g fill="#fbbf24" filter="url(#glow_091)">
+    <circle cx="255" cy="260" r="8"/>
+    <circle cx="400" cy="260" r="8"/>
+    <circle cx="545" cy="260" r="8"/>
+  </g>
+  <polygon points="205,262 595,262 670,490 130,490" fill="#fbbf24" opacity="0.09"/>
+
+  <!-- Floor -->
+  <rect x="0" y="655" width="800" height="145" fill="#021b1a"/>
+
+  <!-- Demonstration Kitchen Island Counter -->
+  <rect x="90" y="490" width="620" height="28" rx="6" fill="#e2e8f0" stroke="#06b6d4" stroke-width="2.5"/>
+  <rect x="110" y="518" width="580" height="150" fill="url(#island_091)" stroke="#14b8a6" stroke-width="2.5"/>
+  <!-- Front Cabinet Panels & Stage Sign -->
+  <rect x="260" y="548" width="280" height="82" rx="8" fill="#0a051b" stroke="#fbbf24" stroke-width="2.5"/>
+  <text x="400" y="585" font-family="'Georgia', serif" font-size="18" font-weight="bold" fill="#fbbf24" text-anchor="middle" letter-spacing="3">MASTERCLASS</text>
+  <text x="400" y="610" font-family="'Arial', sans-serif" font-size="12" fill="#06b6d4" text-anchor="middle" letter-spacing="2">LIVE CULINARY DEMO</text>
+
+  <!-- Culinary Equipment on Island Top -->
+  <!-- Left: Induction Cooktop & Copper Stockpot with Steam -->
+  <rect x="145" y="478" width="130" height="12" rx="3" fill="#0f172a" stroke="#06b6d4" stroke-width="1.5"/>
+  <rect x="165" y="422" width="90" height="56" rx="6" fill="#fbbf24" stroke="#ffffff" stroke-width="1.5"/>
+  <ellipse cx="210" cy="422" rx="45" ry="8" fill="#fef08a"/>
+  <g fill="#ffffff" opacity="0.45" filter="url(#glow_091)">
+    <circle cx="195" cy="390" r="12"/>
+    <circle cx="220" cy="370" r="15"/>
+    <circle cx="205" cy="348" r="10"/>
+  </g>
+
+  <!-- Center: Butcher Block Cutting Board, Chef Knife & Fresh Prep -->
+  <rect x="315" y="472" width="170" height="18" rx="4" fill="#b45309" stroke="#fbbf24" stroke-width="1.5"/>
+  <polygon points="340,468 415,468 405,454 340,458" fill="#e2e8f0"/>
+  <rect x="320" y="458" width="24" height="10" rx="3" fill="#0f172a"/>
+  <circle cx="445" cy="460" r="13" fill="#f43f5e"/>
+  <circle cx="468" cy="462" r="11" fill="#14b8a6"/>
+
+  <!-- Right: Mixing Bowls & Olive Oil Cruet -->
+  <path d="M 520 455 A 42 35 0 0 0 604 455 Z" fill="#cbd5e1" stroke="#06b6d4" stroke-width="2"/>
+  <rect x="622" y="425" width="26" height="65" rx="6" fill="#14b8a6" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="630" y="410" width="10" height="15" fill="#fbbf24"/>
+</svg>

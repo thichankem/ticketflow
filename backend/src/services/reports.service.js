@@ -126,5 +126,4 @@ class ReportsService {
   }
 }
 
-export const reportsService = new ReportsService();
-export default reportsService;
+export default new ReportsService();

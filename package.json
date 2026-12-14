@@ -11,23 +11,13 @@
   "scripts": {
     "build": "npm run build --workspace=frontend",
     "start": "node backend/src/server.js",
+    "start:cluster": "node backend/src/cluster.js",
+    "start:recommender": "node --input-type=module -e \"import {spawn} from 'node:child_process'; import {resolvePythonExecutable} from './backend/src/services/python-recommender.client.js'; spawn(resolvePythonExecutable(), ['-m','uvicorn','main:app','--host','127.0.0.1','--port','8001'], {cwd:'backend/recommender',stdio:'inherit'});\"",
+    "test:recommender": "node --input-type=module -e \"import {spawnSync} from 'node:child_process'; import {resolvePythonExecutable} from './backend/src/services/python-recommender.client.js'; const r=spawnSync(resolvePythonExecutable(), ['-m','pytest','tests','-v'], {cwd:'backend/recommender',stdio:'inherit'}); process.exit(r.status??1);\"",
     "db:local:start": "npm run db:local:start --workspace=backend",
     "db:local:stop": "npm run db:local:stop --workspace=backend",
     "db:local:setup": "npm run db:local:setup --workspace=backend",
     "test": "node tests/run-e2e.js",
     "test:uiux": "node tests/e2e-ui-ux.test.js"
-  },
-  "dependencies": {
-    "bcryptjs": "^2.4.3",
-    "cookie-parser": "^1.4.6",
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.5",
-    "express": "^4.19.2",
-    "express-rate-limit": "^7.2.0",
-    "jsonwebtoken": "^9.0.2",
-    "pg": "^8.11.5"
-  },
-  "optionalDependencies": {
-    "@rollup/rollup-linux-x64-gnu": "4.65.0"
   }
 }

@@ -1,37 +1,28 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { api } from '../../services/api';
+import { useTableState } from '../../hooks/useTableState';
 import { formatDate, getInitials } from '../../utils/display';
-import { matchesSearchTokens } from '../../utils/location';
 import { HighlightText } from '../common/HighlightText';
-import { SearchInput, PaginationBar } from '../common/FormControls';
+import { StatusBadge } from '../common/StatusBadge';
+import { DataTable } from '../common/DataTable';
 import { Modal } from '../Modal';
 import { ConfirmModal } from '../common/ConfirmModal';
 import { Icon } from '../ui/Icon';
 
-export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => {
-  const [search, setSearch] = useState('');
-  const [roleFilter, setRoleFilter] = useState('ALL');
+const ROLE_TABS = [
+  { key: 'ALL', label: 'Tất cả' },
+  { key: 'ADMIN', label: 'Admin' },
+  { key: 'ORGANIZER', label: 'Organizer' },
+  { key: 'ATTENDEE', label: 'Attendee' },
+];
 
-  // Modals
+const INITIAL_CREATE_DATA = { name: '', email: '', password: '', role: 'ATTENDEE', phone: '' };
+
+export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => {
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [createSubmitting, setCreateSubmitting] = useState(false);
-
-  const [createData, setCreateData] = useState({
-    name: '',
-    email: '',
-    password: '',
-    role: 'ATTENDEE',
-    phone: '',
-  });
-
-  const [currentPage, setCurrentPage] = useState(1);
-  const pageSize = 12;
-
-  // Reset page on filter changes
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [search, roleFilter]);
+  const [createData, setCreateData] = useState(INITIAL_CREATE_DATA);
 
   const roleCounts = useMemo(() => {
     const counts = { ALL: users.length, ADMIN: 0, ORGANIZER: 0, ATTENDEE: 0 };
@@ -42,27 +33,12 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
     return counts;
   }, [users]);
 
-  const filteredUsers = useMemo(() => {
-    return users.filter((u) => {
-      const matchesSearch = matchesSearchTokens(search, [
-        u.name,
-        u.email,
-        u.phone,
-        u.id != null ? String(u.id) : '',
-        u.role,
-      ]);
-
-      const matchesRole = roleFilter === 'ALL' || u.role === roleFilter;
-
-      return matchesSearch && matchesRole;
-    });
-  }, [users, search, roleFilter]);
-
-  const totalPages = Math.ceil(filteredUsers.length / pageSize) || 1;
-  const paginatedUsers = useMemo(() => {
-    const start = (currentPage - 1) * pageSize;
-    return filteredUsers.slice(start, start + pageSize);
-  }, [filteredUsers, currentPage, pageSize]);
+  const table = useTableState(users, {
+    pageSize: 12,
+    initialFilters: { role: 'ALL' },
+    searchFields: (u) => [u.name, u.email, u.phone, u.id != null ? String(u.id) : '', u.role],
+    filterFn: (u, { filters }) => filters.role === 'ALL' || u.role === filters.role,
+  });
 
   const handleToggleStatus = async (userId, isSuspended) => {
     const action = isSuspended ? 'kích hoạt lại' : 'tạm khóa';
@@ -83,7 +59,7 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
       await api.admin.createUser(createData);
       notify(`Đã tạo người dùng "${createData.name}" (${createData.role}) thành công!`);
       setShowCreateModal(false);
-      setCreateData({ name: '', email: '', password: '', role: 'ATTENDEE', phone: '' });
+      setCreateData(INITIAL_CREATE_DATA);
       onReload();
     } catch (err) {
       notify(`Lỗi tạo người dùng: ${err.message}`, 'error');
@@ -104,40 +80,139 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
     }
   };
 
-  return (
-    <section className="admin-table-card">
-      {/* Search and Filters Toolbar */}
-      <div className="admin-toolbar flex justify-between items-center flex-wrap gap-md mb-md">
-        <div className="flex items-center gap-sm flex-wrap flex-1">
-          <SearchInput
-            id="admin-users-search"
-            value={search}
-            onChange={setSearch}
-            placeholder="Tìm theo tên, email, ID..."
-            ariaLabel="Tìm theo tên, email, ID"
-          />
+  const columns = [
+    {
+      key: 'id',
+      label: 'ID',
+      width: '56px',
+      render: (u) => (
+        <strong className="font-mono text-xs text-muted">
+          #<HighlightText text={String(u.id)} query={table.search} />
+        </strong>
+      ),
+    },
+    {
+      key: 'user',
+      label: 'Người Dùng',
+      minWidth: '190px',
+      render: (u) => {
+        const isSuspended =
+          u.is_suspended === true || String(u.status || '').toUpperCase() === 'SUSPENDED';
+        const isCurrentUser = Boolean(
+          currentUser && (Number(u.id) === Number(currentUser.id) || u.email === currentUser.email)
+        );
+        const roleKey = (u.role || 'ATTENDEE').toLowerCase();
 
-          {/* Role Filter Pills */}
-          <div className="filter-pills" role="group" aria-label="Lọc theo vai trò">
-            {[
-              { key: 'ALL', label: 'Tất cả' },
-              { key: 'ADMIN', label: 'Admin' },
-              { key: 'ORGANIZER', label: 'Organizer' },
-              { key: 'ATTENDEE', label: 'Attendee' },
-            ].map(({ key, label }) => (
-              <button
-                key={key}
-                type="button"
-                className={`filter-pill ${roleFilter === key ? 'active' : ''}`}
-                onClick={() => setRoleFilter(key)}
-              >
-                {label} ({roleCounts[key] || 0})
-              </button>
-            ))}
+        return (
+          <div className="tf-cell-user">
+            <span className={`admin-avatar admin-avatar-${roleKey} shrink-0`}>
+              {getInitials(u.name, u.email)}
+            </span>
+            <div className="min-w-0">
+              <div className="tf-cell-title flex items-center gap-1.5 flex-wrap">
+                <span className="truncate">
+                  <HighlightText text={u.name || 'Chưa đặt tên'} query={table.search} />
+                </span>
+                {isCurrentUser && <StatusBadge status="CURRENT" tone="subtle" label="Bạn" className="text-2xs" />}
+                {isSuspended && <StatusBadge status="SUSPENDED" className="text-2xs" />}
+              </div>
+              {u.phone && (
+                <div className="tf-cell-sub font-mono">
+                  <HighlightText text={u.phone} query={table.search} />
+                </div>
+              )}
+            </div>
           </div>
-        </div>
+        );
+      },
+    },
+    {
+      key: 'email',
+      label: 'Email',
+      minWidth: '170px',
+      render: (u) => (
+        <span className="font-mono text-xs text-muted select-all">
+          <HighlightText text={u.email} query={table.search} />
+        </span>
+      ),
+    },
+    {
+      key: 'role',
+      label: 'Vai trò',
+      width: '110px',
+      render: (u) => <StatusBadge status={u.role || 'ATTENDEE'} type="role" />,
+    },
+    {
+      key: 'createdAt',
+      label: 'Ngày tạo',
+      width: '110px',
+      render: (u) => <span className="tf-cell-date">{formatDate(u.created_at)}</span>,
+    },
+    {
+      key: 'actions',
+      label: 'Thao tác',
+      width: '145px',
+      align: 'right',
+      render: (u) => {
+        const isRoot = Number(u.id) === 1;
+        const isSuspended =
+          u.is_suspended === true || String(u.status || '').toUpperCase() === 'SUSPENDED';
 
-        <div className="admin-toolbar-right shrink-0">
+        return (
+          <div className="table-actions justify-end flex items-center gap-1 flex-nowrap">
+            {isRoot ? (
+              <span className="badge-root-admin" title="Tài khoản Quản trị gốc (Được bảo vệ)">
+                <Icon name="shield" size="xs" ariaHidden />
+                <span>Root Admin</span>
+              </span>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  className={`btn btn-xs flex items-center gap-1 ${isSuspended ? 'btn-outline-success' : 'btn-outline-warning'}`}
+                  onClick={() => handleToggleStatus(u.id, isSuspended)}
+                  title={isSuspended ? 'Mở khóa tài khoản' : 'Tạm khóa tài khoản'}
+                >
+                  <Icon name={isSuspended ? 'unlock' : 'lock'} size="xs" ariaHidden />
+                  <span>{isSuspended ? 'Mở' : 'Khóa'}</span>
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-xs btn-outline-danger flex items-center gap-1"
+                  onClick={() => setDeleteTarget(u)}
+                  title="Xóa tài khoản vĩnh viễn"
+                >
+                  <Icon name="trash" size="xs" ariaHidden />
+                  <span>Xóa</span>
+                </button>
+              </>
+            )}
+          </div>
+        );
+      },
+    },
+  ];
+
+  return (
+    <>
+      <DataTable
+        columns={columns}
+        rows={table.paginatedItems}
+        minWidth="740px"
+        search={{
+          id: 'admin-users-search',
+          value: table.search,
+          onChange: table.setSearch,
+          placeholder: 'Tìm theo tên, email, ID...',
+          ariaLabel: 'Tìm theo tên, email, ID',
+        }}
+        filters={{
+          ariaLabel: 'Lọc theo vai trò',
+          value: table.filters.role,
+          onChange: (val) => table.setFilter('role', val),
+          options: ROLE_TABS.map((t) => ({ ...t, count: roleCounts[t.key] || 0 })),
+        }}
+        toolbarRight={
           <button
             type="button"
             className="btn btn-primary btn-sm flex items-center gap-1.5"
@@ -146,148 +221,11 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
             <Icon name="plus" size="xs" ariaHidden />
             <span>Thêm Người Dùng</span>
           </button>
-        </div>
-      </div>
-
-      {/* Users Table */}
-      <div className="table-responsive admin-table-container">
-        <table className="data-table admin-modern-table" style={{ width: '100%' }}>
-          <thead>
-            <tr>
-              <th style={{ width: '50px' }}>ID</th>
-              <th style={{ minWidth: '180px' }}>Người Dùng</th>
-              <th style={{ minWidth: '160px' }}>Email</th>
-              <th style={{ width: '100px' }}>Vai trò</th>
-              <th style={{ width: '100px' }}>Ngày tạo</th>
-              <th style={{ width: '135px' }} className="text-right">Thao tác</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filteredUsers.length === 0 ? (
-              <tr>
-                <td colSpan="6" className="text-center p-xl muted">
-                  Không tìm thấy người dùng phù hợp.
-                </td>
-              </tr>
-            ) : (
-              paginatedUsers.map((u) => {
-                const isSuspended =
-                  u.is_suspended === true ||
-                  u.status === 'SUSPENDED' ||
-                  u.status === 'suspended';
-
-                const isRoot = Number(u.id) === 1;
-                const isCurrentUser = Boolean(
-                  currentUser &&
-                  (Number(u.id) === Number(currentUser.id) || u.email === currentUser.email)
-                );
-                const roleKey = (u.role || 'ATTENDEE').toLowerCase();
-
-                return (
-                  <tr key={u.id}>
-                    <td>
-                      <strong className="font-mono text-xs text-muted">
-                        #<HighlightText text={String(u.id)} query={search} />
-                      </strong>
-                    </td>
-                    <td>
-                      <div className="flex items-center gap-sm">
-                        <div className="relative inline-flex items-center shrink-0">
-                          <span className={`admin-avatar admin-avatar-${roleKey}`}>
-                            {getInitials(u.name, u.email)}
-                          </span>
-                        </div>
-                        <div className="min-w-0">
-                          <div className="font-semibold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
-                            <span className="truncate">
-                              <HighlightText text={u.name || 'Chưa đặt tên'} query={search} />
-                            </span>
-                            {isCurrentUser && (
-                              <span className="badge badge-subtle text-2xs py-0 px-1 font-semibold">
-                                Bạn
-                              </span>
-                            )}
-                            {isSuspended && (
-                              <span className="badge badge-danger text-2xs py-0 px-1 font-semibold" title="Tài khoản đang bị tạm khóa">
-                                Đã khóa
-                              </span>
-                            )}
-                          </div>
-                          {u.phone && (
-                            <div className="text-xs text-slate-500 font-mono">
-                              <HighlightText text={u.phone} query={search} />
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    </td>
-                    <td>
-                      <span className="font-mono text-xs text-slate-600 dark:text-slate-400 select-all">
-                        <HighlightText text={u.email} query={search} />
-                      </span>
-                    </td>
-                    <td>
-                      <span className={`badge badge-role-${roleKey}`}>
-                        {u.role || 'ATTENDEE'}
-                      </span>
-                    </td>
-                    <td>
-                      <span className="muted text-xs font-mono">{formatDate(u.created_at)}</span>
-                    </td>
-                    <td>
-                      <div className="table-actions justify-end flex items-center gap-1 flex-nowrap">
-                        {isRoot ? (
-                          <span className="badge-root-admin" title="Tài khoản Quản trị gốc (Được bảo vệ)">
-                            <Icon name="shield" size="xs" ariaHidden />
-                            <span>Root Admin</span>
-                          </span>
-                        ) : (
-                          <>
-                            <button
-                              type="button"
-                              className={`btn btn-xs flex items-center gap-1 ${
-                                isSuspended
-                                  ? 'btn-outline-success'
-                                  : 'btn-outline-warning'
-                              }`}
-                              onClick={() => handleToggleStatus(u.id, isSuspended)}
-                              title={isSuspended ? 'Mở khóa tài khoản' : 'Tạm khóa tài khoản'}
-                            >
-                              <Icon name={isSuspended ? 'unlock' : 'lock'} size="xs" ariaHidden />
-                              <span>{isSuspended ? 'Mở' : 'Khóa'}</span>
-                            </button>
-                            <button
-                              type="button"
-                              className="btn btn-xs btn-outline-danger flex items-center gap-1"
-                              onClick={() => setDeleteTarget(u)}
-                              title="Xóa tài khoản vĩnh viễn"
-                            >
-                              <Icon name="trash" size="xs" ariaHidden />
-                              <span>Xóa</span>
-                            </button>
-                          </>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })
-            )}
-          </tbody>
-        </table>
-      </div>
-
-      {/* Pagination Controls */}
-      <PaginationBar
-        currentPage={currentPage}
-        totalPages={totalPages}
-        totalItems={filteredUsers.length}
-        pageSize={pageSize}
-        itemLabel="người dùng"
-        onPageChange={setCurrentPage}
+        }
+        emptyMessage="Không tìm thấy người dùng phù hợp."
+        pagination={{ ...table.paginationProps, itemLabel: 'người dùng' }}
       />
 
-      {/* Create User Modal */}
       <Modal
         isOpen={showCreateModal}
         onClose={() => { if (!createSubmitting) setShowCreateModal(false); }}
@@ -372,11 +310,7 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
             >
               Hủy
             </button>
-            <button
-              type="submit"
-              className="btn btn-primary"
-              disabled={createSubmitting}
-            >
+            <button type="submit" className="btn btn-primary" disabled={createSubmitting}>
               {createSubmitting ? (
                 <span className="flex items-center gap-2">
                   <span className="spinner spinner-sm" aria-hidden="true" />
@@ -390,7 +324,6 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
         </form>
       </Modal>
 
-      {/* Delete User Confirm Modal */}
       <ConfirmModal
         isOpen={Boolean(deleteTarget)}
         onClose={() => setDeleteTarget(null)}
@@ -399,7 +332,7 @@ export const AdminUsersTab = ({ users = [], currentUser, onReload, notify }) => 
         message={`Bạn có chắc chắn muốn xóa tài khoản "${deleteTarget?.email}" (ID: #${deleteTarget?.id})? Thao tác này sẽ vô hiệu hóa hoàn toàn quyền truy cập của người dùng.`}
         isDanger={true}
       />
-    </section>
+    </>
   );
 };
 

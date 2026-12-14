@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="n095-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05171d" />
+      <stop offset="50%" stop-color="#092d3b" />
+      <stop offset="100%" stop-color="#144238" />
+    </linearGradient>
+    <linearGradient id="n095-teal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14b8a6" />
+      <stop offset="50%" stop-color="#2dd4bf" />
+      <stop offset="100%" stop-color="#a7f3d0" />
+    </linearGradient>
+    <linearGradient id="n095-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#n095-bg)" />
+
+  <!-- Ocean Waves & Tri-Discipline Path Geometry -->
+  <g opacity="0.3" stroke="url(#n095-teal)" stroke-width="2.5" fill="none">
+    <path d="M 0 540 Q 200 480 400 540 T 800 540 T 1200 540" />
+    <path d="M 0 580 Q 250 510 500 580 T 1000 580 T 1200 580" stroke-dasharray="8 8" />
+    <path d="M 0 620 Q 300 540 600 620 T 1200 620" opacity="0.5" />
+  </g>
+
+  <!-- Swim, Bike, Run Tri-Icon Vector Crest -->
+  <g transform="translate(860, 160)" opacity="0.85">
+    <circle cx="140" cy="140" r="130" fill="none" stroke="url(#n095-teal)" stroke-width="4" stroke-dasharray="14 10" />
+    
+    <!-- Swim Icon (Top) -->
+    <circle cx="140" cy="50" r="12" fill="#2dd4bf" />
+    <path d="M 115 75 Q 140 65 165 75" stroke="#2dd4bf" stroke-width="4" fill="none" stroke-linecap="round" />
+    
+    <!-- Bike Icon (Bottom Right) -->
+    <circle cx="190" cy="200" r="20" stroke="#f59e0b" stroke-width="3.5" fill="none" />
+    <circle cx="235" cy="200" r="20" stroke="#f59e0b" stroke-width="3.5" fill="none" />
+    <polyline points="190,200 210,180 235,200 215,200 200,180" stroke="#f59e0b" stroke-width="3" fill="none" />
+
+    <!-- Run Icon (Bottom Left) -->
+    <circle cx="70" cy="180" r="10" fill="#a7f3d0" />
+    <path d="M 70 195 L 60 215 L 45 225 M 60 215 L 80 235 L 95 230" stroke="#a7f3d0" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Category & Badges -->
+  <g transform="translate(80, 75)">
+    <rect width="210" height="36" rx="18" fill="#14b8a6" fill-opacity="0.25" stroke="#14b8a6" stroke-width="1.5" />
+    <circle cx="20" cy="18" r="5" fill="#2dd4bf" />
+    <text x="115" y="23" fill="#99f6e4" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" letter-spacing="1.5" text-anchor="middle">IRONMAN WORLD SERIES</text>
+  </g>
+
+  <g transform="translate(305, 75)">
+    <rect width="160" height="36" rx="18" fill="#f59e0b" fill-opacity="0.2" stroke="#f59e0b" stroke-width="1.2" />
+    <text x="80" y="23" fill="#fde68a" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" text-anchor="middle">CHAMPIONSHIP 70.3</text>
+  </g>
+
+  <!-- Headline -->
+  <text x="80" y="195" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="900" letter-spacing="-0.5">
+    Coastal Triathlon World Series
+  </text>
+  <text x="80" y="255" fill="url(#n095-teal)" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800">
+    Kailua-Kona Championship
+  </text>
+
+  <!-- Lead Paragraph -->
+  <text x="80" y="320" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400">
+    3.8 km ocean swim, 180 km cross-wind cycling, and a 42.2 km marathon across volcanic lava fields.
+  </text>
+  <text x="80" y="355" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400">
+    Athlete wave allocations, spectator pier badges, and transition area credentials now available.
+  </text>
+
+  <!-- Triathlon Distance Breakdown Card -->
+  <g transform="translate(80, 415)">
+    <rect width="700" height="135" rx="16" fill="#082028" fill-opacity="0.85" stroke="#134756" stroke-width="1.5" />
+
+    <g transform="translate(45, 45)">
+      <text x="0" y="0" fill="#2dd4bf" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="900">3.8 KM</text>
+      <text x="0" y="24" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">OCEAN SWIM</text>
+    </g>
+
+    <line x1="160" y1="20" x2="160" y2="115" stroke="#134756" stroke-width="1.5" />
+
+    <g transform="translate(190, 45)">
+      <text x="0" y="0" fill="#f59e0b" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="900">180 KM</text>
+      <text x="0" y="24" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">ISLAND BIKE</text>
+    </g>
+
+    <line x1="320" y1="20" x2="320" y2="115" stroke="#134756" stroke-width="1.5" />
+
+    <g transform="translate(350, 45)">
+      <text x="0" y="0" fill="#a7f3d0" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="900">42.2 KM</text>
+      <text x="0" y="24" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">LAVA MARATHON</text>
+    </g>
+
+    <line x1="490" y1="20" x2="490" y2="115" stroke="#134756" stroke-width="1.5" />
+
+    <g transform="translate(515, 45)">
+      <text x="0" y="0" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800">SAT, OCT 10, 2026</text>
+      <text x="0" y="22" fill="#2dd4bf" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">06:25 HST • KONA, HAWAII</text>
+      <text x="0" y="44" fill="#4ade80" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">REGISTRATION LIVE</text>
+    </g>
+  </g>
+
+  <!-- TicketFlow Brand Bottom Bar -->
+  <g transform="translate(80, 605)">
+    <rect width="180" height="34" rx="8" fill="#14b8a6" />
+    <text x="90" y="22" fill="#031b17" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="1" text-anchor="middle">SPECTATOR PASSES</text>
+  </g>
+
+  <text x="1120" y="626" fill="#2dd4bf" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1.5" text-anchor="end">
+    TICKETFLOW TRIATHLON #095
+  </text>
+</svg>

@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Retro Vocalist Dynamic Microphone on Cast-Iron Stand">
+  <defs>
+    <linearGradient id="bg008" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#090514"/>
+      <stop offset="60%" stop-color="#140827"/>
+      <stop offset="100%" stop-color="#040108"/>
+    </linearGradient>
+    <radialGradient id="vocalHalo008" cx="50%" cy="32%" r="50%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.45"/>
+      <stop offset="40%" stop-color="#8b5cf6" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#090514" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chromeRibs" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="25%" stop-color="#f8fafc"/>
+      <stop offset="65%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="chromeStand008" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="45%" stop-color="#f8fafc"/>
+      <stop offset="70%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="castIronBase" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e1e24"/>
+      <stop offset="50%" stop-color="#0f0f12"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </linearGradient>
+    <filter id="glow008" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bg008)"/>
+  <rect width="800" height="800" rx="28" fill="url(#vocalHalo008)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.3"/>
+
+  <!-- Stage Atmosphere & Backlight Halo Ring -->
+  <circle cx="400" cy="270" r="220" fill="none" stroke="#ec4899" stroke-width="1.5" opacity="0.3"/>
+  <circle cx="400" cy="270" r="280" fill="none" stroke="#06b6d4" stroke-width="1" stroke-dasharray="6 6" opacity="0.25"/>
+
+  <!-- Wooden Stage Floor -->
+  <polygon points="50,680 750,680 800,800 0,800" fill="#090513"/>
+  <ellipse cx="400" cy="740" rx="220" ry="40" fill="#180e29" opacity="0.6"/>
+
+  <!-- Cast-Iron Base of Stand (Heavy Circular Round Base) -->
+  <g id="micBase">
+    <ellipse cx="400" cy="730" rx="140" ry="30" fill="url(#castIronBase)" stroke="#3f3f46" stroke-width="3"/>
+    <ellipse cx="400" cy="724" rx="115" ry="22" fill="#18181b" stroke="#27272a" stroke-width="1.5"/>
+    <!-- Center Mounting Collar -->
+    <ellipse cx="400" cy="718" rx="35" ry="10" fill="url(#chromeStand008)" stroke="#64748b" stroke-width="2"/>
+  </g>
+
+  <!-- Vertical Chrome Telescoping Stand & Clutch -->
+  <g id="standShaft">
+    <!-- Lower thicker tube -->
+    <rect x="393" y="520" width="14" height="200" fill="url(#chromeStand008)" stroke="#475569" stroke-width="1"/>
+    <!-- Threaded Clutch Ring -->
+    <rect x="389" y="505" width="22" height="18" rx="3" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+    <!-- Upper extension tube -->
+    <rect x="394" y="380" width="12" height="128" fill="url(#chromeStand008)" stroke="#475569" stroke-width="1"/>
+  </g>
+
+  <!-- XLR Cable Coiled Around Shaft -->
+  <path d="M 405 400 C 425 415, 425 435, 400 445 C 375 455, 380 475, 400 485 C 425 495, 425 515, 400 525 C 375 535, 380 560, 400 575 C 425 590, 420 620, 395 640 C 370 660, 380 690, 430 710 C 480 730, 520 740, 560 770" fill="none" stroke="#06b6d4" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Swivel Mount & Mechanical Yoke -->
+  <g id="swivelMount">
+    <rect x="390" y="360" width="20" height="25" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+    <!-- Large Wing Nut / Thumb Screw -->
+    <ellipse cx="378" cy="372" rx="10" ry="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+    <ellipse cx="422" cy="372" rx="10" ry="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+    <circle cx="400" cy="372" r="5" fill="#1e293b"/>
+  </g>
+
+  <!-- Focal Subject: Retro Art Deco Dynamic Microphone Head (55SH Style) -->
+  <g id="retroMicHead" transform="translate(0, -20)">
+    <!-- Red/Magenta Acoustic Foam Windscreen (Inside Grille) -->
+    <path d="M 330 180 C 330 110, 470 110, 470 180 C 470 260, 450 330, 400 375 C 350 330, 330 260, 330 180 Z" fill="#9f1239" opacity="0.95"/>
+    <path d="M 340 180 C 340 120, 460 120, 460 180 C 460 250, 440 320, 400 360 C 360 320, 340 250, 340 180 Z" fill="#e11d48" opacity="0.6"/>
+
+    <!-- Cast Die-Chrome Rib Shell Structure -->
+    <!-- Outer Contour Shield -->
+    <path d="M 320 180 C 320 90, 480 90, 480 180 C 480 270, 455 350, 400 395 C 345 350, 320 270, 320 180 Z" fill="none" stroke="url(#chromeRibs)" stroke-width="8"/>
+
+    <!-- Central Vertical Chrome Spine Bar -->
+    <rect x="396" y="88" width="8" height="311" rx="4" fill="url(#chromeRibs)"/>
+
+    <!-- Horizontal Chrome Louver Slats / Grille Ribs -->
+    <rect x="345" y="122.75" width="110" height="4.5" fill="url(#chromeRibs)"/>
+    <rect x="332" y="142.75" width="136" height="4.5" fill="url(#chromeRibs)"/>
+    <rect x="325" y="162.75" width="150" height="4.5" fill="url(#chromeRibs)"/>
+    <rect x="322" y="182.75" width="156" height="4.5" fill="url(#chromeRibs)"/>
+    <rect x="325" y="202.75" width="150" height="4.5" fill="url(#chromeRibs)"/>
+    <rect x="330" y="222.75" width="140" height="4.5" fill="url(#chromeRibs)"/>
+    <rect x="335" y="242.75" width="130" height="4.5" fill="url(#chromeRibs)"/>
+    <rect x="342" y="262.75" width="116" height="4.5" fill="url(#chromeRibs)"/>
+    <rect x="350" y="282.75" width="100" height="4.5" fill="url(#chromeRibs)"/>
+    <rect x="360" y="302.75" width="80" height="4.5" fill="url(#chromeRibs)"/>
+    <rect x="370" y="322.75" width="60" height="4.5" fill="url(#chromeRibs)"/>
+    <rect x="380" y="342.75" width="40" height="4.5" fill="url(#chromeRibs)"/>
+    <rect x="390" y="362.75" width="20" height="4.5" fill="url(#chromeRibs)"/>
+
+    <!-- High-Gloss Chrome Reflection Highlights -->
+    <path d="M 335 150 C 335 120, 360 105, 385 100" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+    <path d="M 465 150 C 465 120, 440 105, 415 100" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+
+    <!-- Power / Mute Slide Switch on Mic Neck -->
+    <rect x="394" y="325" width="12" height="24" rx="2" fill="#0f172a" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="396" y="333" width="8" height="8" rx="1" fill="#f43f5e" filter="url(#glow008)"/>
+  </g>
+
+  <!-- Ambient Vocal Sound Waves (Concentric Harmonic Rings) -->
+  <g opacity="0.4" stroke-linecap="round">
+    <path d="M 280 200 C 260 230, 260 270, 280 300" fill="none" stroke="#06b6d4" stroke-width="2"/>
+    <path d="M 250 170 C 220 220, 220 280, 250 330" fill="none" stroke="#06b6d4" stroke-width="2"/>
+    <path d="M 220 140 C 180 210, 180 290, 220 360" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+    <path d="M 520 200 C 540 230, 540 270, 520 300" fill="none" stroke="#f43f5e" stroke-width="2"/>
+    <path d="M 550 170 C 580 220, 580 280, 550 330" fill="none" stroke="#f43f5e" stroke-width="2"/>
+    <path d="M 580 140 C 620 210, 620 290, 580 360" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4 4"/>
+  </g>
+
+  <!-- Sparkle Specks -->
+  <g opacity="0.8">
+    <circle cx="340" cy="110" r="3" fill="#ffffff" filter="url(#glow008)"/>
+    <circle cx="475" cy="120" r="2.5" fill="#fef08a"/>
+    <circle cx="210" cy="480" r="2" fill="#06b6d4"/>
+    <circle cx="610" cy="460" r="2.5" fill="#f43f5e"/>
+  </g>
+</svg>

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="n160-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#041210" />
+      <stop offset="50%" stop-color="#092621" />
+      <stop offset="100%" stop-color="#144238" />
+    </linearGradient>
+
+    <!-- Future Gastronomy Emerald & Pure Platinum Gradients -->
+    <linearGradient id="n160-emerald" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6ee7b7" />
+      <stop offset="50%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="n160-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="50%" stop-color="#facc15" />
+      <stop offset="100%" stop-color="#ca8a04" />
+    </linearGradient>
+    <radialGradient id="n160-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#041210" stop-opacity="0" />
+    </radialGradient>
+
+    <filter id="n160-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.75" />
+    </filter>
+  </defs>
+
+  <!-- Future Innovation Emerald & Slate Base -->
+  <rect width="1200" height="675" fill="url(#n160-bg)" />
+
+  <!-- Ambient Light -->
+  <circle cx="960" cy="280" r="300" fill="url(#n160-glow)" />
+
+  <!-- Geodesic Dome Network Geometric Lines Background -->
+  <g opacity="0.12" stroke="#6ee7b7" stroke-width="1.5" fill="none">
+    <circle cx="960" cy="280" r="230" stroke-dasharray="8 6" />
+    <circle cx="960" cy="280" r="160" />
+    <line x1="960" y1="50" x2="960" y2="510" />
+    <line x1="730" y1="280" x2="1190" y2="280" />
+    <polygon points="960,120 1070,200 1070,360 960,440 850,360 850,200" />
+  </g>
+
+  <!-- Left Content Column -->
+  <!-- Category Badge -->
+  <g transform="translate(80, 110)">
+    <rect width="215" height="38" rx="19" fill="#092621" stroke="url(#n160-emerald)" stroke-width="1.5" />
+    <circle cx="22" cy="19" r="5" fill="#10b981" />
+    <text x="120" y="24" fill="#d1fae5" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="2" text-anchor="middle">GLOBAL CHEF SUMMIT</text>
+  </g>
+
+  <!-- News Subhead / Date -->
+  <text x="80" y="180" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="1.5">
+    NOVEMBER 28, 2027 • SINGAPORE MARINA EXPO
+  </text>
+
+  <!-- Headline Title -->
+  <text x="80" y="240" fill="#ffffff" font-family="system-ui, sans-serif" font-size="44" font-weight="800" filter="url(#n160-shadow)">
+    <tspan x="80" dy="0">Chef Innovation Summit 2027:</tspan>
+    <tspan x="80" dy="56" fill="url(#n160-emerald)">100 Global Culinary Visionaries</tspan>
+    <tspan x="80" dy="56">Map the Future of Sustainable Food</tspan>
+  </text>
+
+  <!-- Summary Description -->
+  <text x="80" y="440" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="19" font-weight="400">
+    <tspan x="80" dy="0">Pioneering chefs and food scientists converge to unveil zero-waste kitchen models,</tspan>
+    <tspan x="80" dy="30">cellular agriculture breakthroughs, microalgae gastronomy, and upcycled feast menus.</tspan>
+  </text>
+
+  <!-- Metadata Footer Bar -->
+  <g transform="translate(80, 520)">
+    <rect width="180" height="46" rx="8" fill="url(#n160-emerald)" />
+    <text x="90" y="28" fill="#064e3b" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1" text-anchor="middle">SEE KEYNOTES →</text>
+
+    <rect x="200" y="0" width="130" height="46" rx="8" fill="#092621" stroke="#047857" stroke-width="1" />
+    <text x="265" y="19" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">READ TIME</text>
+    <text x="265" y="37" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle">5 MINS</text>
+
+    <g transform="translate(350, 27)">
+      <circle cx="6" cy="-2" r="3" fill="#facc15" />
+      <text x="16" y="2" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14" font-weight="500">Marina Bay Sands, Singapore</text>
+    </g>
+  </g>
+
+  <!-- Thematic Right-Hand Vector Artwork (Futuristic Serving Cloche & Glowing Sprout) -->
+  <g transform="translate(860, 140)" filter="url(#n160-shadow)">
+    <!-- Serving Platter & Glass Cloche Base -->
+    <g transform="translate(30, 80)">
+      <!-- Silver / Platinum Platter Rim -->
+      <ellipse cx="100" cy="190" rx="100" ry="24" fill="#092621" stroke="#6ee7b7" stroke-width="2.5" />
+      <ellipse cx="100" cy="188" rx="85" ry="16" fill="#041210" stroke="#34d399" stroke-width="1" />
+
+      <!-- Glowing Futuristic Cloche Dome -->
+      <path d="M 20,185 C 20,80 50,40 100,40 C 150,40 180,80 180,185 Z" fill="#064e3b" opacity="0.35" stroke="url(#n160-emerald)" stroke-width="2.5" />
+      <!-- Top Handle Ring -->
+      <circle cx="100" cy="30" r="10" fill="none" stroke="#facc15" stroke-width="3" />
+      <circle cx="100" cy="30" r="4" fill="#fef08a" />
+
+      <!-- Sustainable Plant Sprout Inside Glowing Cloche -->
+      <g transform="translate(75, 110)">
+        <path d="M 25,70 L 25,30" stroke="#34d399" stroke-width="3" stroke-linecap="round" />
+        <!-- Leaf 1 -->
+        <path d="M 25,45 Q 5,30 10,15 Q 30,25 25,45 Z" fill="#10b981" stroke="#6ee7b7" stroke-width="1.5" />
+        <!-- Leaf 2 -->
+        <path d="M 25,35 Q 45,20 40,5 Q 20,15 25,35 Z" fill="#10b981" stroke="#6ee7b7" stroke-width="1.5" />
+        <!-- Glowing Bioluminescent Seed Core -->
+        <circle cx="25" cy="70" r="7" fill="#fef08a" />
+      </g>
+    </g>
+
+    <!-- Golden Chef Tasting Spoon -->
+    <g transform="translate(30, 40) rotate(-25)">
+      <path d="M 10,170 L 10,290" stroke="#facc15" stroke-width="4" stroke-linecap="round" />
+      <ellipse cx="10" cy="150" rx="16" ry="26" fill="#eab308" stroke="#fef08a" stroke-width="2" />
+      <ellipse cx="10" cy="150" rx="10" ry="18" fill="#ca8a04" />
+    </g>
+
+    <!-- Starlight Innovation Sparkles -->
+    <circle cx="190" cy="120" r="3" fill="#fef08a" />
+    <circle cx="170" cy="80" r="2.5" fill="#6ee7b7" />
+    <circle cx="90" cy="60" r="3" fill="#facc15" />
+    <circle cx="205" cy="190" r="2" fill="#34d399" />
+  </g>
+
+  <!-- TicketFlow News Watermark Badge -->
+  <g transform="translate(1030, 595)">
+    <rect x="-80" y="-14" width="160" height="28" rx="6" fill="#061c18" stroke="#144238" stroke-width="1" />
+    <text x="0" y="5" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">TICKETFLOW NEWS</text>
+  </g>
+</svg>

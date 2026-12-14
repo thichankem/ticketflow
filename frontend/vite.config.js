@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
 import fs from 'node:fs';
@@ -7,9 +7,38 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename).replace(/\\/g, '/');
 
+function injectSupabasePreconnect() {
+  let supabaseOrigin = '';
+  return {
+    name: 'inject-supabase-preconnect',
+    configResolved(config) {
+      const rootDir = path.resolve(__dirname, '..');
+      const rootEnv = loadEnv(config.mode, rootDir, 'VITE_');
+      const appEnv = loadEnv(config.mode, __dirname, 'VITE_');
+      const rawUrl = process.env.VITE_SUPABASE_URL || appEnv.VITE_SUPABASE_URL || rootEnv.VITE_SUPABASE_URL || '';
+      if (rawUrl) {
+        try {
+          supabaseOrigin = new URL(rawUrl).origin;
+        } catch {
+          supabaseOrigin = '';
+        }
+      }
+    },
+    transformIndexHtml(html) {
+      if (!supabaseOrigin) return html;
+      const tags = [
+        `    <link rel="dns-prefetch" href="${supabaseOrigin}" />`,
+        `    <link rel="preconnect" href="${supabaseOrigin}" />`,
+      ].join('\n');
+      return html.replace('</head>', `${tags}\n  </head>`);
+    },
+  };
+}
+
 export default defineConfig({
   root: __dirname,
   plugins: [
+    injectSupabasePreconnect(),
     {
       name: 'sync-chunk-versions',
       enforce: 'post',
@@ -44,7 +73,6 @@ export default defineConfig({
       '@supabase/supabase-js',
       'dompurify',
       'qrcode',
-      'html5-qrcode',
     ],
   },
   server: {
@@ -56,10 +84,6 @@ export default defineConfig({
         credentials: true,
       },
       '/uploads': {
-        target: 'http://localhost:3000',
-        changeOrigin: true,
-      },
-      '/documents': {
         target: 'http://localhost:3000',
         changeOrigin: true,
       },
@@ -77,15 +101,21 @@ export default defineConfig({
         target: 'http://localhost:3000',
         changeOrigin: true,
       },
-      '/documents': {
-        target: 'http://localhost:3000',
-        changeOrigin: true,
-      },
     },
   },
   build: {
     outDir: path.resolve(__dirname, 'dist').replace(/\\/g, '/'),
     emptyOutDir: true,
     sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          'vendor-supabase': ['@supabase/supabase-js'],
+          'vendor-xlsx': ['xlsx'],
+          'vendor-utils': ['dompurify', 'qrcode'],
+        },
+      },
+    },
   },
 });

@@ -1,0 +1,9 @@
+# Preserve exact binary bytes for local PostgreSQL cluster, PDFs, and raster images
+backend/database/.pgdata/** -text
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary

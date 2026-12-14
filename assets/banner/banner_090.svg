@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b090-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140810" />
+      <stop offset="50%" stop-color="#24101e" />
+      <stop offset="100%" stop-color="#1f0918" />
+    </linearGradient>
+    <linearGradient id="b090-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f472b6" />
+      <stop offset="100%" stop-color="#fde047" />
+    </linearGradient>
+    <filter id="b090-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b090-bg)" />
+
+  <!-- Cherry Blossoms & Butterfly Wings Delicate Filigree -->
+  <g opacity="0.32" stroke="url(#b090-accent)" fill="none" stroke-width="2">
+    <!-- Butterfly wings -->
+    <path d="M980 180 C930 110, 860 110, 880 170 C890 200, 940 200, 980 180" stroke-width="2.5" fill="#f472b6" fill-opacity="0.15" />
+    <path d="M980 180 C940 210, 910 250, 930 270 C950 280, 970 240, 980 180" stroke-width="2" />
+    <path d="M980 180 C1030 110, 1100 110, 1080 170 C1070 200, 1020 200, 980 180" stroke-width="2.5" fill="#f472b6" fill-opacity="0.15" />
+    <path d="M980 180 C1020 210, 1050 250, 1030 270 C1010 280, 990 240, 980 180" stroke-width="2" />
+    <!-- Butterfly antennae -->
+    <path d="M978 175 Q 960 140, 950 135" />
+    <path d="M982 175 Q 1000 140, 1010 135" />
+    <!-- Cherry blossom floral sprig -->
+    <circle cx="820" cy="120" r="12" fill="#f472b6" fill-opacity="0.3" stroke="none" />
+    <circle cx="820" cy="120" r="4" fill="#fde047" stroke="none" />
+  </g>
+
+  <g transform="translate(80, 50)">
+    <rect width="180" height="30" rx="15" fill="#240e1c" stroke="url(#b090-accent)" stroke-width="1.5" />
+    <text x="90" y="20" fill="#f472b6" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">PUCCINI OPERA</text>
+  </g>
+
+  <text x="80" y="142" fill="#ffffff" font-family="system-ui, sans-serif" font-size="42" font-weight="800" filter="url(#b090-shadow)">
+    Madama Butterfly
+  </text>
+  <text x="80" y="185" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="19" font-weight="400">
+    Puccini&apos;s Heartbreaking Masterpiece of Love, Honor &amp; Sacrifice
+  </text>
+
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#64748b" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      📅 MAY 07-12, 2027   📍 METROPOLITAN OPERA, NEW YORK, NY
+    </text>
+  </g>
+
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b090-accent)" />
+    <text x="95" y="29" fill="#140810" font-family="system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="0.5" text-anchor="middle">
+      BOOK TICKETS
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="130" height="46" rx="8" fill="#1f0f1b" stroke="#421e3a" stroke-width="1.5" />
+    <text x="65" y="18" fill="#915a84" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">SEATS FROM</text>
+    <text x="65" y="36" fill="#f472b6" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">$175</text>
+  </g>
+
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#090d16" stroke="#1e293b" stroke-width="1" />
+    <text x="0" y="16" fill="#64748b" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">TICKETFLOW</text>
+  </g>
+</svg>

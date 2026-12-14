@@ -9,14 +9,12 @@ import { SearchableProvinceSelect } from '../../common/SearchableProvinceSelect'
  * @param {Object} props
  * @param {Object} props.formData - Form state object
  * @param {Function} props.onChange - Form change handler
- * @param {Array} props.provinces - Available province options
  * @param {boolean} props.isEditing - Whether editing an existing event
  * @param {boolean} props.saving - Form submission pending state
  */
 export const EventBasicSection = ({
   formData,
   onChange,
-  provinces = [],
   isEditing = false,
   saving = false,
 }) => {
@@ -99,9 +97,6 @@ export const EventBasicSection = ({
             includeIcon={true}
             className="w-full"
           />
-          <span className="text-xs text-muted mt-1 block">
-            Hiển thị gọn tên thành phố ở trang chủ &amp; hỗ trợ lọc tìm kiếm theo khu vực.
-          </span>
         </div>
 
         <div className="form-group col-span-2">
@@ -143,7 +138,7 @@ export const EventBasicSection = ({
 
           <div className="form-group mt-sm">
             <label htmlFor="event-checkin-note-input" className="form-label">
-              Hướng dẫn cổng check-in / Gửi xe (chỉ hiển thị trong trang chi tiết)
+              Hướng dẫn check-in / Gửi xe
             </label>
             <input
               id="event-checkin-note-input"

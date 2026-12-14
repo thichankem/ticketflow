@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Industrial Coffee Bean Drum Roaster with Cooling Tray">
+  <defs>
+    <linearGradient id="bg_094" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="copper_094" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#92400e"/>
+      <stop offset="35%" stop-color="#fbbf24"/>
+      <stop offset="70%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+    <linearGradient id="cast_iron_094" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <filter id="glow_094" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Roastery Workshop Backdrop -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_094)"/>
+  <circle cx="400" cy="390" r="290" fill="#fbbf24" opacity="0.1" filter="url(#glow_094)"/>
+  <rect x="0" y="655" width="800" height="145" fill="#021b1a" stroke="#14b8a6" stroke-width="2"/>
+
+  <!-- Exhaust Cyclone & Chaff Stack (Left) -->
+  <rect x="145" y="120" width="52" height="450" rx="8" fill="url(#cast_iron_094)" stroke="#06b6d4" stroke-width="2"/>
+  <polygon points="120,175 222,175 198,275 144,275" fill="url(#copper_094)" stroke="#fbbf24" stroke-width="2"/>
+
+  <!-- Green Bean Loading Hopper (Top) -->
+  <polygon points="310,120 490,120 440,235 360,235" fill="url(#copper_094)" stroke="#fef08a" stroke-width="3"/>
+  <ellipse cx="400" cy="120" rx="90" ry="16" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>
+
+  <!-- Roasting Drum Housing -->
+  <rect x="260" y="235" width="280" height="215" rx="22" fill="url(#cast_iron_094)" stroke="#fbbf24" stroke-width="3"/>
+  <!-- Copper Drum Front Face & Sight Glass -->
+  <circle cx="400" cy="340" r="92" fill="url(#copper_094)" stroke="#fef08a" stroke-width="3"/>
+  <circle cx="400" cy="340" r="46" fill="#0a051b" stroke="#06b6d4" stroke-width="3"/>
+  <!-- Glowing Roasting Beans Inside Sight Glass -->
+  <g fill="#f43f5e" filter="url(#glow_094)">
+    <circle cx="386" cy="340" r="10"/>
+    <circle cx="412" cy="332" r="10"/>
+    <circle cx="402" cy="354" r="10"/>
+  </g>
+  <!-- Digital Roast Temp Gauge -->
+  <rect x="470" y="255" width="56" height="32" rx="4" fill="#0a051b" stroke="#06b6d4" stroke-width="2"/>
+  <text x="498" y="276" font-family="'Courier New', monospace" font-size="13" font-weight="bold" fill="#06b6d4" text-anchor="middle">205°C</text>
+
+  <!-- Main Roaster Pedestal Base -->
+  <rect x="240" y="450" width="320" height="210" rx="10" fill="url(#cast_iron_094)" stroke="#14b8a6" stroke-width="2.5"/>
+
+  <!-- Circular Cooling Tray with Rotating Agitator Arm (Foreground) -->
+  <g transform="translate(445, 515)">
+    <!-- Cooling Tray Wall -->
+    <path d="M -165 0 L -165 55 A 165 52 0 0 0 165 55 L 165 0 Z" fill="url(#copper_094)" stroke="#fbbf24" stroke-width="3"/>
+    <ellipse cx="0" cy="0" rx="165" ry="52" fill="#451a03" stroke="#fef08a" stroke-width="3"/>
+    <!-- Roasted Coffee Beans Layer -->
+    <g fill="#78350f" stroke="#fbbf24" stroke-width="1">
+      <ellipse cx="-85" cy="6" rx="14" ry="8"/><ellipse cx="-45" cy="-14" rx="14" ry="8"/>
+      <ellipse cx="-10" cy="18" rx="14" ry="8"/><ellipse cx="42" cy="-12" rx="14" ry="8"/>
+      <ellipse cx="88" cy="10" rx="14" ry="8"/><ellipse cx="20" cy="24" rx="14" ry="8"/>
+      <ellipse cx="-60" cy="22" rx="14" ry="8"/><ellipse cx="115" cy="-6" rx="14" ry="8"/>
+    </g>
+    <!-- Agitator Sweep Blades -->
+    <line x1="-145" y1="0" x2="145" y2="0" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="18" fill="#cbd5e1" stroke="#06b6d4" stroke-width="2.5"/>
+  </g>
+
+  <!-- Rising Roasted Aroma Steam -->
+  <g fill="#ffffff" opacity="0.35" filter="url(#glow_094)">
+    <circle cx="410" cy="435" r="14"/>
+    <circle cx="455" cy="410" r="18"/>
+    <circle cx="495" cy="435" r="12"/>
+  </g>
+</svg>

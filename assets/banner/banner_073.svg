@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b073-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#081420" />
+      <stop offset="50%" stop-color="#0f263d" />
+      <stop offset="100%" stop-color="#183652" />
+    </linearGradient>
+    <linearGradient id="b073-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <filter id="b073-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b073-bg)" />
+
+  <!-- Tri-Athletics 3 Sport Wave & Wheel Vector Art -->
+  <g opacity="0.3" stroke="url(#b073-accent)" fill="none" stroke-width="2.5">
+    <!-- Swim wave -->
+    <path d="M740 280 Q 790 240, 840 280 T 940 280" />
+    <!-- Bike cog / wheel -->
+    <circle cx="980" cy="190" r="45" stroke-dasharray="6 4" />
+    <circle cx="980" cy="190" r="12" fill="#06b6d4" />
+    <!-- Run speed line -->
+    <path d="M1040 260 L1160 140" stroke-width="4" stroke="#f59e0b" />
+    <polyline points="1130,140 1160,140 1160,170" stroke-width="4" stroke="#f59e0b" />
+  </g>
+
+  <g transform="translate(80, 50)">
+    <rect width="180" height="30" rx="15" fill="#0e2338" stroke="url(#b073-accent)" stroke-width="1.5" />
+    <text x="90" y="20" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">TRIATHLON &amp; ENDURANCE</text>
+  </g>
+
+  <text x="80" y="142" fill="#ffffff" font-family="system-ui, sans-serif" font-size="42" font-weight="800" filter="url(#b073-shadow)">
+    Coastal Tri-Athletics 2027
+  </text>
+  <text x="80" y="185" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="19" font-weight="400">
+    1.5K Ocean Swim, 40K Coastal Bike, 10K Boardwalk Sprint
+  </text>
+
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#64748b" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      📅 JUN 06, 2027   📍 MISSION BEACH, SAN DIEGO, CA
+    </text>
+  </g>
+
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b073-accent)" />
+    <text x="95" y="29" fill="#081420" font-family="system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="0.5" text-anchor="middle">
+      BOOK TICKETS
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="130" height="46" rx="8" fill="#10253b" stroke="#25466b" stroke-width="1.5" />
+    <text x="65" y="18" fill="#6b94be" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">ENTRY FROM</text>
+    <text x="65" y="36" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">$140</text>
+  </g>
+
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#090d16" stroke="#1e293b" stroke-width="1" />
+    <text x="0" y="16" fill="#64748b" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">TICKETFLOW</text>
+  </g>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Championship Gold Trophy Cup with Cascading Confetti">
+  <defs>
+    <linearGradient id="bg044" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#05020d"/>
+    </linearGradient>
+    <radialGradient id="trophyGlow044" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.48"/>
+      <stop offset="48%" stop-color="#f43f5e" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldCup044" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#92400e"/>
+      <stop offset="30%" stop-color="#fbbf24"/>
+      <stop offset="55%" stop-color="#fef3c7"/>
+      <stop offset="80%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <filter id="glow044" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg044)"/>
+  <rect width="800" height="800" rx="28" fill="url(#trophyGlow044)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.35"/>
+
+  <!-- Spotlight Halo Rays Behind Trophy -->
+  <g opacity="0.18" fill="#fbbf24">
+    <polygon points="400,380 180,60 280,60"/>
+    <polygon points="400,380 350,60 450,60"/>
+    <polygon points="400,380 520,60 620,60"/>
+  </g>
+
+  <!-- Champion Podium Pedestal -->
+  <ellipse cx="400" cy="675" rx="235" ry="42" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5"/>
+
+  <!-- Championship Gold Trophy Cup -->
+  <g id="trophyCup044" transform="translate(400, 390)">
+    <!-- Ornate Twin Handles -->
+    <path d="M -112 -150 C -200 -150 -205 -15 -100 18" fill="none" stroke="url(#goldCup044)" stroke-width="20" stroke-linecap="round"/>
+    <path d="M 112 -150 C 200 -150 205 -15 100 18" fill="none" stroke="url(#goldCup044)" stroke-width="20" stroke-linecap="round"/>
+
+    <!-- Main Cup Chalice Body -->
+    <path d="M -125 -190 L 125 -190 C 125 -15 72 62 0 76 C -72 62 -125 -15 -125 -190 Z" fill="url(#goldCup044)" stroke="#fef3c7" stroke-width="3" filter="url(#glow044)"/>
+    <!-- Top Cup Rim -->
+    <ellipse cx="0" cy="-190" rx="125" ry="22" fill="#fde68a" stroke="#fbbf24" stroke-width="3"/>
+    <ellipse cx="0" cy="-190" rx="105" ry="15" fill="#78350f"/>
+
+    <!-- Champion Star Emblem on Cup -->
+    <polygon points="0,-122 14,-82 56,-82 22,-56 34,-16 0,-40 -34,-16 -22,-56 -56,-82 -14,-82" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+
+    <!-- Fluted Stem & Collar -->
+    <ellipse cx="0" cy="84" rx="44" ry="12" fill="#fbbf24" stroke="#fef3c7" stroke-width="2"/>
+    <path d="M -28 94 L 28 94 L 40 175 L -40 175 Z" fill="url(#goldCup044)" stroke="#fef3c7" stroke-width="2"/>
+
+    <!-- Heavy Obsidian & Gold Base Plinth -->
+    <rect x="-88" y="175" width="176" height="32" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>
+    <rect x="-110" y="207" width="220" height="58" rx="8" fill="#090514" stroke="#fbbf24" stroke-width="3"/>
+    <!-- Engraved Gold Plaque -->
+    <rect x="-66" y="220" width="132" height="32" rx="4" fill="url(#goldCup044)"/>
+    <text x="-48" y="241" fill="#451a03" font-family="monospace" font-size="14" font-weight="bold">CHAMPION</text>
+  </g>
+
+  <!-- Cascading Multi-Colored Confetti Ribbons & Sparkles -->
+  <g id="confetti044" filter="url(#glow044)">
+    <rect x="135" y="135" width="18" height="9" rx="2" transform="rotate(28 144 140)" fill="#06b6d4"/>
+    <rect x="215" y="185" width="16" height="8" rx="2" transform="rotate(-35 223 189)" fill="#f43f5e"/>
+    <rect x="645" y="145" width="18" height="9" rx="2" transform="rotate(-24 654 150)" fill="#14b8a6"/>
+    <rect x="575" y="205" width="16" height="8" rx="2" transform="rotate(42 583 209)" fill="#fbbf24"/>
+    <rect x="155" y="425" width="18" height="9" rx="2" transform="rotate(-18 164 430)" fill="#fbbf24"/>
+    <rect x="635" y="445" width="18" height="9" rx="2" transform="rotate(25 644 450)" fill="#f43f5e"/>
+    <rect x="235" y="545" width="16" height="8" rx="2" transform="rotate(30 243 549)" fill="#14b8a6"/>
+    <rect x="565" y="560" width="16" height="8" rx="2" transform="rotate(-32 573 564)" fill="#06b6d4"/>
+    <circle cx="195" cy="295" r="5" fill="#fbbf24"/>
+    <circle cx="605" cy="310" r="5" fill="#06b6d4"/>
+    <circle cx="315" cy="110" r="4" fill="#f43f5e"/>
+    <circle cx="485" cy="115" r="4" fill="#14b8a6"/>
+  </g>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Commercial Espresso Machine with Barista Steaming Milk Pitcher">
+  <defs>
+    <linearGradient id="bg_082" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="chrome_082" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="30%" stop-color="#f8fafc"/>
+      <stop offset="60%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="espresso_body_082" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="60%" stop-color="#9f1239"/>
+      <stop offset="100%" stop-color="#4c0519"/>
+    </linearGradient>
+    <filter id="glow_082" filterUnits="userSpaceOnUse" x="-120" y="-120" width="1040" height="1040">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Cafe Counter Backdrop -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_082)"/>
+  <circle cx="400" cy="360" r="290" fill="#fbbf24" opacity="0.1" filter="url(#glow_082)"/>
+  <rect x="0" y="610" width="800" height="190" fill="#021b1a" stroke="#14b8a6" stroke-width="2"/>
+
+  <!-- Espresso Machine Cup Warmer Rail & Cups on Top -->
+  <g>
+    <rect x="200" y="160" width="70" height="45" rx="6" fill="#f8fafc" stroke="#06b6d4" stroke-width="2"/>
+    <rect x="290" y="160" width="70" height="45" rx="6" fill="#f8fafc" stroke="#06b6d4" stroke-width="2"/>
+    <rect x="440" y="160" width="70" height="45" rx="6" fill="#f8fafc" stroke="#06b6d4" stroke-width="2"/>
+    <rect x="175" y="185" width="450" height="8" rx="4" fill="url(#chrome_082)"/>
+  </g>
+
+  <!-- Commercial Espresso Machine Body -->
+  <rect x="150" y="205" width="500" height="390" rx="18" fill="url(#espresso_body_082)" stroke="#fbbf24" stroke-width="3"/>
+  <!-- Brushed Chrome Front Panel -->
+  <rect x="180" y="225" width="440" height="135" rx="10" fill="url(#chrome_082)" stroke="#0f172a" stroke-width="3"/>
+  <!-- Pressure Gauges -->
+  <circle cx="245" cy="285" r="28" fill="#0a051b" stroke="#fbbf24" stroke-width="3"/>
+  <line x1="245" y1="285" x2="262" y2="270" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="555" cy="285" r="28" fill="#0a051b" stroke="#06b6d4" stroke-width="3"/>
+  <line x1="555" y1="285" x2="570" y2="268" stroke="#14b8a6" stroke-width="3" stroke-linecap="round"/>
+  <!-- Center Brand Emblem -->
+  <rect x="325" y="262" width="150" height="46" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+  <text x="400" y="291" font-family="'Georgia', serif" font-size="18" font-weight="bold" fill="#fbbf24" text-anchor="middle" letter-spacing="2">ESPRESSO</text>
+
+  <!-- Brew Alcove Backplate -->
+  <rect x="185" y="360" width="430" height="185" fill="#0f172a"/>
+  <!-- Dual Group Heads & Portafilters -->
+  <g>
+    <rect x="255" y="360" width="76" height="36" rx="4" fill="url(#chrome_082)"/>
+    <rect x="270" y="396" width="46" height="18" rx="4" fill="#fbbf24"/>
+    <line x1="293" y1="405" x2="225" y2="455" stroke="#020617" stroke-width="12" stroke-linecap="round"/>
+    <!-- Espresso Shot Pouring -->
+    <line x1="293" y1="414" x2="293" y2="480" stroke="#fbbf24" stroke-width="5" filter="url(#glow_082)"/>
+    <!-- Demitasse Cup -->
+    <rect x="268" y="478" width="50" height="42" rx="8" fill="#ffffff" stroke="#06b6d4" stroke-width="2"/>
+    <path d="M 318 488 Q 334 488, 334 500 Q 334 512, 318 512" fill="none" stroke="#ffffff" stroke-width="5"/>
+  </g>
+
+  <!-- Right Group Head & Steaming Milk Pitcher -->
+  <g>
+    <rect x="469" y="360" width="76" height="36" rx="4" fill="url(#chrome_082)"/>
+    <!-- Steam Wand -->
+    <path d="M 555 375 Q 575 415, 535 465" fill="none" stroke="url(#chrome_082)" stroke-width="8" stroke-linecap="round"/>
+    <!-- Tilted Stainless Milk Pitcher -->
+    <g transform="translate(515, 490) rotate(-14)">
+      <polygon points="-34,-40 34,-40 42,42 -42,42" fill="url(#chrome_082)" stroke="#06b6d4" stroke-width="2"/>
+      <path d="M 36 -25 Q 58 -25, 58 2 Q 58 26, 40 26" fill="none" stroke="#e2e8f0" stroke-width="6"/>
+    </g>
+    <!-- Rising Steam Clouds -->
+    <g fill="#ffffff" opacity="0.55" filter="url(#glow_082)">
+      <circle cx="525" cy="435" r="14"/>
+      <circle cx="545" cy="410" r="18"/>
+      <circle cx="515" cy="395" r="12"/>
+      <circle cx="565" cy="440" r="11"/>
+    </g>
+  </g>
+
+  <!-- Chrome Drip Tray -->
+  <rect x="165" y="535" width="470" height="42" rx="6" fill="url(#chrome_082)" stroke="#06b6d4" stroke-width="2"/>
+  <g stroke="#0f172a" stroke-width="2.5">
+    <line x1="205" y1="543" x2="595" y2="543"/>
+    <line x1="205" y1="552" x2="595" y2="552"/>
+  </g>
+</svg>

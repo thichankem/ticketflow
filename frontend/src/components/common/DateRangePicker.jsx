@@ -114,7 +114,7 @@ export const DateRangePicker = ({
           className={`date-range-popover animate-popup ${align === 'left' ? 'align-left' : 'align-right'}`}
           role="dialog"
           aria-label="Chọn khoảng thời gian"
-          style={{ width: 'auto', minWidth: '300px', padding: '0.85rem', flexDirection: 'column', gap: '0.75rem' }}
+          style={{ width: 'min(320px, calc(100vw - 2.5rem))', minWidth: 0, maxWidth: 'calc(100vw - 2rem)', padding: '0.85rem', flexDirection: 'column', gap: '0.75rem' }}
         >
           <div className="flex flex-wrap gap-1.5">
             {PRESETS.map(([arg, label, isAll]) => (
@@ -135,7 +135,7 @@ export const DateRangePicker = ({
             </div>
           </div>
 
-          <div className="flex justify-between items-center pt-2 border-t gap-xs">
+          <div className="flex flex-wrap justify-between items-center pt-2 border-t gap-xs">
             <button type="button" className="btn btn-ghost btn-xs text-muted" onClick={() => handlePreset('month6', '6 tháng qua')}>Mặc định</button>
             <div className="flex items-center gap-xs">
               <button type="button" className="btn btn-secondary btn-xs" onClick={() => setIsOpen(false)}>Đóng</button>

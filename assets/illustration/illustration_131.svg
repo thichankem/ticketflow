@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Acoustic Forest Stage Surrounded by Pine Trees and Paper Lanterns">
+  <defs>
+    <linearGradient id="bg_131" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="stage_warm_131" cx="50%" cy="55%" r="45%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#14b8a6" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#021b1a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow_131" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" rx="28" fill="url(#bg_131)"/>
+  <rect width="800" height="800" rx="28" fill="url(#stage_warm_131)"/>
+  <rect x="4" y="4" width="792" height="792" rx="25" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Forest Night Stars -->
+  <g fill="#ffffff" opacity="0.6">
+    <circle cx="240" cy="70" r="2"/>
+    <circle cx="400" cy="50" r="2.5"/>
+    <circle cx="560" cy="75" r="2"/>
+    <circle cx="330" cy="115" r="1.5"/>
+    <circle cx="470" cy="105" r="1.5"/>
+  </g>
+
+  <!-- Tall Pine Trees Flanking the Forest Clearing -->
+  <g fill="#062825" stroke="#0d9488" stroke-width="1.2">
+    <!-- Left Pine 1 -->
+    <polygon points="85,120 15,340 155,340"/>
+    <polygon points="85,220 5,455 165,455"/>
+    <polygon points="85,330 -5,575 175,575"/>
+    <rect x="73" y="575" width="24" height="80" fill="#29170b"/>
+    <!-- Left Pine 2 -->
+    <polygon points="185,190 125,380 245,380" fill="#041f1c"/>
+    <polygon points="185,290 115,500 255,500" fill="#041f1c"/>
+    <rect x="175" y="500" width="20" height="100" fill="#29170b"/>
+
+    <!-- Right Pine 1 -->
+    <polygon points="715,120 645,340 785,340"/>
+    <polygon points="715,220 635,455 795,455"/>
+    <polygon points="715,330 625,575 805,575"/>
+    <rect x="703" y="575" width="24" height="80" fill="#29170b"/>
+    <!-- Right Pine 2 -->
+    <polygon points="615,190 555,380 675,380" fill="#041f1c"/>
+    <polygon points="615,290 545,500 685,500" fill="#041f1c"/>
+    <rect x="605" y="500" width="20" height="100" fill="#29170b"/>
+  </g>
+
+  <!-- Forest Clearing Lawn -->
+  <polygon points="0,610 800,610 800,800 0,800" fill="#021b1a"/>
+  <ellipse cx="400" cy="640" rx="260" ry="26" fill="#020617" opacity="0.8"/>
+
+  <!-- Timber Acoustic Forest Stage Canopy & Deck -->
+  <g transform="translate(400, 470)">
+    <!-- Timber Support Posts -->
+    <rect x="-175" y="-145" width="16" height="285" fill="#451a03" stroke="#92400e" stroke-width="1.5"/>
+    <rect x="159" y="-145" width="16" height="285" fill="#451a03" stroke="#92400e" stroke-width="1.5"/>
+    <!-- Pitched Wooden Roof -->
+    <polygon points="-210,-140 0,-215 210,-140" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5"/>
+    <rect x="-190" y="-142" width="380" height="16" rx="4" fill="#451a03" stroke="#fbbf24" stroke-width="1.5"/>
+
+    <!-- Acoustic Wooden Backdrop Wall -->
+    <rect x="-159" y="-126" width="318" height="205" fill="#090d16" stroke="#14b8a6" stroke-width="2"/>
+    <!-- Acoustic Soundwave Ornament -->
+    <circle cx="0" cy="-35" r="56" fill="none" stroke="#fbbf24" stroke-width="2" opacity="0.5"/>
+    <circle cx="0" cy="-35" r="40" fill="none" stroke="#06b6d4" stroke-width="1.5" opacity="0.6"/>
+
+    <!-- Acoustic Guitar & Mic Stand Centerpiece -->
+    <g transform="translate(-38, 12)">
+      <ellipse cx="0" cy="36" rx="22" ry="26" fill="#92400e" stroke="#fbbf24" stroke-width="2"/>
+      <ellipse cx="0" cy="8" rx="16" ry="18" fill="#92400e" stroke="#fbbf24" stroke-width="2"/>
+      <circle cx="0" cy="24" r="7" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+      <rect x="-3" y="-36" width="6" height="40" fill="#d97706"/>
+    </g>
+    <!-- Mic Stand & Stool -->
+    <line x1="25" y1="-22" x2="25" y2="76" stroke="#cbd5e1" stroke-width="3"/>
+    <ellipse cx="25" cy="-28" rx="6" ry="9" fill="#06b6d4"/>
+    <rect x="65" y="38" width="44" height="10" rx="4" fill="#78350f"/>
+    <line x1="74" y1="48" x2="68" y2="78" stroke="#78350f" stroke-width="4"/>
+    <line x1="100" y1="48" x2="106" y2="78" stroke="#78350f" stroke-width="4"/>
+
+    <!-- Stage Deck -->
+    <polygon points="-205,78 205,78 225,115 -225,115" fill="#451a03" stroke="#fbbf24" stroke-width="2"/>
+    <rect x="-225" y="115" width="450" height="32" fill="#291206" stroke="#92400e" stroke-width="2"/>
+  </g>
+
+  <!-- Hanging Glowing Paper Lanterns Across Trees & Stage -->
+  <path d="M 85 180 Q 240 245 400 215 Q 560 245 715 180" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <g filter="url(#glow_131)">
+    <ellipse cx="145" cy="222" rx="16" ry="20" fill="#fbbf24" stroke="#fef3c7" stroke-width="1.5"/>
+    <ellipse cx="235" cy="242" rx="15" ry="19" fill="#f43f5e" stroke="#fecdd3" stroke-width="1.5"/>
+    <ellipse cx="325" cy="240" rx="16" ry="20" fill="#06b6d4" stroke="#cffafe" stroke-width="1.5"/>
+    <ellipse cx="475" cy="240" rx="16" ry="20" fill="#fbbf24" stroke="#fef3c7" stroke-width="1.5"/>
+    <ellipse cx="565" cy="242" rx="15" ry="19" fill="#14b8a6" stroke="#ccfbf1" stroke-width="1.5"/>
+    <ellipse cx="655" cy="222" rx="16" ry="20" fill="#f43f5e" stroke="#fecdd3" stroke-width="1.5"/>
+  </g>
+</svg>

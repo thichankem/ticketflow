@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b136-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1b0e0d" />
+      <stop offset="50%" stop-color="#361a18" />
+      <stop offset="100%" stop-color="#522723" />
+    </linearGradient>
+    <linearGradient id="b136-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+    <linearGradient id="b136-choco" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#78350f" />
+      <stop offset="100%" stop-color="#451a03" />
+    </linearGradient>
+    <filter id="b136-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b136-bg)" />
+
+  <!-- Chocolate Bar Tiles, French Macarons & Whisk Vectors -->
+  <g opacity="0.25" transform="translate(680, 30)">
+    <!-- Artisan Chocolate Bar with Beveled Squares -->
+    <rect x="220" y="80" width="200" height="240" rx="8" fill="url(#b136-choco)" stroke="#fbbf24" stroke-width="2" />
+    <!-- 6 Chocolate Pips / Squares -->
+    <rect x="235" y="95" width="80" height="60" rx="4" fill="#92400e" stroke="#fbbf24" stroke-width="1" />
+    <rect x="325" y="95" width="80" height="60" rx="4" fill="#92400e" stroke="#fbbf24" stroke-width="1" />
+    <rect x="235" y="165" width="80" height="60" rx="4" fill="#92400e" stroke="#fbbf24" stroke-width="1" />
+    <rect x="325" y="165" width="80" height="60" rx="4" fill="#92400e" stroke="#fbbf24" stroke-width="1" />
+    <rect x="235" y="235" width="80" height="60" rx="4" fill="#92400e" stroke="#fbbf24" stroke-width="1" />
+    <rect x="325" y="235" width="80" height="60" rx="4" fill="#92400e" stroke="#fbbf24" stroke-width="1" />
+    <!-- French Macaron Stack on side -->
+    <g transform="translate(130, 160)">
+      <!-- Macaron 1 (Pistachio) -->
+      <ellipse cx="60" cy="120" rx="40" ry="14" fill="#84cc16" stroke="#fbbf24" stroke-width="1.2" />
+      <rect x="25" y="117" width="70" height="6" fill="#fef08a" />
+      <!-- Macaron 2 (Raspberry) -->
+      <ellipse cx="60" cy="95" rx="40" ry="14" fill="#f43f5e" stroke="#fbbf24" stroke-width="1.2" />
+      <rect x="25" y="92" width="70" height="6" fill="#fef08a" />
+      <!-- Macaron 3 (Chocolate Ganache) -->
+      <ellipse cx="60" cy="70" rx="40" ry="14" fill="#78350f" stroke="#fbbf24" stroke-width="1.2" />
+      <rect x="25" y="67" width="70" height="6" fill="#fbbf24" />
+    </g>
+    <!-- Pastry Piping Bag Vector -->
+    <path d="M 450 60 L 520 100 L 450 200 Z" fill="none" stroke="#fbbf24" stroke-width="2" />
+    <path d="M 450 200 Q 430 220 440 240" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  <!-- Category Pill Badge -->
+  <g transform="translate(80, 55)">
+    <rect width="180" height="32" rx="16" fill="#281312" stroke="url(#b136-accent)" stroke-width="1.5" />
+    <circle cx="20" cy="16" r="5" fill="#f59e0b" />
+    <text x="34" y="21" fill="#fde68a" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">CHOCOLATE SALON</text>
+  </g>
+
+  <!-- Typography Hierarchy -->
+  <text x="80" y="145" fill="#ffffff" font-family="system-ui, sans-serif" font-size="40" font-weight="800" filter="url(#b136-shadow)">
+    Grand Pastry &amp; Chocolate Salon
+  </text>
+  <text x="80" y="190" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="18" font-weight="400">
+    Bean-to-Bar Single Origin Chocolatiers, French Macarons &amp; Master Patisserie
+  </text>
+
+  <!-- Metadata Badges -->
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#fde68a" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      📅 DEC 11-13, 2026   📍 Paris Expo Porte de Versailles, Paris, France
+    </text>
+  </g>
+
+  <!-- CTA & Pricing -->
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b136-accent)" />
+    <text x="95" y="29" fill="#1b0e0d" font-family="system-ui, sans-serif" font-size="14" font-weight="800" text-anchor="middle">
+      BOOK TICKETS
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="130" height="46" rx="8" fill="#281312" stroke="#522723" stroke-width="1" />
+    <text x="65" y="20" fill="#a8a29e" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">FROM</text>
+    <text x="65" y="37" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="15" font-weight="700" text-anchor="middle">€35</text>
+  </g>
+
+  <!-- TicketFlow Branding -->
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#281312" stroke="#522723" stroke-width="1" />
+    <text x="0" y="16" fill="#fde68a" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">
+      TICKETFLOW
+    </text>
+  </g>
+</svg>

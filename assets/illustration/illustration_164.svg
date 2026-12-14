@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Blood Drive Mobile Donation Clinic Badge with Heart Drop Icon">
+  <defs>
+    <linearGradient id="bgGrad164" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="crimsonGlow164" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.35"/>
+      <stop offset="55%" stop-color="#06b6d4" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shieldGrad164" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="dropGrad164" x1="25%" y1="15%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#fda4af"/>
+      <stop offset="40%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#9f1239"/>
+    </linearGradient>
+    <filter id="shadow164" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#000000" flood-opacity="0.65"/>
+    </filter>
+    <filter id="glow164" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" rx="28" fill="url(#bgGrad164)"/>
+  <circle cx="400" cy="380" r="340" fill="url(#crimsonGlow164)"/>
+
+  <!-- ECG Pulse Grid Line Across Background -->
+  <g stroke="#f43f5e" stroke-width="2.5" fill="none" opacity="0.4">
+    <path d="M 35 390 L 180 390 L 205 330 L 230 455 L 255 360 L 275 390 L 525 390 L 545 335 L 570 445 L 595 365 L 615 390 L 765 390"/>
+  </g>
+
+  <!-- Central Blood Drive Clinic Shield Badge -->
+  <g transform="translate(175, 110)" filter="url(#shadow164)">
+    <!-- Outer Shield Frame -->
+    <path d="M 225 0 L 425 58 L 425 275 C 425 405, 325 495, 225 540 C 125 495, 25 405, 25 275 L 25 58 Z" fill="url(#shieldGrad164)" stroke="#06b6d4" stroke-width="4"/>
+    <!-- Inner Shield Rim -->
+    <path d="M 225 18 L 407 70 L 407 272 C 407 390, 315 474, 225 516 C 135 474, 43 390, 43 272 L 43 70 Z" fill="#090d16" stroke="#f43f5e" stroke-width="2" stroke-dasharray="8 4"/>
+
+    <!-- Top Medical Cross Banner -->
+    <g transform="translate(120, 52)">
+      <rect width="210" height="44" rx="22" fill="#0f172a" stroke="#14b8a6" stroke-width="2"/>
+      <!-- Cross icon -->
+      <rect x="20" y="13" width="18" height="6" rx="1.5" fill="#f43f5e"/>
+      <rect x="26" y="7" width="6" height="18" rx="1.5" fill="#f43f5e"/>
+      <text x="120" y="27" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" letter-spacing="2">MOBILE CLINIC</text>
+    </g>
+
+    <!-- Glowing Heart-Drop Centerpiece -->
+    <g transform="translate(225, 255)">
+      <!-- Concentric Halo -->
+      <circle cx="0" cy="0" r="115" fill="#f43f5e" opacity="0.12" stroke="#f43f5e" stroke-width="1.5"/>
+      <!-- Blood Drop Silhouette -->
+      <path d="M 0 -115 C 0 -115, 92 -12, 92 46 A 92 92 0 0 1 -92 46 C -92 -12, 0 -115, 0 -115 Z" fill="url(#dropGrad164)" stroke="#fecdd3" stroke-width="3" filter="url(#glow164)"/>
+      <!-- Glossy Highlight on Drop -->
+      <path d="M -48 15 C -58 42, -45 78, -20 92" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+      <!-- Inner White Heart Icon -->
+      <path d="M 0 76 C 0 76, -42 48, -42 22 C -42 7, -30 -4, -17 -4 C -8 -4, -2 2, 0 8 C 2 2, 8 -4, 17 -4 C 30 -4, 42 7, 42 22 C 42 48, 0 76, 0 76 Z" fill="#ffffff"/>
+      <!-- Mini Pulse Inside Heart -->
+      <polyline points="-22,26 -10,26 -5,14 3,38 9,20 14,26 24,26" fill="none" stroke="#f43f5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Blood Type Pill Badges -->
+    <g transform="translate(88, 405)">
+      <circle cx="28" cy="18" r="18" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+      <text x="28" y="23" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">O+</text>
+
+      <circle cx="96" cy="18" r="18" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+      <text x="96" y="23" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">A+</text>
+
+      <circle cx="164" cy="18" r="18" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+      <text x="164" y="23" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">B+</text>
+
+      <circle cx="232" cy="18" r="18" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+      <text x="232" y="23" fill="#fbbf24" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">AB</text>
+    </g>
+  </g>
+
+  <!-- Mobile Blood Donation Van Icon Card (Bottom Left) -->
+  <g transform="translate(105, 585)" filter="url(#shadow164)">
+    <rect width="175" height="92" rx="12" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+    <!-- Van Silhouette -->
+    <path d="M 22 52 L 22 26 Q 22 20 28 20 L 105 20 L 128 36 L 146 38 Q 152 39 152 45 L 152 58 L 22 58 Z" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.5"/>
+    <polygon points="106,24 124,36 106,36" fill="#06b6d4"/>
+    <rect x="52" y="28" width="12" height="4" fill="#f43f5e"/>
+    <rect x="56" y="24" width="4" height="12" fill="#f43f5e"/>
+    <circle cx="48" cy="59" r="9" fill="#020617" stroke="#94a3b8" stroke-width="2"/>
+    <circle cx="128" cy="59" r="9" fill="#020617" stroke="#94a3b8" stroke-width="2"/>
+    <text x="87" y="80" fill="#14b8a6" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">UNIT #04 ON SITE</text>
+  </g>
+
+  <!-- Donor Ribbon Banner (Bottom Right) -->
+  <g transform="translate(520, 595)" filter="url(#shadow164)">
+    <rect width="185" height="72" rx="12" fill="#0f172a" stroke="#f43f5e" stroke-width="2.5"/>
+    <text x="92" y="30" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle">GIVE BLOOD</text>
+    <text x="92" y="52" fill="#fbbf24" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">SAVE 3 LIVES TODAY</text>
+  </g>
+</svg>

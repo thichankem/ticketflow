@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b146-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1218" />
+      <stop offset="50%" stop-color="#11222e" />
+      <stop offset="100%" stop-color="#183446" />
+    </linearGradient>
+    <linearGradient id="b146-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <filter id="b146-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b146-bg)" />
+
+  <!-- Thematic Ambient Vector Art: Oyster Shell & Sea Waves -->
+  <g opacity="0.35" stroke="url(#b146-accent)" stroke-width="2" fill="none">
+    <ellipse cx="980" cy="220" rx="100" ry="60" fill="#142c3d" />
+    <path d="M 900 220 C 900 180 940 160 980 160 C 1020 160 1060 180 1060 220" />
+    <circle cx="980" cy="210" r="18" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2" />
+    <path d="M 860 300 Q 940 270 1020 300 T 1180 300" stroke-width="3" />
+  </g>
+
+  <!-- Category Badge -->
+  <g transform="translate(80, 55)">
+    <rect width="180" height="32" rx="16" fill="#0d1f2b" stroke="url(#b146-accent)" stroke-width="1.5" />
+    <circle cx="20" cy="16" r="4" fill="#0284c7" />
+    <text x="100" y="21" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">SEAFOOD EXPO</text>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="80" y="145" fill="#ffffff" font-family="system-ui, sans-serif" font-size="40" font-weight="800" filter="url(#b146-shadow)">
+    Oyster &amp; Champagne Festival
+  </text>
+  <text x="80" y="188" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="20" font-weight="400">
+    Pacific &amp; Atlantic Shucking Contests, Sparkling Vintage Cuvées &amp; Ocean Views
+  </text>
+
+  <!-- Date & Location -->
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      MAR 05–07, 2027   |   Pier 39 Pavilion, San Francisco, CA
+    </text>
+  </g>
+
+  <!-- CTA Button & Price Badge -->
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b146-accent)" />
+    <text x="95" y="29" fill="#0a1218" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1" text-anchor="middle">
+      TASTING PASS
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="130" height="46" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1" />
+    <text x="65" y="19" fill="#64748b" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">FROM</text>
+    <text x="65" y="37" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">$75.00</text>
+  </g>
+
+  <!-- TicketFlow Brand Watermark -->
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1" />
+    <text x="0" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1" text-anchor="middle">
+      TICKETFLOW
+    </text>
+  </g>
+</svg>

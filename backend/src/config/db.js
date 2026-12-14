@@ -1,13 +1,5 @@
 import pg from 'pg';
-import dotenv from 'dotenv';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-// Ensure environment variables are loaded regardless of invocation origin
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-dotenv.config({ path: path.resolve(__dirname, '../../.env') });
-dotenv.config(); // fallback to current process working directory if any
+import './env.js';
 
 const { Pool } = pg;
 
@@ -34,24 +26,37 @@ const requiresSsl =
       connectionString.includes('supabase.com'))) ||
   (isProduction && !isLocalHost && process.env.DB_SSL !== 'false');
 
+const workerCount = Math.max(1, parseInt(process.env.CLUSTER_WORKERS || '1', 10) || 1);
+const defaultPoolMax = isProduction
+  ? (workerCount > 1 ? String(Math.max(4, Math.floor(40 / workerCount))) : '10')
+  : (workerCount > 1 ? String(Math.max(5, Math.floor(60 / workerCount))) : '25');
+const configuredPoolMax = parseInt(process.env.DB_POOL_MAX || defaultPoolMax, 10);
+const statementTimeoutMs = parseInt(process.env.DB_STATEMENT_TIMEOUT_MS || '15000', 10);
+
 const poolConfig = connectionString
   ? {
       connectionString,
       ssl: requiresSsl ? { rejectUnauthorized: false } : false,
-      max: parseInt(process.env.DB_POOL_MAX || (isProduction ? '5' : '10'), 10),
+      max: configuredPoolMax,
       idleTimeoutMillis: parseInt(process.env.DB_IDLE_TIMEOUT || '30000', 10),
       connectionTimeoutMillis: parseInt(process.env.DB_CONNECTION_TIMEOUT || '15000', 10),
+      statement_timeout: statementTimeoutMs,
+      idle_in_transaction_session_timeout: statementTimeoutMs,
+      keepAlive: true,
     }
   : {
-      host: process.env.DB_HOST || 'localhost',
+      host: process.env.DB_HOST || '127.0.0.1',
       port: parseInt(process.env.DB_PORT || '5432', 10),
-      database: process.env.DB_DATABASE || process.env.DB_NAME || 'backend',
-      user: process.env.DB_USERNAME || process.env.DB_USER || 'username',
-      password: process.env.DB_PASSWORD || 'password',
+      database: process.env.DB_DATABASE || process.env.DB_NAME || 'ticketflow',
+      user: process.env.DB_USERNAME || process.env.DB_USER || 'postgres',
+      password: process.env.DB_PASSWORD || 'postgres',
       ssl: requiresSsl ? { rejectUnauthorized: false } : false,
-      max: parseInt(process.env.DB_POOL_MAX || (isProduction ? '5' : '10'), 10),
+      max: configuredPoolMax,
       idleTimeoutMillis: parseInt(process.env.DB_IDLE_TIMEOUT || '30000', 10),
       connectionTimeoutMillis: parseInt(process.env.DB_CONNECTION_TIMEOUT || '15000', 10),
+      statement_timeout: statementTimeoutMs,
+      idle_in_transaction_session_timeout: statementTimeoutMs,
+      keepAlive: true,
     };
 
 export const pool = new Pool(poolConfig);
@@ -90,33 +95,29 @@ export class InventoryExhaustedError extends Error {
  * @param {Array} [params] - Parameterized values ($1, $2, ...)
  * @returns {Promise<{ rows: Array<any>, rowCount: number, fields: Array<any> }>}
  */
-export const query = async (text, params) => {
-  let queryConfig;
+function sanitizePgQueryConfig(text, params, allowString = false) {
   if (typeof text === 'string') {
-    queryConfig = { text, values: params };
-  } else if (text && typeof text === 'object') {
-    queryConfig = { ...text };
-    if (params) queryConfig.values = params;
-  } else {
+    return allowString && params === undefined ? text : { text, values: params };
+  }
+  if (text && typeof text === 'object') {
+    const cfg = { ...text };
+    if (params !== undefined) cfg.values = params;
+    delete cfg.name;
+    return cfg;
+  }
+  return null;
+}
+
+export const query = async (text, params) => {
+  const queryConfig = sanitizePgQueryConfig(text, params, false);
+  if (!queryConfig) {
     throw new TypeError('Invalid query parameter: text must be a string or query object');
   }
-
-  // Strictly avoid named prepared statements for PgBouncer transaction mode
-  delete queryConfig.name;
-
   return await pool.query(queryConfig);
 };
 
-/**
- * Checks out a dedicated client from the pool for multi-statement atomic transactions.
- * Automatically wraps client.query to strip `name` parameters.
- * The caller is responsible for invoking client.release() when finished.
- *
- * @returns {Promise<import('pg').PoolClient>}
- */
 export const getClient = async () => {
   const client = await pool.connect();
-
   if (!client._originalQuery) {
     client._originalQuery = client.query;
   }
@@ -124,25 +125,13 @@ export const getClient = async () => {
   client.query = function (text, values, cb) {
     const callback = typeof values === 'function' ? values : cb;
     const params = typeof values === 'function' ? undefined : values;
-
-    let queryConfig;
-    if (typeof text === 'string') {
-      queryConfig = params !== undefined ? { text, values: params } : text;
-    } else if (text && typeof text === 'object') {
-      queryConfig = { ...text };
-      if (params !== undefined) queryConfig.values = params;
-    } else {
+    const queryConfig = sanitizePgQueryConfig(text, params, true);
+    if (!queryConfig) {
       return client._originalQuery.apply(this, arguments);
     }
-
-    if (queryConfig && typeof queryConfig === 'object') {
-      delete queryConfig.name;
-    }
-
-    if (typeof callback === 'function') {
-      return client._originalQuery.call(this, queryConfig, callback);
-    }
-    return client._originalQuery.call(this, queryConfig);
+    return typeof callback === 'function'
+      ? client._originalQuery.call(this, queryConfig, callback)
+      : client._originalQuery.call(this, queryConfig);
   };
 
   return client;
@@ -280,19 +269,30 @@ export const releaseTickets = async (client, items) => {
 };
 
 /**
- * Closes all connections in the pool. Used for test teardown and graceful shutdown.
+ * Checks PostgreSQL connectivity for load-balancer readiness probes.
  */
-export const closePool = async () => {
-  await pool.end();
+export const pingDb = async () => {
+  const started = Date.now();
+  await pool.query('SELECT 1 AS ok');
+  return { ok: true, latencyMs: Date.now() - started };
 };
 
-export default {
-  pool,
-  query,
-  getClient,
-  withTransaction,
-  reserveTickets,
-  releaseTickets,
-  InventoryExhaustedError,
-  closePool,
+/**
+ * Returns lightweight connection pool utilization stats.
+ */
+export const getPoolStats = () => ({
+  totalCount: pool.totalCount,
+  idleCount: pool.idleCount,
+  waitingCount: pool.waitingCount,
+  max: configuredPoolMax,
+});
+
+/**
+ * Closes all connections in the pool and tears down resident recommender workers.
+ */
+export const closePool = async () => {
+  await import('../services/python-recommender.client.js')
+    .then((mod) => mod.default?.shutdown?.())
+    .catch(() => {});
+  await pool.end();
 };

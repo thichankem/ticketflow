@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b093-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#170c04" />
+      <stop offset="50%" stop-color="#2a1608" />
+      <stop offset="100%" stop-color="#1a0c02" />
+    </linearGradient>
+    <linearGradient id="b093-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <filter id="b093-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b093-bg)" />
+
+  <!-- Egyptian Obelisk, Roman Arena Arches & Triumphal Trumpets -->
+  <g opacity="0.3" stroke="url(#b093-accent)" fill="none" stroke-width="2">
+    <!-- Colosseum / Arena Roman arch arcade -->
+    <path d="M780 240 A 30 30 0 0 1 840 240 L840 320 L780 320 Z" />
+    <path d="M860 240 A 30 30 0 0 1 920 240 L920 320 L860 320 Z" />
+    <path d="M940 240 A 30 30 0 0 1 1000 240 L1000 320 L940 320 Z" />
+    <path d="M1020 240 A 30 30 0 0 1 1080 240 L1080 320 L1020 320 Z" />
+    <!-- Triumphal trumpet herald -->
+    <line x1="860" y1="120" x2="1140" y2="120" stroke-width="4" stroke="#f59e0b" />
+    <polygon points="1140,100 1180,80 1180,160 1140,140" fill="#f59e0b" fill-opacity="0.4" stroke-width="2" />
+  </g>
+
+  <g transform="translate(80, 50)">
+    <rect width="180" height="30" rx="15" fill="#241407" stroke="url(#b093-accent)" stroke-width="1.5" />
+    <text x="90" y="20" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">VERDI ARENA OPERA</text>
+  </g>
+
+  <text x="80" y="142" fill="#ffffff" font-family="system-ui, sans-serif" font-size="42" font-weight="800" filter="url(#b093-shadow)">
+    Aida Under the Stars
+  </text>
+  <text x="80" y="185" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="19" font-weight="400">
+    Verdi&apos;s Monumental Triumphal March &amp; Egyptian Spectacle in Verona
+  </text>
+
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#64748b" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      📅 AUG 06-10, 2027   📍 ARENA DI VERONA, VERONA, ITALY
+    </text>
+  </g>
+
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b093-accent)" />
+    <text x="95" y="29" fill="#170c04" font-family="system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="0.5" text-anchor="middle">
+      BOOK TICKETS
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="130" height="46" rx="8" fill="#1f1107" stroke="#3d2411" stroke-width="1.5" />
+    <text x="65" y="18" fill="#886347" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">SEATS FROM</text>
+    <text x="65" y="36" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">€115</text>
+  </g>
+
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#090d16" stroke="#1e293b" stroke-width="1" />
+    <text x="0" y="16" fill="#64748b" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">TICKETFLOW</text>
+  </g>
+</svg>

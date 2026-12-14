@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Robotics Arm Demonstrating Precision Sorting at Booth">
+  <defs>
+    <linearGradient id="bg028" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#021b1a"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#090514"/>
+    </linearGradient>
+    <radialGradient id="laserScan028" cx="56%" cy="54%" r="44%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#fbbf24" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#021b1a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="armMetal028" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="50%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="glow028" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg028)"/>
+  <rect width="800" height="800" rx="28" fill="url(#laserScan028)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.35"/>
+
+  <!-- Expo Booth Backdrop & Overhead Vision Sensor Arch -->
+  <g id="expoBooth028">
+    <rect x="75" y="85" width="650" height="490" rx="18" fill="#050b16" stroke="#1e293b" stroke-width="3"/>
+    <rect x="115" y="108" width="570" height="62" rx="8" fill="#021b1a" stroke="#06b6d4" stroke-width="2"/>
+    <text x="200" y="146" fill="#06b6d4" font-family="monospace" font-size="22" font-weight="bold">PRECISION ROBOTICS LAB</text>
+  </g>
+
+  <!-- Demo Workbench & Conveyor Belt -->
+  <g id="conveyor028">
+    <rect x="105" y="555" width="590" height="95" rx="10" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+    <rect x="275" y="528" width="400" height="32" rx="14" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+    <!-- Conveyor Rollers -->
+    <circle cx="298" cy="544" r="10" fill="#64748b"/>
+    <circle cx="385" cy="544" r="10" fill="#64748b"/>
+    <circle cx="472" cy="544" r="10" fill="#64748b"/>
+    <circle cx="560" cy="544" r="10" fill="#64748b"/>
+    <circle cx="648" cy="544" r="10" fill="#64748b"/>
+
+    <!-- Sorted Colored Tech Cubes -->
+    <rect x="315" y="485" width="42" height="42" rx="5" fill="#083344" stroke="#06b6d4" stroke-width="2.5"/>
+    <rect x="530" y="485" width="42" height="42" rx="5" fill="#042f2e" stroke="#14b8a6" stroke-width="2.5"/>
+    <rect x="592" y="485" width="42" height="42" rx="5" fill="#4c0519" stroke="#f43f5e" stroke-width="2.5"/>
+  </g>
+
+  <!-- 6-Axis Articulated Robotic Arm -->
+  <g id="robotArm028">
+    <!-- Heavy Turntable Base -->
+    <rect x="155" y="505" width="110" height="52" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/>
+    <rect x="175" y="470" width="70" height="38" rx="6" fill="url(#armMetal028)" stroke="#06b6d4" stroke-width="2"/>
+
+    <!-- Lower Boom Link -->
+    <line x1="210" y1="472" x2="295" y2="275" stroke="#090d16" stroke-width="34" stroke-linecap="round"/>
+    <line x1="210" y1="472" x2="295" y2="275" stroke="url(#armMetal028)" stroke-width="26" stroke-linecap="round"/>
+    <line x1="210" y1="472" x2="295" y2="275" stroke="#06b6d4" stroke-width="3"/>
+
+    <!-- Upper Forearm Link -->
+    <line x1="295" y1="275" x2="455" y2="335" stroke="#090d16" stroke-width="26" stroke-linecap="round"/>
+    <line x1="295" y1="275" x2="455" y2="335" stroke="url(#armMetal028)" stroke-width="20" stroke-linecap="round"/>
+    <line x1="295" y1="275" x2="455" y2="335" stroke="#fbbf24" stroke-width="2.5"/>
+
+    <!-- Servo Joints -->
+    <circle cx="210" cy="472" r="22" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>
+    <circle cx="210" cy="472" r="8" fill="#fbbf24"/>
+    <circle cx="295" cy="275" r="20" fill="#0f172a" stroke="#06b6d4" stroke-width="3"/>
+    <circle cx="295" cy="275" r="8" fill="#06b6d4"/>
+    <circle cx="455" cy="335" r="15" fill="#0f172a" stroke="#14b8a6" stroke-width="3"/>
+
+    <!-- Wrist & Precision Parallel Gripper Holding Glowing Cube -->
+    <line x1="455" y1="335" x2="455" y2="395" stroke="#cbd5e1" stroke-width="12" stroke-linecap="round"/>
+    <rect x="432" y="388" width="46" height="14" rx="4" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+    <path d="M 436 402 L 424 432 L 434 445" fill="none" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 474 402 L 486 432 L 476 445" fill="none" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Target Amber Cube Held Mid-Air -->
+    <rect x="434" y="416" width="42" height="42" rx="5" fill="#451a03" stroke="#fbbf24" stroke-width="3" filter="url(#glow028)"/>
+  </g>
+
+  <!-- Overhead Optical Laser Scanner Cone -->
+  <g id="visionLaser028">
+    <rect x="435" y="180" width="40" height="22" rx="4" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+    <polygon points="455,202 385,525 525,525" fill="#06b6d4" opacity="0.12"/>
+    <circle cx="455" cy="437" r="36" fill="none" stroke="#14b8a6" stroke-width="2" stroke-dasharray="6 4" filter="url(#glow028)"/>
+  </g>
+
+  <!-- Booth Floor Base -->
+  <rect x="75" y="650" width="650" height="35" rx="6" fill="#090514" stroke="#06b6d4" stroke-width="2"/>
+</svg>

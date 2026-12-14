@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-166" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c122c" />
+      <stop offset="50%" stop-color="#1e1840" />
+      <stop offset="100%" stop-color="#070a1e" />
+    </linearGradient>
+    <radialGradient id="glow-166" cx="72%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.3" />
+      <stop offset="60%" stop-color="#6366f1" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#0c122c" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="violet-166" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c4b5fd" />
+      <stop offset="50%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+    <filter id="shadow-166" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bg-166)" />
+  <rect width="1200" height="675" fill="url(#glow-166)" />
+
+  <!-- Classical Ballet Pas de Deux & Swan Motif (Right) -->
+  <g transform="translate(670, 50)" filter="url(#shadow-166)">
+    <!-- Stage Floor Ellipse & Ring of Light -->
+    <ellipse cx="230" cy="460" rx="200" ry="45" fill="#312e81" opacity="0.4" />
+    <ellipse cx="230" cy="460" rx="140" ry="30" stroke="#a78bfa" stroke-width="1.5" fill="none" opacity="0.6" />
+
+    <!-- Swan Lake Winged Arch Graphic -->
+    <g transform="translate(130, 80)">
+      <!-- Graceful Ballerina / Swan Wings Line Work -->
+      <path d="M 100,260 C 60,180 -10,140 10,70 C 25,20 85,25 90,80 C 95,30 160,20 180,70 C 205,140 140,180 100,260 Z" fill="none" stroke="url(#violet-166)" stroke-width="3.5" />
+      <path d="M 100,240 C 70,180 20,150 35,90 C 45,50 85,55 90,100 C 95,55 140,50 150,90 C 170,150 130,180 100,240 Z" fill="#4338ca" opacity="0.3" />
+
+      <!-- Pas de Deux Ribbon Silhouette -->
+      <path d="M 30,340 Q 100,280 100,210 Q 100,140 170,190 Q 230,240 170,320" fill="none" stroke="#f472b6" stroke-width="2.5" stroke-dasharray="8 6" />
+
+      <!-- Radiant Pointe Shoe / Ballet Tiara Symbol -->
+      <g transform="translate(85, 30)">
+        <polygon points="15,0 23,20 38,10 30,30 0,30 -8,10 7,20" fill="#fde047" opacity="0.9" />
+      </g>
+    </g>
+
+    <!-- Stage Petals Floating -->
+    <g fill="#c4b5fd" opacity="0.7">
+      <ellipse cx="140" cy="180" rx="8" ry="4" transform="rotate(30 140 180)" />
+      <ellipse cx="340" cy="220" rx="10" ry="5" transform="rotate(-25 340 220)" />
+      <ellipse cx="280" cy="380" rx="7" ry="3" transform="rotate(45 280 380)" />
+      <ellipse cx="110" cy="390" rx="9" ry="4" transform="rotate(-15 110 390)" />
+    </g>
+  </g>
+
+  <!-- Editorial Info & Headline Block (Left) -->
+  <g transform="translate(80, 80)">
+    <!-- Badge -->
+    <g>
+      <rect width="210" height="36" rx="18" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.5" />
+      <circle cx="22" cy="18" r="5" fill="#a78bfa" />
+      <text x="36" y="23" fill="#ede9fe" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2">CLASSICAL BALLET</text>
+    </g>
+
+    <!-- Sub-tag -->
+    <text x="0" y="80" fill="#a78bfa" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" letter-spacing="3">GLOBAL PEACE GALA NIGHT</text>
+
+    <!-- Headline -->
+    <text x="0" y="150" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" filter="url(#shadow-166)">
+      <tspan x="0" dy="0">Bolshoi &amp; Royal Ballet</tspan>
+      <tspan x="0" dy="54">Dancers Unite for Historic</tspan>
+      <tspan x="0" dy="54" fill="url(#violet-166)">International Peace Gala</tspan>
+    </text>
+
+    <!-- Synopsis -->
+    <text x="0" y="340" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="400">
+      <tspan x="0" dy="0">Historic pas de deux performance draws thunderous standing</tspan>
+      <tspan x="0" dy="28">ovations and worldwide live broadcast audiences.</tspan>
+    </text>
+
+    <!-- Footer Metadata -->
+    <g transform="translate(0, 420)">
+      <line x1="0" y1="0" x2="480" y2="0" stroke="#334155" stroke-width="1" opacity="0.6" />
+      <circle cx="10" cy="30" r="4" fill="#a78bfa" />
+      <text x="24" y="34" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1">4 MIN READ • DANCE DISPATCH</text>
+    </g>
+  </g>
+</svg>

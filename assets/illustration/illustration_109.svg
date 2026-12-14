@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Digital Business Card Exchange Smartphone Contactless Bump">
+  <defs>
+    <linearGradient id="bg_109" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#070314"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="nfc_burst_109" cx="50%" cy="38%" r="45%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.8"/>
+      <stop offset="30%" stop-color="#06b6d4" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#14b8a6" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#070314" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="phone_body_left_109" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="phone_screen_left_109" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="phone_screen_right_109" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <filter id="glow_filter_109" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_109)"/>
+  <rect width="800" height="800" rx="28" fill="url(#nfc_burst_109)"/>
+  <rect x="2" y="2" width="796" height="796" rx="26" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="8 6" opacity="0.3"/>
+
+  <!-- Background Neural Network / Constellation Grid -->
+  <g stroke="#334155" stroke-width="1" opacity="0.35">
+    <line x1="80" y1="140" x2="200" y2="220"/>
+    <line x1="200" y1="220" x2="150" y2="380"/>
+    <line x1="720" y1="140" x2="600" y2="220"/>
+    <line x1="600" y1="220" x2="650" y2="380"/>
+    <line x1="200" y1="220" x2="400" y2="280"/>
+    <line x1="600" y1="220" x2="400" y2="280"/>
+    <line x1="400" y1="280" x2="400" y2="120"/>
+  </g>
+  <g fill="#06b6d4" opacity="0.6">
+    <circle cx="80" cy="140" r="4"/>
+    <circle cx="200" cy="220" r="5"/>
+    <circle cx="150" cy="380" r="4"/>
+    <circle cx="720" cy="140" r="4"/>
+    <circle cx="600" cy="220" r="5"/>
+    <circle cx="650" cy="380" r="4"/>
+    <circle cx="400" cy="120" r="6"/>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- NFC CONTACTLESS SHOCKWAVE / DATA RIPPLE RINGS        -->
+  <!-- ==================================================== -->
+  <g transform="translate(400, 310)" filter="url(#glow_filter_109)">
+    <circle cx="0" cy="0" r="140" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.4"/>
+    <circle cx="0" cy="0" r="105" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="12 4" opacity="0.6"/>
+    <circle cx="0" cy="0" r="70" fill="none" stroke="#14b8a6" stroke-width="2.5" opacity="0.8"/>
+    <circle cx="0" cy="0" r="38" fill="none" stroke="#ffffff" stroke-width="3"/>
+    <!-- Instant Pulse Core -->
+    <circle cx="0" cy="0" r="14" fill="#ffffff"/>
+  </g>
+
+  <!-- Data Flow Particles Between Devices -->
+  <g fill="#38bdf8" filter="url(#glow_filter_109)">
+    <circle cx="360" cy="290" r="4"/>
+    <circle cx="380" cy="270" r="3"/>
+    <circle cx="420" cy="270" r="3"/>
+    <circle cx="440" cy="290" r="4"/>
+    <circle cx="400" cy="245" r="5" fill="#fbbf24"/>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- PHONE 1 (LEFT DEVICE: SENDING BUSINESS CARD)        -->
+  <!-- ==================================================== -->
+  <g transform="translate(230, 470) rotate(16)">
+    <!-- Device Shadow -->
+    <rect x="-105" y="-180" width="210" height="380" rx="36" fill="#020617" opacity="0.7"/>
+
+    <!-- Phone Chassis (Titanium Slate Edge) -->
+    <rect x="-100" y="-180" width="200" height="370" rx="34" fill="url(#phone_body_left_109)" stroke="#475569" stroke-width="2"/>
+    <!-- Screen Bezel -->
+    <rect x="-92" y="-172" width="184" height="354" rx="26" fill="#020617"/>
+    <!-- Active OLED Display -->
+    <rect x="-88" y="-168" width="176" height="346" rx="22" fill="url(#phone_screen_left_109)"/>
+
+    <!-- Top Dynamic Island / Speaker Pill -->
+    <rect x="-24" y="-160" width="48" height="12" rx="6" fill="#000000"/>
+    <circle cx="12" cy="-154" r="3" fill="#1e293b"/>
+
+    <!-- DIGITAL BUSINESS CARD UI ON SCREEN -->
+    <!-- Card Header Gradient Banner -->
+    <rect x="-76" y="-136" width="152" height="60" rx="10" fill="#0369a1"/>
+    <!-- User Avatar Circle -->
+    <circle cx="0" cy="-76" r="24" fill="#ffffff" stroke="#0284c7" stroke-width="3"/>
+    <!-- Silhouette Profile in Avatar -->
+    <circle cx="0" cy="-80" r="9" fill="#0f172a"/>
+    <path d="M -13 -60 C -13 -70, 13 -70, 13 -60 Z" fill="#0f172a"/>
+
+    <!-- Contact Name & Title -->
+    <text x="0" y="-40" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">SARAH CONNER</text>
+    <text x="0" y="-26" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#38bdf8" text-anchor="middle">VP OF PARTNERSHIPS</text>
+    <text x="0" y="-14" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#94a3b8" text-anchor="middle">TICKETFLOW GLOBAL</text>
+
+    <!-- Social / Contact Micro Badges -->
+    <circle cx="-30" cy="8" r="10" fill="#0284c7"/>
+    <text x="-30" y="12" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#ffffff" text-anchor="middle">in</text>
+    <circle cx="0" cy="8" r="10" fill="#0284c7"/>
+    <text x="0" y="11" font-family="system-ui, sans-serif" font-size="8" font-weight="800" fill="#ffffff" text-anchor="middle">@</text>
+    <circle cx="30" cy="8" r="10" fill="#0284c7"/>
+    <text x="30" y="12" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#ffffff" text-anchor="middle">#</text>
+
+    <!-- Status Action Button (Sharing...) -->
+    <rect x="-65" y="36" width="130" height="28" rx="14" fill="#0891b2"/>
+    <text x="0" y="54" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="1">SHARING VCARD...</text>
+
+    <!-- Screen Glass Diagonal Highlight Sheen -->
+    <polygon points="-88,-168 0,-168 -88,-40" fill="#ffffff" opacity="0.08"/>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- PHONE 2 (RIGHT DEVICE: RECEIVING BUSINESS CARD)      -->
+  <!-- ==================================================== -->
+  <g transform="translate(570, 470) rotate(-16)">
+    <!-- Device Shadow -->
+    <rect x="-105" y="-180" width="210" height="380" rx="36" fill="#020617" opacity="0.7"/>
+
+    <!-- Phone Chassis -->
+    <rect x="-100" y="-180" width="200" height="370" rx="34" fill="url(#phone_body_left_109)" stroke="#475569" stroke-width="2"/>
+    <rect x="-92" y="-172" width="184" height="354" rx="26" fill="#020617"/>
+    <rect x="-88" y="-168" width="176" height="346" rx="22" fill="url(#phone_screen_right_109)"/>
+
+    <!-- Top Dynamic Island -->
+    <rect x="-24" y="-160" width="48" height="12" rx="6" fill="#000000"/>
+    <circle cx="12" cy="-154" r="3" fill="#1e293b"/>
+
+    <!-- DIGITAL INCOMING CARD UI ON SCREEN -->
+    <!-- Incoming Prompt Pill -->
+    <rect x="-60" y="-134" width="120" height="22" rx="11" fill="#042f2e" stroke="#14b8a6" stroke-width="1"/>
+    <text x="0" y="-119" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#2dd4bf" text-anchor="middle">CONTACT RECEIVED</text>
+
+    <!-- Mini Profile Card Preview -->
+    <rect x="-72" y="-100" width="144" height="95" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="-42" cy="-65" r="16" fill="#0d9488"/>
+    <circle cx="-42" cy="-68" r="6" fill="#ffffff"/>
+    <path d="M -50 -54 C -50 -60, -34 -60, -34 -54 Z" fill="#ffffff"/>
+
+    <text x="-16" y="-72" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#ffffff">Sarah Conner</text>
+    <text x="-16" y="-58" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#2dd4bf">TicketFlow VP</text>
+    <text x="-16" y="-46" font-family="system-ui, sans-serif" font-size="7" font-weight="500" fill="#94a3b8">sarah@ticketflow.io</text>
+
+    <line x1="-60" y1="-25" x2="60" y2="-25" stroke="#334155" stroke-width="1"/>
+    <text x="0" y="-14" font-family="system-ui, sans-serif" font-size="7" font-weight="600" fill="#cbd5e1" text-anchor="middle">+1 (555) 019-2834</text>
+
+    <!-- Accept Action Button -->
+    <rect x="-65" y="16" width="130" height="28" rx="14" fill="#059669"/>
+    <text x="0" y="34" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="1">SAVE TO CONTACTS</text>
+
+    <!-- Dismiss Button -->
+    <text x="0" y="65" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#64748b" text-anchor="middle">Dismiss</text>
+
+    <!-- Glass Reflection -->
+    <polygon points="-88,-168 0,-168 -88,-40" fill="#ffffff" opacity="0.08"/>
+  </g>
+
+  <!-- Atmospheric Glow & Particles -->
+  <circle cx="160" cy="260" r="2.5" fill="#38bdf8" opacity="0.7"/>
+  <circle cx="640" cy="240" r="2.5" fill="#14b8a6" opacity="0.7"/>
+  <circle cx="400" cy="620" r="2" fill="#fbbf24" opacity="0.5"/>
+</svg>

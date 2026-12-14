@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-172" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#180a0a" />
+      <stop offset="50%" stop-color="#2a0d0d" />
+      <stop offset="100%" stop-color="#0d0404" />
+    </linearGradient>
+    <radialGradient id="glow-172" cx="72%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.35" />
+      <stop offset="60%" stop-color="#94a3b8" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#180a0a" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="silver-172" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="45%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+    <linearGradient id="crimson-172" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f87171" />
+      <stop offset="100%" stop-color="#ef4444" />
+    </linearGradient>
+    <filter id="shadow-172" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.7" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bg-172)" />
+  <rect width="1200" height="675" fill="url(#glow-172)" />
+
+  <!-- Berlin Bear Statuette & Berlinale Palast Elements (Right) -->
+  <g transform="translate(680, 50)" filter="url(#shadow-172)">
+    <!-- Red Carpet Angular Polygon Base -->
+    <polygon points="60,460 380,460 320,380 120,380" fill="#7f1d1d" opacity="0.6" />
+    <line x1="60" y1="460" x2="120" y2="380" stroke="#ef4444" stroke-width="2" />
+    <line x1="380" y1="460" x2="320" y2="380" stroke="#ef4444" stroke-width="2" />
+
+    <!-- Berlinale Bear Trophy Base -->
+    <rect x="150" y="320" width="140" height="65" rx="6" fill="#1e293b" stroke="url(#silver-172)" stroke-width="2" />
+    <text x="220" y="358" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="900" letter-spacing="3" text-anchor="middle">BERLINALE</text>
+    <text x="220" y="374" fill="#ef4444" font-family="system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="2" text-anchor="middle">SILBERNER BÄR</text>
+
+    <!-- Upright Standing Berlin Bear Silhouette -->
+    <g transform="translate(170, 75)">
+      <!-- Body & Raised Paws -->
+      <!-- Paws Raised Up -->
+      <path d="M 15,90 Q 5,60 18,40 Q 30,55 35,80 Z" fill="url(#silver-172)" />
+      <path d="M 85,90 Q 95,60 82,40 Q 70,55 65,80 Z" fill="url(#silver-172)" />
+      <!-- Head with Ears -->
+      <circle cx="50" cy="40" r="20" fill="url(#silver-172)" />
+      <circle cx="34" cy="24" r="7" fill="url(#silver-172)" />
+      <circle cx="66" cy="24" r="7" fill="url(#silver-172)" />
+      <!-- Snout -->
+      <ellipse cx="50" cy="46" rx="10" ry="7" fill="#475569" />
+      <!-- Torso & Hips -->
+      <path d="M 30,70 L 70,70 L 78,160 L 85,245 L 15,245 L 22,160 Z" fill="url(#silver-172)" />
+      <!-- Legs Base -->
+      <rect x="22" y="240" width="22" height="15" rx="3" fill="#64748b" />
+      <rect x="56" y="240" width="22" height="15" rx="3" fill="#64748b" />
+    </g>
+
+    <!-- Geometric Brandenburg Gate / Palast Beams -->
+    <g opacity="0.3" stroke="#f87171" stroke-width="1.5">
+      <line x1="220" y1="20" x2="60" y2="400" />
+      <line x1="220" y1="20" x2="380" y2="400" />
+      <line x1="220" y1="20" x2="220" y2="400" stroke-dasharray="6 6" />
+    </g>
+  </g>
+
+  <!-- Editorial Info & Headline Block (Left) -->
+  <g transform="translate(80, 80)">
+    <!-- Badge -->
+    <g>
+      <rect width="210" height="36" rx="18" fill="#450a0a" stroke="#ef4444" stroke-width="1.5" />
+      <circle cx="22" cy="18" r="5" fill="#ef4444" />
+      <text x="36" y="23" fill="#fef2f2" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2">BERLINALE SPOTLIGHT</text>
+    </g>
+
+    <!-- Sub-tag -->
+    <text x="0" y="80" fill="#f87171" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" letter-spacing="3">SILVER BEAR AWARDS</text>
+
+    <!-- Headline -->
+    <text x="0" y="150" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" filter="url(#shadow-172)">
+      <tspan x="0" dy="0">Berlin Film Festival</tspan>
+      <tspan x="0" dy="54">Redefines Documentary &amp;</tspan>
+      <tspan x="0" dy="54" fill="url(#crimson-172)">Human Rights Cinema</tspan>
+    </text>
+
+    <!-- Synopsis -->
+    <text x="0" y="340" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="400">
+      <tspan x="0" dy="0">Courageous international filmmakers take center stage at the</tspan>
+      <tspan x="0" dy="28">Berlinale Palast awards gala amid global critical praise.</tspan>
+    </text>
+
+    <!-- Footer Metadata -->
+    <g transform="translate(0, 420)">
+      <line x1="0" y1="0" x2="480" y2="0" stroke="#334155" stroke-width="1" opacity="0.6" />
+      <circle cx="10" cy="30" r="4" fill="#ef4444" />
+      <text x="24" y="34" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1">4 MIN READ • GLOBAL CINEMA DISPATCH</text>
+    </g>
+  </g>
+</svg>

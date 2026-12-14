@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Artist Wooden Easel with Oil Paint Palette and Wet Brushes">
+  <defs>
+    <linearGradient id="bg_078" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="wood_078" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#78350f"/>
+      <stop offset="50%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+    <linearGradient id="canvas_art_078" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="48%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+    <filter id="glow_078" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Studio Canvas -->
+  <rect width="800" height="800" rx="28" fill="url(#bg_078)"/>
+  <circle cx="400" cy="340" r="290" fill="#14b8a6" opacity="0.1" filter="url(#glow_078)"/>
+
+  <!-- Floor -->
+  <ellipse cx="400" cy="725" rx="250" ry="24" fill="#021b1a" opacity="0.85"/>
+
+  <!-- Wooden Tripod Easel Structure -->
+  <!-- Rear Center Support Leg -->
+  <polygon points="392,85 408,85 414,685 386,685" fill="#451a03" stroke="#fbbf24" stroke-width="1"/>
+  <!-- Left & Right A-Frame Legs -->
+  <polygon points="370,115 390,115 235,720 210,720" fill="url(#wood_078)" stroke="#78350f" stroke-width="2"/>
+  <polygon points="410,115 430,115 590,720 565,720" fill="url(#wood_078)" stroke="#78350f" stroke-width="2"/>
+  <!-- Top Mast Clamp -->
+  <rect x="360" y="95" width="80" height="26" rx="5" fill="#78350f" stroke="#fbbf24" stroke-width="2"/>
+  <!-- Horizontal Canvas Tray -->
+  <rect x="215" y="478" width="370" height="24" rx="5" fill="url(#wood_078)" stroke="#fbbf24" stroke-width="2"/>
+
+  <!-- Stretched Gallery Canvas on Easel -->
+  <rect x="255" y="160" width="290" height="318" rx="4" fill="#0f172a" stroke="#ffffff" stroke-width="4"/>
+  <rect x="267" y="172" width="266" height="294" fill="url(#canvas_art_078)"/>
+  <!-- Expressive Impasto Painting on Canvas -->
+  <circle cx="445" cy="245" r="42" fill="#fbbf24" filter="url(#glow_078)"/>
+  <path d="M 267 365 Q 340 295, 415 350 T 533 320 L 533 466 L 267 466 Z" fill="#0a051b" opacity="0.82"/>
+  <path d="M 267 400 Q 370 355, 533 410" fill="none" stroke="#06b6d4" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 290 250 Q 345 215, 395 265" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Artist Wooden Kidney-Shaped Oil Paint Palette (Foreground Left) -->
+  <g transform="translate(215, 575) rotate(-14)">
+    <path d="M -115 -35 C -125 -85, 30 -100, 105 -55 C 145 -30, 130 55, 65 75 C 15 90, -25 40, -55 55 C -95 75, -108 15, -115 -35 Z" fill="#d97706" stroke="#fef08a" stroke-width="3"/>
+    <!-- Thumb Hole -->
+    <ellipse cx="-68" cy="18" rx="18" ry="13" fill="#0f172a" stroke="#78350f" stroke-width="2"/>
+    <!-- Oil Paint Blobs -->
+    <circle cx="-48" cy="-42" r="16" fill="#f43f5e"/>
+    <circle cx="-2" cy="-54" r="17" fill="#fbbf24"/>
+    <circle cx="48" cy="-44" r="16" fill="#06b6d4"/>
+    <circle cx="82" cy="-10" r="15" fill="#14b8a6"/>
+    <circle cx="62" cy="34" r="16" fill="#ffffff"/>
+    <circle cx="15" cy="22" r="13" fill="#190a36"/>
+  </g>
+
+  <!-- Wet Paint Brushes Crossing Palette & Jar (Foreground Right) -->
+  <g transform="translate(565, 585)">
+    <!-- Glass Brush Jar -->
+    <rect x="-32" y="-10" width="64" height="82" rx="8" fill="#06b6d4" opacity="0.25" stroke="#06b6d4" stroke-width="2.5"/>
+    <rect x="-28" y="25" width="56" height="44" rx="4" fill="#14b8a6" opacity="0.35"/>
+    <!-- Brush 1 -->
+    <g transform="translate(-12, -20) rotate(-16)">
+      <rect x="-4" y="-85" width="8" height="145" rx="4" fill="#f43f5e"/>
+      <rect x="-5" y="-102" width="10" height="18" fill="#e2e8f0"/>
+      <path d="M -5 -102 Q 0 -130, 5 -102 Z" fill="#fbbf24"/>
+    </g>
+    <!-- Brush 2 -->
+    <g transform="translate(8, -22) rotate(12)">
+      <rect x="-4" y="-95" width="8" height="155" rx="4" fill="#06b6d4"/>
+      <rect x="-5" y="-112" width="10" height="18" fill="#e2e8f0"/>
+      <path d="M -5 -112 Q 0 -142, 5 -112 Z" fill="#ffffff"/>
+    </g>
+    <!-- Brush 3 -->
+    <g transform="translate(22, -16) rotate(24)">
+      <rect x="-3.5" y="-75" width="7" height="130" rx="3.5" fill="#fbbf24"/>
+      <rect x="-4.5" y="-90" width="9" height="16" fill="#e2e8f0"/>
+      <path d="M -4.5 -90 Q 0 -116, 4.5 -90 Z" fill="#f43f5e"/>
+    </g>
+  </g>
+</svg>

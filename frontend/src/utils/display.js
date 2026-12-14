@@ -63,7 +63,7 @@ export function toneClass(category) {
 // Public asset base URL comes from Vite env variables; nothing is hardcoded here.
 const SUPABASE_BASE = (import.meta.env?.VITE_SUPABASE_URL || '').replace(/\/$/, '');
 
-export function supabasePublicUrl(bucket, storagePath) {
+function supabasePublicUrl(bucket, storagePath) {
   if (!storagePath || !SUPABASE_BASE) return '';
   return `${SUPABASE_BASE}/storage/v1/object/public/${bucket}/${String(storagePath).replace(/^\/+/, '')}`;
 }
@@ -92,8 +92,6 @@ function buildSvgCover(key = 'GENERAL', subtitle = 'TICKETFLOW') {
 
 export const SUPABASE_DEFAULT_EVENT_COVER =
   supabasePublicUrl('event-images', 'catalog/events/001/cover.webp') || buildSvgCover('TECH', 'TICKETFLOW EVENT');
-export const SUPABASE_DEFAULT_NEWS_COVER =
-  supabasePublicUrl('event-images', 'catalog/news/001/cover.webp') || buildSvgCover('ANNOUNCEMENT', 'TICKETFLOW NEWS');
 export const SUPABASE_DEFAULT_STAR_AVATAR = supabasePublicUrl('event-images', 'catalog/stars/avatars/avatar_001.webp');
 export const SUPABASE_DEFAULT_STAR_COVER = supabasePublicUrl('event-images', 'catalog/stars/wallpapers/wallpaper_001.webp');
 
@@ -337,7 +335,6 @@ export const NEWS_TEMPLATES = [
     id: 'lineup',
     label: 'Công bố Line-up / Mở bán',
     icon: 'zap',
-    desc: 'Công bố nghệ sĩ, diễn giả hoặc đợt mở bán vé mới',
     category: 'ANNOUNCEMENT',
     title: 'Công bố dàn khách mời đặc biệt & thời gian mở bán vé chính thức',
     summary: 'Cập nhật danh sách nghệ sĩ/diễn giả tham gia cùng những quyền lợi nổi bật dành cho khán giả đặt vé sớm.',
@@ -364,7 +361,6 @@ export const NEWS_TEMPLATES = [
     id: 'schedule-update',
     label: 'Cập nhật lịch trình',
     icon: 'clock',
-    desc: 'Thông báo giờ đón khách, khung giờ diễn hoặc agenda',
     category: 'SCHEDULE',
     title: 'Cập nhật lịch trình chi tiết & khung giờ các hoạt động chính thức',
     summary: 'Ban tổ chức gửi tới khán giả lịch trình cập nhật mới nhất để thuận tiện sắp xếp thời gian tham dự.',
@@ -386,7 +382,6 @@ export const NEWS_TEMPLATES = [
     id: 'promo-offer',
     label: 'Ưu đãi & Mở bán vé',
     icon: 'tag',
-    desc: 'Giới thiệu mã giảm giá, vé Early Bird hoặc combo nhóm',
     category: 'PROMO',
     title: 'Ưu đãi đặc biệt dành cho vé đặt sớm & nhóm tham dự',
     summary: 'Nhận ngay ưu đãi giảm giá trực tiếp khi nhập mã khuyến mãi ở bước chọn vé trước khi chương trình đóng ưu đãi.',
@@ -410,7 +405,6 @@ export const NEWS_TEMPLATES = [
     id: 'checkin-guide',
     label: 'Cẩm nang Check-in',
     icon: 'file-text',
-    desc: 'Hướng dẫn đường đi, gửi xe, giờ mở cổng & quy định',
     category: 'GUIDE',
     title: 'Cẩm nang tham dự: Giờ mở cổng, hướng dẫn check-in QR và lưu ý an ninh',
     summary: 'Tất cả thông tin cần chuẩn bị trước khi đến địa điểm tổ chức để vào cổng nhanh chóng và thuận tiện nhất.',
@@ -434,7 +428,6 @@ export const NEWS_TEMPLATES = [
     id: 'general-story',
     label: 'Tin tổng hợp / Chia sẻ',
     icon: 'newspaper',
-    desc: 'Câu chuyện hậu trường, tổng kết hoặc thông báo chung',
     category: 'GENERAL',
     title: 'Nhìn lại hành trình chuẩn bị & những điểm đáng chú ý trước thềm sự kiện',
     summary: 'Chia sẻ từ đội ngũ tổ chức về câu chuyện hậu trường, thông điệp chương trình và những điều đang chờ đón khán giả.',
@@ -490,6 +483,59 @@ export function isWithinDateRange(dateValue, dateRange, allowMissing = true) {
   if (start && time < start.getTime()) return false;
   if (end && time > end.getTime()) return false;
   return true;
+}
+
+export const NOTIF_TYPE_META = {
+  ORDER: { icon: 'ticket', label: 'Đơn hàng', color: 'var(--brand-primary)', cls: 'notif-type-ticket' },
+  TICKET: { icon: 'ticket', label: 'Đơn hàng', color: 'var(--brand-primary)', cls: 'notif-type-ticket' },
+  REFUND: { icon: 'refund', label: 'Hoàn tiền', color: '#f59e0b', cls: 'notif-type-refund' },
+  CANCELLED: { icon: 'refund', label: 'Hoàn tiền', color: '#f59e0b', cls: 'notif-type-refund' },
+  RESTOCK: { icon: 'zap', label: 'Vé mở bán', color: '#10b981', cls: 'notif-type-ticket' },
+  ANNOUNCEMENT: { icon: 'radio', label: 'Hệ thống', color: '#3b82f6', cls: 'notif-type-announcement' },
+  BROADCAST: { icon: 'radio', label: 'Hệ thống', color: '#3b82f6', cls: 'notif-type-announcement' },
+  EVENT: { icon: 'calendar', label: 'Sự kiện', color: '#8b5cf6', cls: 'notif-type-default' },
+};
+
+export function getNotifMeta(type) {
+  return NOTIF_TYPE_META[String(type || '').toUpperCase()] || {
+    icon: 'bell',
+    label: 'Thông báo',
+    color: 'var(--text-secondary)',
+    cls: 'notif-type-default',
+  };
+}
+
+export function getLocalOrdersKey(userId) {
+  return userId ? `tf_my_orders_${userId}` : 'tf_my_orders';
+}
+
+export function readLocalOrders(userId) {
+  try {
+    const raw = localStorage.getItem(getLocalOrdersKey(userId));
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function writeLocalOrders(userId, list) {
+  try {
+    localStorage.setItem(getLocalOrdersKey(userId), JSON.stringify(list));
+  } catch {}
+}
+
+export function upsertLocalOrder(userId, orderRecord) {
+  const existing = readLocalOrders(userId);
+  const targetId = String(orderRecord?.id || orderRecord?.order?.id);
+  const filtered = existing.filter((it) => String(it.id || it.order?.id) !== targetId);
+  writeLocalOrders(userId, [orderRecord, ...filtered].slice(0, 30));
+}
+
+export function updateLocalOrder(userId, orderId, updater) {
+  const existing = readLocalOrders(userId);
+  const next = existing.map((o) => (String(o.id || o.order?.id) === String(orderId) ? updater(o) : o));
+  writeLocalOrders(userId, next);
 }
 
 

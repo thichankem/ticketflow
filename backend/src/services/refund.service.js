@@ -10,8 +10,8 @@ import crypto from 'node:crypto';
 import { query, withTransaction } from '../config/db.js';
 import gatewayAdapter, { formatVnpDate } from './gateway-adapter.js';
 import eventsService from './events.service.js';
-import { memoryOrders, memoryAttendees } from '../data/order-store.js';
-import { httpError } from '../utils/http.js';
+import { assertEventOwnership, httpError } from '../utils/http.js';
+import { appCache } from '../utils/cache.js';
 
 function _classifyGatewayFailure(err) {
   const isIndeterminate = Boolean(err.isNetworkTimeout || err.statusCode === 502 || !err.gatewayResponse);
@@ -268,6 +268,11 @@ class RefundService {
       }
     }
 
+    if (restoreInventory && !alreadyReleased) {
+      appCache.invalidatePrefix('events:');
+      appCache.invalidatePrefix('recs:');
+    }
+
     return { orderUpdated: orderUpd.rowCount, requestUpdated: reqUpd?.rowCount };
   }
 
@@ -290,7 +295,6 @@ class RefundService {
     // Enforce authorization for both authenticated users and guest orders (TF-V4-P0-04)
     await ordersService.authorizeOrderAccess(order, user, sessionToken);
 
-    // Idempotency check: if already refunded with matching idempotency key, return idempotent success
     const idempotencyKey = options.idempotencyKey || `REF-IDEM-${numId}-${Date.now()}-${crypto.randomBytes(4).toString('hex')}`;
     if (order.status === 'REFUNDED') {
       if (options.idempotencyKey && order.refund_idempotency_key === options.idempotencyKey) {
@@ -309,7 +313,6 @@ class RefundService {
       throw httpError(400, 'Refunds are only permitted for completed orders');
     }
 
-    // Policy verification
     let refundAmount = Number(order.total_gross || order.total || 0);
     let refundPercentage = 100;
     if (!options.bypassPolicy) {
@@ -320,117 +323,90 @@ class RefundService {
       refundPercentage = evalRes.refundPercentage;
     }
 
-    const refundId = `REF-${order.id}-${Date.now()}`;
     let txnIdToRefund = order.payment_transaction_id;
     let eventId = order.event_id;
-    let isInDb = false;
     let providerRequestId = `REF-${numId}-${Date.now()}`;
     let alreadyCompleted = false;
 
-    // =========================================================================
-    // STAGE 1: Transactional Intent Creation under DB Row Lock FOR UPDATE
-    // =========================================================================
     await withTransaction(async (client) => {
       const lockRes = await client.query(
         'SELECT id, status, total_gross, payment_transaction_id, payment_gateway, event_id, refund_status, refund_idempotency_key, refund_gateway_ref, total_refunded FROM orders WHERE id = $1 FOR UPDATE',
         [numId]
       );
+      if (lockRes.rowCount === 0) throw httpError(404, 'Order not found');
+      const dbOrder = lockRes.rows[0];
 
-      if (lockRes.rowCount > 0) {
-        isInDb = true;
-        const dbOrder = lockRes.rows[0];
+      const reqRes = await client.query(
+        'SELECT id, idempotency_key, provider_request_id, provider_response_id, status, updated_at FROM refund_requests WHERE order_id = $1 FOR UPDATE',
+        [numId]
+      );
 
-        // Check durable refund_requests table first under lock (V6-03, V6-04, V6-05, V7-12)
-        const reqRes = await client.query(
-          'SELECT id, idempotency_key, provider_request_id, provider_response_id, status, updated_at FROM refund_requests WHERE order_id = $1 FOR UPDATE',
-          [numId]
-        );
-
-        if (reqRes.rowCount > 0) {
-          const existingReq = reqRes.rows[0];
-          if (existingReq.status === 'PENDING_RECONCILIATION' || dbOrder.refund_status === 'PENDING_RECONCILIATION') {
-            throw httpError(409, 'Refund is awaiting payment gateway processing. Cannot re-process at this time.');
-          }
-          if (existingReq.status === 'SUCCEEDED' || dbOrder.status === 'REFUNDED') {
-            if (options.idempotencyKey && (existingReq.idempotency_key === options.idempotencyKey || dbOrder.refund_idempotency_key === options.idempotencyKey)) {
-              alreadyCompleted = true;
-              return;
-            }
-            throw httpError(400, 'Order is already refunded');
-          }
-          if (existingReq.status === 'PROCESSING') {
-            const updatedAtMs = existingReq.updated_at ? new Date(existingReq.updated_at).getTime() : 0;
-            if ((Date.now() - updatedAtMs) < 45 * 1000) {
-              throw httpError(409, 'Refund is currently locked by in-flight lease lock (đang được xử lý bởi tiến trình khác). Please try again shortly.');
-            }
-            await client.query('UPDATE refund_requests SET updated_at = NOW() WHERE id = $1', [existingReq.id]);
-            providerRequestId = existingReq.provider_request_id || providerRequestId;
-          } else if (existingReq.status === 'REFUND_REQUIRED') {
-            providerRequestId = existingReq.provider_request_id || providerRequestId;
-            await client.query(
-              "UPDATE refund_requests SET status = 'PROCESSING', updated_at = NOW() WHERE id = $1",
-              [existingReq.id]
-            );
-          } else if (existingReq.status === 'FAILED') {
-            await client.query(
-              `UPDATE refund_requests 
-               SET status = 'PROCESSING', idempotency_key = $1, provider_request_id = $2,
-                   provider_response_code = NULL, updated_at = NOW()
-               WHERE id = $3`,
-              [idempotencyKey, providerRequestId, existingReq.id]
-            );
-          }
-        } else {
-          if (dbOrder.status === 'REFUNDED') {
-            if (options.idempotencyKey && dbOrder.refund_idempotency_key === options.idempotencyKey) {
-              alreadyCompleted = true;
-              return;
-            }
-            throw httpError(400, 'Order is already refunded');
-          }
-          if (dbOrder.refund_status === 'PROCESSING') {
-            throw httpError(400, 'Refund request is currently processing, duplicate requests rejected.');
-          }
-          if (dbOrder.refund_status === 'PENDING_RECONCILIATION') {
-            throw httpError(409, 'Refund transaction is awaiting gateway resolution.');
-          }
-
-          await client.query(
-            `INSERT INTO refund_requests (
-               order_id, idempotency_key, provider, amount, status,
-               provider_request_id, reason, created_at, updated_at
-             ) VALUES ($1, $2, 'VNPAY', $3, 'PROCESSING', $4, $5, NOW(), NOW())`,
-            [numId, idempotencyKey, refundAmount, providerRequestId, reason]
-          );
+      if (reqRes.rowCount > 0) {
+        const existingReq = reqRes.rows[0];
+        if (existingReq.status === 'PENDING_RECONCILIATION' || dbOrder.refund_status === 'PENDING_RECONCILIATION') {
+          throw httpError(409, 'Refund is awaiting payment gateway processing. Cannot re-process at this time.');
         }
-
-        if (dbOrder.status !== 'COMPLETED' && dbOrder.status !== 'PAID') {
-          throw httpError(400, `Refunds are only permitted for completed orders (current: ${dbOrder.status})`);
-        }
-
-        txnIdToRefund = dbOrder.payment_transaction_id || txnIdToRefund;
-        eventId = dbOrder.event_id || eventId;
-
-        await client.query(
-          "UPDATE orders SET refund_status = 'PROCESSING', refund_idempotency_key = $1, updated_at = NOW() WHERE id = $2",
-          [idempotencyKey, numId]
-        );
-      } else {
-        const memOrder = memoryOrders.get(numId);
-        if (!memOrder) throw httpError(404, 'Order not found');
-        if (memOrder.status === 'REFUNDED') {
-          if (options.idempotencyKey && memOrder.refund_idempotency_key === options.idempotencyKey) {
+        if (existingReq.status === 'SUCCEEDED' || dbOrder.status === 'REFUNDED') {
+          if (options.idempotencyKey && (existingReq.idempotency_key === options.idempotencyKey || dbOrder.refund_idempotency_key === options.idempotencyKey)) {
             alreadyCompleted = true;
             return;
           }
           throw httpError(400, 'Order is already refunded');
         }
-        if (memOrder.refund_status === 'PROCESSING') {
-          throw httpError(400, 'Refund request is already in progress');
+        if (existingReq.status === 'PROCESSING') {
+          const updatedAtMs = existingReq.updated_at ? new Date(existingReq.updated_at).getTime() : 0;
+          if ((Date.now() - updatedAtMs) < 45 * 1000) {
+            throw httpError(409, 'Refund is currently locked by in-flight lease lock (đang được xử lý bởi tiến trình khác). Please try again shortly.');
+          }
+          await client.query('UPDATE refund_requests SET updated_at = NOW() WHERE id = $1', [existingReq.id]);
+          providerRequestId = existingReq.provider_request_id || providerRequestId;
+        } else if (existingReq.status === 'REFUND_REQUIRED') {
+          providerRequestId = existingReq.provider_request_id || providerRequestId;
+          await client.query("UPDATE refund_requests SET status = 'PROCESSING', updated_at = NOW() WHERE id = $1", [existingReq.id]);
+        } else if (existingReq.status === 'FAILED') {
+          await client.query(
+            `UPDATE refund_requests
+             SET status = 'PROCESSING', idempotency_key = $1, provider_request_id = $2,
+                 provider_response_code = NULL, updated_at = NOW()
+             WHERE id = $3`,
+            [idempotencyKey, providerRequestId, existingReq.id]
+          );
         }
-        memOrder.refund_status = 'PROCESSING';
-        memOrder.refund_idempotency_key = idempotencyKey;
+      } else {
+        if (dbOrder.status === 'REFUNDED') {
+          if (options.idempotencyKey && dbOrder.refund_idempotency_key === options.idempotencyKey) {
+            alreadyCompleted = true;
+            return;
+          }
+          throw httpError(400, 'Order is already refunded');
+        }
+        if (dbOrder.refund_status === 'PROCESSING') {
+          throw httpError(400, 'Refund request is currently processing, duplicate requests rejected.');
+        }
+        if (dbOrder.refund_status === 'PENDING_RECONCILIATION') {
+          throw httpError(409, 'Refund transaction is awaiting gateway resolution.');
+        }
+
+        await client.query(
+          `INSERT INTO refund_requests (
+             order_id, idempotency_key, provider, amount, status,
+             provider_request_id, reason, created_at, updated_at
+           ) VALUES ($1, $2, 'VNPAY', $3, 'PROCESSING', $4, $5, NOW(), NOW())`,
+          [numId, idempotencyKey, refundAmount, providerRequestId, reason]
+        );
       }
+
+      if (dbOrder.status !== 'COMPLETED' && dbOrder.status !== 'PAID') {
+        throw httpError(400, `Refunds are only permitted for completed orders (current: ${dbOrder.status})`);
+      }
+
+      txnIdToRefund = dbOrder.payment_transaction_id || txnIdToRefund;
+      eventId = dbOrder.event_id || eventId;
+
+      await client.query(
+        "UPDATE orders SET refund_status = 'PROCESSING', refund_idempotency_key = $1, updated_at = NOW() WHERE id = $2",
+        [idempotencyKey, numId]
+      );
     });
 
     if (alreadyCompleted) {
@@ -469,76 +445,60 @@ class RefundService {
         throw new Error('Payment gateway declined refund request. Funds were not deducted.');
       }
     } catch (gatewayErr) {
-      // Revert processing state on gateway failure (V6-03)
       const { targetStatus, responseCode } = _classifyGatewayFailure(gatewayErr);
-
-      if (isInDb) {
-        await query(
-          "UPDATE refund_requests SET status = $1, provider_response_code = $2, updated_at = NOW() WHERE provider_request_id = $3",
-          [targetStatus, responseCode, providerRequestId]
-        ).catch(() => {});
-        await query(
-          "UPDATE orders SET refund_status = $1, updated_at = NOW() WHERE id = $2",
-          [targetStatus, numId]
-        ).catch(() => {});
-      } else {
-        const memOrder = memoryOrders.get(numId);
-        if (memOrder) memOrder.refund_status = targetStatus;
-      }
+      await query(
+        'UPDATE refund_requests SET status = $1, provider_response_code = $2, updated_at = NOW() WHERE provider_request_id = $3',
+        [targetStatus, responseCode, providerRequestId]
+      ).catch(() => {});
+      await query(
+        'UPDATE orders SET refund_status = $1, updated_at = NOW() WHERE id = $2',
+        [targetStatus, numId]
+      ).catch(() => {});
       throw gatewayErr;
     }
 
-    // =========================================================================
-    // STAGE 3: Database Finalization under Row Lock FOR UPDATE (V6-05)
-    // =========================================================================
-    if (isInDb) {
-      await withTransaction(async (client) => {
-        const finLock = await client.query(
-          'SELECT id, status, event_id, refund_status FROM orders WHERE id = $1 FOR UPDATE',
-          [numId]
-        );
-        if (finLock.rowCount === 0) return;
-        const currentOrder = finLock.rows[0];
-        if (currentOrder.refund_status !== 'PROCESSING') {
-          throw httpError(409, `Refund status for order #${numId} is no longer PROCESSING (current: ${currentOrder.refund_status})`);
-        }
-
-        const settlement = await this.finalizeRefundSettlement(client, {
-          orderId: numId,
-          refundAmount,
-          gatewayRefundId: gwResult.gateway_refund_id,
-          responseCode: gwResult.response_code || '00',
-          providerRequestId,
-          eventId,
-          restoreInventory: true,
-          priorStatus: 'PROCESSING',
-          transactionType,
-        });
-        if (settlement.orderUpdated !== 1) {
-          throw new Error(`Failed to finalize order ${numId}: order rowCount was ${settlement.orderUpdated}`);
-        }
-      });
-    }
-
-    // 8. Update in-memory state only after successful database commit
-    order.status = 'REFUNDED';
-    order.payment_status = 'REFUNDED';
-    order.refund_status = 'SUCCEEDED';
-    order.refund_idempotency_key = idempotencyKey;
-    order.refund_gateway_ref = gwResult?.gateway_refund_id;
-    order.total_refunded = refundAmount;
-    order.refunded_at = new Date().toISOString();
-
-    if (Array.isArray(order.attendees)) {
-      for (const att of order.attendees) {
-        att.status = 'CANCELLED';
-        const memAtt = memoryAttendees.get(att.id);
-        if (memAtt) memAtt.status = 'CANCELLED';
+    await withTransaction(async (client) => {
+      const finLock = await client.query(
+        'SELECT id, status, event_id, refund_status FROM orders WHERE id = $1 FOR UPDATE',
+        [numId]
+      );
+      if (finLock.rowCount === 0) return;
+      const currentOrder = finLock.rows[0];
+      if (currentOrder.refund_status !== 'PROCESSING') {
+        throw httpError(409, `Refund status for order #${numId} is no longer PROCESSING (current: ${currentOrder.refund_status})`);
       }
+
+      const settlement = await this.finalizeRefundSettlement(client, {
+        orderId: numId,
+        refundAmount,
+        gatewayRefundId: gwResult.gateway_refund_id,
+        responseCode: gwResult.response_code || '00',
+        providerRequestId,
+        eventId,
+        restoreInventory: true,
+        priorStatus: 'PROCESSING',
+        transactionType,
+      });
+      if (settlement.orderUpdated !== 1) {
+        throw new Error(`Failed to finalize order ${numId}: order rowCount was ${settlement.orderUpdated}`);
+      }
+    });
+
+    Object.assign(order, {
+      status: 'REFUNDED',
+      payment_status: 'REFUNDED',
+      refund_status: 'SUCCEEDED',
+      refund_idempotency_key: idempotencyKey,
+      refund_gateway_ref: gwResult?.gateway_refund_id,
+      total_refunded: refundAmount,
+      refunded_at: new Date().toISOString(),
+    });
+    if (Array.isArray(order.attendees)) {
+      for (const att of order.attendees) att.status = 'CANCELLED';
     }
 
     return _buildRefundSuccess(order, {
-      refundId,
+      refundId: providerRequestId,
       gatewayRefundId: gwResult?.gateway_refund_id,
       refundAmount,
       refundPercentage,
@@ -549,34 +509,20 @@ class RefundService {
   async massRefundEvent(eventId, user = null) {
     const numEventId = Number(eventId);
     const event = await eventsService.getEventById(numEventId);
-    if (!event) throw httpError(404, 'Event not found');
     if (!user) throw httpError(401, 'Unauthorized: Authentication required to execute event mass refunds');
-
-    const roleUpper = (user.role || '').toUpperCase();
-    const isAdmin = roleUpper === 'ADMIN';
-    const isOwnerOrganizer = roleUpper === 'ORGANIZER' && (
-      (event.account_id != null && user.account_id != null && Number(event.account_id) === Number(user.account_id)) ||
-      (event.organizer_id != null && Number(event.organizer_id) === Number(user.id)) ||
-      (event.user_id != null && Number(event.user_id) === Number(user.id))
+    assertEventOwnership(
+      event,
+      user,
+      'Event not found',
+      'Forbidden: Only platform admins or event organizers owning this event can orchestrate event mass refunds',
+      true
     );
-
-    if (!isAdmin && !isOwnerOrganizer) {
-      throw httpError(403, 'Forbidden: Only platform admins or event organizers owning this event can orchestrate event mass refunds');
-    }
 
     const dbOrdersRes = await query(
       "SELECT id FROM orders WHERE event_id = $1 AND (status = 'COMPLETED' OR status = 'PAID') ORDER BY id ASC",
       [numEventId]
     );
-
-    const targetOrderIds = new Set(dbOrdersRes.rows.map((r) => Number(r.id)));
-
-    // Include any memory-only orders
-    for (const order of memoryOrders.values()) {
-      if (order.event_id === numEventId && (order.status === 'COMPLETED' || order.status === 'PAID')) {
-        targetOrderIds.add(order.id);
-      }
-    }
+    const targetOrderIds = dbOrdersRes.rows.map((r) => Number(r.id));
 
     const succeeded = [];
     const failed = [];
@@ -609,7 +555,7 @@ class RefundService {
       status: failed.length === 0 ? 'SUCCEEDED' : 'PARTIALLY_SUCCEEDED',
       settlement_confirmed: failed.length === 0,
       event_id: numEventId,
-      total_orders: targetOrderIds.size,
+      total_orders: targetOrderIds.length,
       succeeded_count: succeeded.length,
       failed_count: failed.length,
       succeeded_orders: succeeded,
@@ -766,7 +712,6 @@ class RefundService {
             amount: refundAmt,
             originalAmount: originalTotal,
             expectedTransactionType: expectedType,
-            allowMock: process.env.NODE_ENV !== 'production',
           });
         } catch (queryErr) {
           await this._releaseClaimToPending(req.id);

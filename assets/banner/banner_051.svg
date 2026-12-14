@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="b051-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16" />
+      <stop offset="60%" stop-color="#0b1b2b" />
+      <stop offset="100%" stop-color="#042a2b" />
+    </linearGradient>
+    <linearGradient id="b051-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+    <filter id="b051-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#b051-bg)" />
+
+  <!-- Thematic Tech Vector Art: Neural Nodes & Circuits -->
+  <g opacity="0.35" stroke="url(#b051-accent)" fill="none" stroke-width="1.5">
+    <path d="M750 60 L850 140 L1000 140 L1080 80 M850 140 L850 260 L960 320 L1120 320" />
+    <path d="M700 300 L790 220 L920 220 L980 160" />
+    <circle cx="750" cy="60" r="5" fill="#06b6d4" />
+    <circle cx="850" cy="140" r="7" fill="#10b981" />
+    <circle cx="1000" cy="140" r="5" fill="#06b6d4" />
+    <circle cx="1080" cy="80" r="6" fill="#10b981" />
+    <circle cx="850" cy="260" r="6" fill="#06b6d4" />
+    <circle cx="960" cy="320" r="8" fill="#10b981" />
+    <circle cx="790" cy="220" r="5" fill="#06b6d4" />
+    <circle cx="920" cy="220" r="6" fill="#10b981" />
+    <!-- Hex grid background -->
+    <polygon points="1020,200 1060,180 1100,200 1100,240 1060,260 1020,240" stroke="#06b6d4" stroke-dasharray="4 2" />
+    <polygon points="1080,100 1120,80 1160,100 1160,140 1120,160 1080,140" stroke="#10b981" stroke-dasharray="3 3" />
+  </g>
+
+  <!-- Category Badge -->
+  <g transform="translate(80, 50)">
+    <rect width="165" height="30" rx="15" fill="#0b1726" stroke="url(#b051-accent)" stroke-width="1.5" />
+    <text x="82" y="20" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">AI &amp; TECH SUMMIT</text>
+  </g>
+
+  <!-- Typography Hierarchy -->
+  <text x="80" y="142" fill="#ffffff" font-family="system-ui, sans-serif" font-size="42" font-weight="800" filter="url(#b051-shadow)">
+    AI Systems Expo 2026
+  </text>
+  <text x="80" y="185" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="19" font-weight="400">
+    Next-Gen Autonomous Intelligence, Large Models &amp; Robotics
+  </text>
+
+  <!-- Metadata -->
+  <g transform="translate(80, 230)">
+    <text x="0" y="16" fill="#64748b" font-family="system-ui, sans-serif" font-size="15" font-weight="500">
+      📅 NOV 12-14, 2026   📍 MOSCONE CENTER, SAN FRANCISCO
+    </text>
+  </g>
+
+  <!-- CTA & Pricing -->
+  <g transform="translate(80, 285)">
+    <rect width="190" height="46" rx="8" fill="url(#b051-accent)" />
+    <text x="95" y="29" fill="#090d16" font-family="system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="0.5" text-anchor="middle">
+      BOOK TICKETS
+    </text>
+  </g>
+  <g transform="translate(285, 285)">
+    <rect width="130" height="46" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+    <text x="65" y="18" fill="#64748b" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">PASSES FROM</text>
+    <text x="65" y="36" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">$499</text>
+  </g>
+
+  <!-- TicketFlow Branding -->
+  <g transform="translate(1080, 345)" opacity="0.6">
+    <rect x="-65" y="0" width="130" height="24" rx="4" fill="#090d16" stroke="#1e293b" stroke-width="1" />
+    <text x="0" y="16" fill="#64748b" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">TICKETFLOW</text>
+  </g>
+</svg>

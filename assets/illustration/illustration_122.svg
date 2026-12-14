@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%" role="img" aria-label="Circus Big Top Tent with Red and White Striped Conical Roof">
+  <defs>
+    <linearGradient id="bg_122" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a051b"/>
+      <stop offset="55%" stop-color="#190a36"/>
+      <stop offset="100%" stop-color="#021b1a"/>
+    </linearGradient>
+    <radialGradient id="tent_glow_122" cx="50%" cy="54%" r="48%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#f43f5e" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0a051b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow_122" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" rx="28" fill="url(#bg_122)"/>
+  <rect width="800" height="800" rx="28" fill="url(#tent_glow_122)"/>
+  <rect x="4" y="4" width="792" height="792" rx="25" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Night Carnival Spotlights -->
+  <polygon points="150,760 280,60 350,60" fill="#06b6d4" opacity="0.07"/>
+  <polygon points="650,760 450,60 520,60" fill="#fbbf24" opacity="0.07"/>
+
+  <!-- Festival Lawn Ground -->
+  <polygon points="0,635 800,635 800,800 0,800" fill="#021b1a"/>
+  <ellipse cx="400" cy="675" rx="310" ry="34" fill="#020617" opacity="0.85"/>
+
+  <!-- Bunting Pennant Flags Stringing Across Sky -->
+  <path d="M 30 165 Q 200 225 400 115 Q 600 225 770 165" fill="none" stroke="#fbbf24" stroke-width="2"/>
+  <g>
+    <polygon points="75,174 98,179 84,202" fill="#f43f5e"/>
+    <polygon points="130,185 154,187 140,211" fill="#06b6d4"/>
+    <polygon points="188,188 212,185 198,210" fill="#fbbf24"/>
+    <polygon points="588,185 612,188 598,211" fill="#14b8a6"/>
+    <polygon points="646,187 670,185 656,210" fill="#f43f5e"/>
+    <polygon points="702,179 725,174 714,202" fill="#fbbf24"/>
+  </g>
+
+  <!-- Side Tent Wing Poles & Guy Ropes -->
+  <line x1="125" y1="395" x2="72" y2="665" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="675" y1="395" x2="728" y2="665" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <!-- Big Top Striped Side Walls -->
+  <g>
+    <polygon points="125,400 675,400 695,665 105,665" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+    <polygon points="125,400 185,400 175,665 105,665" fill="#e11d48"/>
+    <polygon points="245,400 305,400 305,665 240,665" fill="#e11d48"/>
+    <polygon points="495,400 555,400 560,665 495,665" fill="#e11d48"/>
+    <polygon points="615,400 675,400 695,665 625,665" fill="#e11d48"/>
+  </g>
+
+  <!-- Central Parted Entrance Curtain & Warm Interior Glow -->
+  <g>
+    <path d="M 335 425 L 465 425 L 485 665 L 315 665 Z" fill="#190a36"/>
+    <ellipse cx="400" cy="560" rx="58" ry="85" fill="#fbbf24" opacity="0.35" filter="url(#glow_122)"/>
+    <!-- Parted Red Curtains -->
+    <path d="M 335 425 Q 375 510 315 665 L 352 665 Q 390 520 382 425 Z" fill="#9f1239" stroke="#fbbf24" stroke-width="1.5"/>
+    <path d="M 465 425 Q 425 510 485 665 L 448 665 Q 410 520 418 425 Z" fill="#9f1239" stroke="#fbbf24" stroke-width="1.5"/>
+  </g>
+
+  <!-- Conical Red & White Striped Big Top Roof -->
+  <g>
+    <!-- Base White Roof Triangle -->
+    <polygon points="400,155 102,400 698,400" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+    <!-- Red Alternating Roof Stripes -->
+    <polygon points="400,155 102,400 178,400" fill="#e11d48"/>
+    <polygon points="400,155 252,400 326,400" fill="#e11d48"/>
+    <polygon points="400,155 474,400 548,400" fill="#e11d48"/>
+    <polygon points="400,155 622,400 698,400" fill="#e11d48"/>
+    <!-- Center Red Stripe -->
+    <polygon points="400,155 375,400 425,400" fill="#be123c"/>
+  </g>
+
+  <!-- Scalloped Valance Trim Along Eave -->
+  <g fill="#fbbf24" stroke="#0f172a" stroke-width="1.5">
+    <path d="M 102 400 Q 127 428 152 400 Q 177 428 202 400 Q 227 428 252 400 Q 277 428 302 400 Q 327 428 352 400 Q 377 428 402 400 Q 427 428 452 400 Q 477 428 502 400 Q 527 428 552 400 Q 577 428 602 400 Q 627 428 652 400 Q 677 428 698 400 Z"/>
+  </g>
+
+  <!-- Roof Peak Flagpole & Pennant -->
+  <line x1="400" y1="80" x2="400" y2="160" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+  <polygon points="403,82 485,104 403,126" fill="#06b6d4" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="400" cy="80" r="8" fill="#fbbf24" filter="url(#glow_122)"/>
+
+  <!-- Entrance Marquee Sign -->
+  <g transform="translate(400, 412)">
+    <rect x="-92" y="-18" width="184" height="34" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5"/>
+    <text x="0" y="5" font-family="system-ui, sans-serif" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="3">BIG TOP CIRCUS</text>
+  </g>
+</svg>

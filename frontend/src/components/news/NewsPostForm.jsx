@@ -14,6 +14,7 @@ import {
 import { ImageUploader } from '../ImageUploader';
 import { EventBlocksSection } from '../events/form/EventBlocksSection';
 import { PdfPreviewModal } from '../common/RichBlocksRenderer';
+import { Modal } from '../Modal';
 import { NewsArticleView } from './NewsArticleView';
 import { Icon } from '../ui/Icon';
 
@@ -57,15 +58,6 @@ export const NewsPostForm = ({
   const [previewPdfDoc, setPreviewPdfDoc] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState(null);
-
-  useEffect(() => {
-    if (!showFullPreview) return undefined;
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') setShowFullPreview(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [showFullPreview]);
 
   useEffect(() => {
     setFormData({
@@ -242,12 +234,7 @@ export const NewsPostForm = ({
       {!isEditing && (
         <div className="news-template-picker mb-lg">
           <div className="news-template-picker-head">
-            <div>
-              <span className="news-template-eyebrow">Mẫu bài viết nhanh theo chuyên mục</span>
-              <p className="news-template-sub">
-                Chọn 1 trong 5 mẫu tương ứng từng chuyên mục để điền sẵn bố cục, hoặc tự soạn từ đầu.
-              </p>
-            </div>
+            <span className="news-template-eyebrow">Mẫu bài viết nhanh</span>
             <button
               type="button"
               className="btn btn-ghost btn-xs flex-shrink-0"
@@ -277,7 +264,6 @@ export const NewsPostForm = ({
                         <span className="news-template-label">{tpl.label}</span>
                         <span className="news-template-cat-tag">{tplCat.label}</span>
                       </div>
-                      <span className="news-template-desc">{tpl.desc}</span>
                     </div>
                   </button>
                 );
@@ -296,7 +282,6 @@ export const NewsPostForm = ({
                     <span className="news-template-label">Tự soạn từ đầu</span>
                     <span className="news-template-cat-tag">Trống</span>
                   </div>
-                  <span className="news-template-desc">Xóa nội dung mẫu để tự viết theo cấu trúc riêng của bạn</span>
                 </div>
               </button>
             </div>
@@ -340,9 +325,6 @@ export const NewsPostForm = ({
                     ))}
                   </select>
                 )}
-                <span className="text-xs text-muted mt-1 block">
-                  Khi gắn sự kiện, bài viết sẽ tự động hiển thị trên trang sự kiện và mục Vé của tôi.
-                </span>
               </div>
 
               <div className="form-group">
@@ -428,9 +410,6 @@ export const NewsPostForm = ({
                 <h2 className="card-title text-lg font-bold m-0">
                   2. Ảnh bìa bài viết
                 </h2>
-                <p className="text-xs text-muted m-0 mt-0.5">
-                  Nếu bỏ trống, hệ thống sẽ tự động dùng ảnh bìa của sự kiện liên kết.
-                </p>
               </div>
               <button
                 type="button"
@@ -517,7 +496,7 @@ export const NewsPostForm = ({
                   {formData.title.trim() || 'Tiêu đề bài viết sẽ hiển thị ở đây...'}
                 </h3>
                 <p className="news-editorial-summary">
-                  {formData.summary.trim() || formData.content.trim() || 'Đoạn tóm tắt ngắn giúp người đọc nắm nhanh nội dung chính trước khi bấm vào bài viết.'}
+                  {formData.summary.trim() || formData.content.trim()}
                 </p>
 
                 {selectedEvent && (
@@ -531,21 +510,12 @@ export const NewsPostForm = ({
 
             <button
               type="button"
-              className="btn btn-outline btn-sm btn-block mt-3 inline-flex items-center justify-center gap-1.5 font-semibold"
+              className="btn btn-secondary btn-sm btn-block mt-3 inline-flex items-center justify-center gap-1.5 font-semibold"
               onClick={() => setShowFullPreview(true)}
             >
               <Icon name="eye" size="xs" ariaHidden />
               <span>Xem trước toàn bài viết</span>
             </button>
-
-            <div className="news-editor-tips">
-              <div className="news-editor-tips-title">Mẹo viết tin hiệu quả</div>
-              <ul>
-                <li>Tiêu đề nên nêu rõ sự kiện hoặc thông tin mới (giờ mở cổng, line-up, ưu đãi).</li>
-                <li>Gắn đúng sự kiện để bài tự xuất hiện ở trang đặt vé &amp; mục Vé của tôi.</li>
-                <li>Tránh chép y nguyên đoạn tóm tắt xuống phần mở đầu.</li>
-              </ul>
-            </div>
           </div>
         </aside>
       </div>
@@ -554,7 +524,7 @@ export const NewsPostForm = ({
       <div className="flex justify-between items-center flex-wrap gap-sm mt-xl pt-md border-t">
         <button
           type="button"
-          className="btn btn-outline inline-flex items-center gap-1.5 font-semibold"
+          className="btn btn-secondary inline-flex items-center gap-1.5 font-semibold"
           onClick={() => setShowFullPreview(true)}
           disabled={submitting}
         >
@@ -589,62 +559,37 @@ export const NewsPostForm = ({
       </div>
 
       {/* Centered Full-Article Reader Preview Modal */}
-      {showFullPreview && (
-        <div
-          className="news-article-preview-backdrop"
-          onClick={() => setShowFullPreview(false)}
-        >
-          <div
-            className="news-article-preview-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="news-full-preview-heading"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="news-article-preview-topbar">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="badge badge-primary">Chế độ xem trước</span>
-                <span id="news-full-preview-heading" className="text-sm font-semibold text-main">
-                  Nội dung hiển thị thực tế với người đọc trên TicketFlow
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  onClick={() => setShowFullPreview(false)}
-                >
-                  Quay lại chỉnh sửa
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-primary btn-sm font-semibold"
-                  onClick={submitPostData}
-                  disabled={submitting}
-                >
-                  {submitting ? 'Đang lưu...' : isEditing ? 'Lưu thay đổi' : 'Đăng bài ngay'}
-                </button>
-                <button
-                  type="button"
-                  className="btn-modal-close"
-                  onClick={() => setShowFullPreview(false)}
-                  aria-label="Đóng xem trước"
-                >
-                  <Icon name="close" size="sm" ariaHidden />
-                </button>
-              </div>
-            </div>
-
-            <div className="news-article-preview-scroll">
-              <NewsArticleView
-                post={previewPost}
-                isPreview
-                onPreviewPdf={setPreviewPdfDoc}
-              />
-            </div>
+      <Modal
+        isOpen={showFullPreview}
+        onClose={() => setShowFullPreview(false)}
+        title="Chế độ xem trước bài viết"
+        size="xl"
+        footer={(
+          <div className="flex items-center justify-end gap-2 w-full">
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => setShowFullPreview(false)}
+            >
+              Quay lại chỉnh sửa
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary btn-sm font-semibold"
+              onClick={submitPostData}
+              disabled={submitting}
+            >
+              {submitting ? 'Đang lưu...' : isEditing ? 'Lưu thay đổi' : 'Đăng bài ngay'}
+            </button>
           </div>
-        </div>
-      )}
+        )}
+      >
+        <NewsArticleView
+          post={previewPost}
+          isPreview
+          onPreviewPdf={setPreviewPdfDoc}
+        />
+      </Modal>
 
       <PdfPreviewModal doc={previewPdfDoc} onClose={() => setPreviewPdfDoc(null)} defaultTitle="Tài liệu bài viết" />
     </form>
