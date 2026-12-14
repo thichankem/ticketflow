@@ -8856,6 +8856,43 @@ button:hover:not(:disabled) .tf-vector-icon {
   border-color: rgba(45, 212, 191, 0.45);
 }
 
+.star-card.star-card-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 380px;
+}
+
+@keyframes starSkeletonShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.star-skeleton-card {
+  pointer-events: none;
+}
+
+.star-skeleton-block,
+.star-skeleton-pill,
+.star-skeleton-line,
+.star-skeleton-avatar {
+  background: linear-gradient(90deg, rgba(148, 163, 184, 0.14) 25%, rgba(148, 163, 184, 0.28) 50%, rgba(148, 163, 184, 0.14) 75%);
+  background-size: 200% 100%;
+  animation: starSkeletonShimmer 1.4s ease-in-out infinite;
+}
+
+.star-skeleton-avatar {
+  border-radius: 50%;
+}
+
+.star-skeleton-pill {
+  height: 20px;
+  border-radius: 999px;
+}
+
+.star-skeleton-line {
+  height: 14px;
+  border-radius: 8px;
+}
+
 /* Cover */
 .star-card-cover {
   position: relative;

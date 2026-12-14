@@ -68,9 +68,12 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     if (!token || !user) return;
     const sendHeartbeat = () => api.auth.heartbeat().catch(() => {});
-    sendHeartbeat();
+    const initialTimer = setTimeout(sendHeartbeat, 1500);
     const interval = setInterval(sendHeartbeat, 60000);
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(interval);
+    };
   }, [token, user]);
 
   const applyAuthSession = (res) => {

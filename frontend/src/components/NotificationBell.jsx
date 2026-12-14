@@ -25,12 +25,12 @@ export const NotificationBell = ({ className = '' }) => {
   const [error, setError] = useState(null);
   const dropdownRef = useRef(null);
 
-  // Fetch notifications
+  // Fetch notifications (deprioritized so primary view content renders first)
   const loadNotifications = async () => {
     if (!isAuthenticated) return;
     try {
       setError(null);
-      const res = await api.notifications.list();
+      const res = await api.notifications.list({ priority: 'low' });
       const list = Array.isArray(res) ? res : res?.notifications || [];
       const sorted = [...list].sort(
         (a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0)
@@ -46,12 +46,13 @@ export const NotificationBell = ({ className = '' }) => {
       setNotifications([]);
       return;
     }
-    loadNotifications();
+    const startTimer = setTimeout(loadNotifications, 250);
     const interval = setInterval(loadNotifications, 30000);
     const unsub = subscribeUserNotifications(user?.id, 'bell-notifications', (item) => {
       setNotifications((prev) => [item, ...prev]);
     });
     return () => {
+      clearTimeout(startTimer);
       clearInterval(interval);
       unsub();
     };

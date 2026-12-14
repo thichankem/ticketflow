@@ -72,6 +72,7 @@ const apiFetch = async (endpoint, options = {}) => {
     timeoutMs = 15000,
     signal = null,
     skipAuthRedirect = false,
+    priority = undefined,
   } = options;
 
   const controller = new AbortController();
@@ -92,6 +93,7 @@ const apiFetch = async (endpoint, options = {}) => {
       headers: requestHeaders,
       credentials: 'include',
       signal: controller.signal,
+      ...(priority ? { priority } : {}),
       ...(body ? { body: isFormData ? body : JSON.stringify(body) } : {}),
     });
 
@@ -220,7 +222,7 @@ export const api = {
   },
 
   notifications: {
-    list: () => apiFetch('/events/notifications'),
+    list: (options = {}) => apiFetch('/events/notifications', options),
     markRead: (id) => apiFetch(`/events/notifications/${id}/read`, { method: 'PUT' }),
     markAllRead: () => apiFetch('/events/notifications/read-all', { method: 'PUT' }),
     delete: (id) => apiFetch(`/events/notifications/${id}`, { method: 'DELETE' }),

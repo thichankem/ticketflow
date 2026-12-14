@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
 import { api } from '../services/api';
+import { invalidateSwrPrefix } from '../utils/swrCache';
 import { isValidVnPhone } from '../utils/display';
 import { validateImageFile } from '../utils/imageOptimizer';
 import { RolePortalLayout } from '../components/common/RolePortalLayout';
@@ -160,6 +161,7 @@ export const ProfilePage = () => {
             email: email.trim(),
           });
           if (updatedStarRes?.star) setOrganizerStar(updatedStarRes.star);
+          invalidateSwrPrefix('stars:');
         } catch (starErr) {
           console.warn('Stars update sync:', starErr);
         }

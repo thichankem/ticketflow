@@ -9,6 +9,13 @@ import { Icon } from '../components/ui/Icon';
 import { eventProvinceLabel } from '../utils/location';
 import { VectorSpinner } from '../components/ui/VectorAnimation';
 import { SliderSection } from '../components/SliderSection';
+import {
+  buildStarDetailCacheKey,
+  buildStarRelatedCacheKey,
+  fetchWithSWR,
+  getSwrEntry,
+  invalidateSwrPrefix,
+} from '../utils/swrCache';
 
 export const StarDetailPage = () => {
   const { id } = useParams();
@@ -16,9 +23,17 @@ export const StarDetailPage = () => {
   const { t } = useLanguage();
   const toast = useToast();
 
-  const [star, setStar] = useState(null);
-  const [relatedStars, setRelatedStars] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const detailCacheKey = buildStarDetailCacheKey(id);
+  const relatedCacheKey = buildStarRelatedCacheKey(id, 6);
+  const initialDetail = getSwrEntry(detailCacheKey, 300000);
+  const initialStarData = initialDetail?.data?.star || initialDetail?.data || null;
+  const initialRelated = getSwrEntry(relatedCacheKey, 300000);
+
+  const [star, setStar] = useState(initialStarData);
+  const [relatedStars, setRelatedStars] = useState(() =>
+    Array.isArray(initialRelated?.data?.stars) ? initialRelated.data.stars : []
+  );
+  const [loading, setLoading] = useState(!initialStarData);
   const [error, setError] = useState(null);
 
   // Sub-filter for events: 'ALL' | 'UPCOMING' | 'PAST'
@@ -26,40 +41,52 @@ export const StarDetailPage = () => {
 
   // Follow state
   const [isFollowed, setIsFollowed] = useState(false);
-  const [followersCount, setFollowersCount] = useState(0);
+  const [followersCount, setFollowersCount] = useState(initialStarData?.followers_count || 0);
 
   useEffect(() => {
     let isMounted = true;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+
+    const cachedDetail = getSwrEntry(detailCacheKey, 300000);
+    const cachedStar = cachedDetail?.data?.star || cachedDetail?.data || null;
+    const cachedRel = getSwrEntry(relatedCacheKey, 300000);
+
+    if (cachedStar) {
+      setStar(cachedStar);
+      setFollowersCount(cachedStar.followers_count || 0);
+      setRelatedStars(Array.isArray(cachedRel?.data?.stars) ? cachedRel.data.stars : []);
+      setLoading(false);
+    } else {
+      setStar(null);
+      setLoading(true);
+      setRelatedStars([]);
+    }
+    setError(null);
 
     const fetchStar = async () => {
       try {
-        setLoading(true);
-        setError(null);
-        setRelatedStars([]);
-        const res = await api.stars.getById(id);
-        if (isMounted) {
-          const s = res.star || res;
-          setStar(s);
-          setFollowersCount(s.followers_count || 0);
+        const encodedId = encodeURIComponent(String(id || '').trim());
+        const [detailRes, relRes] = await Promise.all([
+          fetchWithSWR(detailCacheKey, () => api.get(`/stars/${encodedId}`), { ttlMs: 30000 }),
+          fetchWithSWR(relatedCacheKey, () => api.get(`/stars/${encodedId}/related?limit=6`), { ttlMs: 60000 })
+            .catch(() => null),
+        ]);
 
-          try {
-            const saved = JSON.parse(localStorage.getItem('tf_followed_stars') || '[]');
-            setIsFollowed(saved.includes(s.id));
-          } catch {}
+        if (!isMounted) return;
+        const s = detailRes?.star || detailRes;
+        setStar(s);
+        setFollowersCount(s.followers_count || 0);
 
-          api.stars.getRelated(s.slug || s.id, { limit: 6 })
-            .then((relRes) => {
-              if (isMounted && Array.isArray(relRes?.stars)) {
-                setRelatedStars(relRes.stars);
-              }
-            })
-            .catch(() => {
-              if (isMounted) setRelatedStars([]);
-            });
+        try {
+          const saved = JSON.parse(localStorage.getItem('tf_followed_stars') || '[]');
+          setIsFollowed(saved.includes(s.id));
+        } catch {}
+
+        if (Array.isArray(relRes?.stars)) {
+          setRelatedStars(relRes.stars);
         }
       } catch (err) {
-        if (isMounted) setError(err.message || 'Không thể tải thông tin hồ sơ.');
+        if (isMounted && !cachedStar) setError(err.message || 'Không thể tải thông tin hồ sơ.');
       } finally {
         if (isMounted) setLoading(false);
       }
@@ -69,7 +96,7 @@ export const StarDetailPage = () => {
     return () => {
       isMounted = false;
     };
-  }, [id]);
+  }, [id, detailCacheKey, relatedCacheKey]);
 
   // Determine role type: Artist vs Organizer
   const isOrganizer = useMemo(() => {
@@ -101,6 +128,7 @@ export const StarDetailPage = () => {
 
     try {
       await api.stars.toggleFollow(star.id);
+      invalidateSwrPrefix('stars:');
       const entityLabel = isOrganizer ? 'Ban tổ chức' : 'Nghệ sĩ';
       if (nextState) {
         toast.success(`Đã theo dõi ${entityLabel.toLowerCase()} ${star.name}!`, entityLabel);
