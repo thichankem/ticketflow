@@ -428,7 +428,7 @@ class AiService {
 
   _selectRelevantEvents(message, ctx, limit = 28) {
     const qNorm = normalizeVn(message);
-    const matchedProv = locationService.matchProvince(message) || (ctx.userProvince ? locationService.matchProvince(ctx.userProvince) : null);
+    const matchedProv = locationService.findProvince(message) || (ctx.userProvince ? locationService.findProvince(ctx.userProvince) : null);
     const maxPrice = extractMaxPriceVnd(message);
     const reqCategory = inferRequestedCategory(qNorm);
     const wantsToday = /\bhom nay\b/.test(qNorm);
@@ -445,7 +445,7 @@ class AiService {
       let score = 0;
       if (ctx.currentEventDetail && ev.id === ctx.currentEventDetail.id) score += 100;
       if (matchedProv) {
-        const evProv = locationService.matchProvince(ev.province_code || ev.province);
+        const evProv = locationService.findProvince(ev.province_code || ev.province);
         if (evProv && evProv.code === matchedProv.code) score += 30;
       }
       if (reqCategory && String(ev.category || '').toUpperCase() === reqCategory) score += 25;
@@ -631,7 +631,7 @@ class AiService {
     }
 
     const picks = this._selectRelevantEvents(message, { catalogSummaries, currentEventDetail, userProvince }, 3);
-    const matchedProv = locationService.matchProvince(message) || (userProvince ? locationService.matchProvince(userProvince) : null);
+    const matchedProv = locationService.findProvince(message) || (userProvince ? locationService.findProvince(userProvince) : null);
 
     const intro = `Mình tìm thấy ${picks.length} sự kiện phù hợp${matchedProv ? ` tại **${matchedProv.name}**` : ''}:`;
     const bullets = picks.map(
