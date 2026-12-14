@@ -24,7 +24,17 @@ export const orderReservationRateLimiter = rateLimit({
   message: { error: 'Too Many Requests: Rate limit exceeded on reservations' },
 });
 
+export const aiChatRateLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: isTest ? 1000 : 30,
+  skip: () => isTest,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Bạn đang gửi quá nhiều câu hỏi liên tiếp, vui lòng thử lại sau ít giây.' },
+});
+
 export default {
   authRateLimiter,
   orderReservationRateLimiter,
+  aiChatRateLimiter,
 };

@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { PortalLayout } from './common/PortalLayout';
+import { AiConciergeWidget } from './common/AiConciergeWidget';
 import { Icon } from './ui/Icon';
 
 export const AttendeeLayout = ({ children, forceGuest = false }) => {
@@ -138,6 +139,7 @@ export const AttendeeLayout = ({ children, forceGuest = false }) => {
       reportTargetTitle="Báo cáo sự cố hệ thống & giao dịch sàn"
     >
       {children}
+      {!forceGuest && <AiConciergeWidget />}
     </PortalLayout>
   );
 };

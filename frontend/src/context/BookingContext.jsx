@@ -176,19 +176,10 @@ export const BookingProvider = ({ children }) => {
     return res;
   };
 
-  const reserveTickets = async (eventId, eventMeta = null) => {
-    if (selectedTickets.length === 0) {
-      throw new Error('Please select at least one ticket');
-    }
-
-    const items = selectedTickets.map(item => ({
-      ticket_tier_id: item.tier.id,
-      quantity: item.quantity,
-    }));
-
+  const _executeReservation = async ({ eventId, itemsToReserve, ticketSelection, nextPromo = '', nextDiscount = 0, eventMeta = null }) => {
     const res = await api.post(`/public/events/${eventId}/order`, {
-      items,
-      promo_code: promoCode || undefined,
+      items: itemsToReserve,
+      promo_code: nextPromo || undefined,
     });
 
     const token = res.session_token || res.guest_session_token || res.order?.session_token || res.order?.guest_session_token;
@@ -213,9 +204,56 @@ export const BookingProvider = ({ children }) => {
     };
 
     setSelectedEventId(Number(eventId));
+    setSelectedTickets(ticketSelection);
+    setPromoCode(nextPromo || '');
+    setDiscountAmount(Number(res.order?.discount_amount ?? nextDiscount ?? 0));
     setActiveOrder(orderData);
     setExpiresAt(res.expires_at);
     return { ...res, order: orderData, session_token: token };
+  };
+
+  const reserveTickets = async (eventId, eventMeta = null) => {
+    if (selectedTickets.length === 0) {
+      throw new Error('Please select at least one ticket');
+    }
+
+    const items = selectedTickets.map((item) => ({
+      ticket_tier_id: item.tier.id,
+      quantity: item.quantity,
+    }));
+
+    return _executeReservation({
+      eventId,
+      itemsToReserve: items,
+      ticketSelection: selectedTickets,
+      nextPromo: promoCode,
+      nextDiscount: discountAmount,
+      eventMeta,
+    });
+  };
+
+  const reserveDirectSelection = async ({ eventId, tierId, tierName, unitPrice, quantity, promoCode: nextPromo = '', discountAmount: nextDiscount = 0, eventMeta = null }) => {
+    const qty = Math.max(1, Number(quantity || 1));
+    const ticketSelection = [
+      {
+        tier: {
+          id: Number(tierId),
+          name: tierName,
+          title: tierName,
+          price: Number(unitPrice || 0),
+          event_id: Number(eventId),
+        },
+        quantity: qty,
+      },
+    ];
+    return _executeReservation({
+      eventId,
+      itemsToReserve: [{ ticket_tier_id: Number(tierId), quantity: qty }],
+      ticketSelection,
+      nextPromo: nextPromo || '',
+      nextDiscount,
+      eventMeta,
+    });
   };
 
   const finalizeCheckout = async (orderId, buyer, attendees, paymentMethod = 'VNPAY') => {
@@ -291,6 +329,7 @@ export const BookingProvider = ({ children }) => {
         expiresAt,
         remainingSeconds,
         reserveTickets,
+        reserveDirectSelection,
         finalizeCheckout,
         cancelActiveOrder,
         initiatePayment,
