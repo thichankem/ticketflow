@@ -103,34 +103,44 @@ export function usePaymentGatewayFlow({
       if (!orderId) return false;
       try {
         const token = getStoredGuestToken(orderId, completedResult?.session_token || guestToken);
-        const orderRes = await api.orders.getById(orderId, token);
-        const st = (orderRes?.status || orderRes?.order?.status || '').toUpperCase();
+        const statusRes = await api.orders.getPaymentStatus(orderId, token).catch(() => null);
+        let st = (statusRes?.status || '').toUpperCase();
+        let orderRes = null;
+
+        if (st === 'PAID' || st === 'COMPLETED' || st === 'CONFIRMED' || !statusRes) {
+          orderRes = await api.orders.getById(orderId, token);
+          st = (orderRes?.status || orderRes?.order?.status || st || '').toUpperCase();
+        }
+
         if (st === 'PAID' || st === 'COMPLETED' || st === 'CONFIRMED') {
           sessionStorage.removeItem(`tf_awaiting_payment_${orderId}`);
           setIsAwaitingGateway(false);
-          toast.success('Đã xác nhận thanh toán thành công từ cổng VNPay!', 'Thanh toán hoàn tất');
-          applyPaidResult(orderRes.order || orderRes, orderRes.attendees);
+          setGatewayModalOpen(false);
+          toast.success('Đã xác nhận thanh toán thành công! Vé điện tử đã sẵn sàng.', 'Thanh toán hoàn tất');
+          applyPaidResult(orderRes?.order || orderRes, orderRes?.attendees);
           return true;
         }
         if (st === 'CANCELLED' || st === 'EXPIRED') {
+          setIsAwaitingGateway(false);
+          setGatewayModalOpen(false);
           clearBooking?.();
           setPaymentCancelledInfo({
             orderId,
-            orderCode: orderRes?.orderShortId || `TF-ORD-${orderId}`,
-            eventId: orderRes?.event_id,
+            orderCode: orderRes?.orderShortId || completedResult?.order?.orderShortId || `TF-ORD-${orderId}`,
+            eventId: orderRes?.event_id || completedResult?.order?.event_id,
             message: 'Đơn hàng đã hết hạn hoặc bị hủy trên cổng thanh toán.',
           });
           return true;
         }
         if (showPendingNotice) {
-          toast.info('Đơn hàng vẫn đang chờ cổng VNPay xác nhận giao dịch.', 'Chưa ghi nhận thanh toán');
+          toast.info('Chưa ghi nhận giao dịch mới. Hệ thống vẫn đang tự động kiểm tra...', 'Chưa ghi nhận thanh toán');
         }
         return false;
       } catch {
         return false;
       }
     },
-    [completedResult?.session_token, guestToken, clearBooking, toast, applyPaidResult]
+    [completedResult?.session_token, completedResult?.order?.orderShortId, completedResult?.order?.event_id, guestToken, clearBooking, toast, applyPaidResult]
   );
 
   const handleOpenGateway = useCallback(async () => {
@@ -182,7 +192,7 @@ export function usePaymentGatewayFlow({
     const orderId = completedResult.order.id;
     let pollCount = 0;
     const interval = setInterval(async () => {
-      if (++pollCount > 40) {
+      if (++pollCount > 100) {
         clearInterval(interval);
         return;
       }

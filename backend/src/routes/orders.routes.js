@@ -28,6 +28,7 @@ router.post('/:id/refund', optionalAuthenticateToken, ordersController.refund);
 
 // Online Payment Gateway & Intent Endpoints
 router.post('/:id/payment', optionalAuthenticateToken, ordersController.processPayment);
+router.get('/:id/payment', optionalAuthenticateToken, ordersController.getPaymentStatus);
 router.post('/:id/simulate-payment', optionalAuthenticateToken, ordersController.simulatePayment);
 
 export default router;

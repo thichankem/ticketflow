@@ -118,7 +118,11 @@ export const PaymentGatewayModal = ({
 
           <div className="vietqr-split-card">
             <div className="vietqr-qr-box">
-              {transferQrUrl && !qrImgFailed ? (
+              {isPayOSLive && vietqr?.qrString ? (
+                <div className="vietqr-svg-fallback">
+                  <QrCodeSvg value={vietqr.qrString} size={184} />
+                </div>
+              ) : transferQrUrl && !qrImgFailed ? (
                 <img
                   src={transferQrUrl}
                   alt={`Mã VietQR đơn ${orderCode}`}
@@ -130,7 +134,11 @@ export const PaymentGatewayModal = ({
                   <QrCodeSvg value={fallbackQrValue} size={184} />
                 </div>
               )}
-              <span className="vietqr-qr-caption">Quét mã VietQR</span>
+              <span className="vietqr-qr-caption">
+                {isPayOSLive
+                  ? 'Hệ thống tự động kiểm tra mỗi 3 giây và chuyển màn hình vé ngay khi nhận được tiền.'
+                  : 'Quét mã VietQR bằng app Ngân hàng hoặc MoMo/ZaloPay'}
+              </span>
             </div>
 
             <div className="vietqr-fields-list">

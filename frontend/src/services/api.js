@@ -262,6 +262,7 @@ export const api = {
     refund: (id, data, token = null) => orderReq(`/orders/${id}/refund`, { method: 'POST', body: data, token }),
     cancel: (id, data = {}, token = null) => orderReq(`/orders/${id}/cancel`, { method: 'POST', body: data, token }),
     processPayment: (id, data, token = null) => orderReq(`/orders/${id}/payment`, { method: 'POST', body: data, token }),
+    getPaymentStatus: (id, token = null) => orderReq(`/orders/${id}/payment`, { token, appendQuery: true }),
     simulatePayment: (id, token = null, data = {}) => orderReq(`/orders/${id}/simulate-payment`, { method: 'POST', body: data, token }),
     vnpayCallback: (queryString) => {
       const qs = queryString ? (queryString.startsWith('?') ? queryString : `?${queryString}`) : '';
@@ -302,5 +303,11 @@ export const api = {
     uploadAvatar: (payload) => uploadMediaPayload('/auth/upload-avatar', payload),
     updateProfile: (data) => apiFetch('/auth/profile', { method: 'PUT', body: data }),
     changePassword: (data) => apiFetch('/auth/password', { method: 'PUT', body: data }),
+  },
+
+  // AI Event Concierge APIs
+  ai: {
+    status: () => apiFetch('/ai/status', { skipAuthRedirect: true }),
+    chat: (payload) => apiFetch('/ai/chat', { method: 'POST', body: payload, skipAuthRedirect: true, timeoutMs: 45000 }),
   },
 };

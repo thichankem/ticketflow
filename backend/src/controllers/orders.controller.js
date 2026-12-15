@@ -12,6 +12,8 @@ function extractSessionToken(req) {
     req.body?.session_token ||
     req.body?.guest_session_token ||
     req.query?.token ||
+    req.query?.order_token ||
+    req.query?.session_token ||
     null
   );
 }
@@ -112,6 +114,27 @@ export default {
       ipAddr: req.ip || req.connection?.remoteAddress || '127.0.0.1',
     });
     return res.status(200).json(result);
+  }),
+
+  getPaymentStatus: asyncHandler(async (req, res) => {
+    const sessionToken = extractSessionToken(req);
+    let order = await ordersService.getOrderById(req.params.id, req.user, sessionToken);
+    if (!order) return res.status(404).json({ error: 'Order not found' });
+
+    if (String(order.status || '').toUpperCase() === 'PENDING_PAYMENT') {
+      const syncResult = await paymentService.syncPayOSOrderStatus(order, ordersService).catch(() => null);
+      if (syncResult?.order || syncResult?.success) {
+        order = (await ordersService.getOrderById(req.params.id, req.user, sessionToken).catch(() => null)) || syncResult.order || order;
+      }
+    }
+
+    return res.status(200).json({
+      id: order.id,
+      status: order.status,
+      payment_status: order.payment_status,
+      payment_gateway: order.payment_gateway,
+      total: order.total_gross || order.total,
+    });
   }),
 
   simulatePayment: asyncHandler(async (req, res) => {
