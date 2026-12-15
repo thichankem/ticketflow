@@ -527,8 +527,26 @@ export const MyTicketsPage = () => {
         onConfirmSuccess={(bankCode) => handleConfirmSimulatedResume('SUCCESS', bankCode)}
         onConfirmFailure={(bankCode) => handleConfirmSimulatedResume('FAILED', bankCode)}
         onCheckStatus={async () => {
-          setSimPaymentTarget(null);
-          await loadOrders();
+          const targetId = simPaymentTarget?.order?.id;
+          const token = simPaymentTarget?.token;
+          if (!targetId) {
+            setSimPaymentTarget(null);
+            await loadOrders();
+            return;
+          }
+          const statusRes = await api.orders.getPaymentStatus(targetId, token).catch(() => null);
+          const st = String(statusRes?.status || '').toUpperCase();
+          if (st === 'PAID' || st === 'COMPLETED' || st === 'CONFIRMED') {
+            setSimPaymentTarget(null);
+            toast.success('Đã xác nhận thanh toán thành công! Vé điện tử đã sẵn sàng.', 'Thanh toán hoàn tất');
+            await loadOrders();
+          } else if (st === 'CANCELLED' || st === 'EXPIRED') {
+            setSimPaymentTarget(null);
+            toast.info('Đơn hàng đã hết hạn hoặc bị hủy trên cổng thanh toán.', 'Đã hủy giao dịch');
+            await loadOrders();
+          } else {
+            toast.info('Chưa ghi nhận giao dịch mới. Vui lòng hoàn tất chuyển khoản rồi kiểm tra lại.', 'Chưa ghi nhận thanh toán');
+          }
         }}
       />
     </div>

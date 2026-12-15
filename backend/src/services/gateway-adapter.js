@@ -63,7 +63,9 @@ export class PaymentGatewayService {
     const bank = this.getPlatformBankConfig();
     const numericAmount = Math.max(0, Math.round(Number(amount || 0)));
     const compactCode = String(orderCode || `TF${orderId}`).replace(/[^A-Z0-9]/gi, '').toUpperCase();
-    const addInfo = compactCode.startsWith('TF') ? compactCode : `TF${orderId}${compactCode.slice(-6)}`;
+    const hasExactOrderPrefix = new RegExp(`^TF${orderId}(?:[^0-9]|$)`).test(compactCode);
+    const suffix = compactCode.replace(/^TF\d*/i, '').slice(-6);
+    const addInfo = hasExactOrderPrefix ? compactCode : `TF${orderId}${suffix ? `S${suffix}` : ''}`;
     const qrImageUrl = `https://img.vietqr.io/image/${encodeURIComponent(bank.bankBin)}-${encodeURIComponent(bank.accountNo)}-compact2.png?amount=${numericAmount}&addInfo=${encodeURIComponent(addInfo)}&accountName=${encodeURIComponent(bank.accountName)}`;
 
     return {

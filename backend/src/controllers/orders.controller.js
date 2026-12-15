@@ -170,8 +170,10 @@ export default {
     }
     const { data } = req.body;
     const descriptionCode = String(data.description || '').trim();
-    const orderMatch = descriptionCode.match(/TF(\d+)/i);
-    const resolvedOrderId = orderMatch ? Number(orderMatch[1]) : null;
+    const resolvedOrderId = await paymentService.resolveOrderIdFromPayOSWebhook({
+      orderCode: data.orderCode,
+      description: descriptionCode,
+    });
     const status = String(data.code || '') === '00' ? 'SUCCESS' : 'FAILED';
     const txnNo = data.reference || `PAYOS-${data.orderCode}`;
     const amountPaid = Number(data.amount || 0);

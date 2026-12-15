@@ -148,7 +148,7 @@ export const BookingProvider = ({ children }) => {
     return res;
   };
 
-  const _executeReservation = async ({ eventId, itemsToReserve, ticketSelection, nextPromo = '', nextDiscount = 0, eventMeta = null }) => {
+  const _executeReservation = async ({ eventId, itemsToReserve, ticketSelection, nextPromo = '', nextDiscount = 0, resetAppliedPromo = false, eventMeta = null }) => {
     const res = await api.orders.reserve(eventId, {
       items: itemsToReserve,
       promo_code: nextPromo || undefined,
@@ -163,6 +163,7 @@ export const BookingProvider = ({ children }) => {
       } catch {}
     }
 
+    const authoritativeDiscount = Number(res.discount ?? res.order?.discount_amount ?? nextDiscount ?? 0);
     const orderData = {
       ...(res.order || {}),
       id: res.orderId,
@@ -170,6 +171,9 @@ export const BookingProvider = ({ children }) => {
       event_title: res.order?.event_title || eventMeta?.title || 'Sự kiện Ticketflow',
       event_location: res.order?.event_location || eventMeta?.location || '',
       event_date: res.order?.event_date || res.order?.starts_at || eventMeta?.starts_at || null,
+      subtotal: res.subtotal ?? res.order?.subtotal,
+      discount: authoritativeDiscount,
+      total: res.total ?? res.order?.total,
       orderShortId: res.orderShortId,
       session_token: token,
       guest_session_token: token,
@@ -178,7 +182,10 @@ export const BookingProvider = ({ children }) => {
     setSelectedEventId(Number(eventId));
     setSelectedTickets(ticketSelection);
     setPromoCode(nextPromo || '');
-    setDiscountAmount(Number(res.order?.discount_amount ?? nextDiscount ?? 0));
+    if (resetAppliedPromo || !nextPromo) {
+      setAppliedPromo(null);
+    }
+    setDiscountAmount(authoritativeDiscount);
     setActiveOrder(orderData);
     setExpiresAt(res.expires_at);
     return { ...res, order: orderData, session_token: token };
@@ -224,6 +231,7 @@ export const BookingProvider = ({ children }) => {
       ticketSelection,
       nextPromo: nextPromo || '',
       nextDiscount,
+      resetAppliedPromo: true,
       eventMeta,
     });
   };

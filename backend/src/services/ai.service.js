@@ -1,7 +1,7 @@
 import { GoogleGenAI } from '@google/genai';
 import { query } from '../config/db.js';
 import eventsService from './events.service.js';
-import locationService from './location.service.js';
+import locationService, { VIETNAM_PROVINCES } from './location.service.js';
 
 const DEFAULT_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const GEMINI_REQUEST_TIMEOUT_MS = Number(process.env.GEMINI_TIMEOUT_MS) || 25000;
@@ -114,6 +114,51 @@ function normalizeVn(str) {
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[đĐ]/g, 'd')
     .trim();
+}
+
+const CHAT_PROVINCE_MATCHERS = (() => {
+  const entries = [];
+  for (const prov of VIETNAM_PROVINCES) {
+    const terms = new Set([
+      normalizeVn(prov.name.replace(/\([^)]*\)/g, ' ')),
+      ...prov.aliases.map((a) => normalizeVn(a)),
+    ]);
+    for (const rawTerm of terms) {
+      const term = rawTerm.replace(/[^a-z0-9]+/g, ' ').trim();
+      if (!term) continue;
+      entries.push({ term, prov });
+    }
+  }
+  entries.sort((a, b) => b.term.length - a.term.length);
+  return entries;
+})();
+
+function matchProvinceInChatQuery(text) {
+  const clean = normalizeVn(text).replace(/[^a-z0-9]+/g, ' ').trim();
+  if (!clean) return null;
+  const padded = ` ${clean} `;
+  for (const { term, prov } of CHAT_PROVINCE_MATCHERS) {
+    if (padded.includes(` ${term} `)) {
+      return prov;
+    }
+  }
+  return null;
+}
+
+function isPercentageDiscountType(discountType) {
+  const upper = String(discountType || '').toUpperCase();
+  return upper === 'PERCENT' || upper === 'PERCENTAGE';
+}
+
+function parseApplicableTicketIds(raw) {
+  if (raw == null) return null;
+  try {
+    const parsed = Array.isArray(raw) ? raw : JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.map(Number).filter((id) => Number.isFinite(id));
+  } catch {
+    return [];
+  }
 }
 
 function formatVnd(n) {
@@ -236,8 +281,8 @@ function hasExplicitBookingIntent(message) {
   // Block purely informational questions even if they contain "đặt vé"
   const isHowToQuestion = /\b(the nao|ra sao|lam sao|cach nao|huong dan|co duoc khong|bao nhieu|con ve khong|cho hoi)\b/.test(qNorm) && !/\b\d+\s*(ve|chiec|cho)\b/.test(qNorm);
   if (isHowToQuestion) return false;
-  // Must express concrete ticket quantity or specific confirmation
-  const hasCountOrConfirm = /\b\d+\s*(ve|chiec|suat|cho)?\b/.test(qNorm) || /\b(chot don|giu cho ngay|dat luon|mua luon)\b/.test(qNorm);
+  // Must express concrete ticket quantity with unit or explicit booking confirmation
+  const hasCountOrConfirm = /\b\d+\s*(ve|chiec|suat|cho|cai|nguoi)\b/.test(qNorm) || /\b(chot don|giu cho ngay|dat luon|mua luon|giu ve ngay)\b/.test(qNorm);
   return hasCountOrConfirm;
 }
 
@@ -277,7 +322,8 @@ class AiService {
     const promosByEvent = new Map();
     try {
       const promoRes = await query(
-        `SELECT id, event_id, code, discount_type, discount, max_allowed_usages, order_usage_count, expiry_date
+        `SELECT id, event_id, code, discount_type, discount, discount_applies_to, applicable_ticket_ids,
+                max_allowed_usages, order_usage_count, expiry_date
          FROM promo_codes
          WHERE deleted_at IS NULL
            AND (expiry_date IS NULL OR expiry_date > NOW())
@@ -288,13 +334,17 @@ class AiService {
         const eid = Number(p.event_id);
         if (!promosByEvent.has(eid)) promosByEvent.set(eid, []);
         const val = Number(p.discount || 0);
-        const label = p.discount_type === 'PERCENTAGE'
+        const applicableTicketIds = parseApplicableTicketIds(p.applicable_ticket_ids);
+        if (Array.isArray(applicableTicketIds) && applicableTicketIds.length === 0) continue;
+        const label = isPercentageDiscountType(p.discount_type)
           ? `${p.code} (giảm ${val}%)`
           : `${p.code} (giảm ${formatVnd(val)})`;
         promosByEvent.get(eid).push({
           id: Number(p.id),
           code: p.code,
           discount_type: p.discount_type,
+          discount_applies_to: p.discount_applies_to || 'ORDER',
+          applicable_ticket_ids: applicableTicketIds,
           discount: val,
           label,
         });
@@ -428,7 +478,9 @@ class AiService {
 
   _selectRelevantEvents(message, ctx, limit = 28) {
     const qNorm = normalizeVn(message);
-    const matchedProv = locationService.findProvince(message) || (ctx.userProvince ? locationService.findProvince(ctx.userProvince) : null);
+    const matchedProv =
+      matchProvinceInChatQuery(message) ||
+      (ctx.userProvince ? (locationService.getProvinceByCode(ctx.userProvince) || locationService.findProvince(ctx.userProvince)) : null);
     const maxPrice = extractMaxPriceVnd(message);
     const reqCategory = inferRequestedCategory(qNorm);
     const wantsToday = /\bhom nay\b/.test(qNorm);
@@ -445,7 +497,7 @@ class AiService {
       let score = 0;
       if (ctx.currentEventDetail && ev.id === ctx.currentEventDetail.id) score += 100;
       if (matchedProv) {
-        const evProv = locationService.findProvince(ev.province_code || ev.province);
+        const evProv = locationService.getProvinceByCode(ev.province_code) || locationService.findProvince(ev.province);
         if (evProv && evProv.code === matchedProv.code) score += 30;
       }
       if (reqCategory && String(ev.category || '').toUpperCase() === reqCategory) score += 25;
@@ -537,11 +589,16 @@ class AiService {
     const rawCode = String(rawDraft.promo_code || '').trim().toUpperCase();
     if (rawCode) {
       const foundPromo = evSummary.promos.find((p) => String(p.code).toUpperCase() === rawCode);
-      if (foundPromo) {
+      const tierAllowed = !foundPromo?.applicable_ticket_ids?.length || foundPromo.applicable_ticket_ids.includes(matchedTier.id);
+      if (foundPromo && tierAllowed) {
         appliedPromo = foundPromo.code;
-        discountAmount = foundPromo.discount_type === 'PERCENTAGE'
-          ? Math.round((subtotal * foundPromo.discount) / 100)
-          : Math.min(subtotal, Math.round(foundPromo.discount));
+        if (isPercentageDiscountType(foundPromo.discount_type)) {
+          discountAmount = Math.min(subtotal, Math.round((subtotal * foundPromo.discount) / 100));
+        } else if (String(foundPromo.discount_applies_to || 'ORDER').toUpperCase() === 'EACH_PRODUCT') {
+          discountAmount = Math.min(subtotal, Math.round(foundPromo.discount * quantity));
+        } else {
+          discountAmount = Math.min(subtotal, Math.round(foundPromo.discount));
+        }
       }
     }
 
@@ -630,8 +687,14 @@ class AiService {
       };
     }
 
-    const picks = this._selectRelevantEvents(message, { catalogSummaries, currentEventDetail, userProvince }, 3);
-    const matchedProv = locationService.findProvince(message) || (userProvince ? locationService.findProvince(userProvince) : null);
+    const candidatePool = wantsFree
+      ? catalogSummaries.filter((e) => e.min_price_vnd === 0)
+      : catalogSummaries;
+    const effectivePool = candidatePool.length > 0 ? candidatePool : catalogSummaries;
+    const picks = this._selectRelevantEvents(message, { catalogSummaries: effectivePool, currentEventDetail, userProvince }, 3);
+    const matchedProv =
+      matchProvinceInChatQuery(message) ||
+      (userProvince ? (locationService.getProvinceByCode(userProvince) || locationService.findProvince(userProvince)) : null);
 
     const intro = `Mình tìm thấy ${picks.length} sự kiện phù hợp${matchedProv ? ` tại **${matchedProv.name}**` : ''}:`;
     const bullets = picks.map(
@@ -784,6 +847,9 @@ class AiService {
       }
 
       const parsed = parseJsonObjectSafe(rawText);
+      if (!parsed && rawText.trim().startsWith('{')) {
+        throw new Error('Malformed JSON output from Gemini interaction');
+      }
       const replyText = parsed?.reply || rawText;
       const recIds = Array.isArray(parsed?.recommended_event_ids) ? parsed.recommended_event_ids : [];
       const prompts = Array.isArray(parsed?.suggested_prompts) && parsed.suggested_prompts.length > 0

@@ -478,6 +478,20 @@ class PaymentService {
     };
   }
 
+  async resolveOrderIdFromPayOSWebhook({ orderCode = null, description = '' } = {}) {
+    if (orderCode) {
+      const res = await query(
+        'SELECT id FROM orders WHERE payment_transaction_id = $1 LIMIT 1',
+        [`PAYOS-${String(orderCode).trim()}`]
+      );
+      if (res.rowCount > 0) {
+        return Number(res.rows[0].id);
+      }
+    }
+    const orderMatch = String(description || '').trim().match(/TF(\d+)/i);
+    return orderMatch ? Number(orderMatch[1]) : null;
+  }
+
   async syncPayOSOrderStatus(order, ordersService = null) {
     if (!order || !gatewayAdapter.isPayOSConfigured()) return null;
     const txId = String(order.payment_transaction_id || '');
