@@ -206,10 +206,10 @@ export const EventDetailsPage = () => {
     );
   }
 
-  if (error && !event) {
+  if (error || !event) {
     return (
       <div className="alert alert-error">
-        Không thể tải sự kiện: {error}. <Link to="/">Quay về trang chủ</Link>
+        Không thể tải sự kiện: {error || 'Không tìm thấy sự kiện'}. <Link to="/">Quay về trang chủ</Link>
       </div>
     );
   }

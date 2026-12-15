@@ -278,7 +278,9 @@ export const AiConciergeWidget = () => {
     const el = textareaRef.current;
     if (!el) return;
     el.style.height = 'auto';
-    el.style.height = `${Math.min(el.scrollHeight, 108)}px`;
+    const nextH = Math.min(el.scrollHeight, 108);
+    el.style.height = `${nextH}px`;
+    el.style.overflowY = el.scrollHeight > 108 ? 'auto' : 'hidden';
   }, [input, isOpen]);
 
   useEffect(() => {
@@ -826,7 +828,7 @@ export const AiConciergeWidget = () => {
                 ref={textareaRef}
                 rows={1}
                 className="ai-concierge-input"
-                placeholder="Hỏi sự kiện, giá vé, địa điểm... (Enter để gửi)"
+                placeholder="Hỏi sự kiện, giá vé, địa điểm..."
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleTextareaKeyDown}

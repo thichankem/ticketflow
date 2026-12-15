@@ -17,6 +17,9 @@ import request from 'supertest';
 import app from '../src/app.js';
 import { query, closePool } from '../src/config/db.js';
 import recommendationService from '../src/services/recommendation.service.js';
+import eventsService from '../src/services/events.service.js';
+import newsService from '../src/services/news.service.js';
+import pythonRecommender from '../src/services/python-recommender.client.js';
 import { generateAccessToken } from '../src/utils/token.js';
 import {
   buildTfIdfVectors,
@@ -246,6 +249,68 @@ describe('Dual Recommendation System (Collaborative Filtering & Content-Based)',
       assert.strictEqual(relStarsRes.body.algorithm, 'CONTENT_BASED');
       assert.strictEqual(relStarsRes.body.meta.engine, 'python');
       assert.strictEqual(relStarsRes.body.stars.some((s) => Number(s.id) === Number(targetStarId)), false);
+    }
+  });
+
+  test('7. Non-numeric IDs return 400/404 cleanly instead of PostgreSQL 500 syntax errors', async () => {
+    assert.strictEqual(await eventsService.getEventById('abc'), null);
+    assert.strictEqual(await eventsService.getEventById(-5), null);
+    await assert.rejects(() => newsService.getPostById('abc'), (err) => err?.statusCode === 400);
+    await assert.rejects(() => newsService.getPostById(0), (err) => err?.statusCode === 400);
+
+    await request(app).get('/api/events/abc').expect(404);
+    await request(app).get('/api/news/abc').expect(400);
+  });
+
+  test('8. Recommendations, news, and stars fall back cleanly to js_fallback when Python recommender fails', async () => {
+    const origEvents = pythonRecommender.recommendEvents;
+    const origNews = pythonRecommender.recommendNews;
+    const origStars = pythonRecommender.recommendStars;
+
+    pythonRecommender.recommendEvents = async () => {
+      throw new Error('Simulated Python recommender outage');
+    };
+    pythonRecommender.recommendNews = async () => {
+      throw new Error('Simulated Python news outage');
+    };
+    pythonRecommender.recommendStars = async () => {
+      throw new Error('Simulated Python stars outage');
+    };
+
+    try {
+      const cfFallback = await recommendationService.recommendWithMeta({
+        visitorKey: `${testPrefix}_fallback_cf`,
+        limit: 5,
+      });
+      assert.strictEqual(cfFallback.meta.engine, 'js_fallback');
+      assert.ok(Array.isArray(cfFallback.recommendations));
+
+      const cbFallback = await recommendationService.recommendWithMeta({
+        currentEventId: 1,
+        limit: 5,
+      });
+      assert.strictEqual(cbFallback.meta.engine, 'js_fallback');
+      assert.strictEqual(cbFallback.recommendations.some((e) => Number(e.id) === 1), false);
+
+      const newsRes = await request(app).get('/api/news?limit=2').expect(200);
+      if (newsRes.body.posts?.length >= 2) {
+        const targetPostId = newsRes.body.posts[0].id;
+        const relNewsRes = await request(app).get(`/api/news/${targetPostId}/related?limit=3`).expect(200);
+        assert.strictEqual(relNewsRes.body.meta.engine, 'js_fallback');
+        assert.strictEqual(relNewsRes.body.posts.some((p) => Number(p.id) === Number(targetPostId)), false);
+      }
+
+      const starsRes = await request(app).get('/api/stars?limit=2').expect(200);
+      if (starsRes.body.stars?.length >= 2) {
+        const targetStarId = starsRes.body.stars[0].id;
+        const relStarsRes = await request(app).get(`/api/stars/${targetStarId}/related?limit=3`).expect(200);
+        assert.strictEqual(relStarsRes.body.meta.engine, 'js_fallback');
+        assert.strictEqual(relStarsRes.body.stars.some((s) => Number(s.id) === Number(targetStarId)), false);
+      }
+    } finally {
+      pythonRecommender.recommendEvents = origEvents;
+      pythonRecommender.recommendNews = origNews;
+      pythonRecommender.recommendStars = origStars;
     }
   });
 });

@@ -122,6 +122,7 @@ class EventsService {
 
   async getEventById(id, user = null) {
     const numId = Number(id);
+    if (!Number.isInteger(numId) || numId <= 0) return null;
     const includeHidden = Boolean(user && (user.role === 'ADMIN' || user.role === 'ORGANIZER'));
     const sql = buildEventSelectSql('e.id = $1 AND e.deleted_at IS NULL', '(t.is_hidden = false OR $2 = true)');
     const res = await query(sql, [numId, includeHidden]);

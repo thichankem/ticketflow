@@ -178,3 +178,25 @@ export function jaccardSimilarity(listA = [], listB = [], ignoreSet = null) {
   const union = setA.size + setB.size - intersection;
   return union > 0 ? intersection / union : 0;
 }
+
+/**
+ * Pure-JS TF-IDF + metadata fallback ranker when the Python recommender service is unavailable.
+ * @template T
+ */
+export function rankByTfIdfSimilarity({ sourceDoc, candidates = [], getFields, extraScoreFn = null, limit = 6 }) {
+  if (!Array.isArray(candidates) || candidates.length === 0) return [];
+  const allDocs = sourceDoc ? [sourceDoc, ...candidates] : candidates;
+  const vectors = buildTfIdfVectors(allDocs, getFields);
+  const sourceVec = sourceDoc ? vectors[0] : null;
+  const candOffset = sourceDoc ? 1 : 0;
+
+  return candidates
+    .map((item, idx) => {
+      const textSim = sourceVec ? cosineSimilarity(sourceVec, vectors[candOffset + idx]).similarity : 0;
+      const bonus = extraScoreFn ? Number(extraScoreFn(item, sourceDoc) || 0) : 0;
+      return { item, score: textSim * 0.7 + bonus };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((entry) => entry.item);
+}

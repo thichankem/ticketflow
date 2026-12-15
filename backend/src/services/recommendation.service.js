@@ -10,7 +10,7 @@
 
 import { query } from '../config/db.js';
 import { appCache } from '../utils/cache.js';
-import { normalizeText } from '../utils/content-similarity.js';
+import { extractBlocksText, normalizeText, rankByTfIdfSimilarity } from '../utils/content-similarity.js';
 import eventsService from './events.service.js';
 import pythonRecommender, { mergeScoredItems } from './python-recommender.client.js';
 
@@ -229,21 +229,42 @@ class RecommendationService {
         this._loadInteractionTuples(),
       ]);
 
-      const result = await pythonRecommender.recommendEvents({
-        mode: 'collaborative',
-        events: projected,
-        interactions,
-        user_id: userId ? Number(userId) : null,
-        visitor_key: visitorKey || null,
-        current_event_id: excludeId,
-        user_province: userProvince || null,
-        limit: numLimit,
-      });
+      try {
+        const result = await pythonRecommender.recommendEvents({
+          mode: 'collaborative',
+          events: projected,
+          interactions,
+          user_id: userId ? Number(userId) : null,
+          visitor_key: visitorKey || null,
+          current_event_id: excludeId,
+          user_province: userProvince || null,
+          limit: numLimit,
+        });
 
-      return {
-        recommendations: mergeScoredItems(allEvents, result.items || []),
-        meta: result.meta,
-      };
+        return {
+          recommendations: mergeScoredItems(allEvents, result.items || []),
+          meta: result.meta,
+        };
+      } catch (err) {
+        console.warn('[RecommendationService] Collaborative fallback triggered:', err.message);
+        const popScores = new Map();
+        for (const [, evId, w] of interactions) {
+          popScores.set(evId, (popScores.get(evId) || 0) + Number(w || 1));
+        }
+        const normProv = normalizeText(userProvince || '');
+        const fallback = allEvents
+          .filter((e) => Number(e.id) !== excludeId && ['LIVE', 'PUBLISHED', 'UPCOMING'].includes(String(e.status || 'LIVE').toUpperCase()))
+          .sort((a, b) => {
+            const provA = normProv && normalizeText(`${a.province || ''} ${a.province_code || ''}`).includes(normProv) ? 2 : 0;
+            const provB = normProv && normalizeText(`${b.province || ''} ${b.province_code || ''}`).includes(normProv) ? 2 : 0;
+            return (popScores.get(Number(b.id)) || 0) + provB - ((popScores.get(Number(a.id)) || 0) + provA);
+          })
+          .slice(0, numLimit);
+        return {
+          recommendations: fallback,
+          meta: { algorithm: 'COLLABORATIVE_FALLBACK', engine: 'js_fallback' },
+        };
+      }
     });
   }
 
@@ -267,21 +288,50 @@ class RecommendationService {
         sourceEvent = await eventsService.getEventById(excludeId).catch(() => null);
       }
 
-      const result = await pythonRecommender.recommendEvents({
-        mode: 'content_based',
-        events: projected,
-        source_event: sourceEvent ? projectEventForPython(sourceEvent) : null,
-        current_event_id: excludeId,
-        category: category || null,
-        tags: cleanTags,
-        user_province: userProvince || null,
-        limit: numLimit,
-      });
+      try {
+        const result = await pythonRecommender.recommendEvents({
+          mode: 'content_based',
+          events: projected,
+          source_event: sourceEvent ? projectEventForPython(sourceEvent) : null,
+          current_event_id: excludeId,
+          category: category || null,
+          tags: cleanTags,
+          user_province: userProvince || null,
+          limit: numLimit,
+        });
 
-      return {
-        recommendations: mergeScoredItems(allEvents, result.items || []),
-        meta: result.meta,
-      };
+        return {
+          recommendations: mergeScoredItems(allEvents, result.items || []),
+          meta: result.meta,
+        };
+      } catch (err) {
+        console.warn('[RecommendationService] Content-based fallback triggered:', err.message);
+        const candidates = allEvents.filter(
+          (e) => Number(e.id) !== excludeId && ['LIVE', 'PUBLISHED', 'UPCOMING'].includes(String(e.status || 'LIVE').toUpperCase())
+        );
+        const normCat = String(category || sourceEvent?.category || '').toUpperCase();
+        const normProv = normalizeText(userProvince || sourceEvent?.province || '');
+        const fallback = rankByTfIdfSimilarity({
+          sourceDoc: sourceEvent || (cleanTags.length || category ? { title: cleanTags.join(' '), category, tags: cleanTags } : null),
+          candidates,
+          getFields: (e) => [
+            { text: e.title || '', weight: 3 },
+            { text: Array.isArray(e.tags) ? e.tags.join(' ') : '', weight: 2 },
+            { text: `${e.category || ''} ${e.description || ''} ${extractBlocksText(e.blocks || e.blog_blocks)}`, weight: 1 },
+          ],
+          extraScoreFn: (e) => {
+            let bonus = 0;
+            if (normCat && String(e.category || '').toUpperCase() === normCat) bonus += 0.2;
+            if (normProv && normalizeText(`${e.province || ''} ${e.province_code || ''}`).includes(normProv)) bonus += 0.1;
+            return bonus;
+          },
+          limit: numLimit,
+        });
+        return {
+          recommendations: fallback,
+          meta: { algorithm: 'CONTENT_BASED_FALLBACK', engine: 'js_fallback' },
+        };
+      }
     });
   }
 

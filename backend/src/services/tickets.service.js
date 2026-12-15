@@ -4,13 +4,17 @@ import { appCache } from '../utils/cache.js';
 
 class TicketsService {
   async listByEventId(eventId, includeHidden = false) {
+    const numEventId = Number(eventId);
+    if (!Number.isInteger(numEventId) || numEventId <= 0) return [];
     const sql = `SELECT * FROM ticket_tiers WHERE event_id = $1${includeHidden ? '' : ' AND is_hidden = false'} ORDER BY sort_order ASC, id ASC`;
-    const res = await query(sql, [Number(eventId)]);
+    const res = await query(sql, [numEventId]);
     return (res.rows || []).map(normalizeTier);
   }
 
   async getTierById(id) {
-    const res = await query('SELECT * FROM ticket_tiers WHERE id = $1 LIMIT 1', [Number(id)]);
+    const numId = Number(id);
+    if (!Number.isInteger(numId) || numId <= 0) return null;
+    const res = await query('SELECT * FROM ticket_tiers WHERE id = $1 LIMIT 1', [numId]);
     return res.rowCount > 0 ? normalizeTier(res.rows[0]) : null;
   }
 

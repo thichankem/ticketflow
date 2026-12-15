@@ -131,7 +131,7 @@ class PaymentService {
         await recommendationService.trackPurchase({ userId: order.user_id, eventId: order.event_id }).catch(() => {});
       }
 
-      mailService.sendOrderConfirmationEmail(order.id).catch(() => {});
+      await mailService.dispatchOrderConfirmationEmail(order.id);
 
       return {
         success: true,
@@ -468,7 +468,7 @@ class PaymentService {
       await recommendationService.trackPurchase({ userId: order.user_id, eventId: order.event_id }).catch(() => {});
     }
 
-    mailService.sendOrderConfirmationEmail(order.id).catch(() => {});
+    await mailService.dispatchOrderConfirmationEmail(order.id);
 
     return {
       success: true,

@@ -93,6 +93,10 @@ class MailService {
         await query('UPDATE orders SET mail_sent_at = NULL WHERE id = $1', [numId]).catch(() => {});
         return { sent: false, reason: 'NO_RECIPIENT_EMAIL' };
       }
+      if (/@(example\.(com|org|net)|.*\.local)$/i.test(recipientEmail)) {
+        await query('UPDATE orders SET mail_sent_at = NULL WHERE id = $1', [numId]).catch(() => {});
+        return { sent: false, reason: 'TEST_DOMAIN_SKIPPED' };
+      }
 
       const [evRes, attRes] = await Promise.all([
         query('SELECT id, title, start_date, end_date, location FROM events WHERE id = $1 LIMIT 1', [claimedRow.event_id]),
@@ -229,6 +233,35 @@ class MailService {
       console.warn(`[MailService] Failed to send email for order #${numId}:`, err.message);
       await query('UPDATE orders SET mail_sent_at = NULL, mail_error = $1 WHERE id = $2', [err.message, numId]).catch(() => {});
       return { sent: false, reason: 'SMTP_SEND_FAILED', error: err.message };
+    }
+  }
+
+  /**
+   * Dispatch order confirmation email safely for both Node servers and serverless runtimes.
+   * On serverless (Vercel/Lambda), awaits up to timeoutMs so the runtime does not freeze mid-SMTP.
+   */
+  async dispatchOrderConfirmationEmail(orderId, { timeoutMs = 5000 } = {}) {
+    const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+    const sendPromise = this.sendOrderConfirmationEmail(orderId).catch(() => ({
+      sent: false,
+      reason: 'DISPATCH_ERROR',
+    }));
+
+    if (!isServerless) {
+      void sendPromise;
+      return { dispatched: true, mode: 'background' };
+    }
+
+    let timer = null;
+    try {
+      return await Promise.race([
+        sendPromise,
+        new Promise((resolve) => {
+          timer = setTimeout(() => resolve({ sent: false, reason: 'DISPATCH_TIMEOUT' }), timeoutMs);
+        }),
+      ]);
+    } finally {
+      if (timer) clearTimeout(timer);
     }
   }
 }

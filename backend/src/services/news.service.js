@@ -1,5 +1,6 @@
 import { query } from '../config/db.js';
 import { httpError, padCatalogId, parseJsonValue } from '../utils/http.js';
+import { extractBlocksText, rankByTfIdfSimilarity } from '../utils/content-similarity.js';
 import { resolveImageUrl } from './events.service.js';
 import storageService from './storage.service.js';
 import pythonRecommender, { mergeScoredItems } from './python-recommender.client.js';
@@ -131,7 +132,7 @@ class NewsService {
 
   async getPostById(id) {
     const numId = Number(id);
-    if (!numId) throw httpError(400, 'ID bài viết không hợp lệ');
+    if (!Number.isInteger(numId) || numId <= 0) throw httpError(400, 'ID bài viết không hợp lệ');
 
     await query('UPDATE news_posts SET views_count = views_count + 1 WHERE id = $1', [numId]).catch(() => {});
     return this._fetchPostRowById(numId);
@@ -184,6 +185,7 @@ class NewsService {
 
   async updatePost(id, updates, currentUser) {
     const numId = Number(id);
+    if (!Number.isInteger(numId) || numId <= 0) throw httpError(404, 'Bài viết không tồn tại hoặc đã bị xóa');
     const existing = await this._fetchPostRowById(numId);
     if (currentUser.role !== 'ADMIN' && Number(existing.author_id) !== Number(currentUser.id)) {
       throw httpError(403, 'Bạn không có quyền chỉnh sửa bài viết này');
@@ -227,7 +229,7 @@ class NewsService {
 
   async getRelatedPosts(id, { limit = 4 } = {}) {
     const numId = Number(id);
-    if (!numId) throw httpError(400, 'ID bài viết không hợp lệ');
+    if (!Number.isInteger(numId) || numId <= 0) throw httpError(400, 'ID bài viết không hợp lệ');
     const numLimit = Math.min(20, Math.max(1, parseInt(limit, 10) || 4));
 
     const sourcePost = await this._fetchPostRowById(numId);
@@ -252,20 +254,42 @@ class NewsService {
       blocks: Array.isArray(p.blocks) ? p.blocks : [],
     });
 
-    const result = await pythonRecommender.recommendNews({
-      source_post: projectPost(sourcePost),
-      posts: candidates.map(projectPost),
-      limit: numLimit,
-    });
+    try {
+      const result = await pythonRecommender.recommendNews({
+        source_post: projectPost(sourcePost),
+        posts: candidates.map(projectPost),
+        limit: numLimit,
+      });
 
-    return {
-      posts: mergeScoredItems(candidates, result.items || []),
-      meta: result.meta,
-    };
+      return {
+        posts: mergeScoredItems(candidates, result.items || []),
+        meta: result.meta,
+      };
+    } catch (err) {
+      console.warn('[NewsService] Related posts fallback triggered:', err.message);
+      const fallback = rankByTfIdfSimilarity({
+        sourceDoc: sourcePost,
+        candidates,
+        getFields: (p) => [
+          { text: p.title || '', weight: 3 },
+          { text: `${p.summary || ''} ${p.event_title || ''}`, weight: 2 },
+          { text: `${p.content || ''} ${extractBlocksText(p.blocks)}`, weight: 1 },
+        ],
+        extraScoreFn: (p, src) =>
+          (src?.event_id && p.event_id === src.event_id ? 0.2 : 0) +
+          (src?.category && p.category === src.category ? 0.1 : 0),
+        limit: numLimit,
+      });
+      return {
+        posts: fallback,
+        meta: { algorithm: 'CONTENT_BASED_FALLBACK', source_post_id: numId, engine: 'js_fallback' },
+      };
+    }
   }
 
   async deletePost(id, currentUser) {
     const numId = Number(id);
+    if (!Number.isInteger(numId) || numId <= 0) throw httpError(404, 'Bài viết không tồn tại hoặc đã bị xóa');
     const existing = await this._fetchPostRowById(numId);
     if (currentUser.role !== 'ADMIN' && Number(existing.author_id) !== Number(currentUser.id)) {
       throw httpError(403, 'Bạn không có quyền xóa bài viết này');

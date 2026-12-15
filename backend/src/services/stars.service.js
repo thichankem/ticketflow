@@ -9,6 +9,7 @@
 import { query, withTransaction } from '../config/db.js';
 import { appCache } from '../utils/cache.js';
 import { httpError, padCatalogId, parseJsonValue } from '../utils/http.js';
+import { normalizeText, rankByTfIdfSimilarity } from '../utils/content-similarity.js';
 import { resolveImageUrl } from './events.service.js';
 import storageService from './storage.service.js';
 import pythonRecommender, { mergeScoredItems } from './python-recommender.client.js';
@@ -349,16 +350,37 @@ class StarsService {
         followers_count: Number(s.followers_count || 0),
       });
 
-      const result = await pythonRecommender.recommendStars({
-        source_star: projectStar(sourceStar),
-        stars: candidates.map(projectStar),
-        limit: numLimit,
-      });
+      try {
+        const result = await pythonRecommender.recommendStars({
+          source_star: projectStar(sourceStar),
+          stars: candidates.map(projectStar),
+          limit: numLimit,
+        });
 
-      return {
-        stars: mergeScoredItems(candidates, result.items || []),
-        meta: result.meta,
-      };
+        return {
+          stars: mergeScoredItems(candidates, result.items || []),
+          meta: result.meta,
+        };
+      } catch (err) {
+        console.warn('[StarsService] Related stars fallback triggered:', err.message);
+        const fallback = rankByTfIdfSimilarity({
+          sourceDoc: sourceStar,
+          candidates,
+          getFields: (s) => [
+            { text: `${s.name || ''} ${s.genre || ''}`, weight: 3 },
+            { text: `${s.role || ''} ${s.location || ''}`, weight: 2 },
+            { text: `${s.bio || ''} ${s.quote || ''}`, weight: 1 },
+          ],
+          extraScoreFn: (s, src) =>
+            (src?.role_type && s.role_type === src.role_type ? 0.15 : 0) +
+            (src?.genre && normalizeText(s.genre) === normalizeText(src.genre) ? 0.15 : 0),
+          limit: numLimit,
+        });
+        return {
+          stars: fallback,
+          meta: { algorithm: 'CONTENT_BASED_FALLBACK', source_star_id: sourceStar.id, engine: 'js_fallback' },
+        };
+      }
     });
   }
 
